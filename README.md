@@ -48,6 +48,7 @@ questions/     open questions, with the cautious reading we follow meanwhile
 negative/      laws verified not to exist
 counsel/       privileged advice, in full
 views/         generated summaries; never edit by hand
+procedures/    step-by-step manual procedures, drawn from the actions, for work not yet built
 ```
 
 **Scoping rules** (from legal-os; numbered rules in [LESSONS.md](LESSONS.md)):
