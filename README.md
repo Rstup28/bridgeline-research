@@ -23,13 +23,15 @@ company as it stands (SPEC.md section 8).
 
 ## Servicing priorities
 
-In this order:
-
 1. **Legal compliance.** Non-negotiable.
 2. **Financial protection.** Customer-friendly, but we protect ourselves first. Access to debt capital
    limits our growth, and lenders stay only if our decisions are financially sound.
 3. **The agency's experience.**
 4. **The insured's experience.**
+
+Only legal compliance is absolute. The rest is a general ranking weighed with judgment: financial
+protection usually comes first, but a small cost can be worth a large gain in experience. A rule that
+departs from the order says why.
 
 ## How the corpus fits together
 

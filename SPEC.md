@@ -36,10 +36,14 @@ Every rule records how it serves these, in this order:
 1. **Legal compliance.** Non-negotiable: a rule may never trade it away.
 2. **Financial protection.** We want to be customer-friendly, but we protect ourselves first. Access
    to debt capital is what will ultimately limit this business's growth, and keeping our lenders
-   depends on every servicing decision being financially sound. A rule may trade experience for
-   financial protection, never the reverse, and says so when it does.
+   depends on our servicing decisions being financially sound.
 3. **The agency's experience.**
 4. **The insured's experience.**
+
+Only the first is absolute. The other three are a general ranking, not a fixed order: financial
+protection usually comes before experience, but a rule weighs them with judgment. For example, a small
+financial cost may be worth a large gain for the agency or the insured. When a rule ranks them other
+than in this order, its reasoning says why.
 
 Every trigger (a reminder, an escalation, a void, a cancellation) is justified against these. A
 trigger is one of three kinds:
@@ -531,7 +535,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 | Change ripple | Fingerprints on source versions and provision passages; dependants listed |
 | Law changes | Supersede, never edit; effective dates; new loans only unless decided |
 | Set points | One decision record each, holding the value and its legal bound |
-| Priorities | Legal compliance, then financial protection (lender relationships), then the agency, then the insured |
+| Priorities | Legal compliance is absolute; then, as a general ranking weighed with judgment, financial protection (lender relationships), the agency, the insured |
 | Decider | Tripp, all rules |
 | Code links | System and job, plus a build status |
 | Evidence | Every action names its proof, or `none` as a finding |
