@@ -1,0 +1,154 @@
+# Decisions: cancellation stage
+
+Set points for the cancellation stage. Each number lives here and nowhere else; rules and actions refer
+to the decision. `bound` is the requirement the value must stay within, checked by `tools/corpus.py`.
+
+Values taken from the delinquency ladder and the 2026-12-10/11 obligations interview are marked
+`decided`. Values drafted here for the first time are marked `status: proposed` until Tripp confirms.
+
+## DEC-0001 The NOITC is mailed no later than 5 days past due
+
+```yaml
+value: 5
+unit: days past due (latest mailing day)
+options:
+  - {value: 1, note: "Mail at T+1 and refuse after that. Most time for the insured; any delay in approval or mailing blocks the notice."}
+  - {value: 5, note: "Request at T+1; refuse to mail after T+5. With the T+16 printed date this leaves at least 11 days."}
+  - {value: 6, note: "Last day that still leaves the 10-day minimum if mailed that day. No margin for the mailing slipping a day."}
+recommendation: 5
+choice: 5
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-12, applies_to_loans: all}
+```
+
+The NOITC prints a cancellation date of T+16 (the ladder in the Cancellation SOP of 2026-06-30, kept in
+code as `CANCELLATION_OFFSET_DAYS`). To keep at least 10 days between mailing and that date (TX-Q-0002),
+the notice must not be mailed after T+6; the code refuses at T+5 (`MAX_REQUEST_AGE_DAYS`). Priorities:
+legal first (the 10 days is absolute); the insured gets the most time we can give within the ladder.
+The T+16 ladder is Tripp's (SOP); the T+5 cut-off is what the code does and is proposed here for him to
+confirm.
+
+## DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing
+
+```yaml
+value: 11
+unit: days from the actual mailing date to the printed cancellation date
+bound: {TX: {requirement: TX-Q-0002, direction: min}}
+options:
+  - {value: 10, note: "The statutory floor. No margin if the mailing date is recorded a day late."}
+  - {value: 11, note: "What DEC-0001 already guarantees (T+16 printed, mailed by T+5). One day of margin."}
+  - {value: 15, note: "Recompute the printed date from the actual mailing. Most generous; moves the NOC later and lengthens exposure."}
+recommendation: 11
+choice: 11
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-12, applies_to_loans: all}
+```
+
+The check that matters is the actual mailing date, not the date the notice was generated: a piece that
+sits in the LetterStream cart has not been mailed. If the mailing date would leave fewer than 11 days,
+the notice is regenerated with a later date, not mailed as is.
+
+## DEC-0003 The NOC's printed cancellation date is its mailing date plus 5 days
+
+```yaml
+value: 5
+unit: days after the NOC's mailing date
+questions: [OQ-0010]
+options:
+  - {value: 0, note: "Print the mailing date (what the code does today when the NOC goes at T+16). Under 25.59(a) cover then ends the day after the insurer receives it, so the printed date is never operative."}
+  - {value: 5, note: "Interim position from the legal sweep list (C21). Close to typical mail transit, so the printed date usually is the operative one."}
+  - {value: 10, note: "Certain to be later than receipt. Keeps cover, and our exposure, running longer."}
+recommendation: 5
+choice: 5
+decider: Tripp
+decided: 2026-12-10
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Under 25.59(a) cover ends on the later of the day after the insurer receives the NOC and the date printed
+on it (TX-Q-0009). A printed date a few days out makes the cancellation date predictable for the insured,
+the agent and the unearned premium clocks. Interim until OQ-0010 is answered.
+
+## DEC-0004 We chase unearned premium at day 45 and treat day 60 as the insurer's breach
+
+```yaml
+value: 45
+unit: days after the earlier of the insurer's receipt of the NOC and the cancellation date
+bound: {TX: {requirement: TX-Q-0010, direction: max}}
+options:
+  - {value: 30, note: "Early reminder; more ops work on policies that would pay anyway."}
+  - {value: 45, note: "A reminder with two weeks left before the 60-day deadline."}
+  - {value: 60, note: "Wait for the deadline. Nothing chased until the insurer is already late."}
+recommendation: 45
+choice: 45
+decider: Tripp
+decided: 2026-12-10
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Track both clocks (TX-Q-0010) and chase at the earlier (settled C12). At day 60 on either clock the
+insurer is late and we send a written demand citing 651.162(b). Day 120 for premium paid to the producing
+agent is tracked separately (TX-Q-0012). Priority: financial protection; this is our collateral.
+
+## DEC-0005 Any surplus is refunded within 20 days of receipt, by ACH to the account the insured pays from
+
+```yaml
+value: 20
+unit: days from receiving the returned premium
+bound: {TX: {requirement: TX-Q-0015, direction: max}}
+options:
+  - {value: 10, note: "Pay within 10 days. Better for the insured; tighter for ops."}
+  - {value: 20, note: "The legal limit, with a warning at day 10 and at risk at day 15."}
+recommendation: 20
+choice: 20
+decider: Tripp
+decided: 2026-12-10
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Settled C13 and Q-T15: refunds go by ACH to the insured's account on file; none under $5; unclaimed
+money goes to the Comptroller. Ops is warned at day 10 and the refund is at risk at day 15, so the
+legal limit is never the working target.
+
+## DEC-0006 A cancelled loan is closed out within 30 days of the last expected returned premium
+
+```yaml
+value: 30
+unit: days after all expected returned premium is received or written off
+options:
+  - {value: 10, note: "Fastest; risks closing before a late commission arrives."}
+  - {value: 30, note: "Room for unearned commission and the insurer's audit to settle, without looking like delay."}
+  - {value: 60, note: "Most complete figures; the longer we wait the weaker our claim under 25.57."}
+recommendation: 30
+choice: 30
+decider: Tripp
+decided: 2026-12-10
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+A shortfall is collectable only if we didn't delay the close-out (TX-Q-0016). 25.57 sets no number, so
+there is no bound; 30 days is our own line for "not delayed". Priority: financial protection (keeping the
+shortfall collectable) and the insured (a prompt, final figure).
+
+## DEC-0007 We demand unearned commission from the agent at day 91 and from the insurer at day 121
+
+```yaml
+value: 91
+unit: days after the cancellation date (agent demand)
+bound: {TX: {requirement: TX-Q-0011, direction: min}}
+questions: [OQ-0006]
+options:
+  - {value: 60, note: "Demand on the NOC's own 60-day wording. Earlier than the statute gives the agent; OQ-0006 asks whether that stands."}
+  - {value: 91, note: "The statute's schedule: agent by day 90, then the insurer by day 120."}
+recommendation: 91
+choice: 91
+decider: Tripp
+decided: 2026-12-10
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Interim position until OQ-0006 is answered (meanwhile: the statute's schedule). Ops is warned at day 80.
+The demand to the insurer follows at day 121. For TWIA, TAIPA and TMLIUA policies the agent has 60 days
+from notice instead (TX-Q-0011).

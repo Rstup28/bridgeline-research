@@ -9,10 +9,10 @@
 - FI303: 37 sections
 - FI306: 10 sections
 - FI342: 107 sections
-- IN651: 60 sections
+- IN651: 55 sections
 - PR72: 9 sections
 - PR74: 54 sections
-- TAC25: 65 sections
+- TAC25: 54 sections
 
 ## US
 

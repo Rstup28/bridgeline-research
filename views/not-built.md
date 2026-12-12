@@ -2,3 +2,19 @@
 
 # Not built or not fully built
 
+- LA-0001 Tripp approves the NOITC before it is mailed: not_built (ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no approval step)
+- LA-0002 NOITC mailed to the insured: partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to LetterStream)
+- LA-0003 NOITC copy mailed to the agent: partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to LetterStream)
+- LA-0004 Tripp approves the cancellation: not_built (ipf-portal: approval queue (not built))
+- LA-0005 NOC mailed to the insurer: differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to LetterStream)
+- LA-0006 NOC copies mailed to the insured and the agent, and filed: differs (ipf-servicing: same NOC mail request, one piece per recipient)
+- LA-0007 TMLIUA copies of the NOITC and the cancellation request: not_built (manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA)
+- LA-0008 The insurer's receipt of the NOC is recorded: not_built (ipf-servicing: LetterStream status poll (delivered/returned have no producer))
+- LA-0009 Cancellation and acceleration written to NLS at the lawful post-maturity rate: not_built (NLS (manual today); nothing in ipf-servicing writes a cancellation or acceleration to NLS)
+- LA-0010 Day-16 email: we intend to cancel: differs (ipf-servicing: communications-scheduler, NOC pass (passes/noc.ts) and cancellation handler)
+- LA-0011 Unearned premium receivable opened and chased: not_built (not built; manual tracking today)
+- LA-0012 Unearned commission chased: not_built (not built; manual tracking today)
+- LA-0013 Returned premium posted in NLS, effective the day received: manual (NLS, posted by hand)
+- LA-0014 Surplus refunded to the insured: not_built (not built; would be a Modern Treasury credit from ipf-borrower)
+- LA-0015 Shortfall closed out and demanded: not_built (not built; manual today)
+- LA-0016 Reinstatement request sent on the prescribed form: manual (Word form (Reinstatement Request Form 2026-01-19), sent by hand)

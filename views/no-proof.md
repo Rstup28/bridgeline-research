@@ -2,3 +2,13 @@
 
 # Actions that leave no proof
 
+- LA-0001 Tripp approves the NOITC before it is mailed
+- LA-0004 Tripp approves the cancellation
+- LA-0007 TMLIUA copies of the NOITC and the cancellation request
+- LA-0008 The insurer's receipt of the NOC is recorded
+- LA-0009 Cancellation and acceleration written to NLS at the lawful post-maturity rate
+- LA-0011 Unearned premium receivable opened and chased
+- LA-0012 Unearned commission chased
+- LA-0014 Surplus refunded to the insured
+- LA-0015 Shortfall closed out and demanded
+- LA-0016 Reinstatement request sent on the prescribed form

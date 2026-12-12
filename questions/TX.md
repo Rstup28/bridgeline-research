@@ -71,7 +71,7 @@ legacy_ids: [C10]
 status: open
 meanwhile: "Statute's schedule"
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0011, DEC-0007, BR-0007]
 ```
 
 Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link?
@@ -83,7 +83,7 @@ legacy_ids: [C11]
 status: open
 meanwhile: 'Certificate of Mailing or certified; email is a courtesy'
 who_can_answer: counsel
-depends: []
+depends: [TX-I-0001, BR-0002, BR-0004]
 ```
 
 Is first-class mail with a Certificate of Mailing enough for 651.161? Is email notice to a carrier or SL agent valid for 651.165 / TAC 25.11? Does an MGA address count as the insurer?
@@ -119,7 +119,7 @@ legacy_ids: [C21]
 status: open
 meanwhile: 'Mailing date + 5 days'
 who_can_answer: counsel
-depends: []
+depends: [DEC-0003, BR-0004]
 ```
 
 NOC cancellation date: margin over expected insurer receipt (25.59(a)).
@@ -131,7 +131,7 @@ legacy_ids: [T7]
 status: open
 meanwhile: 'n/a'
 who_can_answer: underwriting research
-depends: []
+depends: [TX-Q-0013, BR-0006]
 ```
 
 Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent.
@@ -141,9 +141,9 @@ Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being rese
 ```yaml
 legacy_ids: [C6]
 status: open
-meanwhile: 'Ask counsel'
+meanwhile: 'Accrue no more than 6% a year after acceleration (BR-0011) until counsel confirms the live wording states a rate. Counsel (COUNSEL-TX-2026-01-13#2, #3) found the earlier wording compliant up to 18%.'
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0017, BR-0011]
 ```
 
 Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Counsel's 1/13/26 redline said "not to exceed 18% per annum".
