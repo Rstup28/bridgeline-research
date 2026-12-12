@@ -1,5 +1,9 @@
 # Loan actions: cancellation stage
 
+Mailing actions are written vendor-neutral (`channel: mail`): what matters is the mailing date and the
+proof per recipient, not who prints the piece. `views/mail-requirements.md` collects what any mail vendor
+must support.
+
 What happens on a Texas loan from the decision to send a notice of intent to cancel through to the
 close-out after cancellation. `build` and `where` describe the system as read on 2026-12-11 (ipf-servicing
 at commit 63e7d0f and production data in the obligations catalogue v1, section 8 and 9). No lender
@@ -33,14 +37,16 @@ when: The day it is approved; never after DEC-0001's last day.
 applies_to: every Texas loan approved under LA-0001
 rules: [BR-0002]
 build: partial
-where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to LetterStream"
+where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor"
+channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-06-30, applies_to_loans: all}
 ```
 
 Partial: the printed date is T+16 computed before mailing, and the stale check uses days past due at
-request time, not the mailed date. Every NOITC sent to the LetterStream API since 2026-11-02 failed
-(HTTP 403), so recent NOITCs went through the LetterStream web app by hand and are not in `mail_outbox`.
+request time, not the mailed date. Today's vendor is LetterStream (being replaced): every NOITC sent to
+its API since 2026-11-02 failed (HTTP 403), so recent NOITCs went through its web app by hand and are not
+in `mail_outbox`.
 A refused request is marked processed with no alert. No approval step.
 
 ## LA-0003 NOITC copy mailed to the agent
@@ -53,7 +59,8 @@ when: Same day as LA-0002.
 applies_to: every Texas loan approved under LA-0001
 rules: [BR-0002]
 build: partial
-where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to LetterStream"
+where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor"
+channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-06-30, applies_to_loans: all}
 ```
@@ -85,7 +92,8 @@ when: After LA-0004, only once the NOITC's printed date has passed and proof of 
 applies_to: every Texas loan approved under LA-0004
 rules: [BR-0004]
 build: differs
-where: "ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to LetterStream"
+where: "ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to the mail vendor"
+channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
@@ -105,6 +113,7 @@ applies_to: every Texas loan with a NOC mailed to the insurer
 rules: [BR-0004]
 build: differs
 where: "ipf-servicing: same NOC mail request, one piece per recipient"
+channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
@@ -120,6 +129,7 @@ applies_to: Texas loans financing a TMLIUA policy (none today)
 rules: [BR-0002, BR-0004]
 build: not_built
 where: "manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA"
+channel: mail
 proof: none
 effective: {from: 1995-05-17, applies_to_loans: all}
 ```
@@ -134,7 +144,8 @@ when: Warn 7 days after the NOC is mailed with no delivery date; then ask the in
 applies_to: every NOC mailed to an insurer
 rules: [BR-0004, BR-0006]
 build: not_built
-where: "ipf-servicing: LetterStream status poll (delivered/returned have no producer)"
+where: "ipf-servicing: mail vendor status poll (delivered/returned have no producer today)"
+channel: mail_tracking
 proof: none
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```

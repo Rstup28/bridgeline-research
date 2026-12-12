@@ -31,7 +31,7 @@
 - **To whom:** insured
 - **When:** The day it is approved; never after DEC-0001's last day.
 - **Applies to:** every Texas loan approved under LA-0001
-- **Built:** partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to LetterStream)
+- **Built:** partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing**
@@ -55,7 +55,7 @@
 - **To whom:** agent
 - **When:** Same day as LA-0002.
 - **Applies to:** every Texas loan approved under LA-0001
-- **Built:** partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to LetterStream)
+- **Built:** partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing**
@@ -103,7 +103,7 @@
 - **To whom:** carrier
 - **When:** After LA-0004, only once the NOITC's printed date has passed and proof of the NOITC mailing to both recipients exists.
 - **Applies to:** every Texas loan approved under LA-0004
-- **Built:** differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to LetterStream)
+- **Built:** differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to the mail vendor)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0004 The NOC goes to the insurer only after the NOITC's printed date, with copies to the insured and the agent**
@@ -203,7 +203,7 @@
 - **To whom:** ops
 - **When:** Warn 7 days after the NOC is mailed with no delivery date; then ask the insurer.
 - **Applies to:** every NOC mailed to an insurer
-- **Built:** not_built (ipf-servicing: LetterStream status poll (delivered/returned have no producer))
+- **Built:** not_built (ipf-servicing: mail vendor status poll (delivered/returned have no producer today))
 - **Proof:** none (finding)
 
 **Rule BR-0004 The NOC goes to the insurer only after the NOITC's printed date, with copies to the insured and the agent**

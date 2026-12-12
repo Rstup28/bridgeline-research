@@ -461,6 +461,39 @@ def render_views(c):
         f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
         f"Meanwhile: {norm(o.get('meanwhile', ''))}\n"
         for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open")
+    # Decisions needed: anything drafted but not decided, plus open questions, by stage.
+    def stages_of(rid):
+        hits = {a.get("stage") or "company" for aid, a in allact.items()
+                if rid == aid or rid in c.downward(aid)}
+        return ", ".join(sorted(h for h in hits if h)) or "no action yet"
+    dn = [banner, "# Decisions needed\n\n",
+          "Drafted records waiting for Tripp (`status: proposed`), then open questions. Each line names "
+          "the loan stages whose actions depend on it.\n\n## Proposed\n\n"]
+    prop = [(rid, r) for rid, r in sorted(c.records.items()) if r.get("status") == "proposed"]
+    dn += [f"- **{rid}** {r['_title']}" + (f" (value {r['value']})" if "value" in r else "")
+           + f". Stages: {stages_of(rid)}. `{r['_file']}`\n" for rid, r in prop] or ["Nothing.\n"]
+    dn.append("\n## Open questions\n\n")
+    dn += [f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
+           f"Stages: {stages_of(oid)}.\n"
+           for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open"]
+    pages["decisions-needed.md"] = "".join(dn)
+
+    # What any mail vendor must support: every action sent by mail, with what it must prove.
+    mr = [banner, "# Mail requirements\n\n",
+          "Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever vendor prints it. "
+          "A vendor must give, for each piece and each recipient, the mailing date and proof of mailing "
+          "kept as evidence; for `mail_tracking`, the delivery date.\n"]
+    for aid, a in sorted(allact.items()):
+        if a.get("channel") not in ("mail", "mail_tracking"):
+            continue
+        reqs = sorted({q for br in a.get("rules") or [] if br in c.records
+                       for qs in (c.records[br].get("requirements") or {}).values() for q in qs})
+        mr.append(f"\n## {aid} {a['_title']}\n\n- **Channel:** {a['channel']}\n"
+                  f"- **To:** {norm(a.get('to_whom', ''))}\n- **When:** {norm(a.get('when', ''))}\n"
+                  f"- **Proof recorded:** {a.get('proof') if a.get('proof') == 'none' else '/'.join(a['proof'].values())}\n"
+                  f"- **Requirements:** " + "; ".join(cite(c, q) for q in reqs) + "\n")
+    pages["mail-requirements.md"] = "".join(mr)
+
     pages["needs-review.md"] = banner + "# Needs review\n\n" + ("".join(
         f"- {k}: {', '.join(v) or '(nothing built on it yet)'}\n"
         for k, v in sorted(c.needs_review.items())) or "Nothing.\n")
@@ -476,6 +509,7 @@ def render_views(c):
     index += [f"- [{s}](stage-{s}.md)\n" for s in STAGES]
     index += ["\nAlso: [company actions](company.md), [forms](forms.md), [not built](not-built.md), "
               "[no proof](no-proof.md), [open questions](open-questions.md), "
+              "[decisions needed](decisions-needed.md), [mail requirements](mail-requirements.md), "
               "[needs review](needs-review.md), [coverage](coverage.md).\n\n",
               f"Records: " + ", ".join(f"{k} {n}" for k, n in sorted(
                   ((k, sum(1 for r in c.records.values() if r['_type'] == k))

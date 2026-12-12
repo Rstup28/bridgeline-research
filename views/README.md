@@ -11,6 +11,6 @@ Loan stages:
 - [cancellation](stage-cancellation.md)
 - [payoff-refund](stage-payoff-refund.md)
 
-Also: [company actions](company.md), [forms](forms.md), [not built](not-built.md), [no proof](no-proof.md), [open questions](open-questions.md), [needs review](needs-review.md), [coverage](coverage.md).
+Also: [company actions](company.md), [forms](forms.md), [not built](not-built.md), [no proof](no-proof.md), [open questions](open-questions.md), [decisions needed](decisions-needed.md), [mail requirements](mail-requirements.md), [needs review](needs-review.md), [coverage](coverage.md).
 
 Records: counsel 30, decision 7, interpretation 3, loan_action 16, negative 1, provision 35, question 15, requirement 18, rule 12, source 427
