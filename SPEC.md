@@ -1,7 +1,8 @@
 # Servicing knowledge corpus: specification
 
-**Status:** draft for review, 2026-12-12. Decided by Tripp in the design interview of 2026-12-12; the
-decision log is section 13.
+**Status:** draft v2, 2026-12-12. Decided by Tripp in the design interview of 2026-12-12 and revised
+after a two-reviewer spec review the same day. Section 14 is the decision log and section 15 the
+alternatives considered.
 
 ## 1. What this is and why
 
@@ -26,7 +27,7 @@ this repo and, in a few minutes, see what the law requires, what we decided, and
 first reader: it answers questions by reading these files, and drafts every change to them.
 
 **It replaces legal-os** (`Rstup28/bridgeline-compliance-agent`). One home for the law and our
-reasoning about it, so the two can't drift (section 11).
+reasoning about it, so the two can't drift (section 12).
 
 ### Servicing priorities
 
@@ -49,7 +50,7 @@ trigger is one of three kinds:
 
 **In:**
 - Plain Markdown files with YAML headers, in git.
-- One small Python script that checks the corpus and builds the summaries (section 9).
+- One small Python script that checks the corpus and builds a few summaries (section 10).
 - Claude drafts; Tripp approves by merging the PR.
 - Three sections of output:
   - **A. Loan actions**, the main deliverable;
@@ -66,12 +67,12 @@ trigger is one of three kinds:
 - Formal sign-off gates.
 - The credit facility: not final, and not a legal source.
 - The one-time audit and true-up of past manual actions. It comes after this, and will run off the
-  action list and its evidence fields.
+  action list's `applies_to`, `effective` and `proof` fields.
 - Choosing the LetterStream replacement. The corpus states what any mailing process must do; the
   vendor choice is judged against that.
 
 **Not legal advice.** It's internal, and it isn't shared outside the company as it stands, because
-the counsel folder is privileged. An auditor or lender gets extracts.
+the counsel folder is privileged. Section 8 covers what goes into an extract.
 
 ## 3. Who reads it
 
@@ -79,9 +80,8 @@ The readers over the next six months are Adam and other developers, a product ma
 None of them has the context of the conversations that produced this. So:
 
 - every record says what it means in plain English;
-- every citation prints the human-readable section beside the ID (`TX-P-0412 (Tex. Ins. Code
-  §651.161(b))`);
-- the summary pages are organised by **stage of the loan**, not by statute.
+- every citation prints the human-readable section beside the ID (`TX-P-0412 (§651.161(b))`);
+- the pages are organised by **stage of the loan**, not by statute.
 
 Counsel isn't a reader. When counsel is needed, the `counsel-memo` workflow carried over from legal-os
 produces a memo.
@@ -95,7 +95,8 @@ produces a memo.
   - Not sources: our own forms, vendor terms and the credit facility. Forms and vendors are judged
     *against* the rules (section C, and vendor selection).
   - Private rule sets such as NACHA's: recorded as a constraint inside the business rule they shape
-    (e.g. the ACH retry limit), not as a source. *(Proposed; confirm.)*
+    (e.g. the ACH retry limit), with a `last_verified` date and the rule's own citation. *(Proposed;
+    confirm.)*
 - **Federal law:** included only where a Texas loan action depends on it (e.g. E-SIGN for the signed
   PFA, Reg B adverse-action when we decline), and dispositioned section by section. Reg Z follows
   legal-os's rule: Part 226 as §651.001(9) cites it, not Part 1026.
@@ -104,19 +105,28 @@ produces a memo.
   - the URL;
   - the retrieval date;
   - the effective date, where known;
-  - a fingerprint (sha256 of the whitespace-normalised text);
   - the fetcher that produced it.
 
   The body is the text exactly as published, including Texas's two spaces after a full stop. Text
   that didn't extract cleanly is never saved (legal-os L5).
-- **Retrieval:** legal-os's fetchers and their ground-truth tests move here (section 11). Re-fetching
-  is deliberate, not scheduled.
+- **When the law changes:** a re-fetch that changes the text writes a new version of the file
+  (`651.161@2027-09-01.md`) and keeps the old one. The old version is marked with the date it stopped
+  being in force. An amendment enacted but not yet in force is fetched and held the same way, under
+  its future effective date. It is never left out.
+- **Retrieval:** legal-os's fetchers and their ground-truth tests move here at the first re-fetch
+  (section 12). Re-fetching is deliberate, not scheduled.
 
-### 4.2 Provisions: every piece of the law, and whether it applies
+### 4.2 Provisions: the pieces of the law, and whether they apply
 
 A provision is a subsection, or a whole section or subchapter where it plainly doesn't touch us.
-**Every** provision in a source we hold gets one, so there is no unread text. Subsection-level detail
-goes only where the law touches us.
+
+**Coverage**, in two steps (section 13):
+
+1. **First:** every provision a Texas loan action rests on is dispositioned in full. Every other
+   chapter in a held source gets one line saying it was read on a date and why it doesn't bear on a
+   loan action.
+2. **Then:** every remaining provision is dispositioned, so no text is left unread. `check` confirms
+   that the provisions of each source together quote all of it.
 
 Each provision has:
 - **A permanent ID** (`TX-P-0412`), never reused. If the legislature renumbers a section, the ID stays
@@ -133,41 +143,43 @@ Each provision has:
   | `third_party_duty` | binds an insurer, agent or other party, and affects us |
   | `definition` | defines a term used elsewhere |
   | `not_applicable` | doesn't apply to us; the reason is required (e.g. personal lines only, §651.151(b)) |
-  | `unclear` | can't tell without a judgment call; an open question is required |
+  | `unclear` | can't tell without a judgment call; it links an open question |
 
-- The **reviewer status**:
-  - `drafted`;
-  - `checked`, meaning it passed the quote check and the second reader;
-  - `approved`, meaning merged by Tripp.
+- `flagged:` the second reader's disagreement, if any, until Tripp resolves it. There is no
+  `approved` status: merging is approval.
 
 **Scoping rules, inherited from legal-os:**
 - Every loan is commercial. A consumer-only provision is `not_applicable` and says so.
 - Over-restriction is as wrong as over-permission (L6): a provision prohibits only what its quoted
   words prohibit.
 - An analysis made under one state's text is never copied to another state (L14).
+- **Authority order:** the statute's text, then counsel, then our own interpretations and verified
+  negatives. Counsel resolves ambiguity but never overrides clear text. An interpretation that
+  appears to contradict the text is flagged (`contradicts_text: true`), never silently followed.
 
 ### 4.3 Requirements: what the law asks of us, in plain English
 
-A requirement fills a **slot in a shared list of requirement types**, the same list for every state.
-Examples:
-- `cancellation.noitc.min_days`
-- `cancellation.noitc.copy_to_agent`
-- `nopfa.deadline_days`
-- `charges.late.max`
-- `refund.method`
+A requirement (`TX-Q-0031`) states, in plain English, one thing the law asks of us. It holds:
+- the provisions it rests on;
+- any interpretations it uses;
+- a **topic** key (`cancellation.noitc.min_days`, `nopfa.deadline_days`);
+- its **value**, where it has one (days, a cap, a method).
 
-Each state's requirement record holds its value for that slot, the provisions it rests on, and any
-interpretations it uses. That's what makes the state matrix possible, and it makes a gap visible:
-an empty slot is an explicit record, never a missing file.
+**Shared slots across states come at Florida.** Texas requirements carry the topic key for now. When
+Florida is added, the topics in use become the shared list of requirement types (`taxonomy.yaml`),
+each with:
+- an ID;
+- a direction for "strictest" (`max`, `min` or `named method`);
+- `renamed_to` / `deprecated` fields.
 
-For each state, a slot holds one of:
+From then on, each state's requirements fill those slots, and the state matrix shows them side by
+side. For each state, a slot holds one of:
 - **law:** the state's own provisions, cited;
-- **no statute:** a verified absence, stating how it was established. Enumerating the chapters is
-  acceptable; a keyword search that found nothing is not (legal-os L8). Each gets a re-check date;
+- **no statute:** a verified absence (section 4.8);
 - **not yet researched:** the honest default for a new state.
 
-**Values** (days, caps, methods) live in the requirement records. The script writes them all to
-`views/values.json`, which the product code can read later. The code doesn't read it yet.
+A slot added later starts as `not yet researched` for every state. A rule unique to one state goes
+under a `state_specific` topic, not into a shared slot.
 
 ### 4.4 Interpretations
 
@@ -176,75 +188,108 @@ holds:
 - the provision it reads;
 - the reading itself;
 - why;
-- who decided: Tripp, or counsel with the memo cited;
-- its status (`working`, `counsel-confirmed`, `superseded`).
+- who decided: Tripp, or counsel;
+- its status (`working`, `counsel-confirmed`, `superseded`, with `superseded_by`).
 
-Requirements cite interpretations; they never restate them. Counsel's own words are quoted in full
-from `counsel/` (section 7).
+When counsel decided, the interpretation **points to the counsel issue** (`COUNSEL-TX-2026-01-13#3`)
+and does not copy counsel's words. Counsel's text stays in `counsel/` (section 8). Requirements cite
+interpretations; they never restate them.
 
-### 4.5 Business rules
+When an interpretation is superseded, `check` flags every requirement, rule, decision and action
+built on it.
 
-A business rule (`BR-0031`) is behaviour, not wording. It says what we do, within the law, for each
-state it covers. It holds:
-- the requirements it satisfies;
+### 4.5 Business rules and set points
+
+A business rule (`BR-0031`) is behaviour, not wording. It says what we do, within the law. It holds:
+- the states it covers, and for each, the requirements it satisfies;
 - its trigger kind (legal deadline / financial exposure / experience reminder);
-- how it serves each of the three priorities;
-- any outside constraint (e.g. NACHA);
+- how it serves each of the three priorities (required for set points; brief elsewhere);
+- any outside constraint (e.g. NACHA, with `last_verified`);
 - **decider:** Tripp, for every rule for now;
-- the date decided;
+- the date decided, and its **effective** block (section 6);
 - the alternatives rejected, and why.
-
-A superseded rule is never edited. It gets `superseded_by`, and the new rule says what changed.
 
 **Set points** (the 7/30-day unsigned-PFA window, the 5/10-day down payment, the countersignature
 wait, the NOITC approval step) each get a **decision record** (`DEC-0004`). It holds:
-- the legal limit the set point must stay within;
+- **the value** (machine-readable);
+- **the bound:** the requirement it must stay within, per state;
 - the options, each scored against the three priorities;
 - Claude's recommendation;
 - Tripp's choice;
 - the options rejected.
 
-The business rule cites its decision record.
+The number lives in the decision record and nowhere else. Rules and actions refer to it.
+`check` confirms the value stays within its bound for every state served.
 
-**States with no premium finance law.** legal-os's survey of 14 non-licensing states found three
-tiers. Some need a license (DC, NM). Some have no act but still set cancellation steps inside their
-general insurance code (Nebraska §44-522). Some are genuinely silent. So each state gets its own pass
-before it's served. The **house default** (the strictest licensed state's value, per requirement
-type) fills only slots verified as `no statute`. It is itself a business rule, so it carries its
-reasoning.
+**States.** `states.yaml` lists every state with:
+- licensed (yes / no / applying);
+- serving (yes / no);
+- research status;
+- tier, for states with no premium finance act:
+  - **license required:** e.g. DC, NM;
+  - **conduct rules elsewhere:** e.g. Nebraska §44-522 in its general insurance code;
+  - **silent.**
 
-**Governing state:** the insured's state. This is a working assumption, not yet put to counsel, and
-it's recorded as open question OQ-0001.
+A license-required state gets a licensing dossier, not a default. A state isn't served until its
+research is done.
+
+**The house default** fills only slots verified as `no statute`. The script computes it (the
+strictest value among licensed states, by each slot's direction). A business rule holds the reasoning
+for the default, not the copied values.
+
+**Governing state:** the insured's state. This is a working assumption, recorded as open question
+OQ-0001. Before the first loan whose insured is outside a licensed state, a decision record must
+settle what happens when the insured's state differs from the policy's state or from the PFA's
+choice of law.
 
 ### 4.6 Actions
 
 **Loan actions** (`LA-0012`) are the main deliverable (section A). **Company actions** (`CA-0003`)
-make up section B. Each action states:
+make up section B. Each action holds:
 - **what** happens, and **to whom** (insured, agent, carrier, ops);
-- **when**: the trigger event and the timing;
+- **when:** the trigger event and timing. Any number comes from a decision or requirement, by
+  reference;
+- **applies_to:** which loans, e.g. every Texas loan, or only loans with a surplus-lines policy. This
+  is the denominator for the true-up;
 - **which rules** it carries out;
-- **where it's done:** the system and job, not a file path. For example, `ipf-servicing:
-  communications-scheduler, noic pass`, or `not built: done by hand`. The "not built" list is the
-  servicing build list;
-- **the proof it leaves:** the system, table and field that show it happened. For example, a
-  `mail_outbox` row with a mailed date, or an entry in the NLS status history. If it leaves no proof,
-  that is stated, and it's a finding. The later true-up and the lender's file tests run straight off
-  this field;
-- **status:** `final` or `provisional`. An action resting on an unclear provision runs on the
-  conservative reading and is `provisional` until its open question closes.
+- **build:** `built` | `partial` | `differs` | `not_built` | `manual`;
+- **where:** the system and job, not a file path. For example, `ipf-servicing:
+  communications-scheduler, noic pass`;
+- **proof:** `{system, table, field}`, or `none`. For example, `{ipf-portal DB, mail_outbox,
+  mailed_at}`. `check` lists every `none` as a finding;
+- **effective** (section 6).
+
+An action is **provisional** when it depends on an unclear provision with an open question: it runs on
+the conservative reading until the question closes. The script derives this; nobody types it.
 
 ### 4.7 Forms (section C)
 
-One record per form we use (`FORM-NOITC`). It holds:
+One record per form and state (`FORM-TX-NOITC`), including the emails to insureds. It holds:
 - the requirements the form must satisfy;
-- the current version (a file and date, held outside this repo or in `forms/`);
+- the current version: a copy in `forms/files/` with its hash, so a changed form shows up in review;
 - for each requirement: `meets` / `doesn't meet` / `not checked`, with the line of the form that shows
   it.
+
+`check` confirms both directions: every `form_requirement` provision reaches a requirement and a
+form, and every form requirement has a provision.
 
 Rule scope is behaviour, so the **exact wording** of a form isn't in the rules. Only whether the form
 meets each requirement is.
 
-### 4.8 Open questions
+### 4.8 Verified absences
+
+A record (`TX-N-0001`, `AR-N-0001`) that a specific authority does not exist. It holds:
+- what was looked for;
+- the method (enumerating the chapters is acceptable; a keyword search that found nothing is not;
+  legal-os L8);
+- the scope, with counts;
+- the date and who established it;
+- what governs instead;
+- `recheck_by` (`check` warns when it's past).
+
+If the legislature later enacts the authority, the record is marked `withdrawn`, not deleted.
+
+### 4.9 Open questions
 
 `OQ-0001…` replaces `open-questions.md`. Each one holds:
 - the question;
@@ -263,51 +308,56 @@ meets each requirement is.
   | `<ST>-P-` | provision |
   | `<ST>-Q-` | requirement |
   | `<ST>-I-` | interpretation |
+  | `<ST>-N-` | verified absence |
+  | `COUNSEL-<ST>-<date>#<issue>` | counsel issue |
   | `BR-` | business rule |
   | `DEC-` | decision record |
   | `LA-` | loan action |
   | `CA-` | company action |
-  | `FORM-` | form |
+  | `FORM-<ST>-` | form |
   | `OQ-` | open question |
 
   `<ST>` is the two-letter state, or `US` for federal.
-- An ID is never reused or renumbered. A withdrawn record stays, marked `withdrawn`.
-- Every reference in prose is written as the ID plus the current citation: `TX-P-0412 (§651.161(b))`.
-  The script fills in and refreshes the citation part, so a renumbering touches only the source
-  records.
+- An ID is never reused, renumbered or deleted. A withdrawn record stays, marked `withdrawn`.
+- Records imported from the earlier work carry `legacy_ids`. For example, catalogue v1's `T6` and
+  `C12`, and the settled ledger's entries, so the old numbering still finds them.
+- In prose, a reference is the ID plus the current citation: `TX-P-0412 (§651.161(b))`, written by
+  hand. `check` warns if the printed citation no longer matches the source. Quoted text and source
+  bodies are never rewritten.
 
-## 6. Fingerprints and "needs review"
+## 6. When the law or a rule changes
 
-- Every link from one record to another stores the fingerprint of what it cites, as it was when last
-  read.
-- When cited text or a cited record changes, its fingerprint changes, and the script lists **every
-  record above it** (provisions, requirements, rules, actions) as `needs review`.
-- The flag clears only when someone re-reads the record and re-stamps the link (`corpus.py stamp
-  <ID>`), in a PR Tripp approves.
-- So a re-fetched statute that changed one word of §651.161 shows exactly which actions need a second
-  look, and nothing else.
+- **Records are superseded, never edited in substance.** This applies to requirements, rules,
+  decisions and actions. The new record cites the one it replaces and says what changed and why.
+  Fixing a typo is an edit; changing what we do is a new record.
+- **Every requirement, rule, decision and action carries `effective`:**
+  - `from`: a date;
+  - `to`: a date, once superseded;
+  - `applies_to_loans: new | all`.
 
-## 7. Counsel
+  **The default is `new`:** a change applies to loans booked on or after its effective date. A
+  decision record can extend it to existing loans. Together with the action's `applies_to`, that tells
+  the true-up which rule governed any loan on any date, without stamping anything on the loan.
+- **What gets flagged for review:**
+  - each source version has a fingerprint (sha256 of its whitespace-normalised text);
+  - each provision has a fingerprint of its own quoted passage;
+  - when a re-fetch changes a source, `check` lists the provisions whose quoted passage changed, and
+    every record that cites them, through to the actions. Nothing else is flagged;
+  - re-reading those records in a PR clears the flag;
+  - the PR that follows a text-changing re-fetch includes a transition note: which loans follow the
+    new text, and from when.
 
-- `counsel/` holds counsel's advice in full, unanonymised. Every file carries the header
-  **"Privileged & Confidential: attorney-client communication"**.
-- Each memo records the attorney, firm, date and source document, as legal-os's file contract
-  requires.
-- Never write our own research into `counsel/` (legal-os L8). Our research goes in interpretations
-  and runs.
-- Interpretations quote counsel verbatim and cite the memo.
-- Never share the repo outside the company as it stands. Sharing outside waives privilege, and
-  anonymising doesn't fix that. The lender's audit gets extracts that leave counsel out.
-
-## 8. How a change is made
+## 7. Before a change is merged
 
 1. **Claude drafts** in a branch. A claim about the law quotes the exact words it rests on.
-2. **The quote check:** the script confirms that every quoted passage appears word for word in the
-   cited source.
+2. **The quote check:** `check` confirms that every quoted passage appears word for word in the cited
+   source version.
 3. **The second reader:** a separate Claude pass, given only the source text and the draft, rereads
-   each disposition and requirement, and lists where it disagrees.
-4. **Tripp reviews** the flagged records closely, skims the rest, and merges. Merging is approval.
-5. The script rebuilds the summaries, and a PR isn't finished until they're current.
+   each disposition and requirement. Its disagreements go into the records' `flagged:` fields and the
+   PR description.
+4. **Tripp reviews** the flagged records closely, skims the rest, resolves each flag, and merges.
+   Merging is approval.
+5. `check` passes, and the summaries are rebuilt.
 
 **What triggers a change:**
 - a new state;
@@ -316,123 +366,187 @@ meets each requirement is.
 - a decision;
 - a change to how we service loans.
 
-A developer changing servicing behaviour checks the action list for the stage they're touching
-first. If the change moves an action, the corpus PR goes with it.
+A developer changing servicing behaviour reads the stage page for the stage they're touching first.
+If the change moves an action, the corpus PR goes with it.
 
-## 9. The script
+## 8. Counsel and extracts
 
-One Python file, `tools/corpus.py`, standard library plus PyYAML. Its commands:
+- `counsel/` holds counsel's advice in full, unanonymised. Every file carries the header
+  **"Privileged & Confidential: attorney-client communication"**.
+- Each memo is split into issues with IDs (`COUNSEL-TX-2026-01-13#3`). Each records the attorney,
+  firm, date and source document.
+- Never write our own research into `counsel/` (legal-os L8).
+- **Counsel's words appear only in `counsel/`.** Interpretations, rules and decisions point to the
+  issue ID and state our resulting position in our own words. Any record whose reasoning rests on
+  counsel carries `privileged: true`.
+- **Extracts:** never share the repo outside the company. Sharing outside waives privilege, and
+  anonymising doesn't fix that. An extract for the lender or an auditor is built from the action list
+  and requirements, leaving out `counsel/` and every `privileged: true` record. A person checks it
+  before it leaves. A script flag for this can be added when the first extract is needed.
 
-| Command | Does |
-|---|---|
-| `check` | IDs unique and well-formed; every link resolves; every provision in a held source has a disposition; every requirement slot for an active state is filled (law / no statute / not yet researched); every quote appears in its source; fingerprints current (lists `needs review`); summaries current. Exits non-zero on any failure. |
-| `build` | Regenerates `views/`: the per-loan action list by stage, company actions, forms status, the state matrix, `values.json`, the open-questions list, the "not built" list, the "needs review" list, and an index. |
-| `stamp <ID>` | Re-records the fingerprints of what a record cites, after someone has re-read it. |
-| `cite` | Rewrites printed citations next to IDs from the source records. |
-| `export-legal-os` | One-time: writes legal-os's current statute rows to `sources/` (section 11). |
-
-The summaries in `views/` are **committed**, so they can be read on GitHub with nothing to run, and a
-PR shows how a rule change moves the action list. `check` fails if they're stale.
-
-## 10. Layout
+## 9. Layout
 
 ```
 SPEC.md                 this file
 README.md               the entry point: how to find an answer, how to make a change
-LESSONS.md              numbered rules, carried over from legal-os and extended
-taxonomy.yaml           the shared list of requirement types (slots)
-sources/<ST>/           verbatim law, one file per section
-provisions/<ST>/        one file per chapter, a list of provisions with dispositions
-requirements/<ST>/      one file per requirement
+LESSONS.md              numbered rules carried over from legal-os (L1–L14), extended
+states.yaml             licence, serving and research status, tier
+sources/<ST>/           verbatim law, one file per section, versions kept
+provisions/<ST>/        one file per chapter: the provisions, with dispositions
+requirements/<ST>/      one file per loan stage (cancellation.md, refund.md …)
 interpretations/<ST>/
 rules/                  business rules
 decisions/              decision records (set points and other choices)
-actions/loan/  actions/company/
-forms/                  form records (section C)
+actions/loan/           one file per loan stage
+actions/company/
+forms/                  form records; files/ holds the current versions, hashed
 questions/              open questions
+negative/               verified absences
 counsel/                privileged; full text
-negative/               verified absences, with method and scope (legal-os negative_findings)
-views/                  generated, committed: by-stage pages, state matrix, values.json, lists
-tools/                  corpus.py; fetchers and their ground-truth tests from legal-os
-ground_truth/<ST>/      fixtures for the fetcher tests; never edited by hand
-licensing/<ST>/         licensing dossiers moved from legal-os
+views/                  generated, committed: one page per loan stage, the not-built list,
+                        the no-proof list, open questions, needs-review
+tools/corpus.py
 runs/                   dated research runs, as today
 ```
 
-## 11. Moving over from legal-os and the earlier work
+Later: `taxonomy.yaml` and a state-matrix view (Florida), `views/values.json` (once product code reads
+it), `tools/` fetchers and `ground_truth/` (first re-fetch), and `licensing/` from legal-os.
+
+## 10. The script
+
+One Python file, `tools/corpus.py`, standard library plus PyYAML. Two commands:
+
+| Command | Does |
+|---|---|
+| `check` | IDs unique and well-formed; every link resolves; every quote appears in its cited source version; disposition coverage per section 4.2 (step 1 rules until step 2 is done); set-point values within their bounds; form links both ways; provisional status consistent with open questions; printed citations match sources (warning); verified absences past `recheck_by` (warning); needs-review list after a source change; views current. Exits non-zero on any failure. |
+| `build` | Regenerates `views/`: one page per loan stage (law → requirement → rule → action), company actions, forms status, not built, no proof, open questions, needs review. |
+
+The views are **committed**, so they can be read on GitHub with nothing to run, and a PR shows how a
+rule change moves the action list. `check` fails if they're stale.
+
+The legal-os export is a one-off script kept in `runs/`, not part of `corpus.py`.
+
+## 11. How a reader uses it
+
+- **A developer changing NOITC timing:**
+  1. Open `views/stage-cancellation.md` and find the NOITC action.
+  2. Follow it to its rule and decision record, which holds the current value and the legal bound
+     (10 days minimum under §651.161(b) and 28 TAC §25.58).
+  3. If the code change moves the action, open a corpus PR with a superseding decision.
+- **Ops checking whether something is required:** search the stage page, or ask Claude, which answers
+  from the files and cites IDs.
+- **The true-up:** for each action, take the loans it `applies_to` that were in force on their dates,
+  and look for the `proof`.
+
+## 12. Moving over from legal-os and the earlier work
 
 **From legal-os** (`Rstup28/bridgeline-compliance-agent`, last commit e71ac62; check the PC copy for
 uncommitted work first):
 
-| Carry over | To |
-|---|---|
-| Verified statute text (608 TX sections; FL, IL, GA, TN; Reg Z Part 226), from the Supabase project `bridgeline-compliance` | `sources/` via `export-legal-os` |
-| Fetchers, sources registries and ground-truth tests | `tools/`, `ground_truth/` |
-| `counsel_guidance/TX.md` (Pipkin, 2026-01-13, eight issues) | `counsel/`, plus one interpretation per servicing issue |
-| `negative_findings/` (Arkansas) | `negative/` |
-| `LESSONS.md` L1–L14 (keep the numbers) | `LESSONS.md` |
-| `business_profile.md` scoping (commercial only) | `README.md` and the provision rules |
-| `licensing/`, `_playbook`, and the three skills (`add-state`, `license-application`, `counsel-memo`) | `licensing/`, `.claude/skills/` |
-| `outputs/` (TX crosscheck answers, counsel memo work, the 14-state survey) | `runs/`, as dated research. **Leads, not authority.** |
+| Carry over | To | When |
+|---|---|---|
+| Verified Texas statute text (608 current sections incl. 28 TAC ch. 25), from Supabase project `bridgeline-compliance` | `sources/TX/` | First |
+| `counsel_guidance/TX.md` (Pipkin, 2026-01-13, eight issues) | `counsel/`, split into issues; one interpretation per servicing issue | First |
+| `negative_findings/` (Arkansas) | `negative/` | First |
+| `LESSONS.md` L1–L14 (keep the numbers) | `LESSONS.md` | First |
+| `business_profile.md` scoping (commercial only) | `README.md` and the provision rules | First |
+| `forms/` (PFA 2026.08.03, NOPFA, NOITC, NOC) | `forms/files/` | With section C |
+| FL, IL, GA, TN, Reg Z Part 226 text | `sources/` | With each state; "not yet researched" until then |
+| Fetchers, sources registries, ground-truth tests | `tools/`, `ground_truth/` | At the first re-fetch |
+| `licensing/`, `_playbook`, skills `add-state`, `license-application`, `counsel-memo` | `licensing/`, `.claude/skills/` | Later; licensing isn't servicing |
+| `outputs/` (TX crosscheck answers, counsel memo work, the 14-state survey) | `runs/`, as dated research. **Leads, not authority.** | First |
+
+**Access to the database:** the Supabase project isn't visible to this session's connector. The
+options are:
+- connect the account that owns it;
+- Tripp runs the export script locally;
+- fetch Texas fresh. Texas has ground-truth copies and the key texts are already in
+  `runs/2026-12-10-texas-premium-finance-obligations/primary/`. Every other state would need its
+  fetcher re-run.
 
 **Retired:** the Supabase database, the `ask`/`interpret`/`compare` commands and the MCP server.
-Claude reads the files instead. Retire them once the export is checked, not before.
+Claude reads the files instead. Retire them only once every state's text is exported and checked.
 
 **From the earlier servicing work** (`obligations-work/`): Texas is re-read fresh from the source
 text. The settled decisions (the settled ledger, catalogue v1, the verified statutes and rules) are
-imported with their provenance, as interpretations, decision records and open questions. Catalogue v1
-is a draft to check against the new records, not a source.
+imported with their provenance and `legacy_ids`, as interpretations, decision records and open
+questions. Catalogue v1 is a draft to check against the new records, not a source.
 
-## 12. Build order
+## 13. Build order
 
-1. Set up the skeleton: layout, `taxonomy.yaml`, `corpus.py check`/`build`, `LESSONS.md`.
-2. Export the legal-os text and bring across counsel, negatives, fetchers and licensing.
-3. **Texas, all provisions dispositioned:** Ins. Code ch. 651, the parts of Fin. Code chs. 302, 303,
-   306 and 342 that ch. 651 pulls in, 28 TAC ch. 25, and Prop. Code chs. 72/74 (unclaimed refunds).
-   Federal sections only where an action needs them.
-4. **Texas loan actions end to end**, stage by stage: origination, funding, servicing, delinquency,
-   cancellation, payoff and refund. Requirements, rules (with decision records for the set points)
-   and actions, each with where it's done and its proof.
+1. **Skeleton:** layout, `states.yaml`, `LESSONS.md`, README, `corpus.py check`/`build`.
+2. **Bring in** the Texas text, counsel (split into issues), the Arkansas negative and the legal-os
+   outputs as runs.
+3. **Texas loan actions end to end**, one stage at a time: origination, funding, servicing,
+   delinquency, cancellation, payoff and refund. For each stage, in order:
+   - the provisions it rests on, dispositioned;
+   - requirements;
+   - interpretations;
+   - rules, with decision records for the set points;
+   - actions, each with `applies_to`, build status, where and proof.
+
+   Every other Texas chapter gets its one-line "read, not relevant" note.
+4. **Texas coverage completed:** every remaining provision dispositioned.
 5. Texas company actions (section B), then forms (section C).
-6. Florida.
-7. The non-licensing states, one at a time, each with its own pass.
+6. Florida: its sources, then the shared requirement slots (`taxonomy.yaml`) drawn from the two real
+   states, then the state matrix.
+7. The non-licensing states, one at a time, each researched first and tiered in `states.yaml`.
 
-## 13. Decisions made in the interview (2026-12-12)
+## 14. Decisions made (2026-12-12)
 
 | Topic | Decision |
 |---|---|
 | Reader | Claude first; generated pages for people |
 | Home | This repo; it replaces legal-os. No pointers or PRs in the product repos yet |
-| Coverage | Subsection level where the law touches us; coarse where it plainly doesn't |
-| Counsel | Full text, labelled folder, never shared outside |
-| Values | The corpus owns them; the code reads them later |
-| No-statute states | Each state researched first. The house default (strictest licensed state, per requirement type) fills only verified-empty slots |
+| Coverage | Loan-action provisions first, then every provision; coarse where the law plainly doesn't touch us |
+| Counsel | Full text in a labelled folder; counsel's words only there; never shared outside |
+| Values | Held in requirements and decision records; a machine-readable export once code reads it |
+| No-statute states | Each researched and tiered first; the computed house default fills only verified-empty slots |
 | Governing state | The insured's state (working assumption) |
 | IDs | Permanent ID plus the printed current citation |
-| Upkeep | Claude drafts, Tripp approves |
+| Upkeep | Claude drafts, Tripp approves by merging |
 | Rule scope | Behaviour, not wording |
-| Migration | Fresh read of Texas; import existing decisions with provenance; bring legal-os in |
+| Migration | Fresh read of Texas; import earlier decisions with provenance; bring legal-os in |
 | Interpretations | Separate records |
 | Sources | Statutes and government rules only; federal only where an action needs it |
 | Summaries | Committed; `check` fails if stale |
-| Change ripple | Fingerprint on every link |
-| Set points | One decision record each |
+| Change ripple | Fingerprints on source versions and provision passages; dependants listed |
+| Law changes | Supersede, never edit; effective dates; new loans only unless decided |
+| Set points | One decision record each, holding the value and its legal bound |
 | Decider | Tripp, all rules |
-| Code links | The system and job, or "not built" |
-| Evidence | Every action names its proof |
+| Code links | System and job, plus a build status |
+| Evidence | Every action names its proof, or `none` as a finding |
 | First slice | Texas loan actions end to end |
 | Page organisation | By stage of the loan |
-| Unclear provisions | Open question plus a conservative reading; dependent actions are provisional |
-| AI check | Quote check plus a second reader; Tripp reviews the flagged records |
+| Unclear provisions | Open question plus a conservative reading; dependent actions provisional (derived) |
+| AI check | Quote check plus a second reader; Tripp resolves the flags |
+| Shared slots | Built at Florida, from two real states |
 
-## 14. Open items
+## 15. Alternatives considered
 
-1. **Access to the legal-os database.** Supabase project `bridgeline-compliance` (ref
-   `iizbqagskakupfduxqxp`) isn't visible to this session's Supabase connector. Either connect the
-   account that owns it, or Tripp runs `export-legal-os` locally, or we fetch Texas fresh.
-2. **Private rule sets (NACHA and similar):** a constraint inside a business rule, not a source.
-   Proposed; confirm.
-3. **Governing state:** to put to counsel before the first non-Texas loan.
+- **Keep legal-os's database and cite into it.** Rejected: readers would need Supabase, which pauses
+  when idle, and two homes drift.
+- **One file per stage with everything inline (requirements, rules and actions together, no separate
+  interpretation or decision records).** It was the lightest option. Rejected, at Tripp's call,
+  because separate interpretations and decision records keep the reasoning findable when counsel or a
+  decision changes it. Stage files keep most of its readability.
+- **Fingerprints on every link, with a `stamp` command.** Rejected: it flagged too much (a
+  renumbering or one changed word flagged whole chains), and it made every edit a two-step ritual.
+  Fingerprinting source versions and provision passages gives the same signal.
+- **Every provision dispositioned before any action.** Rejected as an order, not as a goal: it
+  delayed the action list by weeks. Full coverage remains step 4.
+- **The cross-state taxonomy up front.** Deferred: slots designed from one state get reworked. Drawn
+  up at Florida.
+- **A review date on every record instead of fingerprints.** Rejected: a mid-year change in the law
+  would go unnoticed.
+
+## 16. Open items
+
+1. **Access to the legal-os database** (section 12).
+2. **Private rule sets (NACHA and similar):** a constraint inside a business rule with
+   `last_verified`. Proposed; confirm.
+3. **Governing state:** to put to counsel, and settled by a decision record, before the first loan
+   with an out-of-state insured.
 4. **Uncommitted work in the PC copy of legal-os:** run `git status` there before retiring it.
 5. **The repo's home:** Tripp's personal GitHub for now. Move it to the Crosstimbers-Capital org
    later, together with the pointers from the product repos' CLAUDE.md files.
