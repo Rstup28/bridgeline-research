@@ -1,0 +1,173 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: licensing
+question_id: e4c827bb-4591-4139-a1e2-7d231cc54d7d
+cited sections: ['17', '25.2', '25.42', '25.55', '25.58', '25.59', '25.61', '25.65', '25.73', '25.83', '25.84', '25.84.', '25.85', '25.86', '25.87', '25.89', '25.9', '25.90', '3', '3.', '342.558', '4', '651.101', '651.102', '651.151', '651.160', '651.160.', '651.161.', '651.165', '651.165.', '7']
+
+# Recordkeeping Requirements for Texas-Licensed Insurance Premium Finance Companies
+
+## RULE
+
+A licensed insurance premium finance company (IPFC) in Texas must maintain a comprehensive set of books, accounts, records, and individual account files documenting every financed transaction; must retain those records for at least four years after the final entry (with a subset retained in original form for at least one year after the last TDI examination); must keep the records at the licensed office (or at a designated principal Texas office for certain document categories); and must make the records available for inspection by TDI examiners at any time. Separate but overlapping obligations exist under (i) TIC Chapter 651 (statutory recordkeeping), (ii) 28 TAC Chapter 25 (regulatory detail on individual files, filing, escheat, correspondence files, and annual reports), and (iii) counsel-recognized "regulatory" obligations tied to perfection (see NUANCES).
+
+## STATUTORY BASIS
+
+### 1. Statutory recordkeeping — TIC §651.101
+
+Texas Insurance Code §651.101 provides:
+
+> "(a) A license holder shall maintain books, accounts, and records in sufficient detail to enable a representative of the department to determine whether the license holder is in compliance with this chapter and rules adopted by the commissioner.
+> (b) A license holder shall maintain for inspection the license holder's books, accounts, and records, including any cards used in a card system, for at least four years after the date the final entry of any premium finance agreement is recorded in those books, accounts, and records."
+
+### 2. Annual report — TIC §651.102
+
+> "On or before April 1 of each year, a license holder shall file with the department a report containing information required by the department concerning the business and operations of the license holder during the preceding calendar year at each licensed location…"
+
+### 3. Individual account records — 28 TAC §25.84
+
+> "Individual account records on each insured shall be maintained to reflect the complete account history as to funding, charges, payments, and adjustments, if any, and shall include the accurate dates of all entries to the account. The records shall also reflect the date the finance charge began to accrue. Individual account records shall disclose the date that the insurance premium finance company requested cancellation of the financed insurance policies. **The individual's file shall contain copies of premium finance agreements, memoranda, notices of intent to cancel or computer printouts of such notices, and cancellation notices.** A complete account history shall be maintained by the licensee in all closed account files. All records of proof-of-funding must be available for examination by the Department."
+
+### 4. Retention period and location — 28 TAC §25.85
+
+> "All documents required by the Insurance Code to be retained by the insurance premium finance company, and copies of documents signed by the borrower, shall be available for inspection at any time by the Department or its authorized representatives. **These documents shall be retained for a period of four years from the date a final entry is made thereon. Records of paid out loans shall be retained in original form for a period of at least one year following the date of the last examination by the Department after which such records may be microfilmed for the remainder of the statutory period under the Insurance Code.**"
+
+### 5. Systematic filing and cross-referencing — 28 TAC §25.86
+
+> "All filing of account records shall be systematic, maintained on a current basis, and appropriately cross-referenced for access to other files."
+
+### 6. Record of collection contacts — 28 TAC §25.61
+
+> "An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+
+### 7. Notice of Intent to Cancel — evidence of mailing — 28 TAC §25.58(a)
+
+> "The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed."
+
+### 8. Notice of Cancellation — copy to insured's permanent account file — 28 TAC §25.59(a)
+
+> "Copies of the Notice of Cancellation shall be sent to the insured, insurance agent, and insured's permanent account file."
+
+### 9. Offset notice retention — 28 TAC §25.55
+
+> "The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
+
+### 10. Access to books and records — 28 TAC §25.83
+
+> "Examiners shall have free access, including the right to make copies, to all the books and records of the insurance premium finance company for the purpose of determining the financial condition, as well as compliance with the Insurance Code, Chapter 24, affecting the conduct of its business."
+
+### 11. Correspondence and reports file — 28 TAC §25.89
+
+> "All communications between the licensee and the Department shall be maintained by the licensee in a separate file. The file shall include, but not be limited to, complaints, annual reports, examination reports, and any other correspondence with the Department."
+
+### 12. Advertisement file — 28 TAC §25.73
+
+> "Between examinations by the Department, each licensee shall maintain a file or other complete record of all written communications soliciting the financing of insurance premiums, and of all other advertising material used (including scripts of radio and television broadcasts and reproductions of billboards and signs not at the licensed place of business). The file shall be maintained at the licensed office or at a principal Texas office, as designated to the Department. The date or period of use of each solicitation or advertisement shall be indicated. If any language other than English is used in any such advertising material, a true and correct translation of it shall appear in the file along with such material."
+
+### 13. Escheat / unclaimed property account records — 28 TAC §25.90
+
+> "An escheat or unclaimed property account shall be established as required by the Property Code, Chapters 72 and 74… Copies of the escheat account reports shall be placed in an examination file to be available at the time of the insurance premium finance company's examination by the Department."
+
+### 14. Rate and refund chart — 28 TAC §25.42
+
+> "A copy of the rate and refund chart prepared by the insurance premium finance company shall be made available for review and inspection upon request by an examiner of the Department."
+
+### 15. TAIPA / Premium Finance Comparison Disclosure Form — 28 TAC §25.9(c)
+
+> "The insurance premium finance company shall maintain copies of the Disclosure Forms as evidence to an examiner that disclosure of the TAIPA payment plan was made to the insured."
+
+### 16. Loan file location for accounts relocated to affiliated office — 28 TAC §25.65
+
+> "When current accounts are relocated to an affiliated office, both licensed offices shall maintain current records of the accounts relocated."
+
+### 17. Notice of PFA (perfection filing) — TIC §651.165; retention as origination-file document — 28 TAC §25.84 (agreement copy) and Counsel Memo Issue 5
+
+Counsel memo (2026-01-13, Pipkin) confirms that timely mailing of the Notice of PFA within 30 days under TIC §651.165 is a perfection prerequisite; the underlying agreement (which must contain the POA per TIC §651.160) must be in the individual file under 28 TAC §25.84.
+
+## DISTINCT OBLIGATIONS
+
+The recordkeeping regime imposes multiple independent obligations. Satisfying one does NOT satisfy the others.
+
+| # | Who owes | What record/file | To whom / where kept | For how long | Authority |
+|---|----------|------------------|----------------------|--------------|-----------|
+| 1 | IPFC | Books, accounts, and records "in sufficient detail" to demonstrate compliance (general ledger, funding records, cash receipts, etc.) | Licensed office; open to TDI inspection | 4 years after final entry | TIC §651.101 |
+| 2 | IPFC | Individual account file for each insured — must contain: complete account history (funding, charges, payments, adjustments with accurate dates); date finance charge began accruing; date cancellation was requested; **copies of premium finance agreements, memoranda, notices of intent to cancel (or computer printouts), and cancellation notices**; proof-of-funding | Licensed office (or designated principal Texas office if kept centrally per 28 TAC §25.73's general locational rule; individual account files themselves are not expressly authorized to be off-site) | 4 years from final entry (per §25.85) | 28 TAC §25.84; TIC §651.101 |
+| 3 | IPFC | Documents required to be retained under the Insurance Code and copies of documents signed by the borrower (this reaches the executed PFA, any POA language, memoranda of agreement, disclosures, and any signed amendments) | Available for TDI inspection "at any time" | 4 years from date of final entry; **records of paid-out loans in original form for at least 1 year after last TDI examination**, then microfilm permitted for remainder of statutory period | 28 TAC §25.85 |
+| 4 | IPFC | Systematic filing, current, cross-referenced to other files | N/A (filing standard) | Continuous | 28 TAC §25.86 |
+| 5 | IPFC or its designee | Written record of every collection contact (oral or written), including date, method, party contacted, initiator, and essence | Preserved by IPFC | Not expressly stated — read together with §25.85's 4-year rule as the outer floor | 28 TAC §25.61 |
+| 6 | IPFC | Computer printout or copy of the Notice of Intent to Cancel showing it was mailed | Maintained as examiner evidence | 4 years (via §25.85) | 28 TAC §25.58(a) |
+| 7 | IPFC | Copy of the Notice of Cancellation | Insured's permanent account file | Permanent designation of "permanent account file"; outer statutory floor is 4 years under §25.85 | 28 TAC §25.59(a) |
+| 8 | IPFC | Copy of offset-notification letter (when IPFC offsets monies paid by mistake) | Individual file of the insured | 4 years (via §25.85) | 28 TAC §25.55 |
+| 9 | IPFC | Communications with TDI (complaints, annual reports, examination reports, other correspondence) | Separate file, at licensee | Not expressly stated; continuous | 28 TAC §25.89 |
+| 10 | IPFC | Advertisement file (written solicitations, radio/TV scripts, billboard/sign reproductions; dated; translations of non-English content) | **Licensed office or designated principal Texas office** (this is the one file expressly permitted at a principal Texas office by rule) | "Between examinations" — must exist at each exam | 28 TAC §25.73 |
+| 11 | IPFC | Escheat / unclaimed-property reports (Property Code Chs. 72, 74) | Placed in examination file | Available at each TDI exam | 28 TAC §25.90 |
+| 12 | IPFC | Rate and refund chart | Made available on examiner request; also to insured on request | Continuous | 28 TAC §25.42 |
+| 13 | IPFC | TAIPA Premium Finance Comparison Disclosure Forms (only relevant if financing TAIPA-plan policies — Bridgeline's commercial book is unlikely to involve TAIPA; note but do not extend) | Retained as examiner evidence | Not expressly stated; 4-year floor under §25.85 | 28 TAC §25.9(c) |
+| 14 | IPFC | Annual report to TDI for preceding calendar year, for each licensed location | Filed with TDI by April 1 | Filed annually | TIC §651.102; 28 TAC §25.87 |
+| 15 | IPFC | Both a relocating and a receiving office must maintain current records of relocated accounts | Both licensed offices | Continuous for so long as accounts are open | 28 TAC §25.65 |
+
+**These are independent obligations.** Retaining a copy of the executed PFA in the individual account file (obligation #2) does NOT satisfy the Notice of Intent to Cancel mailing-evidence requirement (obligation #6), the collection-contact log (obligation #5), the advertisement file (obligation #10), or the escheat file (obligation #11). Similarly, filing the annual report with TDI (obligation #14) does NOT discharge the day-to-day recordkeeping duties of §651.101 or §25.84.
+
+## Specific answer to "the origination file / the premium finance agreement itself"
+
+There is no Texas rule that uses the term "origination file" as a defined artifact. The functional equivalent under Texas law is the **individual account file** required by 28 TAC §25.84, which "shall contain copies of premium finance agreements, memoranda, notices of intent to cancel or computer printouts of such notices, and cancellation notices," plus complete account history and proof-of-funding. In addition:
+
+- **Copies of documents signed by the borrower** (which includes the executed PFA and any POA/memorandum of agreement) are covered by 28 TAC §25.85 and must be available for TDI inspection "at any time," retained for 4 years from the date of final entry.
+- **The PFA form itself** must have been approved by the commissioner under TIC §651.151(a) ("A premium finance agreement must be in writing on a form approved by the commissioner"). Retention of the specimen approved form (as distinct from executed copies) is a compliance necessity even though not expressly prescribed by rule.
+
+## NUANCES / EXCEPTIONS
+
+1. **"Records of paid out loans" — hybrid retention.** 28 TAC §25.85 draws a distinction between (i) generic 4-year retention from final entry and (ii) paid-out loan files, which must be kept **in original (not microfilmed) form for at least one year after the last TDI examination** before microfilming for the remainder of the 4-year period. This means an IPFC cannot immediately convert closed files to imaged form on payoff; the 1-year-post-exam rule governs.
+
+2. **Sections 25.55, 25.58, 25.59, 25.61 do not specify their own retention period.** They mandate that specified records be preserved but do not state duration. The conservative reading — and the one consistent with the statutory floor in §651.101(b) and the regulatory floor in §25.85 — is that all such records must be retained for at least 4 years after final entry. There is no textual basis to retain them for a shorter period.
+
+3. **Location of records.** §651.101(b) requires books, accounts, and records to be "maintain[ed] for inspection." 28 TAC §25.2 requires each licensed IPFC to "maintain a place of business" where transactions under the license are conducted. Only 28 TAC §25.73 (advertisement file) expressly authorizes a "principal Texas office" as an alternative location. The rules are otherwise silent on whether individual account files may be centralized off-site within Texas; the statute and rules are silent as to storage outside Texas. TDI examiners are entitled to "free access" under §25.83, so any storage arrangement must not impede that access.
+
+4. **Perfection vs. recordkeeping — DO NOT CONFLATE.** Per counsel memo (2026-01-13, Pipkin, Issue 5), the three perfection prerequisites for the right to unearned premium refunds are (i) POA in the PFA, (ii) timely Notice of PFA to the carrier under §651.160/§651.165, and (iii) proper NOITC/NOC under §651.161. Counsel expressly stated: "Recordkeeping is a regulatory obligation, NOT a perfection requirement." So the recordkeeping duties listed above are enforcement-and-examination obligations; they are separate from the substantive perfection duties. However, in practice, an examiner will look at the individual account file (§25.84) and the Notice-of-Intent-to-Cancel mailing evidence (§25.58) to verify that the perfection steps were in fact taken.
+
+5. **TIC §651.101(b) reaches "any cards used in a card system."** This anachronistic phrase means that if any manual or hybrid recordkeeping system is used, those artifacts are subject to the 4-year rule. For a fully electronic system, the statute is silent on electronic-record format; the general "in sufficient detail" standard in §651.101(a) governs.
+
+6. **Ambiguity: retention of collection-contact logs (§25.61).** The rule mandates preservation but not duration. Reading §25.61 with §25.85's 4-year rule for "documents required by the Insurance Code to be retained" is one reasonable construction; the alternative is that §25.61 imposes an indefinite duty. TDI has not, in the loaded corpus, resolved this ambiguity. Recommend 4-year retention as the floor.
+
+7. **Consumer-scoping (per Business Profile).** Bridgeline finances only commercial premiums. Consumer-specific recordkeeping tied to personal/family/household transactions — for example, the Spanish-language TAIPA Premium Finance Comparison Disclosure Form under 28 TAC §25.9, which by its terms applies to policies "insured through the Texas Automobile Insurance Plan Association (TAIPA)" and is oriented to personal auto — does NOT apply to Bridgeline's book unless Bridgeline actually finances a TAIPA-plan policy. TIC §651.151(b) further permits agent signature on PFAs "for other than personal, family, or household purposes" where premiums exceed $1,000, which is Bridgeline's population. Do not treat the consumer-oriented disclosure retention items as Bridgeline obligations unless a specific transaction falls within them.
+
+8. **Chapter 342 cross-reference is not an origination-file source.** Per counsel memo Issue 1, TIC Chapter 342 applies to commercial IPF where TIC Chapter 651 cross-references it (rate ceiling, refund calc, default charges). The recordkeeping obligations here are grounded in Chapter 651 and 28 TAC Chapter 25, not in Chapter 342's licensee-record provisions (§342.558). Do not import §342.558's retention text into the Chapter 651 analysis; it is not the operative authority for IPFCs.
+
+## GAPS
+
+1. **No express retention period for §25.55 (offset notice), §25.58 (NOITC mailing evidence), §25.59 (NOC copy in permanent file), §25.61 (collection-contact log), §25.73 (advertisement file "between examinations"), §25.89 (TDI correspondence file), §25.9 (TAIPA disclosure — inapplicable to Bridgeline), or §25.90 (escheat file).** The rules require preservation but do not specify duration. TIC §651.101(b)'s 4-year rule and 28 TAC §25.85's 4-year rule likely function as the floor, but this is not textually resolved for each item.
+
+2. **No express rule on electronic recordkeeping format.** TIC §651.101 and 28 TAC Chapter 25 do not directly address database formats, cloud storage, off-Texas storage, encryption, or backup. TDI has not addressed these in the loaded corpus. Bridgeline should confirm before adopting a purely cloud-native system that the "free access" requirement of §25.83 is met.
+
+3. **No express rule on retention of the specimen commissioner-approved PFA form** (as opposed to executed copies). Retention is implicit in compliance need but not textually prescribed.
+
+4. **Definition of "permanent account file"** in 28 TAC §25.59(a). "Permanent" is not defined. Read against §25.85's 4-year floor, the conservative interpretation is that "permanent" means the permanent record for the account during its life plus the §25.85 retention window after final entry.
+
+5. **The loaded corpus does not include any TDI examination bulletin or manual** that might further specify record formats, sampling protocols, or exam-readiness inventories. Recommendations on those points would require materials outside this corpus.
+
+6. **The counsel guidance does not directly address recordkeeping** — Issue 5 flags recordkeeping as "regulatory" but does not enumerate specific retention specifications. This gap means Bridgeline should look to the statute and 28 TAC directly, not to the counsel memo, for the recordkeeping map above.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Table row #2 — location of individual account files misstates §25.73's scope.** The cell reads: "Licensed office (or designated principal Texas office if kept centrally per 28 TAC §25.73's general locational rule…)." §25.73 is the advertisement-file rule and does NOT establish a "general locational rule" for individual account files. The parenthetical could be misread as authorizing off-site centralization of §25.84 files at a principal Texas office. Corrected framing: §25.73's principal-Texas-office option is specific to the advertisement file; no rule expressly authorizes individual account files to be maintained anywhere other than the licensed office. The NUANCES §3 discussion correctly notes this — the table row contradicts it.
+
+2. **Internal contradiction between table row #2 and NUANCES §3.** Row #2 affirmatively invokes §25.73 to justify off-site storage of individual account files; NUANCES §3 states "Only 28 TAC §25.73 (advertisement file) expressly authorizes a 'principal Texas office' as an alternative location. The rules are otherwise silent on whether individual account files may be centralized off-site…." A reader relying only on the table would conclude centralization is permitted; a reader relying on the narrative would conclude it is unresolved. Reconcile by deleting the §25.73 parenthetical from row #2.
+
+3. **Row #17 / §651.165 — "Notice of PFA (perfection filing)" framed as a recordkeeping obligation.** The heading "Notice of PFA … retention as origination-file document" conflates a perfection duty (mailing the Notice of PFA to the carrier) with a recordkeeping duty. §651.165 is not itself a recordkeeping statute. As drafted, a reader could conclude that §651.165 imposes a retention rule. Corrected framing: retention of mailing evidence for the Notice of PFA arises (if at all) under §25.84/§25.85 as documentation of the transaction; §651.165 sets the substantive perfection deadline, not a retention period.
+
+4. **§651.102 quotation — "at each licensed location" is a suspicious paraphrase.** The quoted text ends with "…during the preceding calendar year at each licensed location…" — this phrasing is characteristic of a paraphrase rather than the statute's operative language. If the actual §651.102 does not contain "at each licensed location," this is quote drift that could mislead on whether per-location reporting is textually required. Verify against source.
+
+5. **§25.84 quote — "**The individual's file**"** vs. "individual account records." The rule earlier in the block says "Individual account records" then shifts to "The individual's file shall contain copies of premium finance agreements…." If the actual rule uses "individual file" or "account file" rather than "individual's file," this is quote drift on a key provision. Verify.
+
+6. **Row #14 cites "28 TAC §25.87" for the annual report without quoting it.** Every other rule in the answer is quoted; §25.87 is asserted as authority in the table but nowhere reproduced or discussed. A reader cannot verify whether §25.87 actually governs the annual report or something else. Either quote §25.87 or drop the cite.
+
+7. **§25.83 quoted text — "Insurance Code, Chapter 24."** Chapter 24 is not the premium finance chapter (Chapter 651 is). If the rule actually reads "Chapter 651" (or the pre-recodification "Article 24.___"), the quoted "Chapter 24" is either a scrivener error in the draft or an uncorrected artifact of the source. Flag for verification; if left as-is, a reader may think §25.83 does not reach Chapter 651 examinations.
+
+8. **§25.9(c) scope disclaimer buried in row #13 parenthetical.** The table row states TAIPA disclosure retention as an obligation and then parenthetically notes "Bridgeline's commercial book is unlikely to involve TAIPA; note but do not extend." A quick reader scanning the table will register this as an active obligation. NUANCES §7 correctly scopes it out. Corrected framing: state in the row itself that this obligation does not apply to Bridgeline's commercial book unless a TAIPA-financed policy is actually involved.
+
+9. **Row #7 — "Permanent designation of 'permanent account file'; outer statutory floor is 4 years."** This cell is internally ambiguous: it simultaneously suggests permanent retention and a 4-year floor. A reader could conclude either (a) 4 years suffices for the NOC or (b) permanent retention is required. GAPS §4 acknowledges "permanent" is undefined. The table should not present a confident retention period where the narrative concedes the term is undefined.
+
+10. **§651.160 reference in §17 discussion vs. §651.165.** The row-17 narrative says "timely mailing of the Notice of PFA within 30 days under TIC §651.165" and then says the POA must be in the agreement "per TIC §651.160." NUANCES §4 references "§651.160/§651.165" together for the Notice-of-PFA duty. If §651.160 governs the POA and §651.165 governs the Notice of PFA, the NUANCES §4 slash-citation ("§651.160/§651.165") conflates two distinct provisions. Clarify which section imposes which duty.

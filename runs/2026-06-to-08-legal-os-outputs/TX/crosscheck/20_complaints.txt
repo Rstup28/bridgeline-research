@@ -1,0 +1,80 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: other
+question_id: 9a1e6ec4-b983-4eef-b8ee-66705dced61d
+cited sections: ['226.1', '226.13', '226.3', '25.61', '25.61-specific', '25.84', '25.84.', '25.85', '25.89', '25.89.', '651.001', '651.007', '651.101']
+
+# RULE
+
+A licensed Texas insurance premium finance company must maintain a written record of collection-related contacts under 28 TAC §25.61, and must maintain a separate file of official correspondence with the Department under 28 TAC §25.89. The Texas Insurance Code and TDI premium finance regulations do NOT impose a general "complaint log" or consumer-complaint reporting requirement on premium finance companies, and TILA/Regulation Z consumer-complaint requirements do NOT attach to Bridgeline's commercial premium finance transactions.
+
+# STATUTORY BASIS
+
+**1. Record of collection contacts — 28 TAC §25.61 (quoted verbatim):**
+
+"An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+
+**2. File for correspondence with TDI — 28 TAC §25.89:**
+
+"All communications between the licensee and the Department shall be maintained by the licensee in a separate file. The file shall include, but not be limited to, complaints, annual reports, examination reports, and any other correspondence with the Department."
+
+**3. General books and records — Texas Insurance Code §651.101(a):**
+
+"A license holder shall maintain books, accounts, and records in sufficient detail to enable a representative of the department to determine whether the license holder is in compliance with this chapter and rules adopted by the commissioner."
+
+**4. Individual account records — 28 TAC §25.84:**
+
+"Individual account records on each insured shall be maintained to reflect the complete account history as to funding, charges, payments, and adjustments, if any... The individual's file shall contain copies of premium finance agreements, memoranda, notices of intent to cancel or computer printouts of such notices, and cancellation notices."
+
+**5. Regulation Z applicability — 12 CFR §226.1(c) and §226.3(a):**
+
+Regulation Z applies only where credit is "primarily for personal, family, or household purposes" (§226.1(c)(1)(iv)). Under §226.3(a), the regulation "does not apply to... (1) An extension of credit primarily for a business, commercial or agricultural purpose."
+
+# DISTINCT OBLIGATIONS
+
+| # | Obligation | Who owes | To whom | When / Trigger | Authority | Independent? |
+|---|-----------|----------|---------|----------------|-----------|--------------|
+| 1 | Preserve written record of each collection-related contact (calls/letters to insured about late payments, AND contacts initiated by insured to the company). Record must include date, method, contacted party, initiator, and essence. | Premium finance company (or designee) | Kept internally; available on TDI examination | Ongoing, each contact | 28 TAC §25.61 | Independent |
+| 2 | Maintain separate file of all communications with TDI, "including" complaints, annual reports, exam reports, correspondence | Licensee | Kept internally; available on TDI examination | Ongoing | 28 TAC §25.89 | Independent — this is a Department-communications file, not a general consumer-complaint log |
+| 3 | Maintain general books/records sufficient to demonstrate compliance | Licensee | Available to TDI | Ongoing; retain 4 years per §651.101(b) | Tex. Ins. Code §651.101; 28 TAC §25.85 | Umbrella obligation |
+| 4 | Maintain individual account file for each insured (PFA copy, memoranda, NOITC, NOC) | Licensee | Available to TDI | Ongoing | 28 TAC §25.84 | Independent from §25.61 collection-contact log |
+
+**These are separate obligations. Satisfying §25.89 (Department-correspondence file) does NOT discharge §25.61 (collection-contact log), and vice versa.** The §25.61 log is a collections-oriented interaction record; §25.89 is a regulator-correspondence file that happens to include "complaints" if any are received via TDI.
+
+# NUANCES / EXCEPTIONS
+
+**No general consumer-complaint log requirement.** Neither Tex. Ins. Code Chapter 651 nor 28 TAC Chapter 25 requires a Texas premium finance licensee to maintain a standalone consumer complaint register or to report consumer complaints affirmatively to TDI. The only "complaint" reference in the loaded corpus is §25.89's requirement that complaints received *from or via TDI* be filed in the Department-correspondence file. Any broader complaint-log obligation would require a statute or rule text not present in the loaded corpus.
+
+**Scope of §25.61 is narrow.** The rule by its terms covers "each oral or written contact made by the company with the insured or any other person **for the purpose of collecting late insurance premium finance payments**," plus "contacts made by the insured with the insurance premium finance company." Read literally, this is a collections-contact and inbound-insured-contact log. Contacts unrelated to collection of late payments (e.g., routine servicing calls, disclosure delivery confirmations) are not expressly captured by §25.61 — though a prudent licensee typically logs them under the general books-and-records duty in §651.101 and §25.84.
+
+**Retention.** §25.61 does not itself state a retention period. Under 28 TAC §25.85, all documents required by the Insurance Code to be retained must be kept "for a period of four years from the date a final entry is made thereon," with originals for one year post-exam before microfilming. A conservative reading is that §25.61 records fall within §25.85's four-year retention. The statute is silent on §25.61-specific retention.
+
+**Federal law — commercial exemption.** Per the client business profile, Bridgeline finances only commercial premiums. Regulation Z (12 CFR Part 226) does NOT apply to Bridgeline's commercial transactions under 12 CFR §226.1(c)(1)(iv) and §226.3(a). Consequently, the TILA/Reg Z billing-error-resolution regime (12 CFR §226.13) — which imposes complaint/error-notice handling deadlines (30-day acknowledgment, 2-cycle/90-day resolution) — does **NOT** apply to Bridgeline's commercial premium finance transactions. **This federal complaint-handling framework does NOT apply to this business.**
+
+**Nothing in Chapter 651 pulls TILA/Reg Z's billing-error-resolution procedures into commercial premium finance.** The only TILA-derived incorporation is the APR definition at §651.001(1) and §651.007's general reference to the Consumer Credit Protection Act "and the applicable provisions of Regulation Z." Section 651.007 by its terms makes the transaction "subject to... the applicable provisions of Regulation Z" — and Regulation Z's own coverage rules (12 CFR §226.1(c), §226.3(a)) render the billing-error provisions inapplicable to commercial credit. So §651.007 does not manufacture a commercial complaint-handling duty.
+
+# GAPS
+
+1. **No standalone complaint-log rule.** The loaded corpus contains no Texas statute or rule requiring premium finance companies to maintain a separate consumer complaint register/log, categorize complaints, or self-report complaint statistics to TDI. If such a duty exists, it would have to arise from TDI guidance, examination manuals, or bulletins outside the loaded corpus.
+
+2. **No affirmative complaint-reporting duty to TDI.** The corpus does not require the licensee to notify TDI when it receives a consumer complaint. §25.89 requires only that inbound TDI-related correspondence be filed. Any affirmative reporting obligation would need a source not in the loaded corpus.
+
+3. **§25.61 retention period.** §25.61 itself does not specify how long the contact log must be preserved. §25.85 supplies a general four-year retention rule; whether TDI reads §25.61 as fully subsumed within §25.85 is not stated in the loaded corpus.
+
+4. **Commercial-only exemption from any consumer-complaint federal framework.** The corpus confirms Reg Z is inapplicable to commercial credit, but does not affirmatively address whether any other federal consumer-complaint framework (e.g., FDCPA, CFPB complaint intake) could reach a commercial premium finance company. Those authorities are outside the loaded corpus and are not addressed here.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Table row 2 vs. narrative — §25.89 scope of "complaints" is inconsistent.** The DISTINCT OBLIGATIONS table row 2 describes §25.89 as covering "complaints, annual reports, exam reports, correspondence" without qualifier, which a quick reader could read as "all consumer complaints must be filed here." The NUANCES section then narrows this to "complaints received *from or via TDI*." These two passages are in tension. Corrected framing: the table cell should specify that "complaints" in §25.89 refers to complaints routed through/from TDI as part of Department correspondence, not a general consumer-complaint intake file — or the quoted rule text should be allowed to speak for itself with an explicit note that §25.89 does not define "complaints" and the narrower reading is the drafter's interpretation, not settled text.
+
+2. **Ambiguity hidden in confident phrasing — "complaints" in §25.89.** The quoted text of §25.89 says the file "shall include, but not be limited to, complaints, annual reports, examination reports, and any other correspondence with the Department." The rule does not on its face limit "complaints" to TDI-routed complaints; the NUANCES section asserts that reading with confidence ("The only 'complaint' reference in the loaded corpus is §25.89's requirement that complaints received *from or via TDI* be filed"). Because §25.89 is captioned as covering "communications between the licensee and the Department," the narrower reading is defensible, but it is an interpretation, not text. Corrected framing: flag that §25.89 does not define "complaints" and that a regulator could read it more broadly to require that any consumer complaint the licensee receives be placed in the Department file (especially if later forwarded to TDI). The client should not rely on the narrower reading as settled.
+
+3. **Over-claim by omission — §25.61 "any other person" language.** The verbatim quote covers contacts "with the insured **or any other person**" for collection purposes. The DISTINCT OBLIGATIONS table row 1 collapses this to "calls/letters to insured about late payments, AND contacts initiated by insured," omitting third-party collection contacts (e.g., guarantors, agents, employers reached for locate purposes). A quick reader relying on the table would under-log third-party collection contacts. Corrected framing: the table cell should mirror the rule and expressly include contacts with third parties made for collection purposes.
+
+4. **Substitute-language risk — §651.007 characterization.** The narrative states "§651.007's general reference to the Consumer Credit Protection Act 'and the applicable provisions of Regulation Z'" and then that "§651.007 by its terms makes the transaction 'subject to... the applicable provisions of Regulation Z.'" These two quoted fragments are presented as if from the same operative text but the phrasing differs. If the actual statutory text differs from either fragment, this is quote drift. Corrected framing: quote §651.007 once, verbatim, with a pin cite, rather than paraphrasing it twice in quotation marks.
+
+5. **Over-claim by omission — FDCPA/state debt-collection scope not resolved in RULE headline.** The RULE section flatly states "TILA/Regulation Z consumer-complaint requirements do NOT attach." That is correct as to Reg Z, but the RULE section is silent on FDCPA and Tex. Fin. Code Ch. 392 debt-collection complaint/recordkeeping exposure, which GAPS item 4 concedes is unaddressed. A quick reader taking only the RULE line could conclude "no federal complaint framework applies, full stop." Corrected framing: the RULE line should be limited to TILA/Reg Z and expressly note that other federal/state debt-collection frameworks are outside the scope of this analysis (as GAPS 4 already concedes).

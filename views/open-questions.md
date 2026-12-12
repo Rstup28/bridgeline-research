@@ -2,3 +2,17 @@
 
 # Open questions
 
+- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Meanwhile: Fund and notify directly unless authorized in writing
+- **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Meanwhile: Ceilings, default charge, refund credit only
+- **OQ-0003** Do 651.108 / 651.159 make Fin. Code 342.203 the exclusive late-charge authority (306.005/.006 unavailable)? Meanwhile: 342.203 only: 5%, not before day 11
+- **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Meanwhile: Pending NLS accrual read
+- **OQ-0005** May we charge the $30 NSF fee (Bus. & Com. Code 3.506) on a PFA? Meanwhile: Don't charge
+- **OQ-0006** Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link? Meanwhile: Statute's schedule
+- **OQ-0007** Is first-class mail with a Certificate of Mailing enough for 651.161? Meanwhile: Certificate of Mailing or certified; email is a courtesy
+- **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Meanwhile: Send reasons for every decline within 30 days
+- **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Meanwhile: Send delay notices
+- **OQ-0010** NOC cancellation date: margin over expected insurer receipt (25.59(a)). Meanwhile: Mailing date + 5 days
+- **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: n/a
+- **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Meanwhile: Ask counsel
+- **OQ-0013** Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it? Meanwhile: Ask counsel; Tripp's written question unanswered
+- **OQ-0014** Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter. Meanwhile: Follow 25.27

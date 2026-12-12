@@ -458,7 +458,8 @@ def render_views(c):
     pages["no-proof.md"] = banner + "# Actions that leave no proof\n\n" + "".join(
         f"- {aid} {a['_title']}\n" for aid, a in sorted(allact.items()) if a.get("proof") == "none")
     pages["open-questions.md"] = banner + "# Open questions\n\n" + "".join(
-        f"- **{oid}** {o['_title']}. Meanwhile: {norm(o.get('meanwhile', ''))}\n"
+        f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
+        f"Meanwhile: {norm(o.get('meanwhile', ''))}\n"
         for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open")
     pages["needs-review.md"] = banner + "# Needs review\n\n" + ("".join(
         f"- {k}: {', '.join(v) or '(nothing built on it yet)'}\n"

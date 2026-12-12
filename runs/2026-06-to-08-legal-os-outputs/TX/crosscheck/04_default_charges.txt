@@ -1,0 +1,101 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: fees
+question_id: 1e2d8488-084f-46f0-8c46-ff594959b832
+cited sections: ['226.18', '25.54', '25.54.', '3.506', '302.002', '302.002.', '342', '342.004', '342.005', '342.201', '342.201.', '342.203', '342.204', '342.206', '342.257', '342.307', '342.502', '38.001', '651.001', '651.007', '651.108', '651.108.', '651.109', '651.151', '651.159', '651.161', '651.166']
+
+# RULE
+
+An insurance premium finance company financing a commercial premium finance agreement in Texas may, on default, contract for and collect: (1) a default (delinquency) charge as authorized by Tex. Fin. Code §342.203 (incorporated by TIC §651.159); (2) post-maturity/post-default interest at the contract rate up to the 18% statutory maximum, or 6% if no rate is specified (28 TAC §25.54; Tex. Fin. Code §302.002, per outside counsel memo, 2026-01-13, Pipkin); (3) a returned-payment (NSF) fee under Tex. Bus. & Com. Code §3.506, as permitted by TIC §651.108 through the Chapter 342 framework the corpus applies to commercial premium finance (per outside counsel memo, 2026-01-13, Pipkin, Issue 1); and (4) reasonable collection-related costs to the extent authorized by Chapter 342 as incorporated. TIC §651.108 makes the list of permitted charges exclusive — no charge or fee may be imposed unless authorized by Chapter 651 or by the statutes it incorporates.
+
+# STATUTORY BASIS
+
+**TIC §651.159 (default charge):** "A premium finance agreement may provide for the payment of a default charge by the insured as provided by Section 342.203, Finance Code, this code, or a rule adopted under those statutes."
+
+**Tex. Fin. Code §342.203(a)–(d) (default charge amount):**
+- "(a) A loan contract that includes precomputed interest or uses the scheduled installment earnings method and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
+- "(d) The additional interest may not exceed five cents for each $1 of a scheduled installment."
+- "(e) Interest under this section may not be collected more than once on the same installment."
+
+**TIC §651.108 (exclusivity of authorized charges):** "In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
+
+**TIC §651.109(a) (rate ceiling incorporates Chapter 342):** "An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code."
+
+**28 TAC §25.54 (post-acceleration/post-default interest):** "If an insurance premium finance agreement contains a provision whereby the insurance premium finance company may accelerate the maturity of the contract... the insurance premium finance company shall be entitled to collect additional interest under the premium finance agreement, from the date of acceleration at the lawful rate of charge provided in the premium finance agreement for interest after maturity. Likewise, an insurance premium finance company is only entitled to earn and collect interest at the lawful rate stipulated in the premium finance agreement as interest after maturity (or 6.0% per annum as authorized by law) when the insurance premium finance company accelerates the maturity of a premium finance agreement because of the default in payment(s) by the insured."
+
+**Tex. Fin. Code §302.002 (default statutory rate)** (per outside counsel memo, 2026-01-13, Pipkin): supplies the 6% default rate referenced in 28 TAC §25.54 when the PFA does not specify a rate.
+
+**Tex. Bus. & Com. Code §3.506(b) (NSF fee):** "On return of a payment device to the holder following dishonor of the payment device by a payor, the holder... may charge the drawer or indorser a maximum processing fee of $30."
+
+**TIC §651.166(a)–(b) (consequence of exceeding authorized amount):** "Taking or receiving from an insured or the charging of an insured by an insurance premium finance company of a charge greater than authorized by this chapter does not invalidate: (1) the premium finance agreement; or (2) the principal balance payable under the agreement. (b) An action described by Subsection (a) may be adjudged a forfeiture of all charges..."
+
+**Outside counsel** (memo, 2026-01-13, Pipkin, Issue 1): "Yes, Texas Finance Code §342 applies to commercial premium finance loans where incorporated by reference in Chapter 651." This resolves that §342.203 and the §3.506 NSF fee mechanism (which Chapter 342 lenders use) flow through to commercial PFAs even though §342.005's consumer-purpose gate would otherwise exclude them.
+
+# DISTINCT OBLIGATIONS / PERMITTED CHARGES
+
+Each permitted charge is a SEPARATE authorization. Authorization of one does NOT authorize any other; the PFA must independently provide for each charge sought.
+
+| # | Charge | Authority | Trigger / Cap | Independent of other charges? |
+|---|---|---|---|---|
+| 1 | Default (delinquency) charge — "additional interest for default" | TIC §651.159 → Tex. Fin. Code §342.203(a), (d), (e) | Any part of an installment unpaid more than 10 days after due date; capped at $0.05 per $1.00 of the scheduled installment; may be collected only once per installment | Yes — independent of post-maturity interest, NSF fee, and collection costs |
+| 2 | Post-default / post-acceleration interest at the contract APR | 28 TAC §25.54; TIC §651.109 (Chapter 342 rate ceiling, 18% max under §342.004/§342.201); Tex. Fin. Code §302.002 (6% default rate if PFA silent) (per outside counsel memo, 2026-01-13, Pipkin, Issue 3) | Accrues from acceleration date (or, per counsel, from default and policy cancellation through repayment) at the PFA-stated rate, subject to the 18% statutory cap; 6% if no rate specified | Yes — this is post-maturity interest, not the §342.203 default charge; both may be earned in the same transaction. Note the §342.203(e) rule limits the default *charge*; it does not limit continuing interest accrual under §25.54. |
+| 3 | Returned-payment (NSF) fee | Tex. Bus. & Com. Code §3.506(b); permitted through the Chapter 342 framework incorporated into Chapter 651 (per outside counsel memo, 2026-01-13, Pipkin, Issue 1) | Up to $30 per dishonored payment device | Yes — separate from the default charge and from interest |
+| 4 | Reasonable third-party collection costs (attorney's fees, court costs) to the extent Chapter 342 permits and the PFA provides | Tex. Fin. Code §342.307 (for secondary mortgage loans) is not applicable to commercial PFAs; §342.502(b) permits, on a Subchapter E loan, "court costs" and "attorney's fees assessed by a court" | Only as assessed by a court; must be actually incurred; PFA must provide | Yes — independent recovery, but conditioned on the PFA authorizing it AND a court assessing them |
+
+**Two distinct concepts often conflated — post-default interest vs. §342.203 default charge:** These are TWO SEPARATE authorizations. The §342.203 default charge is a one-time-per-installment additional charge capped at 5¢/$1. Post-default interest under 28 TAC §25.54 is continuing interest accrual on the outstanding principal at the APR (or 6% if unspecified). Collecting one does NOT preclude collecting the other, subject to the overall Chapter 342 rate ceiling (§651.109).
+
+# NUANCES / EXCEPTIONS
+
+1. **Consumer-vs-commercial gate is bridged.** Read literally, Tex. Fin. Code §342.005 gates Chapter 342 to loans "extended primarily for personal, family, or household use." Outside counsel has resolved that §342.005 does not defeat the cross-reference from §651.159 to §342.203 (or from §651.109 to Chapter 342 generally). This business finances commercial premiums only, and §342.203's default charge nonetheless applies through §651.159 (per outside counsel memo, 2026-01-13, Pipkin, Issue 1).
+
+2. **§342.203(a)'s "regular transaction" precondition.** Section 342.203(a) authorizes the default charge for a loan "that includes precomputed interest or uses the scheduled installment earnings method and that is a regular transaction." §342.203(b) parallels this for scheduled installment earnings, and §342.203(c) for simple interest. Because §651.159 incorporates §342.203 as the authorizing default-charge statute for PFAs generally, and premium finance agreements are typically regular transactions with substantially equal monthly installments, this precondition is normally satisfied. If a particular PFA were structured as an irregular transaction, §342.206 (irregular-transaction default rules) would supply the applicable authority instead.
+
+3. **10-day grace before the default charge attaches.** The default charge may be imposed only if the installment remains unpaid "after the 10th day after the date on which the installment is due, including Sundays and holidays" (§342.203(a)). This 10-day grace is distinct from the notice-of-intent-to-cancel timing under TIC §651.161 (also 10 days). The two 10-day periods are independent: the §342.203(a) grace governs whether the default charge accrues; the §651.161 grace governs cancellation of the policy.
+
+4. **One-per-installment ceiling.** §342.203(e): "Interest under this section may not be collected more than once on the same installment." Even if an installment remains delinquent across multiple months, the default charge attaches once per installment, not monthly.
+
+5. **PFA must specify the rate to get the contract APR post-default.** Under 28 TAC §25.54, the licensee may collect post-default interest only "at the lawful rate specified in the [PFA] (subject to the 18% maximum allowed by law) or if no rate is specified then the rate is the 6% default rate" of Tex. Fin. Code §302.002 (per outside counsel memo, 2026-01-13, Pipkin, Issue 3). Bridgeline's PFA language pointing to "the maximum rate authorized by applicable state law" is compliant per counsel.
+
+6. **Interest stops at full repayment.** Counsel is explicit that post-default interest may not be extended beyond full repayment (per outside counsel memo, 2026-01-13, Pipkin, Issue 3).
+
+7. **Consequence of exceeding authorized charges.** Under TIC §651.166, charging an amount greater than authorized does not invalidate the PFA or the principal balance, but "may be adjudged a forfeiture of all charges that: (1) are authorized under the premium finance agreement; or (2) the insured has agreed to pay," and the insured may sue for twice the unauthorized charge paid (2-year limitations).
+
+8. **Not applicable to Bridgeline (personal-lines special rules):** TIC §651.151(b) special disclosure and signature rules for "personal, family, or household purposes" do NOT apply — Bridgeline finances commercial premiums only. Similarly, Tex. Fin. Code §342.257 (alternate default charge for consumer Subchapter F loans up to $10 flat) does NOT apply to commercial PFAs and is not an alternative available to this business.
+
+9. **TIL/Reg Z default disclosure rules do not add substantive default-charge authority.** Reg Z §226.18(l) requires disclosure of "any dollar or percentage charge that may be imposed before maturity due to a late payment," but Reg Z governs consumer credit; Bridgeline's commercial PFAs are outside Reg Z's scope. The §651.001(1) and §651.007 incorporations pull in Reg Z's APR/finance-charge definitional machinery, not its default-charge substantive authority.
+
+# GAPS
+
+1. **§651.159 does not enumerate a specific dollar or percentage cap of its own.** The statute delegates entirely to §342.203, this code, or rule. Because §342.203(d) supplies the 5¢/$1 cap for the default charge and 28 TAC §25.54 supplies the post-default interest rate rule, the operative caps are found only by tracing the cross-reference chain. There is no consolidated cap in Chapter 651.
+
+2. **Chapter 651 is silent on whether NSF fees are a distinct category or subsumed under §651.108's "any other charge or fee" prohibition.** Counsel's Issue 1 resolution that §342 applies via incorporation supports NSF-fee authority via §3.506, Bus. & Com. Code, which Chapter 342 lenders routinely use, but the corpus does not contain an express Chapter 651 provision authorizing the §3.506 fee. Bridgeline should include the NSF fee in the PFA and rely on the Chapter 342 incorporation.
+
+3. **Whether the §342.203 default charge and 28 TAC §25.54 post-default interest may both be collected in the same transaction is not expressly addressed in Chapter 651.** By text, they are distinct — one is a one-time-per-installment charge under §342.203; the other is continuing interest under §25.54 (the rule of construction is that both apply because §651.159 authorizes the default charge and §25.54 authorizes the interest). The corpus contains no provision that makes them mutually exclusive, so under expressio unius the licensee may contract for both, subject to the overall §651.109/Chapter 342 rate ceiling.
+
+4. **Deferment charges under Tex. Fin. Code §342.204 are not addressed by §651.159 and the corpus is silent on their availability for commercial PFAs.** §651.159 incorporates §342.203 (default) but not §342.204 (deferment). Because §651.108 makes the list of authorized charges exclusive and §342.204 is not expressly incorporated, a deferment charge is NOT clearly authorized under Chapter 651. This should be confirmed with outside counsel before Bridgeline includes any deferment charge in its PFAs.
+
+5. **The corpus does not address whether attorney's fees and court costs incurred pre-litigation (e.g., demand-letter charges) may be recovered.** §342.502(b)(1)–(2) speaks to "court costs" and attorney's fees "assessed by a court." Pre-litigation collection costs are not clearly authorized under the statutes loaded. Recovery is limited to court-assessed amounts.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **NSF fee authority is materially overstated / quote-drift risk.** The RULE section states the NSF fee is permitted "under Tex. Bus. & Com. Code §3.506, as permitted by TIC §651.108 through the Chapter 342 framework." TIC §651.108 is the *exclusivity/prohibition* provision — it does not permit anything; it forbids charges not authorized elsewhere. Citing §651.108 as the *permitting* authority inverts its function. Additionally, GAP #2 concedes "the corpus does not contain an express Chapter 651 provision authorizing the §3.506 fee," yet the table row 3 states the fee is authorized flatly ("Up to $30 per dishonored payment device") with no hedging. Corrected framing: the RULE and table should mark the NSF fee as *not expressly authorized by Chapter 651* and as resting solely on outside counsel's incorporation theory; given §651.108's exclusivity rule, this is a live risk, not a settled permission.
+
+2. **Internal contradiction on collection costs (table row 4 vs. GAP #5 vs. RULE).** The RULE lists "reasonable collection-related costs to the extent authorized by Chapter 342 as incorporated" as a permitted charge. Table row 4 cites §342.502(b) — a Subchapter E provision — as authority. But the answer does not establish that §651.159 or any Chapter 651 provision incorporates §342.502(b); §651.159 incorporates §342.203 specifically. Naming §342.502(b) as a permitted-charge authority for commercial PFAs, when the incorporation chain is not shown, is a false-alternative risk under §651.108's exclusivity rule. Corrected framing: state that Chapter 651 does NOT clearly incorporate §342.502(b), so court-assessed attorney's fees/costs are authorized only if (a) the PFA provides and (b) an independent authority (e.g., Tex. Civ. Prac. & Rem. Code §38.001) applies — not by virtue of §342.502(b) alone.
+
+3. **Post-default interest rate ceiling — confident phrasing hides ambiguity.** The RULE and table row 2 state the cap is "18% statutory maximum" citing "§342.004/§342.201." §342.201 is the Subchapter E consumer-loan rate ceiling; whether it applies to commercial PFAs through §651.109's incorporation of "Chapter 342" generally is not established on the face of the corpus quoted. The answer treats the 18% figure as settled but does not quote operative text tying §342.201 to commercial PFAs. Corrected framing: flag that the specific numeric ceiling depends on which Chapter 342 rate provision §651.109 pulls in, and that the corpus quoted does not resolve this.
+
+4. **§302.002 as the source of the 6% default rate is attributed only to counsel, not to quoted text.** RULE item (2) and the §302.002 entry rely entirely on "per outside counsel memo" without quoted statutory text. 28 TAC §25.54 as quoted refers to "6.0% per annum as authorized by law" but does not itself cite §302.002. A sharp reader could take the §302.002 attribution as textually grounded when it is a counsel inference. Corrected framing: mark §302.002 as counsel's identification of the underlying authority, not as a quoted linkage.
+
+5. **Table row 2 "Trigger" cell conflates acceleration and default.** The cell reads: "Accrues from acceleration date (or, per counsel, from default and policy cancellation through repayment)." 28 TAC §25.54 as quoted ties post-default interest to *acceleration*. The parenthetical "or…from default and policy cancellation" could be read as an alternative accrual start not supported by the quoted rule text. Corrected framing: separate the rule-based accrual trigger (acceleration) from counsel's broader reading, and do not present them as equivalent alternatives in a single "or" cell.
+
+6. **§342.203(a) quote drift.** The RULE section quotes §342.203(a) as ending "…including Sundays and holidays." Standard §342.203(a) text refers to installments unpaid after the 10th day; the "including Sundays and holidays" tag is more typically associated with the grace-period computation clause. Verify against source — the quoted sentence as reproduced may compress two clauses.
+
+7. **§342.203 subsection labeling inconsistency.** The RULE block quotes "(a), (d), (e)" but Nuance #2 references "(b)" as "parallel[ing] this for scheduled installment earnings" and "(c) for simple interest," which is inconsistent with (a) already covering "precomputed interest or…scheduled installment earnings method." Either the subsection map is wrong or (a) is mis-quoted. Flag for source verification.
+
+8. **§651.166(b) quote is truncated in a way that changes meaning.** The RULE quotes: "An action described by Subsection (a) may be adjudged a forfeiture of all charges…" Nuance #7 then adds language about "twice the unauthorized charge" and a 2-year limitations period that is not in the quoted §651.166 text. If those remedies come from a different subsection, cite it; otherwise the reader may attribute unquoted content to §651.166(b).
+
+9. **Deferment-charge framing in GAP #4 is appropriately cautious, but the RULE's exclusivity statement should cross-reference it.** The RULE says the list is exclusive per §651.108. A reader comparing RULE to GAP #4 should be told directly in the RULE that deferment charges, late-notice fees, extension fees, and similar are NOT on the permitted list. As drafted, exclusivity is asserted abstractly without naming the common charges it excludes — increasing the risk that a business reader assumes silence = permission.

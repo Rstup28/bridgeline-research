@@ -1,0 +1,91 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: licensing
+question_id: cbff693c-efd4-42ff-bd06-ed690fdb9b43
+cited sections: ['226.1', '25.24', '25.25', '25.28', '25.3', '25.3.', '25.4', '25.4.', '25.63', '25.81', '314.4', '342.0515', '342.0515.', '4051.001', '651.001', '651.007', '651.051', '651.055', '651.201']
+
+# RULE
+
+The Texas Insurance Premium Finance Act (Tex. Ins. Code Ch. 651) and its implementing regulations (28 TAC Ch. 25) contain **no affirmative, ongoing personnel training requirement** for a licensed insurance premium finance company. The corpus imposes a **knowledge-charging obligation** on the licensee and its employees who negotiate, make, or collect loans, but does not prescribe a training curriculum, hour requirement, examination, or continuing education mandate for company personnel. There is likewise **no licensing or continuing education requirement** in the loaded corpus applicable to individual officers or employees of a Texas-licensed premium finance company (in contrast to individual agent licensing regimes under Title 13 of the Insurance Code, which do not apply here).
+
+The GLBA Safeguards Rule (16 CFR § 314.4) is **not in the loaded corpus** and therefore cannot be analyzed against primary text here.
+
+# STATUTORY BASIS
+
+**(1) Knowledge-charging provision — 28 TAC §25.4:**
+
+> "Each licensee and employee of a licensee who negotiates, makes, or collects loans under the Insurance Code, Chapter 24, shall have knowledge of the laws and regulations governing such business, including the Insurance Code, Chapter 24, the Credit Code, Chapters 3 and 4 …, and the federal Truth in Lending Regulations (Regulation Z, 12 Code of Federal Regulations §§226.1 et seq), and shall be charged with knowledge of those laws."
+
+This is a *knowledge* obligation, not a *training* obligation. It does not specify how the licensee must impart the knowledge, does not require documented training, and does not require certification of employee competency.
+
+**(2) Licensee responsibility for employee acts — 28 TAC §25.3:**
+
+> "A licensee is responsible for the acts of its officers, directors and employees in the conduct of the licensee's business."
+
+This imposes vicarious responsibility but does not impose a training program requirement.
+
+**(3) Fit-and-proper standard applicable at licensing (not ongoing training) — Tex. Ins. Code §651.055 and 28 TAC §25.24:**
+
+Licensing turns on the "financial responsibility, experience, character, or general fitness of the applicant or any person associated with the applicant" (§651.055) and on Biographical Affidavits (Form PF4) for named individuals (28 TAC §25.24(a)(3)). Nothing in these provisions requires ongoing personnel training.
+
+**(4) No individual employee licensing or CE requirement in Chapter 651 / 28 TAC Ch. 25.** The license is issued to the **company** (Tex. Ins. Code §651.051; 28 TAC §25.24). The corpus contains no individual employee license, examination, or CE requirement analogous to those imposed on insurance agents under Title 13 of the Insurance Code.
+
+**(5) GLBA Safeguards Rule (16 CFR §314.4):** Not present in the loaded corpus. The corpus includes Regulation Z (12 CFR Part 226) but does not include 16 CFR Part 314.
+
+# DISTINCT OBLIGATIONS
+
+| # | Who owes | What | To whom | By when | Authority | Independent? |
+|---|----------|------|---------|---------|-----------|-------------|
+| 1 | Licensee (company) | Ensure it and its employees who negotiate, make, or collect loans **have knowledge** of Ch. 651, Tex. Fin. Code Ch. 342, and Reg Z | (self-executing standard; enforced by TDI) | Continuously | 28 TAC §25.4 | Standalone knowledge-charging rule; does **not** prescribe training method |
+| 2 | Licensee (company) | Bear responsibility for acts of officers, directors, and employees | TDI / third parties | Continuously | 28 TAC §25.3 | Vicarious liability standard; not a training mandate |
+| 3 | Applicant at licensing | Demonstrate "financial responsibility, experience, character, or general fitness" of applicant and associated persons; submit Biographical Affidavit (Form PF4) for principals | TDI | At initial application, additional location, ownership change | Tex. Ins. Code §651.055; 28 TAC §25.24, §25.25, §25.28 | One-time / event-driven; **not** ongoing personnel training |
+
+**These are separate obligations. Obligation 1 (knowledge) is NOT satisfied by Obligation 3 (fit-and-proper vetting at licensing) and vice versa.** The knowledge-charging rule of 28 TAC §25.4 is a **continuous** compliance posture; the licensing fit-and-proper review is a **point-in-time** vetting.
+
+**(only one obligation in play for "training" in the strict sense — and even that is not a training mandate but a knowledge-charging rule)**
+
+# NUANCES / EXCEPTIONS
+
+1. **§25.4 charges licensees with knowledge; it does not prescribe how the knowledge is obtained.** The exact-text test applies. The rule says employees "shall have knowledge … and shall be charged with knowledge of those laws." Nothing in this text requires a formal training program, documented curricula, testing, refresher training, or CE. A regulator could examine whether employees in fact possess the required knowledge (see examination authority at 28 TAC §25.81 and Tex. Ins. Code §651.201), but statutory silence on training format is not a training mandate. **Silence is not prohibition, and silence is not affirmative obligation.**
+
+2. **No individual licensing regime for company employees.** Tex. Ins. Code §651.051 requires the **person** engaging in the business of insurance premium finance to hold a license. In practice under the corpus, the "person" is the company. There is no individual employee licensure or CE provision in Ch. 651 or 28 TAC Ch. 25 analogous to §342.0515 (residential mortgage loan originators under the Finance Code) or Ch. 4051 (P&C agents). Bridgeline finances commercial premiums and is not subject to §342.0515.
+
+3. **The general property and casualty agent licensing regime under Ch. 4051 does not apply to premium finance company employees as such.** Chapter 4051 governs agents who "solicit, negotiate, procure, or collect a premium on an insurance contract" for insurers (§4051.001(b)). Premium finance company employees are financing premiums, not soliciting or procuring insurance, and the loaded counsel guidance confirms Bridgeline operates as a licensed premium finance company under Ch. 651, not as an insurance agent.
+
+4. **Federal consumer-credit training requirements do not apply through Ch. 651.** Bridgeline's business is commercial-purpose premium finance. TILA/Reg Z applies to Bridgeline only where Ch. 651 pulls in Reg Z–derived definitions (e.g., §651.001(1) "annual percentage rate" and §651.007). Neither §651.007 nor the incorporation of Reg Z by 28 TAC §25.4 imposes a personnel training requirement. Reg Z itself contains no employee training mandate in the sections loaded (12 CFR §§226.1–226.59).
+
+5. **GLBA Safeguards Rule tension — flagged, not resolved.** The GLBA Safeguards Rule at 16 CFR §314.4 is a federal cybersecurity regulation administered by the FTC and applicable to "financial institutions" under GLBA, which by the FTC's rule scope has historically included consumer finance companies. Whether it reaches a commercial-only premium finance company, and what its current security awareness training text requires, cannot be resolved from the loaded corpus because **16 CFR Part 314 is not in the corpus**. See GAPS below.
+
+# GAPS
+
+1. **GLBA Safeguards Rule (16 CFR §314.4) — not in corpus.** I cannot quote or apply the operative text of the Safeguards Rule (including its security awareness training provisions at §314.4(e)) from the loaded materials. Any conclusion about (a) whether Bridgeline as a commercial-only premium finance company is a "financial institution" for FTC Safeguards Rule purposes, (b) whether the security awareness training mandate at §314.4(e) applies, and (c) what specifically it requires would require the text of 16 CFR Part 314 and any FTC guidance interpreting its scope, none of which are loaded. **This is a library gap. Outside counsel should be consulted to confirm Safeguards Rule applicability and content, and the FTC's current 16 CFR Part 314 should be added to the corpus before a definitive answer is given on the federal training question.**
+
+2. **TDI examination expectations on training in practice.** TDI may, in the course of examination under 28 TAC §25.81 and Tex. Ins. Code §651.201, evaluate whether the licensee's employees actually possess the knowledge required by §25.4. The corpus does not specify examination checklists or informal TDI expectations regarding training documentation. Any such expectations are not addressable from the loaded text.
+
+3. **State AML / consumer-protection training regimes outside Ch. 651.** The corpus does not include the Bank Secrecy Act, FinCEN regulations, or any state AML training rules. The corpus does not include the Texas Business & Commerce Code Ch. 521 (identity theft) or related data-security training obligations. These are outside the loaded materials and not addressed.
+
+4. **Counsel guidance does not address personnel training.** The Pipkin memo (2026-01-13) resolves refund method, POA adequacy, perfection of unearned-premium rights, post-maturity interest, NOC 60/90-day language, agent-remittance workflow under 28 TAC §25.63(b), and P.O. Box address. It does not opine on personnel training obligations, and no counsel-resolved training question is on the record.
+
+**Bottom line on the three sub-questions posed:**
+
+- **(1) Ch. 651 / 28 TAC Ch. 25 training requirement:** No affirmative training requirement. Only a knowledge-charging rule at 28 TAC §25.4 and a vicarious responsibility rule at 28 TAC §25.3.
+- **(2) GLBA Safeguards Rule (16 CFR §314.4) security awareness training:** Cannot be answered from the loaded corpus — 16 CFR Part 314 is not loaded. Gap flagged; outside counsel consultation required.
+- **(3) Officer/employee licensing, CE, or qualification requirement under Ch. 651:** None in the loaded corpus. The license is a company license; principals are vetted at licensing via Biographical Affidavit and fit-and-proper review, but no ongoing individual CE, examination, or licensure applies to officers or employees under Ch. 651 or 28 TAC Ch. 25.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / citation mismatch in §25.4 quotation.** The quoted text references "the Insurance Code, Chapter 24" and "the Credit Code, Chapters 3 and 4." The current Texas Insurance Premium Finance Act is codified at **Insurance Code Chapter 651** (not Ch. 24), and the consumer credit provisions are in the **Finance Code Chapters 342, etc.** (not "Credit Code Chapters 3 and 4"). If this is the actual current regulatory text, the draft should note that §25.4 uses legacy code references that carry forward to the recodified chapters; if the draft is quoting a superseded version, the quote is inaccurate. Either way, the narrative elsewhere in the answer cites "Ch. 651" and "Tex. Fin. Code Ch. 342" as the operative authorities (Distinct Obligations table, row 1), creating an internal inconsistency between the block quote and the table row describing the same obligation. Corrected framing: quote §25.4 verbatim and add a bracketed editorial note mapping the legacy citations to their current codifications, OR confirm the quote is current text.
+
+2. **Citation to §651.007 is unexplained and possibly inapt.** Nuance 4 states "TILA/Reg Z applies to Bridgeline only where Ch. 651 pulls in Reg Z–derived definitions (e.g., §651.001(1) 'annual percentage rate' and §651.007)." The draft does not establish what §651.007 says or that it in fact incorporates Reg Z. If §651.007 addresses something else, the reference misleads. Corrected framing: either quote/paraphrase §651.007's operative text or drop the pin cite.
+
+3. **Reg Z part citation inconsistency.** The §25.4 block quote references "Regulation Z, 12 Code of Federal Regulations §§226.1 et seq" (old FRB Part 226), while the draft elsewhere ("Reg Z itself contains no employee training mandate in the sections loaded (12 CFR §§226.1–226.59)") also uses Part 226. Post-Dodd-Frank, Reg Z is at **12 CFR Part 1026** (CFPB). If the loaded corpus is Part 226, note that Part 226 is the FRB legacy version and the operative CFPB version is Part 1026; otherwise a reader may believe the analysis rests on stale text. Corrected framing: acknowledge the Part 226 vs. Part 1026 status explicitly.
+
+4. **Nuance 2 asserts a fact about Bridgeline's business ("Bridgeline finances commercial premiums and is not subject to §342.0515") without tying it to the question.** The commercial-only characterization also drives Nuance 4 and the Safeguards Rule scope discussion in Nuance 5 / Gap 1. If Bridgeline in fact has any consumer-purpose premium finance activity, the "commercial-only" premise fails and the Reg Z / Safeguards Rule analyses shift. Corrected framing: state that the commercial-only characterization is drawn from counsel guidance / business profile and that the conclusions in Nuances 4–5 depend on it.
+
+5. **"Fit-and-proper" language in §651.055 quotation.** The draft quotes §651.055 as turning on "financial responsibility, experience, character, or general fitness of the applicant or any person associated with the applicant." Confirm this is verbatim; the phrase "any person associated with the applicant" is a meaningful scope term and if the statute uses different language (e.g., "officer, director, or shareholder"), the conclusion in Obligation 3 about which "principals" are vetted may over- or under-state coverage.
+
+6. **Gap 1 hedge on Safeguards Rule scope is stated with more confidence than the corpus supports on one side.** The draft says the FTC Safeguards Rule "has historically included consumer finance companies," which a reader could take as implying commercial-only finance companies are outside scope. The FTC's 2021 amended Safeguards Rule defines "financial institution" broadly and is not limited to consumer-facing entities; "finding companies" engaged in extending credit are generally covered regardless of consumer/commercial character. Corrected framing: state that Safeguards Rule scope is NOT limited to consumer finance on the face of the FTC rule, and that the commercial-only nature of Bridgeline's business does not by itself take it outside 16 CFR Part 314 — outside counsel review required.

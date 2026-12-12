@@ -16,3 +16,9 @@ FL:
 US:
   note: Federal law, brought in only where a Texas loan action needs it.
   coverage_enforced: false
+AR:
+  licensed: no
+  serving: no
+  research: negative_only   # AR-N-0001; the 17% constitutional cap and usury law are not yet researched
+  tier: silent
+  coverage_enforced: false

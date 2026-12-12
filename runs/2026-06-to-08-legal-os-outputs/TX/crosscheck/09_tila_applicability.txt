@@ -1,0 +1,104 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: other
+question_id: fea552cb-9fdd-4a02-ab11-c6dcfb55d1cd
+cited sections: ['1603', '1640', '226.1', '226.13', '226.17', '226.18', '226.18-style', '226.2', '226.22', '226.23', '226.3', '342.351', '342.352', '651.001', '651.003', '651.007', '651.007.', '651.111', '651.151', '651.151-.153', '651.151-.153.', '651.152', '651.153', '651.158', '651.166']
+
+# TILA/Regulation Z Application to Commercial Insurance Premium Finance Agreements in Texas
+
+## RULE
+
+TILA and Regulation Z, standing alone, do **not** apply to Bridgeline's commercial insurance premium finance agreements because those federal laws are limited to consumer credit (credit extended "primarily for personal, family, or household purposes"). However, Texas Insurance Code Chapter 651 incorporates certain TILA-derived definitions and concepts by reference, and those incorporated provisions do apply to commercial premium finance transactions in Texas. Specifically, the "annual percentage rate" definition and the reference to Regulation Z in Chapter 651 pull TILA-derived concepts into commercial premium finance regardless of consumer/commercial status.
+
+## STATUTORY BASIS
+
+**TILA/Regulation Z consumer-purpose scope (does NOT reach commercial PFAs on its own):**
+
+- 12 C.F.R. §226.1(c)(1): "In general, this regulation applies to each individual or business that offers or extends credit when four conditions are met: (i) The credit is offered or extended to consumers; (ii) The offering or extension of credit is done regularly; (iii) The credit is subject to a finance charge or is payable by a written agreement in more than four installments; and **(iv) The credit is primarily for personal, family, or household purposes**."
+
+- 12 C.F.R. §226.3(a): "This regulation does not apply to the following: (a) Business, commercial, agricultural, or organizational credit. (1) An extension of credit primarily for a business, commercial or agricultural purpose."
+
+- 15 U.S.C. §1603(1): TILA "does not apply to … Credit transactions involving extensions of credit primarily for business, commercial, or agricultural purposes."
+
+- 12 C.F.R. §226.2(a)(12): "The term 'consumer credit' means credit offered or extended to a consumer primarily for personal, family, or household purposes."
+
+**Texas Chapter 651 incorporations of TILA-derived concepts:**
+
+- Tex. Ins. Code §651.001(1): "'Annual percentage rate' means the annual percentage rate of finance charge determined under the Consumer Credit Protection Act and Regulation Z."
+
+- Tex. Ins. Code §651.001(2): "'Consumer Credit Protection Act' means the Consumer Credit Protection Act of 1970 (15 U.S.C. Section 1601 et seq.; 18 U.S.C. Section 891 et seq.)."
+
+- Tex. Ins. Code §651.001(9): "'Regulation Z' means the federal regulations adopted under the Consumer Credit Protection Act as 12 C.F.R. Section 226.1 et seq."
+
+- Tex. Ins. Code §651.007: "A transaction that is subject to this chapter is also subject to: (1) the Consumer Credit Protection Act; and (2) the applicable provisions of Regulation Z."
+
+- Tex. Ins. Code §651.003(c): The commissioner's rules "may not contain any classification, differentiation, or other provision with respect to any class of transactions … that would result in a less stringent disclosure requirement than required for that class of transactions by the Consumer Credit Protection Act or Regulation Z."
+
+- Tex. Ins. Code §651.111(b): "If rates or charges are stated in advertising, the license holder must express the rates or charges in terms of a simple annual percentage rate **as defined by federal law**."
+
+- Tex. Ins. Code §651.152(1): The premium finance agreement must contain "the finance charge expressed as an annual percentage rate, using the term 'annual percentage rate'."
+
+## DISTINCT OBLIGATIONS
+
+The following table separates the discrete legal channels through which TILA/Reg Z concepts do or do not reach a commercial PFA in Texas. Each row is an independent inquiry.
+
+| # | Obligation / Concept | Applies to Commercial PFA? | Authority | Note |
+|---|---|---|---|---|
+| 1 | TILA/Reg Z as freestanding federal disclosure regime (standard closed-end/open-end consumer disclosures, right of rescission under §226.23, billing error resolution under §226.13, etc.) | **NO** | 12 C.F.R. §§226.1(c)(1)(iv), 226.3(a); 15 U.S.C. §1603(1) | These attach only to "consumer credit" (personal/family/household). Commercial PFAs are expressly exempt. Independent of Chapter 651. |
+| 2 | APR must be calculated using the TILA/Reg Z methodology and disclosed on the PFA | **YES** | Tex. Ins. Code §§651.001(1), 651.152(1) | Texas defines "annual percentage rate" by reference to TILA/Reg Z. This applies to all PFAs subject to Chapter 651 without regard to consumer/commercial status. |
+| 3 | Compliance with "applicable provisions of Regulation Z" via §651.007 | **YES, but only "applicable" provisions** | Tex. Ins. Code §651.007 | §651.007 makes Chapter 651 transactions "subject to" TILA and "applicable provisions" of Reg Z. Because Reg Z by its own terms exempts commercial credit (§226.3(a)), most substantive Reg Z rules are not "applicable" to a commercial PFA. The incorporation is meaningful principally for the APR definition and the disclosure vocabulary. |
+| 4 | Advertising: rates/charges must be expressed as "simple annual percentage rate as defined by federal law" | **YES** | Tex. Ins. Code §651.111(b) | Applies to any license holder advertising, regardless of commercial vs. consumer clientele. |
+| 5 | Content of PFA under §651.151 (names, addresses, description of policy, premium, down payment, principal balance, finance charge amount, balance payable) | **YES (state-law, not TILA)** | Tex. Ins. Code §651.151 | These are Texas statutory content requirements. They exist independent of TILA even though they overlap conceptually with TILA §226.18-style disclosures. |
+| 6 | Additional disclosure items in §651.152 (APR, number of installments, installment amount, due dates, default/delinquency charges, method of computing unearned finance charge on prepayment) | **YES (state-law)** | Tex. Ins. Code §651.152 | Texas requirement; the APR item in §651.152(1) is calculated using the TILA-derived definition from §651.001(1). |
+| 7 | Form-of-disclosure requirements (clear/conspicuous, meaningful sequence, "finance charge" and "annual percentage rate" more conspicuous, minimum type size) | **YES (state-law)** | Tex. Ins. Code §651.153 | Texas statute; conceptually similar to Reg Z §226.17(a), but the operative source is Chapter 651. |
+| 8 | Regulation Z rules for open-end consumer credit plans (Subpart B), closed-end credit disclosures (Subpart C), rescission, credit card provisions, HELOC rules, mortgage-specific provisions (Subpart E) | **NO** | 12 C.F.R. §§226.3(a), 226.5 et seq., 226.17 et seq. | All Reg Z substantive Subpart B–G rules are keyed to "consumer credit." Not incorporated by Chapter 651. |
+| 9 | TILA civil liability under 15 U.S.C. §1640 | **NO** | 15 U.S.C. §§1603(1), 1640 | TILA private-right-of-action does not extend to commercial credit. Chapter 651 has its own enforcement scheme (Subchapter E; §651.166 double-charge remedy). |
+| 10 | Refund on prepayment: use of Rule of 78 / sum of the periodic balances under Tex. Fin. Code §342.351 | **YES (state-law, via §651.158)** | Tex. Ins. Code §651.158; Tex. Fin. Code §342.351 | Not a TILA obligation. Applied per outside counsel memo, 2026-01-13, Pipkin (selecting §342.351 over §342.352). Flagged here only to confirm this obligation is not TILA-sourced. |
+
+**Independence note.** Rows 2, 4, and 5–7 are Texas-state obligations. TILA/Reg Z as a federal regulatory regime (row 1) is a separate obligation that does NOT attach on its own. Satisfying Texas's PFA content and APR-format rules does NOT constitute compliance with TILA and vice versa; and TILA compliance would not exempt Bridgeline from §651.151-.153. These are distinct sources of law; the only bridge between them is Chapter 651's incorporation of the APR definition and the "applicable provisions" reference in §651.007.
+
+## NUANCES / EXCEPTIONS
+
+1. **What "applicable provisions of Regulation Z" means in §651.007 is not defined.** The statute makes a Chapter 651 transaction "subject to … applicable provisions of Regulation Z." Because Regulation Z itself excludes commercial credit (12 C.F.R. §226.3(a)), the set of Reg Z provisions that are "applicable" to a commercial PFA is narrow — primarily the APR calculation methodology and the disclosure terminology (the terms "annual percentage rate" and "finance charge"). The corpus does not enumerate which specific Reg Z provisions the Texas legislature considered "applicable" in the commercial context. Bridgeline should treat this as an interpretive gap and, at minimum, comply with the APR methodology and the Chapter 651 content/form requirements.
+
+2. **§651.003(c) rule-making floor is asymmetric.** It prevents the commissioner from adopting rules **less stringent** than TILA/Reg Z, but it does not by its own force make all Reg Z substantive disclosures apply. It is a floor on TDI rulemaking, not a self-executing federal-standards incorporation for commercial transactions.
+
+3. **APR calculation methodology.** Because §651.001(1) defines APR by reference to TILA/Reg Z, Bridgeline must compute the APR on a commercial PFA using the actuarial method as reflected in 12 C.F.R. §226.22 and Appendix J (for closed-end) even though the balance of Reg Z's closed-end consumer disclosure architecture does not apply. This is a real, operative TILA-derived obligation on commercial PFAs.
+
+4. **Advertising rule (§651.111(b)) is unqualified.** It requires rates/charges in advertising to be stated as "a simple annual percentage rate as defined by federal law" regardless of whether the advertisement targets commercial or consumer prospects. There is no commercial carve-out in §651.111(b).
+
+5. **Personal-lines protections in §651.151(b) are inapplicable to Bridgeline.** Bridgeline finances only commercial premiums. Under §651.151(b), an agent may sign a PFA on behalf of the insured "if (1) the agreement contains policies for other than personal, family, or household purposes; and (2) the premiums for the policies exceed $1,000." This is the commercial-facing branch and would apply to Bridgeline; the personal-lines signature rule (which requires insured signature) is not a Bridgeline obligation.
+
+6. **"Annual percentage rate" in §651.111(b) uses "as defined by federal law," while §651.152(1) says "annual percentage rate" without qualifier.** Read together with §651.001(1), the operative federal-law source in each case is TILA/Reg Z. There is no meaningful ambiguity between these provisions; both point to the same APR definition.
+
+## GAPS
+
+1. **The corpus does not enumerate which specific Regulation Z sections §651.007 treats as "applicable" to a commercial PFA.** No definitional list, TDI interpretive rule, or judicial opinion in the loaded corpus resolves this. Bridgeline should not extrapolate.
+
+2. **No corpus authority addresses whether a commercial-purpose PFA where the borrower is a natural person (e.g., a sole proprietor financing commercial auto premiums in his own name) would be re-characterized as consumer credit for TILA purposes.** Bridgeline's profile states "All borrowers are commercial entities (businesses) — never consumers," so this is not a present issue, but the corpus is silent on the edge case.
+
+3. **The corpus does not include TDI interpretive letters, bulletins, or opinions specifically addressing TILA scope for commercial PFAs.** Any statement here is limited to the statutory text loaded.
+
+4. **The corpus does not include the "applicable provisions" definition or scope from any federal or state agency guidance interpreting §651.007.** If a regulator or court has narrowed or expanded "applicable provisions" beyond the APR/finance-charge definitions, that authority is not in the loaded corpus.
+
+5. **No corpus authority addresses whether Bridgeline must provide the substantive TILA closed-end disclosure form (12 C.F.R. §226.18) on a commercial PFA.** Based on statutory text alone (§226.3(a) exempts commercial credit, and Chapter 651 has its own content requirements at §§651.151-.153), the answer is no. But no interpretive authority in the corpus confirms this.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Row 3 vs. Nuance 1 — over-confident scope of "applicable provisions of Reg Z."** Row 3 states the §651.007 incorporation "is meaningful principally for the APR definition and the disclosure vocabulary," phrased as a settled conclusion. Nuance 1 and Gap 1 concede the corpus does not define "applicable provisions" and that this is an interpretive gap. A quick reader of the table alone would treat the narrow reading as established. Corrected framing: the table cell should say "scope of 'applicable' is undefined in the corpus; at minimum includes APR methodology and finance-charge/APR terminology; broader scope is possible but unresolved."
+
+2. **Nuance 3 — assertion that Appendix J actuarial method is required is stated as certainty but rests on the same undefined "applicable provisions" hook.** The Nuance says Bridgeline "must compute the APR … using the actuarial method as reflected in 12 C.F.R. §226.22 and Appendix J." That conclusion follows only if §226.22/Appendix J are among the "applicable provisions" — which Nuance 1 and Gap 1 concede is unresolved. Either (a) the APR-methodology conclusion should be softened to "the most defensible reading is that §226.22/Appendix J govern the calculation," or (b) tie it explicitly to §651.001(1)'s direct definitional incorporation (which is a stronger textual hook than §651.007) rather than to "applicable provisions."
+
+3. **Row 10 — extraneous prepayment/Rule of 78 content and reliance on an outside memo.** The question asks about TILA/Reg Z scope and Chapter 651's TILA incorporations. Row 10 (prepayment refund under Tex. Fin. Code §342.351) is not a TILA-derived obligation and the row itself admits this. Including it — and citing a Pipkin memo dated 2026-01-13 that selects §342.351 over §342.352 — injects a contested choice-of-statute conclusion into an answer whose scope does not require it. Under the "cannot be wrong" standing instruction, either delete row 10 or drop the parenthetical about the §342.351/§342.352 selection; the prepayment-methodology choice is a separate compliance question that should not ride along in this memo.
+
+4. **Nuance 5 — quoted text of §651.151(b) may be inverted or misattributed.** The draft quotes §651.151(b) as permitting agent signature "if (1) the agreement contains policies for other than personal, family, or household purposes; and (2) the premiums for the policies exceed $1,000," and calls this "the commercial-facing branch." The plain reading of that quoted conditional is that agent-signature is the commercial rule and insured-signature is the personal-lines default — which is what the Nuance says. But the Nuance headline reads "Personal-lines protections in §651.151(b) are inapplicable to Bridgeline," which is potentially misleading: the quoted subsection appears to be the *commercial* signature rule that DOES apply to Bridgeline (agents may sign for commercial insureds where premium > $1,000). If the intent is "the personal-lines signature default does not apply; the commercial agent-signature branch does," the headline should say so. As drafted, a reader could conclude §651.151(b) as a whole is inapplicable, missing that Bridgeline is affirmatively governed by the agent-signature branch and the $1,000 threshold.
+
+5. **Row 1 parenthetical — listing rescission under §226.23 as an example without noting rescission's own scope limits.** Row 1 lists "right of rescission under §226.23" among consumer-only obligations. Rescission under §226.23 is further limited to consumer credit secured by a principal dwelling; a sharp reader could infer that but for the commercial exemption, rescission would attach to a PFA. It would not (a PFA is not secured by a principal dwelling). Consider removing the rescission example or noting the additional scope limit, to avoid an implicit over-claim about what TILA would otherwise require.
+
+6. **Row 2 / Nuance 6 — "without regard to consumer/commercial status" is correct as to Chapter 651's reach but could be misread as saying TILA independently reaches the transaction.** Row 2 says the APR-definition obligation "applies to all PFAs subject to Chapter 651 without regard to consumer/commercial status." That is accurate as a matter of state-law incorporation, but a quick reader could conflate this with TILA applying directly. The Independence Note partially addresses this; consider tightening Row 2's Note to say "the obligation is state-law-sourced via §651.001(1); TILA does not apply of its own force."
+
+7. **Gap 2 vs. business profile — sole-proprietor edge case.** Gap 2 flags the natural-person/sole-proprietor edge case and then relies on the profile's statement that "All borrowers are commercial entities (businesses) — never consumers" to set it aside. If Bridgeline ever finances a sole proprietor (an unincorporated business is still a "business" in lay usage but the borrower is a natural person), TILA's business-purpose exemption still applies because the exemption turns on purpose, not entity form — but the draft leaves this unstated. Consider affirmatively noting that the business-purpose exemption under §1603(1) turns on the purpose of the credit, not the legal form of the borrower, so sole-proprietor commercial PFAs remain outside TILA.

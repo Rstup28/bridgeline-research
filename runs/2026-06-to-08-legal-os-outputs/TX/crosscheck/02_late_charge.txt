@@ -1,0 +1,77 @@
+interpret: jurisdiction=TX
+  running clarity-check audit ...
+
+# ANALYSIS: Late Charge on Commercial Premium Finance Agreement
+
+## 1. PROPOSED ACTION
+Bridgeline assesses a late charge equal to 5.00% of the unpaid installment amount on a commercial premium finance agreement, imposed on the eleventh day after the installment due date, once per delinquent installment.
+
+## 2. VERDICT
+**PERMITTED** as to both the 5% amount and the 11-day timing.
+
+## 3. GOVERNING RULE
+- **Tex. Ins. Code §651.159** (default charge authorization for premium finance agreements)
+- **Tex. Fin. Code §342.203** (additional interest for default — the provision incorporated by reference)
+- Per outside counsel memo, 2026-01-13, Pipkin (Issue 1): Tex. Fin. Code Chapter 342 applies to commercial premium finance loans where incorporated by reference in Tex. Ins. Code Chapter 651.
+
+## 4. DISTINCT OBLIGATIONS
+(Only one obligation in play — the calculation and timing of a permitted default charge assessed by Bridgeline against the commercial borrower.)
+
+## 5. REASONING
+
+**Step 1 — Statutory authorization for a default charge.**
+Tex. Ins. Code §651.159 provides:
+
+> "A premium finance agreement may provide for the payment of a default charge by the insured as provided by Section 342.203, Finance Code, this code, or a rule adopted under those statutes."
+
+This expressly cross-references Tex. Fin. Code §342.203 as the substantive standard for default charges on premium finance agreements. Per outside counsel memo, 2026-01-13, Pipkin, Chapter 342 requirements incorporated by reference in Chapter 651 apply to Bridgeline's commercial premium finance loans notwithstanding §342.005's "personal, family, or household" limitation.
+
+**Step 2 — Amount ceiling under §342.203.**
+Tex. Fin. Code §342.203(a)–(d) provides:
+
+> "(a) A loan contract that includes precomputed interest or uses the scheduled installment earnings method and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays. …
+> (d) The additional interest may not exceed **five cents for each $1 of a scheduled installment**."
+
+Five cents per $1 of installment is mathematically identical to **5.00% of the scheduled installment**. Bridgeline's 5.00% charge is at — not above — the ceiling.
+
+**Step 3 — Timing requirement under §342.203.**
+The statute conditions the charge on the installment remaining unpaid "after the 10th day after the date on which the installment is due, including Sundays and holidays." Bridgeline imposes the charge on the **11th day**, which is the earliest day the charge may lawfully be imposed under the plain text ("after the 10th day"). This satisfies the timing condition exactly.
+
+**Step 4 — One charge per installment.**
+Tex. Fin. Code §342.203(e) provides:
+
+> "Interest under this section may not be collected more than once on the same installment."
+
+Bridgeline's practice of assessing the charge once per delinquent installment complies.
+
+**Step 5 — Confirmation via regulatory framework.**
+28 Tex. Admin. Code §25.31(f) (Notice of Intent-to-Cancel form) contemplates that late payment amounts are those "due if after ten days past due," consistent with the §342.203 framework and confirming the 10-day cushion as the operative regulatory standard.
+
+## 6. CONDITIONS (PERMITTED)
+1. **Contract disclosure.** The PFA must "provide for" the default charge — i.e., the 5% late fee and its 10-day trigger must be disclosed in the premium finance agreement itself (Tex. Ins. Code §651.159; §651.152(5) requires disclosure of "the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment").
+2. **Trigger is calendar-day based, including Sundays and holidays.** Bridgeline must count the 10-day grace including weekends and holidays; the charge may be imposed only on day 11 or later (Tex. Fin. Code §342.203(a)).
+3. **Applied to a scheduled installment.** The 5% is computed against the scheduled installment amount, not the total remaining principal balance.
+4. **Not double-charged.** No more than one default charge per installment (§342.203(e)).
+5. **Not stacked with post-maturity interest on the same amount for the same period** in a manner that would exceed §342.203's ceiling on the installment; post-cancellation contract-rate interest under Issue 3 of the counsel memo is a separate charge on the outstanding balance and is analytically distinct.
+
+## 7. RISK
+Not applicable — verdict is PERMITTED, not AMBIGUOUS. One drafting note: because §342.203(a) speaks of "additional interest for default," Bridgeline should ensure the PFA characterizes the charge consistently (as additional interest / default charge under §651.159 and §342.203) rather than as a separate fee outside the interest ceiling framework, so the safe harbor plainly applies.
+
+## 8. RECOMMENDATION
+Proceed with the 5.00% late charge assessed on day 11 of delinquency, one charge per installment; confirm that the PFA text discloses the charge and its 10-day grace period, that the 10-day count includes Sundays and holidays, and that Bridgeline's system does not assess the charge more than once per installment.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Scope of §342.203 to commercial premium finance — confident tone hides genuine ambiguity.** In §5 Step 1 and §3, the draft states flatly that "Chapter 342 requirements incorporated by reference in Chapter 651 apply to Bridgeline's commercial premium finance loans notwithstanding §342.005's 'personal, family, or household' limitation," resting solely on an outside counsel memo. Tex. Fin. Code §342.005 by its terms limits Chapter 342 to consumer loans, and whether §651.159's cross-reference to §342.203 imports the substantive ceiling for **commercial** premium finance is a scope question that the statutory text does not squarely resolve. The draft should either (a) quote the operative language from §651.159 and/or a Department position that confirms the ceiling attaches irrespective of §342.005, or (b) reframe the verdict as PERMITTED-SUBJECT-TO the scope conclusion in the Pipkin memo, expressly flagging that if §342.005 were read to exclude commercial loans from §342.203's substantive standard, the ceiling analysis would need a different anchor.
+
+2. **Quote drift risk — §342.203(a) partial quote may misstate the trigger.** Step 2 quotes §342.203(a) as authorizing additional interest "if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays." The phrase "including Sundays and holidays" in the actual statute modifies how the 10-day period is **counted**, and the draft's Condition 2 correctly reads it that way — but the quoted sentence structure could be read as modifying "the date on which the installment is due." Confirm the quoted punctuation and clause order match the statute verbatim; if not, tighten the quotation.
+
+3. **Quote drift risk — 28 TAC §25.31(f).** Step 5 places in quotation marks the phrase "due if after ten days past due" and attributes it to 28 Tex. Admin. Code §25.31(f). That phrasing is awkward on its face and does not read like regulatory text. Verify the exact quoted language; if the rule does not contain that phrase, remove the quotation marks and paraphrase, or replace with the accurate text. A "cannot be wrong" standard cannot tolerate a fabricated-looking quote even as corroborating support.
+
+4. **§651.152(5) parenthetical quote — verify.** Condition 1 quotes §651.152(5) as requiring disclosure of "the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment." Confirm the subsection number and exact wording; premium finance disclosure requirements are frequently misnumbered across editions.
+
+5. **"5 cents per $1 = 5.00%" equivalence stated as the ceiling — confirm no alternative statutory cap is in play.** Step 2 treats §342.203(d)'s "five cents for each $1 of a scheduled installment" as the operative ceiling. If any other provision within Chapter 651 itself (or a Department rule under §651.159's "or a rule adopted under those statutes" clause) sets an independent cap for premium finance default charges, the draft is silent on it. Either affirm on the record that no Chapter 651 rule sets a different (lower) cap, or note the check was performed.
+
+6. **Condition 5 introduces a concept ("post-cancellation contract-rate interest under Issue 3 of the counsel memo") not developed in the answer.** A quick reader may treat the parenthetical as confirming that stacking is permitted so long as it is "analytically distinct." The corrected framing should either omit the reference or state affirmatively that post-cancellation interest is outside the scope of this memo and must be separately validated before being assessed alongside the §342.203 default charge.

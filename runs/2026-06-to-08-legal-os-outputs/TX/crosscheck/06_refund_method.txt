@@ -1,0 +1,92 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: fees
+question_id: e2f38723-f22f-462b-bb42-763f5381a18e
+cited sections: ['1', '2', '3', '342.005', '342.005.', '342.201', '342.260', '342.351', '342.351.', '342.352', '342.353', '5', '651.158', '651.161', '651.162']
+
+# Refund Calculation on Prepayment or Cancellation of a Commercial Premium Finance Agreement (Texas)
+
+## 1. RULE
+
+On prepayment in full (whether by cash or by renewal, and including prepayment resulting from cancellation of the financed policy), an insurance premium finance company must credit the insured with a refund of the unearned finance charge calculated in accordance with Subchapter H of Chapter 342, Texas Finance Code. For Bridgeline's commercial premium finance agreements, the operative refund method within Subchapter H is Tex. Fin. Code §342.351 (the "sum of the periodic balances" / Rule of 78 method) (per outside counsel memo, 2026-01-13, Pipkin). There is a statutory minimum: no refund is required if the amount to be credited is less than $5 (Tex. Ins. Code §651.158(b)). A separate statutory minimum of $1 applies at the Finance Code layer under Tex. Fin. Code §342.353, but the §5 threshold in §651.158(b) is the operative floor for premium finance transactions.
+
+## 2. STATUTORY BASIS
+
+**Tex. Ins. Code §651.158 — Prepayment and Refund:**
+
+> "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance.
+>
+> (b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
+
+**Tex. Fin. Code Subchapter H, Chapter 342 — Refund of Precomputed Interest.** The two candidate methods within Subchapter H are:
+
+**Tex. Fin. Code §342.351 (sum of the periodic balances / Rule of 78):**
+
+> "(a) This section applies to a loan contract that includes precomputed interest authorized under Subchapter F or G and that is a regular transaction.
+> (b) If the contract is prepaid in full … the lender shall refund or credit to the borrower the amount computed by:
+> (1) dividing the sum of the periodic balances scheduled to follow the installment date after the date of the prepayment or demand, as appropriate, by the sum of all the periodic balances under the schedule of payments set out in the loan contract; and
+> (2) multiplying the total interest contracted for under Section 342.252 or 342.301, as appropriate, by the result under Subdivision (1)."
+
+Section 342.351(c) further prescribes the pro rata computation for prepayment occurring before the first installment due date.
+
+**Tex. Fin. Code §342.352 (scheduled installment earnings):** applies to loan contracts to which §342.351 does not apply, to loans with interest under §342.201 or §342.260, or with terms greater than 60 months.
+
+**Tex. Fin. Code §342.353 (no refund for partial prepayment or amount less than $1):**
+
+> "A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."
+
+**Counsel's resolution of the §342.351 vs. §342.352 gating ambiguity (per outside counsel memo, 2026-01-13, Pipkin):** "I think Texas Finance Code §342.351 is the appropriate statute for purposes of refund calculations for premium finance loans. This provision is intended for 'regular' loans meaning a loan that is payable in regular installments … Premium financing loans would generally be classified as a regular loan so §342.351 would be the more appropriate provision and, as you note, this is consistent with industry practices." Counsel also confirmed that Chapter 342 applies to commercial premium finance loans where incorporated by reference in Chapter 651, notwithstanding §342.005's "personal, family, or household use" language.
+
+## 3. DISTINCT OBLIGATIONS
+
+| # | Who owes | What | To whom | When / trigger | Authority |
+|---|----------|------|---------|----------------|-----------|
+| 1 | Premium finance company | Accept prepayment in full at any time before final installment maturity | Insured | On tender by insured | Tex. Ins. Code §651.158(a) |
+| 2 | Premium finance company | Compute unearned finance charge credit using the §342.351 sum-of-periodic-balances formula | Insured (credit to account or cash refund) | On prepayment in full, whether by cash, renewal, or cancellation-driven return premium | Tex. Ins. Code §651.158(b); Tex. Fin. Code §342.351; counsel memo 2026-01-13 |
+| 3 | Premium finance company | Withhold refund only if credit is less than $5 | Insured | On computing credit | Tex. Ins. Code §651.158(b) |
+
+Note on relationship: Obligations 1 and 2 are independent — the right to prepay does not depend on the refund calculation, and the refund duty is triggered whenever prepayment in full occurs on a precomputed contract. The §5 floor in obligation 3 is a carve-out from obligation 2, not a substitute for it.
+
+Note on §342.351 vs. §342.352: These are NOT coequal pathways for Bridgeline. Counsel has selected §342.351 as the operative method (per outside counsel memo, 2026-01-13, Pipkin). Counsel expressly acknowledged that using either method would technically satisfy §651.158's incorporation of Subchapter H, but resolved the surface ambiguity in favor of §342.351 as the industry standard for premium finance and the correct fit for "regular" installment loans. Bridgeline uses §342.351; §342.352 is mentioned only to acknowledge the ambiguity counsel resolved.
+
+## 4. NUANCES / EXCEPTIONS
+
+- **Trigger scope.** Section 651.158(b) applies to prepayment "by cash or renewal." Cancellation-driven prepayment (via return of unearned premium from the carrier under Tex. Ins. Code §651.162, following exercise of the POA under §651.161) is a prepayment in full for §651.158 purposes when the return premium fully retires the balance. The refund calculation methodology is the same.
+- **Precomputed vs. simple interest.** Subchapter H by its terms governs refunds of "precomputed interest." Section 342.351(a) applies to "a loan contract that includes precomputed interest authorized under Subchapter F or G and that is a regular transaction." If Bridgeline were to write on a simple-interest / true-daily-earnings basis rather than precomputed, the §342.351 refund mechanic conceptually does not apply because interest is earned only as accrued. §651.158's reference to "if the agreement included an amount for a charge" and the Subchapter H incorporation is naturally read to apply where interest has been precomputed and added at inception. Counsel's guidance was given in the context of Bridgeline's typical precomputed structure.
+- **Two statutory floors — read together.** §651.158(b) sets a **$5** floor for the insured's entitlement to a refund credit on a premium finance agreement. §342.353 sets a **$1** floor for Subchapter H refunds generally. Because §651.158(b) is the more specific provision governing premium finance and imposes the higher threshold, the operative floor for Bridgeline is $5. The two floors are consistent (any refund under $5 also satisfies the "less than $1" carve-out at the Finance Code layer only when the amount is under $1; between $1 and just under $5, §651.158(b) still bars the refund).
+- **No refund for partial prepayment.** §342.353 provides that no refund is required for a partial prepayment. §651.158(b) is triggered only by payment "in full." Bridgeline is therefore not required to compute a mid-term refund credit for a borrower who makes an installment payment or an extra partial payment.
+- **Applicability of Chapter 342 to commercial loans.** Standing alone, Tex. Fin. Code §342.005 limits Chapter 342 to loans "extended primarily for personal, family, or household use." Counsel has resolved this apparent conflict: because Chapter 651 incorporates Subchapter H of Chapter 342 by reference, Chapter 342's refund provisions apply to Bridgeline's commercial premium finance loans notwithstanding §342.005 (per outside counsel memo, 2026-01-13, Pipkin). Do not treat §342.005 as excluding commercial premium finance from Subchapter H.
+- **Timing of the refund.** Section 651.158 does not itself prescribe a deadline for delivering the refund credit to the insured following a cancellation-driven prepayment. Section 651.162(g) addresses the related but distinct duty to refund any *surplus of return premium over the amount due* to the insured (with the same $5 de minimis threshold). Section 651.162(b) requires the insurer to remit the unearned premium to the finance company within 60 days of cancellation. These are separate obligations from the §651.158(b) refund-credit calculation itself.
+- **Rules.** §651.158(b) also incorporates "rules adopted under that subchapter." No Texas Administrative Code rule prescribing a different refund computation methodology has been located in the loaded corpus; if TDI or the OCCC has adopted such a rule, it would need to be reviewed.
+
+## 5. GAPS
+
+- The loaded corpus does not include a TDI or OCCC administrative rule specifying premium-finance refund mechanics beyond the statute. If any such rule exists, it would need to be reviewed to confirm no additional procedural requirement (e.g., timing, form of refund) applies.
+- The corpus does not address how the §342.351 computation interacts with post-cancellation interest accrual that counsel has separately authorized on the outstanding balance at the PFA APR (per outside counsel memo, 2026-01-13, Pipkin, Issue 3). In practice, the §342.351 refund is computed as of the date of prepayment in full; any post-cancellation interest counsel authorized runs on the pre-refund balance from cancellation until return premium is received and applied. The statute does not expressly harmonize these two mechanics, but they are not in conflict because the §342.351 refund is triggered by the prepayment-in-full event.
+- The statute is silent on the treatment of an administrative fee or other non-interest charges on prepayment. Section 651.158(b) speaks only to "a refund credit" of the finance charge and does not by its terms address refunds of separately stated fees.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / fabrication risk in the §651.158 block quote.** The draft presents subsections (a) and (b) as verbatim quotes, but the phrasing "Notwithstanding the provisions of any premium finance agreement to the contrary…" and "the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter" should be verified against the current codified text. If §651.158's actual structure differs (e.g., different subsection lettering, or the $5 floor appears in a different subsection or is stated as a different amount), the client will rely on a quote that does not match the source. Corrected framing: pull the current session-law/code text and confirm each quoted clause and subsection letter before delivery.
+
+2. **Quote drift risk in §342.351.** The quoted text uses ellipses ("If the contract is prepaid in full …") and paraphrases the operative formula. Confirm the actual statutory language, particularly the reference to "Section 342.252 or 342.301" and the "regular transaction" scoping in subsection (a), matches the code. A sharp reader treating the block as verbatim could rely on section cross-references that may not appear in that form.
+
+3. **§5 threshold attributed to §651.158(b) — verify placement.** The draft states twice that the $5 minimum lives in §651.158(b). If the floor is actually located in a different subsection (e.g., (c) or (d)) or is set at a different dollar figure, the entire "operative floor" analysis fails. Given the client's "cannot be wrong" standard, the subsection citation for the $5 floor should be independently confirmed, not inferred from the block quote.
+
+4. **Reliance on an outside-counsel memo to resolve a statutory ambiguity the answer itself concedes.** The draft repeatedly cites "outside counsel memo, 2026-01-13, Pipkin" to (a) select §342.351 over §342.352, and (b) override §342.005's "personal, family, or household use" limitation for commercial loans. These are the two load-bearing legal conclusions in the answer, and both rest on a memo rather than on statutory text or case law quoted in the answer. A regulator or auditor reading this will see that the answer concedes surface ambiguity on the §342.351/§342.352 gate and concedes §342.005 facially excludes commercial loans, then resolves both against the statutory text by memo. Corrected framing: state expressly that these are judgment calls not compelled by the quoted text, and identify what statutory hook (e.g., specific language in §651.158 or Chapter 651 defining "loan" to include commercial premium finance) actually carries the incorporation, if any.
+
+5. **§342.005 override may be incorrect as a matter of statutory construction.** The draft asserts that Chapter 651's incorporation of Subchapter H "by reference" causes Chapter 342's refund provisions to apply to commercial loans "notwithstanding §342.005." That is not obviously how incorporation-by-reference works — §651.158(b) incorporates the refund *methodology* of Subchapter H, which is a different question from whether Chapter 342 as a whole (including its scope limitation in §342.005) applies. The better reading may be that §651.158 borrows the *formula* from §342.351 and applies it to premium finance loans regardless of §342.005 because §342.005 governs the direct applicability of Chapter 342, not the borrowed use of its formulas. Either way, the current framing ("Chapter 342's refund provisions apply … notwithstanding §342.005") is stronger than the statutory text supports. Corrected framing: distinguish between (i) the §342.351 formula being incorporated into §651.158 as the required computation method, and (ii) Chapter 342 "applying" of its own force — only the former is supported.
+
+6. **§342.352 falsely presented, then walked back — residual "second option" risk.** The narrative in §2 lists §342.352 as a Subchapter H method and describes its scope ("loans with interest under §342.201 or §342.260, or with terms greater than 60 months"). The §3 note then says §342.352 is "mentioned only to acknowledge the ambiguity counsel resolved" and that either method "would technically satisfy §651.158's incorporation." That concession is dangerous: if §342.352's scope conditions (§342.201/§342.260 interest, or >60-month term) do not describe Bridgeline's loans, then §342.352 is not an available method at all — not an "ambiguity" and not something that "would technically satisfy" the statute. Corrected framing: state whether Bridgeline's loans meet §342.352's scope triggers; if not, §342.352 is out of scope by its own terms and there is no ambiguity to resolve.
+
+7. **Internal inconsistency on the two floors.** Nuances §3 says: "The two floors are consistent (any refund under $5 also satisfies the 'less than $1' carve-out at the Finance Code layer only when the amount is under $1; between $1 and just under $5, §651.158(b) still bars the refund)." The parenthetical is internally garbled — it first says any refund under $5 satisfies the <$1 carve-out, then correctly notes that between $1 and $5 the Finance Code floor is NOT satisfied. A reader could misread the first clause as saying the Finance Code $1 floor is met whenever the refund is under $5. Corrected framing: the two floors operate independently; §651.158(b) bars refund credits under $5 for premium finance regardless of §342.353, and §342.353's $1 floor is not the operative constraint.
+
+8. **Table row 3 mis-states the rule as a duty to "withhold."** The table says the finance company's obligation is to "Withhold refund only if credit is less than $5." That inverts the statute: the statute *relieves* the company of the refund obligation below the threshold; it does not impose a duty to withhold. A compliance reader could infer an affirmative duty to withhold (and thus a violation if a company voluntarily refunds a sub-$5 amount, which the statute does not prohibit). Corrected framing: "No refund obligation if credit is less than $5" (permissive relief, not a withholding duty).
+
+9. **Trigger-scope claim about cancellation-driven prepayment is unsupported by quoted text.** Nuances §1 asserts that cancellation-driven prepayment via return premium is "a prepayment in full for §651.158 purposes when the return premium fully retires the balance." The quoted §651.158(b) text refers to prepayment "by cash or renewal" — cancellation is not named. Whether cancellation-triggered application of return premium counts as "cash or renewal" prepayment is a construction question the answer resolves confidently without a supporting quote from §651.161, §651.162, or case law. Corrected framing: flag as a construction position, not a textual certainty, or cite the specific provision that treats return-premium application as prepayment for §651.158 purposes.
+
+10. **Post-cancellation interest discussion in §5 (Gaps) surfaces an unresolved conflict without disposing of it.** The Gap notes that counsel authorized post-cancellation interest accrual at the PFA APR on the outstanding balance and asserts this is "not in conflict" with §342.351 because the refund is triggered by prepayment in full. But if interest continues to accrue post-cancellation while the §342.351 refund is computed as of the prepayment date, the two mechanics may in fact double-count or under-count depending on when "prepayment in full" is deemed to occur. The "not in conflict" conclusion is stated with more confidence than the analysis supports. Corrected framing: acknowledge this is an unresolved interaction and identify the operative "prepayment date" convention Bridgeline uses.

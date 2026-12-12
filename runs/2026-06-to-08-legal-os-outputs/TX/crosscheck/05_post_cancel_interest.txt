@@ -1,0 +1,76 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: rates
+question_id: 4725acd5-0a98-46a4-96a6-1e02dbddd19d
+cited sections: ['25.54', '25.54.', '25.57', '302.002', '302.002.', '342.005', '342.201', '342.351', '651.109', '651.109.', '651.159', '651.161', '651.162', '651.166']
+
+# RULE
+
+Yes. After a financed policy is cancelled for non-payment (default) and the maturity of the premium finance agreement is accelerated, Bridgeline may continue to accrue interest on the unpaid balance until the balance is paid in full. The rate is the "lawful rate of charge provided in the premium finance agreement for interest after maturity" — which for Bridgeline is the APR stated in the PFA (subject to the 18% statutory maximum applicable to premium finance under Tex. Ins. Code §651.109 / Tex. Fin. Code Ch. 342). If the PFA does not specify a post-maturity rate, the default rate is 6% per annum per Tex. Fin. Code §302.002 (per outside counsel memo, 2026-01-13, Pipkin). Post-maturity interest ends at full repayment; it does not continue after payoff.
+
+# STATUTORY BASIS
+
+**28 TAC §25.54 — Finance Charge Earnings upon Acceleration (quoted in full):**
+
+> "If an insurance premium finance agreement contains a provision whereby the insurance premium finance company may accelerate the maturity of the contract for reasonable cause, other than default of the insured in making payment, and the insurance premium finance company exercises this right, the insurance premium finance company shall credit the insured's account with the amount of unearned finance charge as of the date of acceleration. The insurance premium finance company shall be entitled to collect additional interest under the premium finance agreement, from the date of acceleration at the lawful rate of charge provided in the premium finance agreement for interest after maturity. Likewise, an insurance premium finance company is only entitled to earn and collect interest at the lawful rate stipulated in the premium finance agreement as interest after maturity (or 6.0% per annum as authorized by law) when the insurance premium finance company accelerates the maturity of a premium finance agreement because of the default in payment(s) by the insured."
+
+**Tex. Fin. Code §302.002 (default rate where none specified):** Per outside counsel memo, 2026-01-13, Pipkin: "when a specific interest rate is not specified in a contract the default rate by law is 6%." This is the "6% alternative rate referenced in 28 TAC §25.54."
+
+**Tex. Ins. Code §651.109(a) (rate ceiling):** "An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code." The applicable 18% ceiling for premium finance is incorporated through Chapter 342 (per outside counsel memo, 2026-01-13, Pipkin, Issue 3).
+
+**Tex. Ins. Code §651.161 (cancellation for default) and §651.166 (excess charge is forfeiture of authorized charges):** confirm the default/cancellation framework and the ceiling discipline.
+
+# DISTINCT OBLIGATIONS
+
+(only one obligation in play — the lender's right/limit on post-cancellation interest accrual)
+
+| Actor | Right / Duty | Rate | Authority |
+|---|---|---|---|
+| Bridgeline | Credit unearned finance charge as of the acceleration date | n/a (refund calculation) | 28 TAC §25.54, sentence 1; refund method per Tex. Fin. Code §342.351 (per outside counsel memo, 2026-01-13, Pipkin, Issue 2) |
+| Bridgeline | Accrue post-acceleration/post-maturity interest on the unpaid balance until full repayment | Rate stated in the PFA for interest after maturity, subject to the 18% statutory ceiling; if no rate is stated, 6% per annum | 28 TAC §25.54, sentences 2 and 3; Tex. Fin. Code §302.002; Tex. Ins. Code §651.109 (per outside counsel memo, 2026-01-13, Pipkin, Issue 3) |
+
+Note: these two steps (unearned-charge credit + post-maturity interest) are sequential parts of the same regulatory rule in §25.54, not independent obligations.
+
+# NUANCES / EXCEPTIONS
+
+1. **Two acceleration scenarios in §25.54.** The rule addresses both (a) acceleration "for reasonable cause, other than default of the insured in making payment," and (b) acceleration "because of the default in payment(s) by the insured." Both scenarios yield the same post-maturity rate mechanic: the rate stated in the PFA for interest after maturity, or 6% if none is stated. The rule uses "Likewise" to signal the equivalence.
+
+2. **Ceiling on the "lawful rate."** The PFA rate for post-maturity interest is only "lawful" to the extent it does not exceed the maximum permitted under Ch. 342 as incorporated by Tex. Ins. Code §651.109. Per outside counsel (memo 2026-01-13, Pipkin), the effective ceiling for Bridgeline's commercial PFAs is 18%. A PFA post-maturity rate above 18% is unenforceable to the extent of the excess and would expose Bridgeline to the penalties in §651.166 (forfeiture of authorized charges and possible double recovery by the insured).
+
+3. **PFA drafting language.** Per outside counsel (memo 2026-01-13, Pipkin, Issue 3), Bridgeline's existing PFA language referencing "the maximum rate authorized by applicable state law" is compliant — it operates as a pointer to 28 TAC §25.54 and the underlying ceiling. Bridgeline does not need to state a specific numeric post-maturity rate to invoke the PFA rate; but if the PFA truly specifies no rate, the 6% statutory default in Tex. Fin. Code §302.002 applies.
+
+4. **Endpoint.** Per outside counsel (memo 2026-01-13, Pipkin, Issue 3): "Do NOT extend interest beyond full repayment." Post-maturity interest under §25.54 runs from the acceleration date until the balance is paid in full — not indefinitely.
+
+5. **Unearned premium offset is not "repayment" that stops accrual on the remainder.** When the carrier remits unearned premium under Tex. Ins. Code §651.162 (up to 60 days after cancellation), that remittance is credited to the account. Post-maturity interest continues to accrue on any deficiency between the returned unearned premium and the outstanding balance until that deficiency is paid in full. This is consistent with §25.57 (lender may collect any unpaid amount not covered by returned gross unearned premium).
+
+6. **Commercial-vs-consumer scoping.** All Bridgeline PFAs are commercial. Tex. Fin. Code §342.005's "primarily for personal, family, or household use" language does not exclude Ch. 342 from applying here because Tex. Ins. Code §651.109 incorporates Ch. 342 for premium finance without regard to consumer/commercial characterization (per outside counsel memo, 2026-01-13, Pipkin, Issue 1).
+
+# GAPS
+
+1. **28 TAC §25.54 does not address compounding.** The rule authorizes "additional interest" at the post-maturity rate but is silent on whether that interest may be compounded. Bridgeline should not assume compounding is authorized absent express PFA language and should treat post-maturity interest as simple interest on the outstanding principal balance in the absence of clearer authority.
+
+2. **No express regulatory cutoff for a de minimis balance.** §25.54 does not specify when Bridgeline must stop accruing interest on a small residual balance that is uneconomic to collect. That is a business/collections judgment, not a regulatory one.
+
+3. **Interaction with §651.166 penalty calculation.** The statute establishes that charging more than authorized "may be adjudged a forfeiture of all charges" and permits a private action for "twice the total amount of the charge paid" within two years. The statute does not clearly delineate how a court would allocate an overcharge in the post-maturity interest bucket versus the pre-maturity finance charge bucket. Bridgeline should ensure the post-maturity rate on its face and as applied stays at or below 18%.
+
+4. **No corpus authority on late fees stacked with post-maturity interest.** Tex. Ins. Code §651.159 authorizes a default charge "as provided by Section 342.203, Finance Code," but the loaded corpus does not address whether, once maturity is accelerated and post-maturity interest is running, a per-installment default charge can continue to be assessed on installments that no longer exist because the balance was accelerated. Conservative reading: after acceleration, §25.54 post-maturity interest is the operative charge and additional per-installment default fees should not be added on installments extinguished by acceleration.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / citation mismatch on the 18% ceiling — Tex. Ins. Code §651.109 vs. Tex. Fin. Code Ch. 342.** In the RULE section: "subject to the 18% statutory maximum applicable to premium finance under Tex. Ins. Code §651.109 / Tex. Fin. Code Ch. 342." The quoted text of §651.109(a) says only that the company "may not take or receive... a greater rate or charge than is authorized by Chapter 342, Finance Code" — it does not itself set 18%. The 18% figure derives from a specific provision within Chapter 342 (commonly §342.201 for consumer loans), not from §651.109 and not from Chapter 342 generically. Presenting "§651.109 / Ch. 342" as the source of a specific 18% number risks the reader relying on a ceiling that may not actually govern commercial premium finance. **Corrected framing:** identify the specific Chapter 342 section that supplies the numeric ceiling and confirm on the record that it applies to commercial PFAs; do not treat "§651.109" or "Chapter 342" at large as self-executing 18% authority.
+
+2. **Consumer/commercial scope mismatch — Ch. 342 applicability to a commercial PFA.** Nuance 6 asserts that "Tex. Fin. Code §342.005's 'primarily for personal, family, or household use' language does not exclude Ch. 342 from applying here because Tex. Ins. Code §651.109 incorporates Ch. 342 for premium finance without regard to consumer/commercial characterization." This is a contested proposition — Chapter 342 is by its own terms a consumer-loan chapter, and §651.109's cross-reference is often read as importing only the rate/ceiling mechanics, not the whole chapter, and the specific numeric ceilings within Ch. 342 (e.g., §342.201) are themselves tied to consumer loans. Treating this as a settled point sourced only to an internal outside-counsel memo, and then building the 18% headline ceiling on top of it, is a confident tone over a genuinely ambiguous corpus point. **Corrected framing:** flag the scope question as unresolved on the face of the statutes, identify which specific Ch. 342 section is being invoked for the ceiling, and note the counter-reading that Ch. 342's consumer scope may limit which sections travel through §651.109.
+
+3. **False-alternative / substitute-rate risk — Tex. Fin. Code §302.002 as the "6% default."** RULE section and Nuance 3 present §302.002's 6% as the gap-filler "referenced in 28 TAC §25.54." §302.002 is Finance Code general judgment/contract interest default; §25.54's parenthetical "(or 6.0% per annum as authorized by law)" is not expressly tied to §302.002 in the quoted rule text. Equating the two — especially in a table row ("if no rate is stated, 6% per annum | ... Tex. Fin. Code §302.002") — could be misread as a settled cross-reference when the regulation itself does not cite §302.002. **Corrected framing:** state that §25.54 references 6% "as authorized by law" without naming the source statute, and that §302.002 is the most likely referent but that identification rests on the outside-counsel memo, not on the face of §25.54.
+
+4. **Internal inconsistency — RULE vs. Nuance 3 on whether a PFA "specifies" a post-maturity rate.** RULE says "If the PFA does not specify a post-maturity rate, the default rate is 6%." Nuance 3 says Bridgeline's PFA language ("the maximum rate authorized by applicable state law") "is compliant — it operates as a pointer... Bridgeline does not need to state a specific numeric post-maturity rate to invoke the PFA rate." A careful reader may not know whether Bridgeline's actual PFA falls in the "specifies a rate" bucket (so PFA rate governs, capped at 18%) or the "no rate specified" bucket (so 6% governs). This drives a materially different accrual number. **Corrected framing:** state explicitly which bucket Bridgeline's current PFA language falls into, and if the answer is "PFA rate applies via the pointer," say so unambiguously in the RULE section, not only in a nuance.
+
+5. **Over-claim by omission — §651.161 notice-of-cancellation preconditions.** The answer cites §651.161 only as confirming "the default/cancellation framework." Interest accrual post-cancellation presupposes a validly effected cancellation, which under §651.161 typically requires statutory notice to the insured (and often to the insurer/agent) before cancellation is effective. Silence on the notice precondition, in an answer that confidently says "Yes, interest continues to accrue," could be read as though accrual begins on the lender's unilateral acceleration regardless of whether §651.161 notice was properly served. **Corrected framing:** note that continued accrual assumes cancellation was validly effected under §651.161's notice requirements, and identify the notice steps as a separate obligation.
+
+6. **Ambiguity hidden in confident phrasing — Nuance 1 "Likewise" equivalence.** The answer states that non-default and default acceleration "yield the same post-maturity rate mechanic" and that the rule "uses 'Likewise' to signal the equivalence." The quoted §25.54 text actually treats the non-default scenario as requiring an unearned-charge credit AND permitting post-maturity interest, while the default scenario sentence speaks only to what the lender "is only entitled to earn and collect" — it does not on its face also require the unearned-charge credit mechanic in the default context. Presenting the two scenarios as fully symmetric may cause Bridgeline to under- or over-apply the unearned-charge credit step in default cancellations. **Corrected framing:** distinguish which sentence of §25.54 governs which scenario, and state expressly whether the unearned-charge credit obligation applies in the default-cancellation path (and if so, under what authority — likely §651.162, not §25.54 sentence 1).
+
+7. **Reliance on an internal memo as if it were authority.** Multiple load-bearing propositions (18% ceiling applicability, §302.002 identification, Ch. 342 scope, PFA pointer-language sufficiency, endpoint rule) are sourced to "outside counsel memo, 2026-01-13, Pipkin" rather than to statutory or regulatory text. Under the "cannot be wrong" standing instruction, a memo citation is not a substitute for operative text. **Corrected framing:** for each memo-sourced proposition, either quote the operative statute/rule text that supports it or flag the proposition as resting on counsel's judgment rather than on the face of the corpus.

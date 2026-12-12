@@ -1,0 +1,138 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: forms
+question_id: 5cd23eae-50ba-4ac2-b0d6-27f6dd096bd5
+cited sections: ['1026.3', '226.1', '226.3', '25.31', '342.351', '342.351.', '651.001', '651.003', '651.007', '651.109', '651.109.', '651.151', '651.151.', '651.152', '651.153', '651.153.', '651.154', '651.155', '651.155.', '651.156', '651.157', '651.158', '651.161', '651.165']
+
+# RULE
+
+A Texas premium finance agreement (PFA) — including one financing commercial-lines premiums — must be in writing on a form approved by the Commissioner, must be dated and signed by the insured (with a limited agent-signing exception available for commercial PFAs over $1,000), and must contain the specific content items enumerated in Tex. Ins. Code §§651.151 and 651.152. The disclosures must be presented in the form prescribed by §651.153. Filing/perfection rules and form-content requirements at 28 TAC §25.31 also apply. In addition, Bridgeline may not take an incomplete PFA (§651.156), and filing is not required to perfect the PFA as a secured transaction (§651.157).
+
+# STATUTORY BASIS
+
+**Tex. Ins. Code §651.151 — Required Form and Contents of Premium Finance Agreement:**
+
+(a) "A premium finance agreement must be in writing on a form approved by the commissioner."
+
+(b) "A premium finance agreement must be dated and signed by the insured. An agreement may be signed on behalf of the insured by the insured's agent if:
+(1) the agreement contains policies for other than personal, family, or household purposes; and
+(2) the premiums for the policies exceed $1,000."
+
+(c) "A premium finance agreement must contain:
+(1) the name and business address of the insurance agent or broker negotiating the related insurance contract;
+(2) the name and residence or business address of the insured as specified by the insured;
+(3) the name and business location of the insurance premium finance company to which payments are to be made;
+(4) a description of each insurance contract involved;
+(5) the amount of the premium for each insurance contract;
+(6) the total amount of the premiums for all insurance contracts;
+(7) the amount of any down payment;
+(8) the principal balance, which is the difference between the amounts under Subdivisions (6) and (7);
+(9) the total amount of the finance charge, which must describe each amount included and use the term 'finance charge'; and
+(10) the balance payable by the insured, which is the sum of the amounts under Subdivisions (8) and (9)."
+
+**Tex. Ins. Code §651.152 — Other Required Contents:**
+
+"In addition to the items required by Section 651.151, a premium finance agreement must contain the following, as applicable:
+(1) the finance charge expressed as an annual percentage rate, using the term 'annual percentage rate';
+(2) the number of installments required under the agreement;
+(3) the amount of each installment expressed in dollars;
+(4) the due date or period of each installment;
+(5) the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment; and
+(6) the method of computing any unearned portion of the finance charge in the event of prepayment of the obligation."
+
+**Tex. Ins. Code §651.153 — Form of Disclosures:**
+
+(a) "The disclosures required by Sections 651.151 and 651.152 must be made clearly, conspicuously, and in meaningful sequence."
+
+(b) "If the term 'finance charge' or 'annual percentage rate' is required to be used, the term must be printed more conspicuously than other required terminology."
+
+(c) "Each numerical amount or percentage must be expressed as a figure and:
+(1) legibly handwritten; or
+(2) printed in not less than the equivalent of 10-point type, 75/1,000-inch computer type, or elite-size typewritten numerals."
+
+**Tex. Ins. Code §651.154 — Consolidation of Increase Attributable to Amendment of Rate Classification** — governs premium increases mid-agreement and permits consolidation via a memorandum of agreement, provided specified written information is furnished before the first scheduled payment date of the amended transaction (11 enumerated items, including premium increase amount, revised payment schedule, APR on additional balance, default charge, and prepayment refund method).
+
+**Tex. Ins. Code §651.155 — Responsibilities of Insurance Agent:** "An insurance agent shall: (1) prepare a premium finance agreement; and (2) deliver to the insured each disclosure statement required by law."
+
+**Tex. Ins. Code §651.156 — Taking of Incomplete Premium Finance Agreement Prohibited:** "A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
+
+**Tex. Ins. Code §651.157 — Perfection of Premium Finance Agreement as Secured Transaction: Filing Not Required:** "Filing of a premium finance agreement or a financing statement is not necessary to perfect the agreement as a secured transaction against a creditor, subsequent purchaser, pledgee, encumbrancer, successor, or assign of the insured or any other party."
+
+**28 TAC §25.31 — Insurance Premium Finance Business Operation Forms:**
+
+(a) "The Department shall review and approve, prior to use, all insurance premium finance business forms submitted as part of the initial application for license. Thereafter, each licensee shall insure that any business form used complies with the requirements of the Insurance Code, Chapter 24 [now Chapter 651], and this chapter."
+
+(b) "An Insurance Premium Finance Agreement form, a Memorandum of Agreement form, a notice of Premium Finance Agreement form, a Notice of Intent to Cancel form, a Notice of Cancellation form, and a Reinstatement Request form shall accompany each license application. The forms shall reflect the applicant's preprinted information including the insurance premium finance company's name, physical address, mailing address and telephone number."
+
+(c) "The format of the Insurance Premium Finance Agreement shall be in accordance with the Insurance Code, Article 24.11 [now §651.151]."
+
+(d) "The format of the Memorandum of Agreement form shall be in accordance with the Insurance Code, Article 24.11(h) [now §651.154]."
+
+# DISTINCT OBLIGATIONS
+
+| # | Obligation | Owed by | To Whom | When | Authority | Note |
+|---|---|---|---|---|---|---|
+| 1 | Use a PFA form approved by the Commissioner | Bridgeline (PFC) | Commissioner / TDI | Before use | §651.151(a); 28 TAC §25.31(a) | Forms initially submitted with the license application are TDI-approved; subsequent forms must comply with the Code and rules. Independent of #2–#5. |
+| 2 | PFA must be dated and signed by the insured (or by insured's agent if commercial and premium >$1,000) | Bridgeline / insured (or agent) | Counterparty to PFA | At execution | §651.151(b) | The agent-signature exception is Bridgeline's operative pathway for many commercial transactions. Does NOT displace #3. |
+| 3 | PFA must contain the 10 content items in §651.151(c) plus applicable §651.152 items | Bridgeline (drafter) | Insured | At execution | §§651.151(c), 651.152 | These are TWO SEPARATE checklists (§651.151(c) mandatory; §651.152 "as applicable"); both must be satisfied where applicable. |
+| 4 | Disclosures must be clear, conspicuous, in meaningful sequence; "finance charge" and "APR" more conspicuous; numerics in ≥10-point type (or equivalent) | Bridgeline | Insured | At execution / on the form | §651.153 | This is a FORMAT obligation separate from the CONTENT obligation in #3. Satisfying the content list does NOT satisfy §651.153 formatting. |
+| 5 | Agent must prepare the PFA and deliver each required disclosure statement to insured | Insurance agent (not Bridgeline) | Insured | At/around origination | §651.155 | This is an AGENT duty, not a PFC duty. Bridgeline's practice under the counsel-guided model (producing agent remits gross premium) makes agent compliance relevant but does not shift the §651.151/152/153 form-content obligations off the PFC. |
+| 6 | Do not take an incomplete PFA | Bridgeline | — (prohibition) | At execution | §651.156 | Independent prohibition. Even a form-approved template violates §651.156 if executed with blanks. |
+| 7 | (No filing required to perfect security interest against third parties) | — | — | — | §651.157 | Not an affirmative obligation; a rule of perfection. Separate from the POA/Notice-of-PFA/NOC steps required to perfect the right to unearned premiums from the carrier (per outside counsel memo, 2026-01-13, Pipkin, Issue 5). |
+| 8 | Mid-term premium increase: if consolidating via Memorandum of Agreement, deliver the 11 items in §651.154(b) in writing before the first scheduled payment of the amended transaction | Bridgeline | Insured | Before first scheduled payment of amended transaction | §651.154; 28 TAC §25.31(d) | Applies only when a change in the insured's policy (e.g., rate-class endorsement) increases the principal balance and the parties elect the memorandum-of-agreement consolidation pathway. |
+
+These are distinct obligations. Approval of the form under §651.151(a)/28 TAC §25.31(a) does NOT excuse the content requirements of §651.151(c) or §651.152, the format requirements of §651.153, the prohibition on incomplete instruments in §651.156, or the agent's delivery duty in §651.155.
+
+# NUANCES / EXCEPTIONS
+
+1. **Commercial branch of §651.151(b).** The agent-signature exception in §651.151(b) is available ONLY where (i) the agreement contains policies for other than personal, family, or household purposes AND (ii) premiums exceed $1,000. Both conjuncts must be satisfied — a low-premium commercial PFA (≤$1,000) still requires the insured's signature. Bridgeline should not assume all commercial PFAs qualify.
+
+2. **§651.152 items are "as applicable."** Unlike §651.151(c) (mandatory), §651.152 items apply only where the feature exists in the agreement (e.g., item (5) applies only if the PFA imposes a default/delinquency charge; item (6) applies only if the PFA is a precomputed contract for which an unearned-finance-charge refund method must be stated). For Bridgeline's Rule-of-78 refund method (per outside counsel memo, 2026-01-13, Pipkin, Issue 2), §651.152(6) requires disclosure of that method — i.e., the PFA must state that the unearned finance charge on prepayment is computed under the sum-of-the-periodic-balances method of Tex. Fin. Code §342.351.
+
+3. **§651.153(b) — "more conspicuous" than other terminology.** The statute requires the terms "finance charge" and "annual percentage rate" to be printed more conspicuously than "other required terminology" — meaning other §651.151/152 required disclosures. This does not require greater conspicuousness than every element on the form (e.g., logos, headings not required by the statute), but the safe reading is to render "finance charge" and "APR" in a visibly heavier weight (bold, larger, or capitalized) than other required content.
+
+4. **10-point type is a floor, not a design rule.** §651.153(c) sets a minimum of 10-point type (or 75/1000-inch computer type, or elite typewritten). Numerics only. The statute is silent on font size for non-numeric required disclosures, but §651.153(a)'s "clear and conspicuous" standard applies generally.
+
+5. **Form approval process (28 TAC §25.31(a)).** TDI approves forms as part of the initial license application. The rule provides that "thereafter, each licensee shall insure that any business form used complies with the requirements." Bridgeline is responsible for ongoing compliance — TDI's initial approval is not a permanent safe harbor for later revisions. The corpus is silent on any formal requirement to resubmit revised PFA forms for re-approval outside the licensing process, though as a matter of prudence resubmission for material revisions is advisable.
+
+6. **§651.156 (incomplete instrument prohibition) vs. §651.151(c) (required contents).** These are separate defects: a form can list all §651.151(c) fields yet be "incomplete" under §651.156 if fields are left blank at execution. Both must be satisfied.
+
+7. **TILA/Reg Z scoping.** Per the business profile, Bridgeline finances commercial premiums, so TILA/Reg Z disclosure obligations generally do NOT apply, EXCEPT where §651.007 pulls in the Consumer Credit Protection Act and Regulation Z: "A transaction that is subject to this chapter is also subject to: (1) the Consumer Credit Protection Act; and (2) the applicable provisions of Regulation Z." The operative words are "applicable provisions" — Reg Z's own coverage rules (12 C.F.R. §226.1(c)(iv)) limit consumer credit disclosures to credit "primarily for personal, family, or household purposes," and §226.3(a)(1) exempts business-purpose credit. Therefore §651.007 does not, by cross-reference, impose Reg Z consumer disclosures on Bridgeline's commercial PFAs. The "annual percentage rate" definition in §651.001(1) is drawn from Reg Z, and the term must appear on the PFA per §651.152(1), but Reg Z's TIL disclosure form is not itself required for commercial transactions. NUANCE: §651.003(c) also provides that Ch. 303 rules for computation of APR under Subch. A apply — Bridgeline's APR disclosure must be internally consistent with those.
+
+8. **Chapter 342 cross-reference via §651.109.** Section 651.109 pulls in Chapter 342, Finance Code, for rate/charge ceilings. Per outside counsel memo, 2026-01-13, Pipkin (Issue 1), Chapter 342 applies to Bridgeline's commercial PFAs where incorporated by reference in Chapter 651. Section 651.152(6)'s "method of computing any unearned portion of the finance charge" is a content requirement that intersects with §651.158's refund calculation (per Issue 2, §342.351 governs). Thus the PFA must disclose that the sum-of-the-periodic-balances (Rule of 78) method under §342.351 applies to unearned finance charge on prepayment.
+
+# GAPS
+
+1. **No specific font-size requirement for non-numeric required disclosures.** §651.153(c) applies only to "numerical amount[s] or percentage[s]." The statute is silent on minimum type size for non-numeric required disclosures beyond the general "clear and conspicuous" standard in §651.153(a).
+
+2. **No statutory list of what "clearly, conspicuously, and in meaningful sequence" requires.** §651.153(a) does not enumerate specific ordering or grouping requirements. Absent a TDI interpretation in the loaded corpus, Bridgeline must exercise judgment; the 28 TAC form-approval process is the operative check.
+
+3. **No prescribed uniform PFA template.** Unlike some regulated instruments, neither Chapter 651 nor 28 TAC §25.31 furnishes a state-model PFA template. TDI approves each licensee's form individually.
+
+4. **No statutory requirement to resubmit revised PFA forms to TDI outside the licensing process.** 28 TAC §25.31(a) requires TDI approval of forms "submitted as part of the initial application" and requires ongoing compliance thereafter, but does not, on the face of the loaded text, mandate resubmission of amended forms. Whether TDI expects material revisions to be resubmitted is a supervisory practice not addressed in the loaded corpus.
+
+5. **Corpus does not address electronic PFAs and e-signature interaction with §651.151(b) "signed by the insured."** The Uniform Commercial Code Chapter 3 and outside statutes (e.g., Texas UETA, not loaded) may bear on this, but the loaded Chapter 651 text does not expressly speak to electronic execution.
+
+6. **§651.154 (consolidation) references "changes in the insured's policy that is caused by an amendment of the rate classification by endorsement or otherwise."** The corpus does not further define the universe of qualifying changes; whether all mid-term premium increases (e.g., audit adjustments on a commercial policy) fall within this section is not explicitly addressed. If a mid-term increase is NOT consolidated under §651.154, the corpus does not describe the alternative documentary pathway; typical practice is a new PFA or a written amendment satisfying §651.151, but the statute is silent on the specifics.
+
+7. **Interaction between 28 TAC §25.31(b) form list and updated statutory citations.** The rule references the pre-recodification "Insurance Code, Chapter 24" and articles (e.g., Art. 24.11, Art. 24.22, Art. 24.17). These correspond to current Chapter 651 provisions (§651.151, §651.165, §651.161), but the loaded rule text has not been updated to reflect renumbering. This is a form/citation update issue, not a substantive gap in the legal requirements.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Headline rule misstates §651.152 as source of core content items.** The RULE section says the PFA "must contain the specific content items enumerated in Tex. Ins. Code §§651.151 and 651.152." This is technically correct but the opening sentence order and the question's framing ("Quote Tex. Ins. Code 651.152 through 651.157") could lead a quick reader to treat §651.152 as the primary content list. §651.151(c) is the primary 10-item content list; §651.152 is the supplemental "as applicable" list. Corrected framing: state expressly in the headline that §651.151(c) supplies the mandatory 10-item content list and §651.152 adds six further items "as applicable."
+
+2. **Question asked for §§651.152–651.157; answer also quotes §651.151.** The user asked to quote 651.152 through 651.157. The draft quotes §651.151 in full and paraphrases §651.154 and §651.155 rather than quoting them. Flag: §651.154 and §651.155 are quoted only in paraphrase/summary form, while the prompt requested quotation. A reader relying on the "quoted" text for §651.154's 11-item list will not find it here — only a paraphrase mentioning "11 enumerated items." Corrected framing: either quote §651.154(b) items verbatim or state clearly that the 11 items are summarized, not quoted.
+
+3. **Nuance 7 (TILA/Reg Z) cites wrong CFR provision.** The draft cites "12 C.F.R. §226.1(c)(iv)" for Reg Z's consumer-purpose scope. Reg Z was renumbered to 12 C.F.R. Part 1026 effective 2011 (CFPB transfer); the current cite is 12 C.F.R. §1026.3(a). §226.1(c) does not have a subsection (iv) in the form suggested. Corrected framing: cite 12 C.F.R. §1026.3(a) (business-purpose exemption) or note the pre-2011 numbering explicitly.
+
+4. **Nuance 8 assumes Rule of 78 / §342.351 applies to commercial PFAs without stating scope caveat.** The draft states flatly that "§651.152(6) requires disclosure of that method — i.e., the PFA must state that the unearned finance charge on prepayment is computed under the sum-of-the-periodic-balances method of Tex. Fin. Code §342.351." Chapter 342 of the Finance Code is the consumer loan chapter; whether §342.351's refund method actually governs a COMMERCIAL PFA depends on how §651.109/§651.158 cross-reference operates. The draft asserts this as settled based on an outside counsel memo without quoting the operative §651.158 text. Given the "cannot be wrong" standing instruction, flag: is §342.351 in fact the applicable refund-computation method for commercial PFAs, or does §651.158 supply its own method? The draft should quote §651.158 or explicitly acknowledge the scope-application question is resolved only by reliance on the outside memo, not by the loaded statutory text.
+
+5. **Table row 8 conflates §651.154 duty with 28 TAC §25.31(d) form-format duty.** Row 8 lists authority as "§651.154; 28 TAC §25.31(d)" for the obligation to "deliver the 11 items … before the first scheduled payment." §651.154 supplies the substantive delivery-and-content obligation; 28 TAC §25.31(d) governs the FORMAT of the Memorandum of Agreement form (a form-approval requirement). These are distinct: a licensee could satisfy the §25.31(d) form-approval requirement yet fail the §651.154 delivery-timing/content obligation, and vice versa. Corrected framing: separate the form-approval obligation (§25.31(d), owed to TDI, pre-use) from the delivery obligation (§651.154, owed to insured, before first payment).
+
+6. **Row 2 "or by insured's agent if commercial and premium >$1,000" risks reading as free election.** The table cell reads the exception as available whenever "commercial and premium >$1,000." A sharp reader could take this as a Bridgeline election. §651.151(b) permits agent signature only if BOTH conjuncts are met, and the statute does not by its terms grant the PFC the right to elect agent signature — it authorizes the agent to sign on the insured's behalf (an agency question). Nuance 1 catches the two-conjunct point but not the agency-authority point. Corrected framing: the agent must have authority to sign on the insured's behalf; §651.151(b) removes a statutory bar, it does not confer signing authority.
+
+7. **Nuance 5 states a conclusion the corpus does not support.** Nuance 5 says "TDI's initial approval is not a permanent safe harbor for later revisions" and calls resubmission for material revisions "advisable." Gap 4 concedes the corpus is silent on resubmission. The nuance-section statement that initial approval is "not a permanent safe harbor" is a conclusion not supported by any quoted text — 28 TAC §25.31(a) says forms must "comply with the requirements," which is a compliance duty, not a re-approval duty. Corrected framing: the ongoing duty is compliance with the Code; whether TDI treats initial approval as covering later revisions is not addressed in the loaded corpus (as Gap 4 correctly states). Do not characterize approval status as forfeited on revision without authority.

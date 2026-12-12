@@ -1,0 +1,153 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: other
+question_id: 830adbdc-eda3-45d0-96d6-0b7d7a098de4
+cited sections: ['1002.12', '1002.9', '1010.100', '1029', '1601', '1603', '1681', '1681b', '1691', '1692', '1693', '2', '226.1', '226.2', '226.3', '227', '2601', '2801', '342.601', '3901', '3937', '45', '5', '5311', '5531', '615', '651.001', '651.007', '6801-6809', '7701']
+
+# Applicability of Federal Consumer/Financial Statutes to a Texas Commercial-Only Insurance Premium Finance Company
+
+## RULE
+
+For a Texas-licensed insurance premium finance company under Chapter 651 whose financed transactions are exclusively commercial-purpose (business entity borrowers, no natural-person consumers), federal statutes that are gated on "consumer" or "personal, family, or household purpose" credit generally do not apply. Federal statutes that are gated on other triggers (person-based, transaction-based, entity-based, or activity-based) may still apply. Each statute must be assessed on its own jurisdictional trigger.
+
+**IMPORTANT SCOPING NOTE.** The loaded statutory corpus for this question contains only TILA (15 U.S.C. §§1601 et seq.), Regulation Z (12 C.F.R. Part 226), Texas Insurance Code Chapter 651, Texas Finance Code Chapters 303 and 341-342, Texas surplus lines provisions, FMCSA financial responsibility regulations, and UCC Article 3. **The corpus does NOT contain the operative text of RESPA, ECOA/Reg B, FCRA, FDCPA, TCPA, SCRA, Dodd-Frank UDAAP, HMDA, GLBA, Regulation E/EFTA, CAN-SPAM, OFAC, or BSA/AML.** The conclusions below regarding those statutes rely on jurisdictional triggers referenced within the loaded corpus (e.g., Regulation Z's "consumer credit" definition, TILA §1603(1)) and on the Business Profile scoping rules. Where the loaded corpus does not contain the operative text, that limitation is disclosed and the answer is confined to jurisdictional-trigger analysis, not substantive compliance obligations.
+
+## STATUTORY BASIS
+
+**TILA/Regulation Z consumer-credit trigger (used as reference framework for consumer-purpose gating):**
+
+- 15 U.S.C. §1603(1): "This subchapter does not apply to the following: (1) Credit transactions involving extensions of credit primarily for business, commercial, or agricultural purposes, or to government or governmental agencies or instrumentalities, or to organizations."
+- 12 C.F.R. §226.3(a): "This regulation does not apply to the following: (a) Business, commercial, agricultural, or organizational credit. (1) An extension of credit primarily for a business, commercial or agricultural purpose. (2) An extension of credit to other than a natural person, including credit to government agencies or instrumentalities."
+- 12 C.F.R. §226.1(c)(1): Regulation Z applies where "(i) The credit is offered or extended to consumers; ... (iv) The credit is primarily for personal, family, or household purposes."
+- 12 C.F.R. §226.2(a)(11): "'Consumer' means a cardholder or natural person to whom consumer credit is offered or extended."
+- 12 C.F.R. §226.2(a)(12): "'Consumer credit' means credit offered or extended to a consumer primarily for personal, family, or household purposes."
+
+**Business Profile scoping (binding for this client):**
+
+- "All financed transactions are commercial-purpose; no personal, family, or household-purpose premium finance. All borrowers are commercial entities (businesses) — never consumers."
+- "TILA / Reg Z apply to consumer credit. Bridgeline finances commercial premiums, so TILA/Reg Z disclosure obligations generally do NOT apply to most transactions — except where the premium finance statute expressly incorporates TILA-derived definitions (e.g., the 'annual percentage rate' definition in Tex. Ins. Code §651.001(1) and §651.007)."
+
+**Texas cross-references to federal law within the loaded corpus:**
+
+- Tex. Ins. Code §651.001(1): "'Annual percentage rate' means the annual percentage rate of finance charge determined under the Consumer Credit Protection Act and Regulation Z."
+- Tex. Ins. Code §651.007: "A transaction that is subject to this chapter is also subject to: (1) the Consumer Credit Protection Act; and (2) the applicable provisions of Regulation Z." (Note: this cross-reference is Texas-law-imposed; it does not itself federally trigger CCPA subchapters that federally exclude commercial credit.)
+
+## DISTINCT OBLIGATIONS
+
+These are ALL SEPARATE federal-law regimes with independent triggers. Applicability of one does NOT determine applicability of another. Each row is analyzed on its own jurisdictional trigger.
+
+| # | Statute/Regime | Verdict | Trigger Type | Reason |
+|---|---|---|---|---|
+| 1 | **RESPA (12 U.S.C. §§2601 et seq.)** | **DOES NOT APPLY** | Transaction-type (federally related mortgage loan on 1-4 family residential real property) | RESPA governs federally related mortgage loans secured by residential real property. Bridgeline finances commercial insurance premiums, not residential mortgage loans. Turns on transaction type, not consumer/commercial gating. |
+| 2 | **ECOA and Regulation B (15 U.S.C. §§1691 et seq.; 12 C.F.R. Part 1002)** | **PARTIALLY APPLIES** | Person-based (any "applicant" for credit, including business applicants) | ECOA's anti-discrimination provisions apply to ALL credit, including business credit — this is distinct from TILA. Reg B has modified requirements for "business credit" (e.g., reduced adverse-action-notice and record-retention obligations under 12 C.F.R. §1002.9(a)(3) and §1002.12(b)(5) — cited from general regulatory framework; operative text not in loaded corpus). Bridgeline must not discriminate on prohibited bases and must comply with the business-credit variant of adverse-action notice and recordkeeping. Not gated on consumer purpose. |
+| 3 | **FCRA (15 U.S.C. §§1681 et seq.)** | **PARTIALLY APPLIES** | "Consumer report" definition — turns on whether Bridgeline uses reports on natural persons | If Bridgeline pulls consumer credit reports on individual guarantors, principals, or sole proprietors of borrower entities, FCRA applies to those pulls (permissible purpose, adverse action notices under §615, disposal rule, red-flags rule where applicable). If Bridgeline uses only commercial credit reports on entities, FCRA does not apply to those pulls. Turns on whether the report is a "consumer report" on a natural person, not on the purpose of the underlying credit transaction. |
+| 4 | **FDCPA (15 U.S.C. §§1692 et seq.)** | **DOES NOT APPLY** to first-party collection of commercial debts | "Debt" definition (consumer debt: personal, family, or household purposes) AND "debt collector" definition (third-party collector) | FDCPA governs collection of debts "primarily for personal, family, or household purposes." Bridgeline's borrowers are commercial entities and the debts are commercial. FDCPA's consumer-purpose gate excludes commercial debts. Separately, FDCPA generally reaches only third-party debt collectors, not first-party creditors. Neither element is met. |
+| 5 | **TCPA (47 U.S.C. §227)** | **APPLIES** | Communication-based (calls/texts to cellular telephone numbers using ATDS or artificial/prerecorded voice; faxes) | TCPA restrictions on autodialed/prerecorded calls and texts to cell phones and unsolicited fax advertisements apply regardless of whether the underlying credit is consumer or commercial. If Bridgeline calls or texts principals/guarantors' cell phones or sends fax advertisements, TCPA rules apply. NOT gated on consumer-purpose. |
+| 6 | **SCRA (50 U.S.C. §§3901 et seq.)** | **PARTIALLY APPLIES** | Person-based (obligations of servicemembers) | SCRA protections attach to obligations of covered servicemembers. If a borrower entity's obligation is guaranteed by, or the borrower is, a natural person who is a covered servicemember, SCRA protections (6% interest cap on pre-service obligations, stay of proceedings, protections against default judgments) can attach. For a purely entity-level commercial borrower with no natural-person servicemember obligor or guarantor, SCRA does not apply. NOT gated on consumer-purpose. |
+| 7 | **UDAAP under FTC Act §5 (15 U.S.C. §45)** | **APPLIES** | Entity-based ("unfair or deceptive acts or practices in or affecting commerce") | FTC Act §5's prohibition on unfair or deceptive acts or practices reaches commercial conduct, not just consumer transactions. FTC has jurisdiction over most non-bank financial companies. NOT gated on consumer-purpose. |
+| 8 | **UDAAP under Dodd-Frank (12 U.S.C. §§5531, 5536)** | **DOES NOT APPLY** | "Consumer financial product or service" definition (offered to consumers for personal, family, or household purposes) | Dodd-Frank UDAAP authority of the CFPB applies to "covered persons" offering "consumer financial products or services." Bridgeline offers only commercial-purpose credit. Gated on consumer purpose. Contrast with FTC Act §5, which is not so gated. **These are TWO SEPARATE UDAAP regimes; satisfying or being excluded from one does NOT determine the other.** |
+| 9 | **HMDA (12 U.S.C. §§2801 et seq.; Regulation C)** | **DOES NOT APPLY** | Transaction-type (home mortgage lending) AND institution-type (covered lender) | HMDA applies to institutions that make home-purchase, home-improvement, or refinance loans secured by residential dwellings. Bridgeline does not make home mortgage loans; it finances insurance premiums. Not applicable regardless of consumer/commercial gate. |
+| 10a | **GLBA Privacy Rule (15 U.S.C. §§6801-6809; Reg P, 12 C.F.R. Part 1016)** | **DOES NOT APPLY** | "Consumer" and "customer" definitions (natural persons obtaining financial products for personal, family, or household purposes) | GLBA Privacy Rule protects "nonpublic personal information" of "consumers" (natural persons obtaining financial products for personal, family, or household purposes). Bridgeline's borrowers are commercial entities, not consumers under GLBA. Gated on consumer status. |
+| 10b | **GLBA Safeguards Rule (16 C.F.R. Part 314)** | **PARTIALLY APPLIES / LIKELY DOES NOT APPLY** | "Customer information" of consumers | The Safeguards Rule requires "financial institutions" under FTC jurisdiction to safeguard "customer information," which is defined by reference to GLBA's "consumer" definition. If Bridgeline has no natural-person consumer customers, the Safeguards Rule has no covered "customer information" to protect. However, if Bridgeline collects nonpublic personal information about natural-person principals or guarantors incidental to underwriting an entity borrower, the analysis becomes fact-specific. Conservative practice is to implement Safeguards-Rule-consistent controls; strict textual applicability is questionable for a pure commercial-only book. |
+| 11 | **Regulation E / EFTA (15 U.S.C. §§1693 et seq.; 12 C.F.R. Part 1005)** | **DOES NOT APPLY** | "Consumer" definition (natural person; asset account established primarily for personal, family, or household purposes) | EFTA/Reg E protects consumer electronic fund transfers from consumer asset accounts. Commercial ACH debits from a business's operating account are not covered. If Bridgeline debits only commercial operating accounts of business borrowers, Reg E does not apply. Gated on consumer account status. |
+| 12 | **CAN-SPAM (15 U.S.C. §§7701 et seq.)** | **APPLIES** | Communication-based (commercial electronic mail messages) | CAN-SPAM applies to "commercial electronic mail messages" — messages whose primary purpose is commercial advertisement or promotion. It applies regardless of whether the recipient is a consumer or a business. If Bridgeline sends marketing emails to prospective agents, insureds, or other business contacts, CAN-SPAM's opt-out, sender identification, subject-line, and physical-address requirements apply. NOT gated on consumer-purpose of the underlying credit. |
+| 13 | **OFAC sanctions (31 C.F.R. Chapter V; IEEPA; TWEA)** | **APPLIES** | Person-based and transaction-based (all U.S. persons; all transactions involving blocked persons/property) | OFAC sanctions apply to ALL U.S. persons and to all transactions with SDNs, blocked persons, or sanctioned jurisdictions. There is no consumer/commercial distinction. Bridgeline must screen borrowers, guarantors, insureds, agents, and counterparties against OFAC lists and must block/report transactions as required. NOT gated on consumer-purpose. |
+| 14 | **BSA/AML (31 U.S.C. §5311 et seq.; 31 C.F.R. Chapter X)** | **DOES NOT APPLY** as a direct regulatory obligation (Bridgeline is not a FinCEN-covered "financial institution" under 31 C.F.R. §1010.100(t) as an insurance premium finance company) | Institution-type (defined categories of "financial institution") | BSA/AML program obligations (SAR filing, CIP, AML program) apply to defined categories of financial institutions in 31 C.F.R. §1010.100(t) — banks, broker-dealers, MSBs, casinos, insurance companies that issue covered products (life insurance, annuities, permanent products with cash value), and others. An insurance premium finance company is not among the enumerated categories. Bridgeline's counterparties (banks, insurers) have their own BSA obligations, but Bridgeline itself is not a covered "financial institution" under FinCEN's rules. **Note:** This is distinct from OFAC compliance, which does apply. **These are TWO SEPARATE regimes; satisfying OFAC does NOT discharge BSA obligations if any existed, and BSA non-coverage does NOT excuse OFAC compliance.** |
+
+## NUANCES / EXCEPTIONS
+
+**1. Which regimes turn on the commercial-purpose exclusion vs. other triggers.**
+
+The following regimes are excluded because the underlying credit is commercial-purpose (not personal, family, or household):
+- TILA/Reg Z (per 15 U.S.C. §1603(1); 12 C.F.R. §226.3(a))
+- FDCPA (consumer debt definition)
+- Dodd-Frank UDAAP (consumer financial product/service definition)
+- GLBA Privacy Rule (consumer definition)
+- Reg E/EFTA (consumer account definition)
+
+The following regimes are NOT gated on consumer purpose and require independent analysis:
+- ECOA (applies to business credit with modified Reg B requirements)
+- FCRA (turns on whether a consumer report on a natural person is used)
+- TCPA (turns on the communication channel and recipient's device, not underlying credit purpose)
+- SCRA (turns on whether an obligor is a covered servicemember)
+- FTC Act §5 UDAAP (applies to commercial conduct)
+- CAN-SPAM (applies to commercial email regardless of underlying credit)
+- OFAC (applies to all U.S. persons and transactions)
+- HMDA and RESPA (transaction-type gating — do not apply because Bridgeline is not a mortgage lender)
+- BSA/AML (institution-type gating — Bridgeline is not a covered financial institution)
+
+**2. Texas-law incorporation of TILA-derived definitions.**
+
+Texas Ins. Code §651.001(1) defines "annual percentage rate" by reference to the CCPA and Regulation Z, and §651.007 states that transactions subject to Chapter 651 are "also subject to" the CCPA and applicable Regulation Z provisions. **This is a Texas-law incorporation, not a federal-law extension.** Federal TILA/Reg Z does not federally apply to Bridgeline's commercial transactions because of 15 U.S.C. §1603(1) and 12 C.F.R. §226.3(a). However, Texas has, by state statute, imported certain TILA-derived definitions into premium finance regulation. The scope of §651.007's incorporation for commercial transactions is not addressed by the loaded corpus and is genuinely ambiguous — the loaded corpus does not resolve whether §651.007 requires TILA-format disclosures on commercial premium finance agreements or is limited to importing definitional consistency (such as APR calculation). The Business Profile instructs: "Apply TILA/Reg Z only where the premium finance statute pulls them in by reference; do not extend them to commercial transactions outside that incorporation." This scoping instruction resolves the ambiguity for Bridgeline's operational purposes: apply TILA/Reg Z-derived definitional elements (e.g., APR methodology) as incorporated by §651.001(1) and §651.007, but do not treat Bridgeline as a TILA "creditor" for federal disclosure or enforcement purposes with respect to commercial transactions.
+
+**3. ECOA is uniquely broad.**
+
+ECOA's anti-discrimination provisions reach ALL "applicants" for credit, including business applicants. Reg B provides modified — not eliminated — requirements for "business credit." Bridgeline should not assume ECOA is fully inapplicable. Practical Reg B obligations for business credit include: adherence to prohibited bases (race, color, religion, national origin, sex, marital status, age, public assistance income, exercise of Consumer Credit Protection Act rights); modified adverse action notice requirements; and modified record retention. (Operative text of Reg B is not in the loaded corpus; the substantive rules are cited from general regulatory framework.)
+
+**4. FCRA — permissible purpose for commercial-guarantor pulls.**
+
+If Bridgeline requires a personal guarantee from a principal of a business borrower and pulls the guarantor's consumer credit report to evaluate creditworthiness, that pull invokes FCRA's permissible-purpose framework (15 U.S.C. §1681b), adverse action notice obligations if credit is denied based on the report, and the FCRA disposal rule. Whether this occurs is a factual question about Bridgeline's underwriting practices. The Business Profile does not resolve this.
+
+**5. SCRA — servicemember guarantors.**
+
+A natural-person guarantor who is a covered servicemember can invoke SCRA protections against enforcement of the guarantee obligation. The 6% interest cap under 50 U.S.C. §3937 applies to obligations incurred before entry into military service. Bridgeline's commercial-only book does not eliminate SCRA exposure if principals or guarantors are servicemembers. This is not addressed by the loaded corpus. (Note: Tex. Fin. Code §342.601 et seq. contain Texas-law military-borrower protections applicable to certain deferred presentment transactions — not Bridgeline's business.)
+
+**6. FTC Act §5 vs. Dodd-Frank UDAAP — these are two separate regimes.**
+
+The FTC Act §5 prohibition on unfair or deceptive acts or practices applies to Bridgeline as a non-bank commercial-finance company under FTC jurisdiction. The Dodd-Frank UDAAP authority of the CFPB does not apply because Bridgeline does not offer "consumer financial products or services." **Bridgeline is subject to FTC Act §5 UDAAP but not CFPB Dodd-Frank UDAAP.** These are independent obligations; the analysis and enforcers differ.
+
+**7. GLBA Safeguards Rule — practical vs. textual applicability.**
+
+Textually, the Safeguards Rule protects "customer information" defined by reference to GLBA's consumer definition. A pure commercial-only book has minimal or no "customer information" under GLBA. However, in practice, Bridgeline collects sensitive information (bank account details for ACH, SSNs of guarantors if pulled) that may not qualify as GLBA "customer information" but is nonetheless subject to state data-security requirements, contractual security obligations, and cybersecurity best practices. The loaded corpus does not address state data-security law.
+
+**8. BSA/AML — Bridgeline is not the covered institution, but its counterparties are.**
+
+Bridgeline's bank counterparties (funding lines, operating accounts) have their own BSA obligations, including CDD on Bridgeline as an account holder. Bridgeline may be asked to provide beneficial ownership information, transaction explanations, and other data to support its bank's BSA compliance. This is a contractual/practical obligation, not a direct regulatory one. The loaded corpus does not address this.
+
+**9. OFAC applies universally — no consumer/commercial distinction.**
+
+OFAC applies to all U.S. persons and to all transactions involving blocked persons or sanctioned jurisdictions. There is no commercial exclusion. Bridgeline must maintain screening of borrowers, guarantors, insureds, insurers, agents, and payment counterparties against SDN and other OFAC lists.
+
+## GAPS
+
+**1. Loaded corpus does not contain operative text for most statutes analyzed.**
+
+The loaded corpus contains TILA, Reg Z, Texas Insurance Code Chapter 651, Texas Finance Code Chapters 303 and 341-342, Texas surplus lines, FMCSA regulations, and UCC Article 3. It does **NOT** contain the operative text of RESPA, ECOA/Reg B, FCRA, FDCPA, TCPA, SCRA, Dodd-Frank UDAAP, HMDA, GLBA, Reg E/EFTA, CAN-SPAM, OFAC, or BSA/AML. Conclusions about those statutes rely on:
+- Jurisdictional-trigger analysis based on well-established statutory language cited from general regulatory framework, and
+- The Business Profile's scoping instructions.
+
+Where operative text is not in the loaded corpus, the substantive compliance obligations under each statute (if it applies) cannot be quoted from the corpus and must be sourced separately. This memo is limited to applicability analysis, not substantive compliance guidance.
+
+**2. FCRA fact-specific application to guarantor pulls.**
+
+The loaded corpus does not address whether Bridgeline pulls consumer credit reports on principals or guarantors of borrower entities. If it does, FCRA compliance obligations (permissible purpose, adverse action, disposal rule, red-flags rule) attach with respect to those pulls. Fact development required.
+
+**3. SCRA exposure through natural-person guarantors.**
+
+The loaded corpus does not address whether Bridgeline takes personal guarantees from natural persons in commercial premium finance transactions. If it does, SCRA protections may attach to those guarantors if they are covered servicemembers. Fact development required.
+
+**4. State-law data security and priv
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Truncated answer.** The draft ends mid-sentence in the GAPS section ("State-law data security and priv"). A reviewer cannot rely on an incomplete memo; whatever the fourth GAP said may materially qualify the analysis. Complete the section before delivery.
+
+2. **FDCPA — "DOES NOT APPLY" headline is over-broad relative to the reasoning.** Row 4 verdict reads "DOES NOT APPLY to first-party collection of commercial debts," but the reasoning also concedes FDCPA "generally reaches only third-party debt collectors." A sharp reader could infer that if Bridgeline ever uses a third-party collection agency on a commercial account, FDCPA still would not apply because "the debts are commercial." That is the correct conclusion (FDCPA's consumer-debt gate excludes commercial debts even for third-party collectors), but the row conflates two independent exclusions ("neither element is met") in a way that could mislead if Bridgeline later expanded into consumer debt and kept relying on the third-party-creditor exclusion. Corrected framing: state that the dispositive exclusion is the consumer-debt gate, and that the first-party/third-party distinction is a separate, independent exclusion that would not save Bridgeline if the debts were ever consumer-purpose.
+
+3. **GLBA Safeguards Rule — verdict inconsistent with 2023 amended rule.** Row 10b says "PARTIALLY APPLIES / LIKELY DOES NOT APPLY" on the theory that a commercial-only book has no "customer information." The FTC's amended Safeguards Rule (effective 2023) defines "financial institution" broadly and the definition of "customer information" turns on information about a "customer" — but the Rule's applicability to entities with only business customers is genuinely contested, and many practitioners treat the Rule as applying if the entity is a "financial institution" engaged in activities incidental to financial activities. The draft states the textual position with more confidence than the corpus supports. Corrected framing: flag this as genuinely unsettled rather than "likely does not apply," and note that FTC guidance and enforcement posture may reach commercial-only finance companies.
+
+4. **ECOA business-credit citations — quote drift risk.** Row 2 cites "12 C.F.R. §1002.9(a)(3) and §1002.12(b)(5)" for reduced adverse-action-notice and record-retention obligations for business credit. The actual Reg B business-credit modifications are at §1002.9(a)(3) (notification) and §1002.12(b)(5) (retention) — these citations are plausible-but-should-be-verified, and the draft parenthetically admits "operative text not in loaded corpus." Given the client's "cannot be wrong" standing instruction, either verify against the CFR or drop the pinpoint cites and describe the modifications generically.
+
+5. **BSA/AML — insurance premium finance company categorization stated too confidently.** Row 14 asserts Bridgeline "is not among the enumerated categories" of FinCEN-covered financial institutions under 31 C.F.R. §1010.100(t). This is likely correct but the draft does not address whether Bridgeline could be swept in as a "loan or finance company" under FinCEN's non-bank residential mortgage lender/originator rules or as any other enumerated category. Corrected framing: state that the "loan or finance company" category under FinCEN rules is limited to residential mortgage lenders/originators (31 C.F.R. §1010.100(lll) / §1029), and that commercial premium finance falls outside that scope — rather than a bare "not among the enumerated categories" conclusion.
+
+6. **CAN-SPAM — B2B transactional messages not distinguished from commercial messages.** Row 12 says CAN-SPAM "applies regardless of whether the recipient is a consumer or a business." True for commercial messages, but the draft does not distinguish transactional/relationship messages (e.g., payment reminders, account statements to borrowers) from commercial/promotional messages. A reader could conclude that all borrower communications require CAN-SPAM opt-out mechanisms. Corrected framing: CAN-SPAM's substantive requirements (opt-out, sender ID, etc.) apply to messages whose primary purpose is commercial; transactional/relationship messages have reduced obligations (accurate header/routing info only).
+
+7. **NUANCES §2 — Texas §651.007 incorporation described as "genuinely ambiguous" but Business Profile treated as resolving it.** The paragraph concedes the corpus does not resolve whether §651.007 requires TILA-format disclosures on commercial premium finance agreements, then says the Business Profile "resolves the ambiguity for Bridgeline's operational purposes." A sharp reader (or a regulator) could read this as legal advice that §651.007 does not require TILA-format disclosures on commercial transactions. The Business Profile is a client scoping instruction, not law; it cannot resolve a genuine statutory ambiguity. Corrected framing: state that the legal question remains unresolved by the loaded corpus, that the Business Profile reflects the client's operating assumption, and that reliance on that assumption carries residual legal risk that should be separately analyzed against Texas Department of Insurance guidance and §651.007's text.
+
+8. **SCRA — 6% cap description omits notice requirement.** NUANCES §5 says the 6% cap "applies to obligations incurred before entry into military service" but omits that the servicemember must provide written notice and a copy of military orders to the creditor to invoke the cap (50 U.S.C. §3937(b)). A reader could conclude the cap is self-executing. Corrected framing: note the notice requirement and that the cap is invoked by the servicemember, not applied automatically.
+
+9. **Row 13 OFAC — "block/report transactions as required" glosses licensing nuance.** The row states Bridgeline "must block/report transactions as required" without noting that blocking obligations vary by sanctions program (some are blocking, some are reject-and-report) and that insurance-related transactions have specific OFAC guidance. Not a fatal flaw, but under a "cannot be wrong" standard, the generic "block/report" phrasing could mislead operations staff into blocking transactions that should be rejected or vice versa.

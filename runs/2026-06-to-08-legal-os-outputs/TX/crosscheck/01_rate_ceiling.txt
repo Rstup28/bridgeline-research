@@ -1,0 +1,112 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+  [TX] verdict/reasoning contradiction flagged; reconciling ...
+
+category: rates
+question_id: 93aac915-0f2b-474e-9e3c-70dc9688c639
+cited sections: ['25.54', '3.506', '302.002', '303.001', '303.003', '303.009', '303.011', '303.013', '342.201', '342.203', '342.351', '651.001', '651.108', '651.109', '651.152', '651.159']
+
+# RULE
+
+For a commercial premium finance agreement in Texas, a licensed insurance premium finance company may not "take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code" (Tex. Ins. Code §651.109(a)). Bridgeline's operative rate authority is Tex. Fin. Code §342.201(d), which permits a rate "computed using the true daily earnings method or the scheduled installment earnings method that does not exceed the alternative interest rate as computed under Subchapter A, Chapter 303" (per outside counsel memo, 2026-01-13, Pipkin, Issue 1, confirming that Chapter 342 applies to commercial premium finance via §651.109 incorporation).
+
+The Subchapter A, Chapter 303 alternative rate ceiling is a floating rate published by the consumer credit commissioner (Tex. Fin. Code §303.011), computed weekly, monthly, quarterly, or annualized from U.S. Treasury 26-week bill auction rates (Tex. Fin. Code §§303.003, 303.005, 303.008). That computed ceiling is bounded by Tex. Fin. Code §303.009:
+
+- **Floor:** 18% per year (§303.009(a)) — the ceiling cannot drop below 18%.
+- **Cap for commercial contracts:** 28% per year (§303.009(c)) — for "a contract made, extended, or renewed under which credit is extended for a business, commercial, investment, or similar purpose."
+- **Cap for non-commercial contracts:** 24% per year (§303.009(b)) — applies "[e]xcept as provided by Subsection (c)."
+
+**Bridgeline's commercial premium finance loans fall within §303.009(c)'s commercial cap of 28% per year on the face of the statute.** The commonly quoted "18% APR" figure is the statutory floor, not the ceiling. The actual maximum Bridgeline may contract for is the currently published OCCC ceiling, floored at 18% and capped at 28%.
+
+**The rate is expressed as an annual percentage rate (APR) for PFA disclosure purposes** under Tex. Ins. Code §651.152, using the definition in Tex. Ins. Code §651.001(1). The underlying computation method Bridgeline uses is the true daily earnings or scheduled installment earnings method under §342.201(d); this is neither an add-on rate nor a separately-imposed service charge.
+
+# STATUTORY BASIS
+
+**Tex. Ins. Code §651.109 (Limitations on Rates and Charges):**
+
+> "(a) An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code."
+> "(b) For purposes of this section, a charge begins on the earlier of: (1) the date from which the insurer requires payment of the premium and payment was made to the insurer for the financed policy; or (2) the effective date of the policy."
+> "(c) The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."
+
+**Tex. Fin. Code §342.201(d)** (operative rate authority for Bridgeline, per counsel memo Issue 2):
+
+> "A loan contract under this chapter that is not secured by real property may provide for a rate or amount of interest computed using the true daily earnings method or the scheduled installment earnings method that does not exceed the alternative interest rate as computed under Subchapter A, Chapter 303. Interest may accrue on the principal balance and amounts added to principal after the date of the loan contract from time to time unpaid at the rate provided for by the contract until the date of payment in full or demand for payment in full."
+
+**Tex. Fin. Code §303.009 (Maximum and Minimum Ceilings):**
+
+> "(a) If the rate computed for the weekly, monthly, quarterly, or annualized ceiling is less than 18 percent a year, the ceiling is 18 percent a year."
+> "(b) Except as provided by Subsection (c), if the rate computed for the weekly, monthly, quarterly, or annualized ceiling is more than 24 percent a year, the ceiling is 24 percent a year."
+> "(c) For a contract made, extended, or renewed under which credit is extended for a business, commercial, investment, or similar purpose, the limitation on the ceilings determined by those computations is 28 percent a year."
+
+**Tex. Fin. Code §303.001(b)** (authorizing ceiling use for Chapter 342 contracts):
+
+> "A contract that is subject to Chapter 342, 345, 347, 348, or 353, including a contract for an open-end account, may, as an alternative to an interest rate or amount of time price differential allowed under that chapter, provide for a simple or precomputed rate or amount of time price differential that does not exceed the applicable ceiling provided by this chapter…"
+
+**Tex. Fin. Code §303.011** (publication of computed ceilings by consumer credit commissioner in Texas Register).
+
+**Tex. Ins. Code §651.001(1)** (definition, as quoted in the loaded corpus):
+
+> "'Annual percentage rate' means the annual percentage rate of finance charge determined under the Consumer Credit Protection Act and Regulation Z."
+
+**Tex. Ins. Code §651.152** (required PFA disclosure of "the finance charge expressed as an annual percentage rate, using the term 'annual percentage rate'").
+
+**Outside Counsel Guidance:** Per outside counsel memo, 2026-01-13, Pipkin (Issue 3), on post-cancellation interest: Bridgeline may collect interest "at the lawful rate specified in the [PFA] (subject to the 18% maximum allowed by law) or if no rate is specified then the rate is the 6% default rate." Counsel's "18% maximum" language addresses the post-maturity accrual context and does not analyze §303.009(c)'s commercial cap. See NUANCES ¶2.
+
+# DISTINCT OBLIGATIONS
+
+This question involves multiple distinct rate concepts. Satisfying disclosure requirements does not answer the computation question, and the floor is not the ceiling:
+
+| # | Concept | Source | Numerical Value | Applies to Bridgeline? |
+|---|---------|--------|-----------------|------------------------|
+| 1 | Cross-reference authorizing rate | Tex. Ins. Code §651.109(a) | "Not greater than authorized by Chapter 342" | Yes — sets the outer bound |
+| 2 | Operative computation authority | Tex. Fin. Code §342.201(d) | Alternative rate from Subchapter A, Ch. 303 | Yes (per counsel memo Issue 1) |
+| 3 | Alternative rate authorization for Ch. 342 contracts | Tex. Fin. Code §303.001(b) | Ceiling from Ch. 303 | Yes |
+| 4 | Actual published rate ceiling | Tex. Fin. Code §§303.003, 303.005, 303.008, 303.011 | Floating; published by OCCC | Yes — this is the actual operative rate |
+| 5 | Floor on the published ceiling | Tex. Fin. Code §303.009(a) | 18% per year | Yes — ceiling never drops below 18% |
+| 6 | Cap on the published ceiling — non-commercial | Tex. Fin. Code §303.009(b) | 24% per year | No, if the contract is commercial |
+| 7 | Cap on the published ceiling — commercial | Tex. Fin. Code §303.009(c) | 28% per year | Yes on the face of the statute (see NUANCES ¶1) |
+| 8 | Disclosure format required in PFA | Tex. Ins. Code §§651.152, 651.001(1) | APR (per Reg Z definition) | Yes — disclosure requirement |
+| 9 | Post-maturity accrual (separate obligation) | Tex. Fin. Code §302.002; 28 TAC §25.54 | PFA rate or 6% default | Yes — separate from pre-maturity ceiling |
+
+**These are separate concepts and satisfying one does not discharge another.** The APR disclosure obligation (row 8) is a labeling/format requirement and does NOT itself set or limit the substantive rate. The computation method authorization (rows 2, 3) is separate from the applicable numerical cap (rows 5, 6, 7). Post-maturity accrual (row 9) is separate from the pre-maturity ceiling. The 18% floor (row 5) is NOT a ceiling; it is a minimum below which the OCCC-published ceiling cannot fall.
+
+# NUANCES / EXCEPTIONS
+
+1. **Application of §303.009(c) commercial 28% cap to Bridgeline.** §303.009(c) applies on its face to "a contract made, extended, or renewed under which credit is extended for a business, commercial, investment, or similar purpose." Bridgeline's commercial premium finance agreements finance commercial insurance premiums for business borrowers and fit each reasonable reading of "business, commercial … or similar purpose." No statutory provision in the loaded corpus carves premium finance out of §303.009(c), and no operative text limits Bridgeline's commercial contracts to §303.009(b)'s 24% cap. Under the exact-text test, §303.009(c)'s 28% cap is the applicable statutory maximum for Bridgeline. The chain of incorporation is: §651.109(a) → Chapter 342 → §342.201(d) → "the alternative interest rate as computed under Subchapter A, Chapter 303" — and §303.009 sits within Subchapter A of Chapter 303 (Sections 303.001–303.017), so the commercial cap in §303.009(c) is reached through the incorporation chain.
+
+2. **Counsel's "18% maximum" reference (Issue 3) is contextual, not a global cap.** The Pipkin memo Issue 3 addresses post-cancellation interest accrual under 28 TAC §25.54 and references "the 18% maximum allowed by law." That statement is in the post-maturity context and does not purport to be an interpretation of §303.009(c). It is also consistent with the practical reality that the OCCC-published weekly/quarterly/annualized ceiling has, in low-Treasury-rate environments, sat at the 18% floor — making 18% the effective operative ceiling for most premium finance agreements at those times. Nothing in the loaded corpus suggests counsel has interpreted §303.009(c)'s commercial cap as inapplicable to commercial premium finance. Bridgeline should not read counsel's shorthand as an interpretation restricting the ceiling to 18% as a matter of law.
+
+3. **Alternative computation method not used by Bridgeline.** Tex. Fin. Code §342.201(a) authorizes an add-on interest method ($18 per $100 per year on the first bracket, etc.), and §342.201(e) authorizes a simple-interest tiered rate for non-real-property loans. Bridgeline uses the §342.201(d) alternative rate method (Subchapter A, Chapter 303 ceiling). This choice is confirmed by counsel guidance selecting §342.351 for refund calculations (memo Issue 2), which pairs with the alternative rate method. Bridgeline should not switch computation methods without additional analysis.
+
+4. **APR disclosure vs. computation method are distinct.** Section 651.152 requires that the PFA disclose the finance charge "expressed as an annual percentage rate." That is a labeling/format requirement borrowed from Reg Z through the §651.001(1) definition. It does NOT import Reg Z's substantive consumer-lending regime into commercial premium finance. Per the Business Profile, Reg Z generally does not apply to Bridgeline's commercial book except where the premium finance statute expressly incorporates a Reg Z-derived concept (as it does for the APR definition). The underlying computation method Bridgeline uses is not an add-on rate at inception and is not a service charge; it is simple interest accruing on the outstanding balance under §342.201(d), disclosed to the borrower as an APR.
+
+5. **No other charges permitted.** Tex. Ins. Code §651.108 provides: "In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter." Bridgeline may not layer service charges, administrative fees, or other pricing on top of the §342.201(d) rate unless separately authorized. Default charges under §342.203 (via §651.159) and NSF fees under Tex. Bus. & Com. Code §3.506 are separately authorized.
+
+6. **Rate ceiling for renewal or extension.** Under Tex. Fin. Code §303.013, "The rate ceiling for a contract to renew or extend the terms of payment of a debt is the ceiling in effect under this chapter when the contract for renewal or extension is made, regardless of when the debt is incurred." Bridgeline must use the ceiling in effect at renewal, not the original.
+
+# GAPS
+
+1. **The corpus does not contain a TDI bulletin, interpretive letter, or OCCC/TDI joint position expressly addressing whether §303.009(c)'s 28% commercial cap or §303.009(b)'s 24% cap governs commercial premium finance.** The statutory text plainly reaches §303.009(c) for commercial contracts, but no regulatory interpretation in the loaded materials confirms the industry practice. Whether TDI, in an enforcement posture, would treat the operative cap as 24% or 28% is not resolved in the loaded corpus. Bridgeline should confirm with outside counsel (Pipkin) before pricing any contract above the 24% level whether §303.009(c) is the applicable cap. This is a follow-up question, not a bar to the textual conclusion.
+
+2. **The corpus does not include the currently published OCCC ceiling.** The actual applicable rate is the OCCC-published weekly, monthly, quarterly, or annualized ceiling under §§303.003, 303.005, 303.008, and 303.011, floored at 18% and capped at 28% for commercial contracts. Bridgeline must consult the Texas Register or OCCC publications to identify the currently effective ceiling before setting or documenting a contract rate.
+
+3. **The corpus does not resolve whether the counsel-selected §342.201(d) computation method must be used, or whether Bridgeline may alternatively use §342.201(a) add-on or §342.201(e) tiered simple interest for commercial premium finance.** Counsel has directed the §342.201(d) alternative-rate approach, and per the counsel-guidance discipline, that selection is operative for Bridgeline. Whether other methods would also be permissible is not analyzed in the loaded materials.
+
+4. **Verification note:** The exact-text quotations of Tex. Ins. Code §§651.109(a)–(c), 651.001(1), and 651.152 in this analysis are drawn from the loaded corpus as provided. Before pricing a contract in reliance on §303.009(c)'s 28% cap, Bridgeline should verify the current statutory text of §651.109 and the §303.009 subsection wording against the official Texas statutes to confirm no post-load amendment has altered the incorporation chain or the numerical caps.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Certainty mismatch between headline rule and GAPS ¶1 on the 28% commercial cap.** The RULE section states in bold: "Bridgeline's commercial premium finance loans fall within §303.009(c)'s commercial cap of 28% per year on the face of the statute," and the STATUTORY BASIS/NUANCES ¶1 reinforce 28% as "the applicable statutory maximum." But GAPS ¶1 concedes: "Whether TDI, in an enforcement posture, would treat the operative cap as 24% or 28% is not resolved in the loaded corpus" and directs confirmation with counsel "before pricing any contract above the 24% level." Under the client's "cannot be wrong" standing instruction, the headline should not state 28% as settled while the gap section flags the 24%/28% question as unresolved. Corrected framing: state the textual reading (28% commercial cap on the face of §303.009(c)) but qualify the headline rule as "textual reading, subject to unresolved regulatory-interpretation risk — do not price above 18% floor / 24% non-commercial cap without Pipkin confirmation."
+
+2. **Table row 7 states the 28% commercial cap as "Yes on the face of the statute" without carrying forward the GAPS ¶1 caveat.** A quick reader scanning only the DISTINCT OBLIGATIONS table will conclude 28% is the operative ceiling. The parenthetical "(see NUANCES ¶1)" points to the affirming analysis, not to the GAPS ¶1 unresolved-interpretation risk. Corrected framing: the "Applies to Bridgeline?" cell should read "Textually yes, but regulatory interpretation unresolved — see GAPS ¶1" or the row should cross-reference both NUANCES ¶1 and GAPS ¶1.
+
+3. **NUANCES ¶2 discloses a fact that materially undercuts the 28% headline and should be surfaced earlier.** The nuance acknowledges "the OCCC-published weekly/quarterly/annualized ceiling has, in low-Treasury-rate environments, sat at the 18% floor — making 18% the effective operative ceiling for most premium finance agreements at those times." The RULE section's dismissal of "the commonly quoted '18% APR' figure" as merely "the statutory floor, not the ceiling" is technically correct but misleading given that the floor has often been the operative ceiling in practice. A reader could conclude Bridgeline may contract up to 28% today. Corrected framing: the RULE should state that the operative rate is the currently published OCCC ceiling (which has historically often been at the 18% floor) and that 28% is a statutory maximum on that computation, not a rate Bridgeline may simply select.
+
+4. **NUANCES ¶3 quote-drift risk on §342.201(a).** The draft parenthetically characterizes §342.201(a) as authorizing "an add-on interest method ($18 per $100 per year on the first bracket, etc.)." This appears to be paraphrase presented as though it were a statutory summary; the "$18 per $100" figure is not quoted from statute in the STATUTORY BASIS section and is not needed to answer the question. If the number is stale or wrong, it introduces an inaccuracy under the "cannot be wrong" standard. Corrected framing: remove the numerical parenthetical or replace with "an add-on interest method under §342.201(a)" without the dollar figure unless verified.
+
+5. **NUANCES ¶5 potential over-claim on §3.506 NSF fees.** The draft states "NSF fees under Tex. Bus. & Com. Code §3.506 are separately authorized" without citing an incorporation pathway from Chapter 651 or Chapter 342. Given §651.108's rule that no charge may be imposed "unless … authorized by this chapter," a bare cross-reference to §3.506 without showing the authorization pathway risks over-claim. Corrected framing: either cite the incorporation authority or flag this as an assumption to verify.
+
+6. **The question asks "Is it 18% APR?" — the direct answer is buried.** The user posed a specific yes/no on 18% APR. The draft's direct answer ("No — 18% is the floor, not the ceiling; the ceiling is a floating OCCC-published rate capped at 28% for commercial") is spread across the RULE section and only implicit. Given the "cannot be wrong" standard and the reality flagged in NUANCES ¶2 that 18% is often the operative ceiling in practice, the direct answer should be: "18% is not the statutory ceiling — it is the statutory floor on a floating OCCC-published ceiling — but 18% has frequently been the effective operative ceiling in low-rate environments. The statutory commercial cap is 28% under §303.009(c) on the face of the text, subject to the unresolved regulatory-interpretation risk noted in GAPS ¶1."

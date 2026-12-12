@@ -123,6 +123,7 @@ Needs Python 3 and PyYAML (`pip install pyyaml`).
 
 | Date | Run | What it answers |
 |---|---|---|
+| 2026-06 to 08 | [legal-os-outputs](runs/2026-06-to-08-legal-os-outputs/README.md) | legal-os's Q&A answers on Texas servicing topics, pre-counsel memo work, multi-state comparisons and the 14 non-licensing states survey. Leads, not authority |
 | 2026-12-10 | [agentic-servicing-ops-best-practices](runs/2026-12-10-agentic-servicing-ops-best-practices/report.md) | How to build supervised AI agents for servicing exceptions and graduate them to coded rules: approvals for money and notices, architecture, case records, escalation, failure modes, US regulatory view |
 | 2026-12-10 | [texas-premium-finance-obligations](runs/2026-12-10-texas-premium-finance-obligations/) | Every Texas statute (Ins. Code ch. 651; Fin. Code chs. 302, 303, 306, 342; Prop. Code chs. 72, 74) and 28 TAC ch. 25 rule behind a premium finance loan's obligations, verified against official text; federal Reg Z / Reg B reach; counsel's positions; LetterStream proof-of-mailing options |
 | 2026-12-12 | [regulatory-knowledge-corpus](runs/2026-12-12-regulatory-knowledge-corpus/report.md) | Best practice for a regulatory knowledge corpus: examiner expectations, legal-informatics standards (what to borrow, what to skip), obligation extraction and AI controls, traceability and decision records, multi-state rule modelling and choice of law |

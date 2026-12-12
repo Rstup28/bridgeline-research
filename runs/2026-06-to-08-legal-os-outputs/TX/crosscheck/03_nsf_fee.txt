@@ -1,0 +1,67 @@
+interpret: jurisdiction=TX
+  running clarity-check audit ...
+
+# ANALYSIS: RETURNED-ITEM / NSF FEE ON COMMERCIAL PREMIUM FINANCE AGREEMENT
+
+## 1. PROPOSED ACTION
+Bridgeline charges the commercial insured a $30 returned-item (NSF) fee, described in the premium finance agreement as an insufficient funds charge, when a check or ACH debit tendered as payment on the PFA is dishonored.
+
+## 2. VERDICT
+**PERMITTED** — up to $30 per returned item under Tex. Bus. & Com. Code §3.506, subject to the conditions below.
+
+## 3. GOVERNING RULE
+- **Tex. Bus. & Com. Code §3.506** (processing fee by holder of payment device on dishonor) — sets a $30 statutory maximum.
+- **Tex. Fin. Code §342.502(d)**, incorporated into Ch. 651 via Tex. Ins. Code §651.109 and outside counsel guidance (per outside counsel memo, 2026-01-13, Pipkin, Issue 1) — expressly authorizes assessing a returned-check fee "that does not exceed the amount prescribed by Section 3.506, Business & Commerce Code."
+- **Tex. Ins. Code §651.109** — caps rates and charges by reference to Ch. 342, Finance Code.
+- **Tex. Ins. Code §651.108** — no charge or fee may be imposed unless authorized by Ch. 651.
+
+## 4. DISTINCT OBLIGATIONS
+(only one obligation in play — Bridgeline's imposition of a returned-item fee on the borrower). No third-party notice or duty runs to the carrier or agent from the NSF assessment itself.
+
+## 5. REASONING
+
+**Step 1 — Ch. 651 does not by its own text expressly list an NSF fee.** Section 651.108 provides: "In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter." Section 651.109 in turn provides that "[a]n insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code." Chapter 651 thus authorizes charges by reference to Ch. 342.
+
+**Step 2 — Chapter 342 expressly authorizes an NSF fee up to the §3.506 amount.** Tex. Fin. Code §342.502(d) states: "On a loan subject to this chapter a lender may assess and collect a fee that does not exceed the amount prescribed by Section 3.506, Business & Commerce Code, for the return by a depository institution of a dishonored check, negotiable order of withdrawal, or share draft offered in full or partial payment of a loan."
+
+**Step 3 — Section 3.506 fixes the cap at $30.** Tex. Bus. & Com. Code §3.506(b) provides: "On return of a payment device to the holder following dishonor of the payment device by a payor, the holder, the holder's assignee, agent, or representative, or any other person retained by the holder to seek collection of the face value of the dishonored payment device may charge the drawer or indorser a maximum processing fee of $30." A "payment device" is defined broadly at §3.506(a) as "any check, item, paper or electronic payment, or other payment device used as a medium for payment" — which encompasses both a paper check and an ACH debit.
+
+**Step 4 — Applicability to Bridgeline's commercial book.** Although Ch. 342 standing alone applies to consumer loans (Tex. Fin. Code §342.005), Chapter 651 incorporates Ch. 342's rate and charge provisions without a consumer/commercial limitation (per outside counsel memo, 2026-01-13, Pipkin, Issue 1: "Chapter 651 incorporates the requirements of Texas Finance Code §342 without regard to whether the financing is for commercial or personal lines premiums"). The §3.506 cap therefore applies to Bridgeline's commercial PFAs.
+
+**Step 5 — Not "interest."** The §3.506 fee is a processing fee for dishonor, not interest, and is separately authorized; it does not consume any interest-rate ceiling under §651.109.
+
+**Step 6 — Distinction from the default charge under §651.159.** The returned-item fee under §342.502(d)/§3.506 is a separate authorization from the late/default charge permitted under Tex. Ins. Code §651.159 (which cross-references §342.203). Bridgeline may assess both a late charge (for the missed installment) and an NSF fee (for the dishonored payment instrument) on the same event, because they compensate for different acts (late payment vs. dishonor of payment device) and are separately authorized by statute.
+
+## 6. CONDITIONS
+
+1. **Amount.** The fee must not exceed **$30 per returned item**. Bridgeline's $30 charge sits at the statutory maximum — any escalation requires a statutory amendment.
+2. **Dishonor by a depository institution.** §342.502(d) requires that the check, NOW, or share draft be returned by a depository institution as dishonored. Bridgeline should assess the fee only after actual return by the bank, not on mere presentment failure at Bridgeline's end.
+3. **Disclosure in the PFA.** Tex. Ins. Code §651.152(5) requires the PFA to state "the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment." Best practice is to disclose the NSF fee in the same schedule, described plainly (e.g., "Returned Item Fee: $30 per dishonored check or ACH debit, as authorized by Tex. Bus. & Com. Code §3.506").
+4. **Once per returned item.** Section 3.506 authorizes a maximum of $30 as a **processing fee** per returned payment device — Bridgeline should not stack multiple $30 fees on a single dishonor.
+5. **No stacking with a court-collected reimbursement fee.** Section 3.506(c) prohibits collecting the processing fee if a reimbursement fee has been collected under Tex. Code Crim. Proc. art. 102.007(e); if Bridgeline later receives such a reimbursement, it must refund the earlier $30 to the borrower.
+6. **Recordkeeping.** Maintain the returned-item notice from the depository institution in the borrower file to substantiate the fee under Tex. Ins. Code §651.101.
+
+## 7. RISK / NUANCES
+- Ch. 651 does not expressly name an NSF fee — the authorization flows through the §651.109 → §342.502(d) → §3.506 cross-reference chain. Because outside counsel has expressly resolved that §342 applies to Bridgeline's commercial PFAs via §651.109 (Issue 1, Pipkin memo), the surface-level ambiguity as to which subchapter of §342 applies to commercial PFAs is resolved and the §342.502(d) authorization is available. This is not a §303 or §342 consumer-only carve-out — §342.502(d) sits in the general Subchapter K and is pulled in by §651.109's general reference to "Chapter 342."
+- Bridgeline should NOT rely on any Subchapter F alternate-charge authority (§342.257) as an alternative basis; that subchapter is a consumer small-loan regime and does not apply here (per business profile scoping — consumer-loan alternate-charge statutes not incorporated by Ch. 651 are inapplicable to Bridgeline).
+
+## 8. RECOMMENDATION
+Continue charging the $30 returned-item fee, disclosed in the PFA as authorized by Tex. Bus. & Com. Code §3.506 (via Tex. Fin. Code §342.502(d) and Tex. Ins. Code §651.109); do not exceed $30 per returned item, do not stack the fee on a single dishonor, and refund the fee if a §102.007(e) reimbursement is later collected on the same instrument.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Cross-reference chain rests on outside counsel memo, not statutory text (Section 3, Section 5 Step 4, Section 7).** The draft repeatedly leans on "outside counsel memo, 2026-01-13, Pipkin, Issue 1" to bridge the gap that Ch. 342 by its own terms applies to consumer loans (§342.005) but is being applied here to a commercial PFA. Section 5 Step 4 concedes: "Although Ch. 342 standing alone applies to consumer loans (Tex. Fin. Code §342.005), Chapter 651 incorporates Ch. 342's rate and charge provisions without a consumer/commercial limitation." No quoted text from §651.109 is supplied showing the incorporation runs to §342.502(d) specifically (as opposed to rate/interest provisions only). A sharp reader could misread the confident VERDICT ("PERMITTED — up to $30") as text-supported when it is memo-supported. Corrected framing: quote the exact operative words of §651.109 and identify which subchapter(s) of Ch. 342 are pulled in; if §651.109's incorporation is limited to "rate or charge" ceilings (an interest concept), acknowledge that whether §342.502(d) (a fee authorization, not a rate ceiling) is imported is a separate interpretive step resting on the memo, not on statute.
+
+2. **Section 3 GOVERNING RULE cell overstates §651.109's reach.** The bullet "**Tex. Ins. Code §651.109** — caps rates and charges by reference to Ch. 342, Finance Code" describes §651.109 as a ceiling provision, but the draft then uses it as an affirmative authorization to import §342.502(d)'s fee-permission. A ceiling on rate/charge is not the same as an authorization to assess a new fee category. Corrected framing: distinguish "§651.109 caps what may be charged" from "§651.109 authorizes charges not otherwise permitted by Ch. 651"; §651.108 forbids any charge "unless authorized by this chapter [651]," and it is not self-evident from the quoted text that §651.109's reference to Ch. 342 satisfies §651.108's "authorized by this chapter" requirement for a returned-item fee.
+
+3. **Section 5 Step 3 — "payment device" definition quote may be paraphrased.** The draft quotes §3.506(a) as defining "payment device" as "any check, item, paper or electronic payment, or other payment device used as a medium for payment" and then asserts this "encompasses both a paper check and an ACH debit." Verify the quote against the current statutory text; the actual §3.506(a) definition language should be confirmed verbatim before relying on it to sweep in ACH debits. If ACH coverage is inferential rather than textual, say so.
+
+4. **Section 6 Condition 2 — "dishonor by a depository institution" may be narrower than an ACH return.** §342.502(d) as quoted refers to "return by a depository institution of a dishonored check, negotiable order of withdrawal, or share draft." That enumerated list does not textually include an ACH debit return. The draft's Step 3 uses the broader §3.506 "payment device" definition to reach ACH, but §342.502(d) (the fee-authorization statute for Ch. 342 loans) uses the narrower list. A sharp reader could assess a $30 fee on an ACH return believing §342.502(d) authorizes it when the statute's enumerated instruments arguably do not. Corrected framing: flag that ACH-debit returns may fall outside §342.502(d)'s enumerated instruments even if within §3.506(a)'s "payment device" definition, and treat that as an open question rather than resolved.
+
+5. **Section 6 Condition 5 / Section 8 — §3.506(c) refund duty stated more categorically than the statute may support.** The draft states Bridgeline "must refund the earlier $30 to the borrower" if a Tex. Code Crim. Proc. art. 102.007(e) reimbursement is later collected. Verify that §3.506(c) imposes an affirmative refund obligation (as opposed to barring collection of the processing fee where the reimbursement has already been collected). If the statute is a bar-on-collection rather than a refund mandate, the Condition should be reframed.
+
+6. **Section 5 Step 6 — "may assess both" stacking conclusion is stated as settled.** The draft asserts Bridgeline "may assess both a late charge … and an NSF fee … on the same event, because they compensate for different acts." No quoted text from §651.159, §342.203, or §342.502(d) is provided showing that simultaneous assessment is permitted; the conclusion rests on a functional/policy rationale ("different acts"). Corrected framing: either quote operative text permitting concurrent assessment or acknowledge this is a reasoned inference and note any anti-pyramiding limitation in §342.203 that could constrain it.
+
+7. **Section 6 Condition 3 — §651.152(5) disclosure quote applies to "default or delinquency" charge, not returned-item fee.** The quoted text — "the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment" — addresses late/default charges, not NSF fees. The draft then says "Best practice is to disclose the NSF fee in the same schedule." A sharp reader could conclude §651.152(5) mandates NSF-fee disclosure when the quoted text does not reach it. Corrected framing: state that §651.152(5) does not by its terms require NSF-fee disclosure, and that disclosure is a prudential recommendation, not a statutory command — or identify the actual disclosure hook if one exists.

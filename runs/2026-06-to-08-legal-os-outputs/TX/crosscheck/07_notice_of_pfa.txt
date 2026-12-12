@@ -1,0 +1,87 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: disclosures
+question_id: caa94bb5-9520-45a9-a7ff-aa888804c721
+cited sections: ['25.10', '25.11', '25.31', '25.58', '25.63', '25.64', '651.160', '651.161', '651.162', '651.165', '651.165.', '651.208']
+
+# Notice of Premium Finance Agreement to Insurer
+
+## RULE
+
+An insurance premium finance company that enters into a premium finance agreement containing an assignment or power of attorney must notify the insurer whose premiums are being financed (i) of the existence of the agreement and (ii) of the party to whom premium payment has been made, and must do so within 30 days after the insurance premium finance company accepts the agreement. Failure to give this notice does not invalidate the premium finance agreement, but it forfeits Bridgeline's ability to require the insurer to remit unearned premiums directly to Bridgeline on cancellation — the insurer may instead comply by returning unearned premiums to the producing agent, per Tex. Ins. Code §651.162(f). Notice to the carrier under §651.165 is one of three cumulative conditions for perfecting Bridgeline's right to receive unearned premium refunds directly from the carrier (per outside counsel memo, 2026-01-13, Pipkin, Issue 5).
+
+## STATUTORY BASIS
+
+**Tex. Ins. Code §651.165 — Required Notice of Certain Premium Finance Agreements** (verbatim):
+
+> "(a) An insurance premium finance company that enters into a premium finance agreement that includes an assignment or power of attorney shall notify the insurer or the Texas Windstorm Insurance Association, the Texas Automobile Insurance Plan Association, or the Texas Medical Liability Insurance Underwriting Association whose premiums are being financed:
+> (1) of the existence of the agreement; and
+> (2) to whom the premium payment has been made.
+> (b) An insurance premium finance company shall notify and fund all premiums to a county mutual insurance company unless the insurance premium finance company is authorized in writing by the county mutual insurance company to notify or fund an agent or managing general agent.
+> (c) Notice required under this section must be made before the 31st day after the date the premium finance agreement is accepted by the insurance premium finance company."
+
+**Tex. Ins. Code §651.160 — Power of Attorney** (verbatim, as requested):
+
+> "A premium finance agreement may contain a power of attorney that enables the insurance premium finance company to cancel any or all of the insurance contracts listed in the agreement as provided by Section 651.161."
+
+**Note on the user's citation:** The question asks for §651.160 to be quoted verbatim, but §651.160 governs only the POA authority to cancel — it does NOT contain the notice-to-insurer obligation. The notice obligation the question describes is located at §651.165. Both sections are quoted above so the record is complete.
+
+**Consequence of failure — Tex. Ins. Code §651.162(f)** (verbatim):
+
+> "If the insurance premium finance company failed to comply with Section 651.165, the insurer, including the Texas Windstorm Insurance Association, the Texas Automobile Insurance Plan Association, and the Texas Medical Liability Insurance Underwriting Association, may comply with its legal duty to return the unearned premiums due under the insurance contract to the insurance premium finance company by returning those unearned premiums to the producing agent."
+
+**Regulatory reinforcement — 28 TAC §25.64(a)** (verbatim):
+
+> "An insurance premium finance company which enters into an insurance premium finance agreement with an insured to finance an insurance policy or policies shall notify the insurer whose premiums are being financed of the existence of such agreement within a reasonable period of time not to exceed 30 days after the date such agreement is received by the insurance premium finance company."
+
+## DISTINCT OBLIGATIONS
+
+| # | Who Owes | What | To Whom | By When | Authority | Note |
+|---|----------|------|---------|---------|-----------|------|
+| 1 | Bridgeline (IPFC) | Notice of Premium Finance Agreement (NOPFA) stating (i) existence of the PFA and (ii) party to whom premium payment was made | The **insurer** (carrier) whose premiums are financed — NOT the producing agent (except for county mutuals with written authorization under §651.165(b)) | Before the 31st day after Bridgeline accepts the PFA | Tex. Ins. Code §651.165(a), (c); 28 TAC §25.64(a) | Independent perfection step. Notice to the agent does NOT satisfy §651.165 (28 TAC §25.64(b)) unless the carrier is a county mutual that has authorized agent notice in writing. |
+| 2 | Bridgeline (IPFC) | PFA contains adequate POA language | (Contained in PFA itself) | At PFA execution | Tex. Ins. Code §651.160 | Existing PFA POA language already adequate per outside counsel memo, 2026-01-13, Pipkin (Issue 4). Independent of Obligation 1. |
+| 3 | Bridgeline (IPFC) | Proper Notice of Intent to Cancel (NOITC), then Notice of Cancellation (NOC), on default | Insured + agent (NOITC); insurer + insured + agent (NOC) | NOITC: cancellation date no earlier than 10 days after mailing; NOC: only after 10-day cure window expires | Tex. Ins. Code §651.161; 28 TAC §§25.58, 25.59 | Independent of Obligation 1. Required for actual cancellation and thus for triggering the carrier's §651.162(b) 60-day refund duty. |
+
+**These are THREE SEPARATE obligations; satisfying one does NOT discharge the others.** Per outside counsel (Issue 5), all three (POA in PFA + §651.165 notice to carrier + §651.161 cancellation notices) are cumulative conditions for perfecting Bridgeline's right to receive unearned premium refunds directly from the carrier.
+
+## NUANCES / EXCEPTIONS
+
+1. **Consequence of missing the 30-day notice is not invalidation of the PFA — it is loss of direct-refund perfection.** Under §651.162(a)-(c), if Bridgeline gave §651.165 notice, the insurer must return unearned premiums *directly to Bridgeline* within 60 days (extended to 90 days for audit-based policies per 28 TAC §25.10(a)). Under §651.162(f), if Bridgeline **failed** to comply with §651.165, the insurer may satisfy its refund duty by returning unearned premiums to the *producing agent* instead — Bridgeline then must recover from the agent, adding collection risk. This is the operative consequence, not PFA invalidity.
+
+2. **"Insurer" means the carrier, not the agent.** 28 TAC §25.64(b) is explicit: "notice to an insurance agent or to a managing general agency of the insurer is not notice under the Insurance Code, Article 24.22 [now §651.165]." The sole statutory exception is the county mutual carve-out in §651.165(b) — notice to an agent or MGA of a county mutual is effective only if the county mutual has authorized it *in writing*.
+
+3. **28 TAC §25.63(b) — the "check-accompaniment" rule — is arguably inapplicable to Bridgeline's current model.** That rule requires the NOPFA to accompany each premium finance check delivered to the insurer. Per outside counsel memo, 2026-01-13, Pipkin (Issue 7), because Bridgeline does not directly remit the premium finance funds to the carrier (the producing agent remits gross premium), 28 TAC §25.63(b) is "arguably inapplicable." Bridgeline satisfies the statutory notice obligation by sending the NOPFA directly to the carrier within the 30-day window under §651.165(c). As a best-practice safeguard, counsel recommends asking the agent to include a copy of the NOPFA when remitting gross premium to the insurer.
+
+4. **Commercial-purpose scope.** Bridgeline finances only commercial premiums (property/casualty). §651.165 applies without regard to commercial-versus-personal distinction; no consumer-only carve-out changes the 30-day trigger.
+
+5. **Ambiguity — "acceptance" of the PFA.** §651.165(c) runs the clock from "the date the premium finance agreement is accepted by the insurance premium finance company." 28 TAC §25.64(a) uses "received." "Accepted" is undefined in Chapter 651 and is not clearly defined by the loaded rules. Bridgeline should adopt a documented internal convention (e.g., date of funding, or date the PFA is countersigned by an authorized Bridgeline signatory) and apply it consistently. For safety, using the earliest defensible trigger date (typically PFA countersignature or receipt) is conservative.
+
+## GAPS
+
+1. **No statutory or regulatory prescription of the form/method of the §651.165 notice.** The statute is silent on whether the notice must be by mail, e-mail, EDI, or another channel; on any required content beyond the two items in §651.165(a); and on any required retention format. 28 TAC §25.31(e) prescribes minimum content for the NOPFA form (insured name/address, agent name/address, insurance company name/address, policy number/term/inception, amount financed, person to whom funds were paid), but does not prescribe transmission method. Bridgeline should maintain proof of transmission for each NOPFA to defend the perfection status.
+
+2. **No statutory penalty schedule tied specifically to §651.165 non-compliance.** The consequence is functional (loss of direct refund entitlement per §651.162(f)), not a fine. Separately, §651.208 (Class B misdemeanor) and Chapter 82 sanctions could theoretically be triggered for intentional/knowing/reckless/negligent violations of Chapter 651, but the statute does not identify §651.165 as a distinct violation category.
+
+3. **Interaction with surplus-lines placements is not addressed in the loaded corpus.** Chapter 981 governs surplus lines placement and 28 TAC §25.11 requires surplus lines agents to return gross unearned premiums to the IPFC within 60 days of cancellation notice, but neither text specifies how §651.165 notice to a non-admitted (surplus lines) carrier is to be delivered or whether notice to the surplus lines agent suffices. Counsel guidance and the loaded corpus do not resolve this; Bridgeline should treat surplus lines carriers the same as admitted carriers for §651.165 purposes absent specific guidance.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **RULE section — substitute-language risk on the consequence.** The passage "the insurer may instead comply by returning unearned premiums to the producing agent, per Tex. Ins. Code §651.162(f)" combined with the earlier "forfeits Bridgeline's ability to require the insurer to remit unearned premiums directly to Bridgeline" can be misread as saying §651.162(f) creates an alternative discharge pathway that is automatically available whenever notice is missed. The quoted §651.162(f) text says the insurer "*may* comply … *by* returning those unearned premiums to the producing agent" — it is a permissive safe harbor for the insurer, not a mandatory redirection. Corrected framing: state that on §651.165 non-compliance, the insurer *retains discretion* to discharge its refund duty by paying the producing agent; Bridgeline loses the *entitlement to compel* direct payment but the insurer is not required to reroute.
+
+2. **RULE section — "three cumulative conditions" over-claim / conflation.** The sentence "Notice to the carrier under §651.165 is one of three cumulative conditions for perfecting Bridgeline's right to receive unearned premium refunds directly from the carrier" conflates three analytically distinct requirements (POA in PFA under §651.160; notice under §651.165; cancellation notices under §651.161) into a single "perfection" workflow attributed to the statute. Only §651.165 is textually tied to the direct-refund consequence in §651.162(f). The "three cumulative conditions" framing is sourced to an outside-counsel memo, not to statutory text. Corrected framing: attribute the three-condition synthesis explicitly to counsel's analysis and note that §651.162(f)'s text ties the consequence only to §651.165 non-compliance.
+
+3. **STATUTORY BASIS — quote drift risk on §651.165(a).** The quoted subsection (a) has clause (2) reading "to whom the premium payment has been made." Grammatically this reads as a dangling fragment following "shall notify the insurer … whose premiums are being financed: (1) of the existence of the agreement; and (2) to whom …" — the parallel construction in the RULE paragraph renders it as "(ii) of the party to whom premium payment has been made," which is a substantive gloss, not a verbatim reproduction. Flag for verification against the official code text; if the statute in fact reads "of the person to whom …" or similar, the "verbatim" quote is inaccurate.
+
+4. **STATUTORY BASIS — §651.160 verbatim quote may be incomplete.** The quoted text is a single sentence. If §651.160 contains additional subsections or provisos in the official text, quoting only one sentence as the whole section is a quote-drift risk. Verify that §651.160 has no (b)/(c) subsections before representing this as the complete verbatim section.
+
+5. **Table Row 1 vs. Nuance 3 — internal inconsistency on notice sufficiency.** Row 1 states categorically that Bridgeline satisfies §651.165 by sending NOPFA directly to the carrier within 30 days. Nuance 3, however, concedes that 28 TAC §25.63(b) (check-accompaniment) is only "arguably inapplicable" because Bridgeline does not remit premium directly. A sharp reader relying on Row 1 alone would not see that the sufficiency of standalone NOPFA transmission (untethered from a premium check) rests on a contested regulatory reading. Corrected framing: Row 1 should carry a footnote flagging that direct-mail NOPFA sufficiency depends on 28 TAC §25.63(b) being inapplicable to Bridgeline's remittance model.
+
+6. **Nuance 5 — ambiguity conceded but Row 1 states deadline as settled.** Row 1's "Before the 31st day after Bridgeline accepts the PFA" states the trigger as if the acceptance date were determinate, while Nuance 5 concedes "accepted" is undefined and that §25.64(a) uses "received" instead. The regulation's 30-day-from-*receipt* trigger could run earlier than the statute's acceptance trigger, meaning the effective compliance deadline may be the earlier of the two. Corrected framing: Row 1 should state the deadline as "the earlier of 30 days after receipt (28 TAC §25.64(a)) or before the 31st day after acceptance (§651.165(c))."
+
+7. **Nuance 1 — 90-day audit extension citation.** "extended to 90 days for audit-based policies per 28 TAC §25.10(a)" is stated as settled but the cross-reference is to a rule that (based on the surrounding discussion of §25.11 and §25.31) may not in fact contain that extension. If §25.10(a) does not textually address audit-policy refund timing, this is a citation-accuracy risk. Verify.
+
+8. **Gap 3 — surplus lines default recommendation is an over-claim by omission.** The recommendation to "treat surplus lines carriers the same as admitted carriers for §651.165 purposes absent specific guidance" is presented as a safe default, but §651.165(a) enumerates specific entities (insurer, TWIA, TAIPA, TMLIUA) and is silent on non-admitted carriers and surplus lines agents. A conservative reading might require notice to *both* the surplus lines agent and the non-admitted carrier; the draft's "same as admitted carriers" default may under-notice. Flag for counsel confirmation before adoption.

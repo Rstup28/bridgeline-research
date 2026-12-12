@@ -1,0 +1,127 @@
+interpret: jurisdiction=TX
+  running clarity-check audit ...
+
+# ANALYSIS: Minimum Down Payment, Maximum Term, and Maximum Amount Financed on Commercial Premium Finance Agreements Under Texas Law
+
+## 1. PROPOSED ACTION
+
+Bridgeline proposes to require, on commercial premium finance agreements financed under Texas Insurance Code Chapter 651:
+- A minimum down payment equal to the greater of (a) 10% of gross premium, or (b) the weighted minimum earned premium less 10 percentage points; and
+- Financing of the balance over a maximum of 11 monthly installments.
+
+The question presented is whether Texas premium finance law imposes any (i) minimum down payment, (ii) maximum term (number of installments), or (iii) maximum amount financed constraint on commercial premium finance transactions.
+
+## 2. VERDICT
+
+**PERMITTED.** Texas Insurance Code Chapter 651 and 28 Tex. Admin. Code Chapter 25 are **silent** as to (i) any minimum down payment, (ii) any maximum term or number of installments, and (iii) any maximum amount financed on commercial premium finance agreements. The only statutory constraints that touch these parameters are (a) a rate ceiling incorporated by reference to Tex. Fin. Code Ch. 342, and (b) required disclosure of the down payment amount and installment schedule if any are used. Bridgeline's proposed down-payment floor and 11-month cap are more restrictive than what Texas law requires, and Texas law does not prohibit a lender from imposing its own commercially reasonable underwriting parameters.
+
+## 3. GOVERNING RULE
+
+- **Tex. Ins. Code §651.109** (rate/charge limitations, incorporating Tex. Fin. Code Ch. 342)
+- **Tex. Ins. Code §651.151(c)(6)–(10)** (required disclosure of "the amount of any down payment," "the principal balance," and "the balance payable by the insured")
+- **Tex. Ins. Code §651.152(2)–(4)** (required disclosure of "the number of installments," "the amount of each installment," and "the due date or period of each installment")
+- **28 Tex. Admin. Code §25.42** (rate and refund chart in compliance with Tex. Fin. Code Chs. 3 and 4 and Tex. Ins. Code Ch. 24 [now Ch. 651])
+- **Tex. Fin. Code §342.005** — commercial applicability confirmed for cross-referenced provisions per outside counsel memo, 2026-01-13, Pipkin (Issue 1)
+
+## 4. DISTINCT OBLIGATIONS
+
+This action implicates the following distinct obligations, each of which is separate and independent. Compliance with one does not discharge the others:
+
+| # | Who | Owes What | To Whom | By When | Authority |
+|---|---|---|---|---|---|
+| 1 | Bridgeline (as insurance premium finance company) | Must disclose the down payment amount in the premium finance agreement | The commercial insured | At the time the PFA is executed | Tex. Ins. Code §651.151(c)(7) |
+| 2 | Bridgeline | Must disclose the principal balance (premiums financed minus down payment) | The commercial insured | At the time the PFA is executed | Tex. Ins. Code §651.151(c)(8) |
+| 3 | Bridgeline | Must disclose the number of installments, amount of each installment, and due dates | The commercial insured | At the time the PFA is executed | Tex. Ins. Code §651.152(2)–(4) |
+| 4 | Bridgeline | Must not exceed the interest rate ceiling of Tex. Fin. Code Ch. 342 | The commercial insured | Continuously throughout the term of the PFA | Tex. Ins. Code §651.109 |
+
+These are FOUR SEPARATE obligations; satisfying one does NOT discharge the others.
+
+## 5. REASONING
+
+### A. Exact-text search for a minimum down payment requirement
+
+I have searched the loaded corpus — Tex. Ins. Code Ch. 651 and 28 Tex. Admin. Code Ch. 25 — for any provision requiring a minimum down payment on a premium finance agreement (commercial or otherwise). **No such provision exists.**
+
+The only statutory references to a "down payment" in Chapter 651 are disclosure requirements, not substantive floors:
+
+- **§651.151(c)(7)**: the PFA must contain "the amount of any down payment" (emphasis added — "any," indicating the amount can be zero).
+- **§651.151(c)(8)**: the "principal balance" is defined as "the difference between the amounts under Subdivisions (6) [total premiums] and (7) [down payment]."
+- **§651.109(c)**: "The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement." (Again, "any" — no mandatory minimum.)
+
+Because the statute references "any down payment" without specifying a minimum, and because §651.151 requires disclosure only of whatever down payment is contracted for, the statute is silent on any mandatory minimum. Under the SILENCE IS NOT PROHIBITION rule, this silence does not create an obligation to require any specific down payment. A lender is free to require a down payment as an underwriting matter.
+
+### B. Exact-text search for a maximum term / number of installments
+
+Chapter 651 is silent on any maximum term or maximum number of installments for a premium finance agreement.
+
+The only relevant provisions:
+
+- **§651.152(2)**: the PFA must disclose "the number of installments required under the agreement" — a disclosure duty, not a cap.
+- **§651.152(4)**: the PFA must disclose "the due date or period of each installment" — a disclosure duty, not a cap.
+- Tex. Fin. Code §342.508 (maximum loan term for §342.201 loans) applies by its terms to "loan contract[s] under Section 342.201(a) or Section 342.201(e)." Chapter 651 incorporates Chapter 342's **rate ceiling** via §651.109, but it does not incorporate §342.508's term limits. Section 342.508 governs consumer installment loans, not commercial premium finance. Under the BUSINESS PROFILE scoping rules, provisions of Ch. 342 that are not incorporated by reference into Ch. 651 (such as §342.508) do NOT apply to Bridgeline's commercial premium finance agreements.
+
+Bridgeline's 11-month cap is more conservative than what any Texas statute requires (there is no statutory cap at all) and is well within industry norms.
+
+### C. Exact-text search for a maximum amount financed
+
+Chapter 651 is silent on any maximum amount that may be financed under a commercial premium finance agreement. There is no statutory ceiling on the principal balance of a commercial PFA in Texas.
+
+### D. Rate ceiling — the only quantitative constraint
+
+The one quantitative constraint that Chapter 651 does impose is a rate/charge ceiling:
+
+> "An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code." (Tex. Ins. Code §651.109(a))
+
+Per outside counsel memo, 2026-01-13, Pipkin (Issue 1), this incorporation of Chapter 342 applies to commercial premium finance loans notwithstanding §342.005's "primarily for personal, family, or household use" language. So Bridgeline must ensure that the rate on the financed balance does not exceed the Ch. 342 ceiling as applied via §651.109. But this is a **rate** constraint, not a down-payment, term, or amount-financed constraint.
+
+### E. Bridgeline's underwriting parameters are commercially reasonable and permitted
+
+Bridgeline's proposed structure — a down-payment floor tied to the greater of 10% or the weighted minimum earned premium less 10 percentage points, and an 11-month term cap — is an **underwriting** decision, not a regulatory requirement. Texas premium finance law does not restrict a lender from imposing its own commercially reasonable underwriting parameters that are more conservative than statutory floors/ceilings. The down-payment floor tied to minimum earned premium is standard industry practice to ensure that, upon default and cancellation, the returned unearned premium plus the down payment cover the outstanding balance.
+
+Under the EXACT-TEXT TEST, I cannot quote any statutory language that would prohibit Bridgeline from setting these parameters. Absent quotable prohibiting text, the action is permitted.
+
+## 6. CONDITIONS (PERMITTED)
+
+Bridgeline may implement the proposed minimum down payment and 11-month term cap on commercial premium finance agreements, provided that:
+
+1. **Rate ceiling compliance (§651.109 / Ch. 342)**: The finance charge on the financed balance (premiums minus down payment) does not exceed the ceiling under Tex. Fin. Code Ch. 342, as incorporated by §651.109. Per outside counsel memo, 2026-01-13, Pipkin (Issue 1), Ch. 342 applies via §651.109 to commercial premium finance.
+
+2. **Full disclosure in the PFA (§§651.151, 651.152)**: Every PFA must disclose:
+   - The down payment amount (§651.151(c)(7));
+   - The principal balance (§651.151(c)(8));
+   - The total finance charge (§651.151(c)(9));
+   - The balance payable by the insured (§651.151(c)(10));
+   - The APR (§651.152(1));
+   - The number of installments (§651.152(2));
+   - The amount of each installment (§651.152(3));
+   - The due date or period of each installment (§651.152(4));
+   - The default/delinquency charge method (§651.152(5)); and
+   - The method of computing unearned finance charge on prepayment (§651.152(6)).
+
+3. **Form of disclosure (§651.153)**: Disclosures must be made clearly, conspicuously, and in meaningful sequence, with "finance charge" and "annual percentage rate" more conspicuous than other terminology, and each numerical amount printed in at least the equivalent of 10-point type, 75/1,000-inch computer type, or elite-size typewritten numerals.
+
+4. **Refund method on early payoff / cancellation (§651.158, per outside counsel memo, 2026-01-13, Pipkin, Issue 2)**: Bridgeline applies Tex. Fin. Code §342.351 (Rule of 78 / sum of periodic balances) for refund calculations. The 11-month term is comfortably within the "regular" loan classification that counsel confirmed is appropriate for §342.351.
+
+5. **Cancellation / notice / perfection obligations (§§651.160, 651.161, 651.165)** remain applicable per outside counsel memo, 2026-01-13, Pipkin (Issues 4–5): the PFA must include an adequate power of attorney; the insurance premium finance company must give the insurer notice of the PFA within 30 days of acceptance (§651.165); and cancellation must follow §651.161's intent-to-cancel and cancellation-notice procedures. These obligations are independent of down-payment and term parameters.
+
+## 7. RECOMMENDATION
+
+Proceed. Texas premium finance law does not impose any minimum down payment, maximum term, or maximum amount financed on commercial premium finance agreements — the statute is silent on all three parameters — and Bridgeline's proposed structure (10% / min earned premium – 10% down payment floor; 11-month term cap) is a permissible underwriting choice. Confirm that (i) the rate on the financed balance stays within the Ch. 342 ceiling as incorporated by §651.109, and (ii) all §§651.151–651.153 disclosures accurately reflect the down payment, principal balance, and installment schedule actually used.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / plausibility risk on §651.109(c).** The draft quotes §651.109(c) as: *"The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."* This precise wording is offered inside quotation marks and is load-bearing for the "any" = "including zero" inference in Section 5.A. If the actual code text differs (e.g., uses different phrasing or is located in a different subsection), the whole "silence on minimum down payment" argument loses its quoted anchor. **Corrected framing:** Verify verbatim against the code before delivery; if the exact wording cannot be confirmed, paraphrase and drop quotation marks, or cite only §651.151(c)(7)'s "amount of any down payment" language, which the draft also relies on.
+
+2. **Quote drift risk on §651.151(c)(7)–(10) and §651.152(2)–(4) subsection numbering.** The draft assigns very specific subdivision numbers ("(c)(7) down payment," "(c)(8) principal balance," "(c)(9) finance charge," "(c)(10) balance payable"; "§651.152(2) number of installments," "(3) amount," "(4) due date"). These are quoted with confidence and drive the Section 6 disclosure checklist. If the subdivision numbering is off by one (a common drift pattern when a statute has been recodified), every citation in Sections 3, 4, 5.A, 5.B, and 6.2 is wrong. **Corrected framing:** Spot-check each cited subdivision number against the current code text; the argument does not depend on the numbering, only on the substance, so mis-numbering is pure avoidable risk.
+
+3. **Over-claim by omission — the memo's scope on §342.005.** Section 3 cites "Tex. Fin. Code §342.005 — commercial applicability confirmed for cross-referenced provisions per outside counsel memo, 2026-01-13, Pipkin (Issue 1)," and Section 5.D repeats that "this incorporation of Chapter 342 applies to commercial premium finance loans notwithstanding §342.005's 'primarily for personal, family, or household use' language." A sharp reader could infer that ALL of Ch. 342 applies commercially via §651.109. The draft itself (Section 5.B) relies on the opposite proposition — that §342.508's term cap does NOT apply because it is not incorporated. **Corrected framing:** State explicitly that the Pipkin memo confirmed commercial applicability of the §651.109 **rate ceiling** cross-reference only, and does NOT extend Ch. 342's other substantive provisions (term caps, loan-classification rules, consumer-protection provisions) to commercial PFAs.
+
+4. **False-alternative / scope risk on §342.508.** Section 5.B names §342.508's term limit and then says it does not apply. Good — but the same paragraph reasons partly from "§342.508 governs consumer installment loans, not commercial premium finance," which conflates two independent reasons (non-incorporation into Ch. 651 AND consumer scope). If a reader accepts only the consumer/commercial reason and Pipkin's memo (Issue 1) is later read to bridge the consumer/commercial gap generally, §342.508 could be argued back in. **Corrected framing:** Rest the exclusion of §342.508 on non-incorporation into §651.109 (which incorporates only the rate/charge ceiling), independent of §342.005's personal-use language.
+
+5. **Internal inconsistency — Rule of 78 / §342.351 characterization in Condition 4.** Condition 4 states "The 11-month term is comfortably within the 'regular' loan classification that counsel confirmed is appropriate for §342.351." The rest of the answer is careful to say Ch. 342's substantive rules do not flow through §651.109 except for the rate ceiling. Importing a Ch. 342 refund-method classification ("regular" loan) as a governing standard is in tension with that framing unless §651.158 itself cross-references §342.351. **Corrected framing:** Clarify whether §651.158 directly incorporates §342.351's refund method (and the "regular" classification), or whether this is a Bridgeline election; if the latter, do not present the classification as a legal constraint.
+
+6. **Ambiguity hidden in confident phrasing — "SILENCE IS NOT PROHIBITION" and "EXACT-TEXT TEST."** Sections 5.A and 5.E invoke these as if they were established interpretive canons. A sharp regulator reading this could note that Texas Department of Insurance has rulemaking authority under Ch. 651 and that silence in the statute does not preclude regulatory action or enforcement guidance. **Corrected framing:** Note that the conclusion rests on the current text of Ch. 651 and 28 TAC Ch. 25 as loaded; if TDI has issued bulletins, commissioner's orders, or interpretive letters on down-payment or term parameters for commercial PFAs, those have not been reviewed and could alter the analysis.
+
+7. **Over-claim by omission — insurer/notice obligation described only as running to the insurer.** Condition 5 states "the insurance premium finance company must give the insurer notice of the PFA within 30 days of acceptance (§651.165)." This is outside the question presented (down payment / term / amount financed), but because Condition 5 is included, its accuracy is in scope. If §651.165 also requires notice to any other party (e.g., the insured, an agent, or the Commissioner) or has a different trigger than "acceptance," the compressed phrasing understates the obligation. **Corrected framing:** Either drop Condition 5 as outside the question, or state the §651.165 notice obligation in full (parties, trigger, deadline, form) rather than in one compressed clause.
