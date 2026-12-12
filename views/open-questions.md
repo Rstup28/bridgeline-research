@@ -16,3 +16,4 @@
 - **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Meanwhile: Ask counsel
 - **OQ-0013** Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it? Meanwhile: Ask counsel; Tripp's written question unanswered
 - **OQ-0014** Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter. Meanwhile: Follow 25.27
+- **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Meanwhile: No Arkansas loans until answered; if we ever cancel an Arkansas policy, send a 10-day notice of intent to the insured and the agent of record before any notice to the insurer
