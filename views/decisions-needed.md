@@ -8,6 +8,7 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 - **BR-0003** Only a missed installment triggers cancellation; payments go to the installment before any fee. Stages: cancellation. `rules/cancellation.md`
 - **BR-0011** After acceleration for default, accrue no more than 6% a year until OQ-0012 is answered. Stages: cancellation. `rules/cancellation.md`
+- **BR-0016** One collection contact log per loan, written the same day. Stages: delinquency. `rules/delinquency.md`
 - **DEC-0001** The NOITC is mailed no later than 5 days past due (value 5). Stages: cancellation. `decisions/cancellation.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after actual mailing (value 11). Stages: cancellation. `decisions/cancellation.md`
 
@@ -15,9 +16,9 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 - **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Stages: no action yet.
 - **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Stages: no action yet.
-- **OQ-0003** Do 651.108 / 651.159 make Fin. Code 342.203 the exclusive late-charge authority (306.005/.006 unavailable)? Stages: no action yet.
-- **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Stages: no action yet.
-- **OQ-0005** May we charge the $30 NSF fee (Bus. & Com. Code 3.506) on a PFA? Stages: no action yet.
+- **OQ-0003** Do 651.108 / 651.159 make Fin. Code 342.203 the exclusive late-charge authority (306.005/.006 unavailable)? Stages: delinquency.
+- **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Stages: delinquency.
+- **OQ-0005** May we charge the $30 NSF fee (Bus. & Com. Code 3.506) on a PFA? Stages: delinquency.
 - **OQ-0006** Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link? Stages: cancellation.
 - **OQ-0007** Is first-class mail with a Certificate of Mailing enough for 651.161? Stages: cancellation.
 - **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Stages: no action yet.

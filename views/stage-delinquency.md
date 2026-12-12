@@ -2,4 +2,87 @@
 
 # Loan stage: delinquency
 
-No actions written for this stage yet.
+## LA-0017 Daily delinquency emails T+1 to T+15
+- **What:** One email a day to the insured from T+1 to T+15 for the billing period, the agent copied on the days in BR-0015; T+11 carries the late-charge notice, T+15 the final notice.
+- **To whom:** insured, agent
+- **When:** Each day past due from 1 to 15, per NLS days past due.
+- **Applies to:** every Texas loan with an installment past due, down payment settled, not paid off
+- **Built:** partial (ipf-servicing: communications-scheduler, delinquency handler, outbox-sender)
+- **Proof:** ipf-portal DB / communication_outbox / sent_at
+
+**Rule BR-0015 The insured gets a daily email from T+1 to T+15, the agent on set days**
+- TX requirement TX-Q-0022 We collect only by lawful means, without unfair debt collection practices
+  - TX-P-0048 (28 Tex. Admin. Code §25.60): "In attempting to collect money due on an insurance premium finance loan from the insured, and prior to implementing the power of attorney, a licensee shall not use unfair debt collection practices, but only lawful remedies authorized under the laws of this state."
+- TX requirement TX-Q-0023 Every collection contact is recorded
+  - TX-P-0049 (28 Tex. Admin. Code §25.61): "An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+
+## LA-0018 Ops is told the day a loan becomes delinquent
+- **What:** A loan entering T+1 appears on the ops digest with amount due, agent and history, so a person can call before the ladder runs out.
+- **To whom:** ops
+- **When:** T+1, then daily while delinquent.
+- **Applies to:** every Texas loan with an installment past due, down payment settled
+- **Built:** not_built (not built; the delinquency emails alert no one internally)
+- **Proof:** none (finding)
+
+**Rule BR-0015 The insured gets a daily email from T+1 to T+15, the agent on set days**
+- TX requirement TX-Q-0022 We collect only by lawful means, without unfair debt collection practices
+  - TX-P-0048 (28 Tex. Admin. Code §25.60): "In attempting to collect money due on an insurance premium finance loan from the insured, and prior to implementing the power of attorney, a licensee shall not use unfair debt collection practices, but only lawful remedies authorized under the laws of this state."
+- TX requirement TX-Q-0023 Every collection contact is recorded
+  - TX-P-0049 (28 Tex. Admin. Code §25.61): "An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+
+**Rule BR-0016 One collection contact log per loan, written the same day**
+- TX requirement TX-Q-0023 Every collection contact is recorded
+  - TX-P-0049 (28 Tex. Admin. Code §25.61): "An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+- TX requirement TX-Q-0022 We collect only by lawful means, without unfair debt collection practices
+  - TX-P-0048 (28 Tex. Admin. Code §25.60): "In attempting to collect money due on an insurance premium finance loan from the insured, and prior to implementing the power of attorney, a licensee shall not use unfair debt collection practices, but only lawful remedies authorized under the laws of this state."
+
+## LA-0019 The default charge is assessed in NLS on day 11, at 5%, once **(provisional: rests on an open question)**
+- **What:** NLS assesses the default charge on the installment if still unpaid on day 11, at DEC-0009 of the scheduled installment, once; a check compares NLS's charge with the rule.
+- **To whom:** ops
+- **When:** Day 11 after the due date (DEC-0008).
+- **Applies to:** every Texas loan with an installment unpaid on day 11
+- **Built:** partial (NLS late-loan event (set up in NLS); nothing checks NLS's charge against the rule)
+- **Proof:** ipf-portal DB / nls_loan_sync / current_late_charge_balance
+
+**Rule BR-0013 The default charge is 5% of the scheduled installment, on day 11, once per installment**
+- Decision DEC-0008 The default charge is assessed on day 11 after the due date: value **11**
+- Decision DEC-0009 The default charge is 5% of the scheduled installment: value **5**
+- TX requirement TX-Q-0019 The default charge is at most 5% of the scheduled installment, once per installment
+  - TX-P-0037 (Tex. Ins. Code §651.159): "Sec. 651.159. DEFAULT CHARGE. A premium finance agreement may provide for the payment of a default charge by the insured as provided by Section 342.203, Finance Code, this code, or a rule adopted under those statutes."
+  - TX-P-0038 (Tex. Ins. Code §651.152): "(5) the amount or method of computing the amount of any default or delinquency charge that is payable in the event of late payment; and (6) the method of computing any unearned portion of the finance charge in the event of prepayment of the obligation."
+  - TX-P-0042 (Tex. Fin. Code §342.203): "(d) The additional interest may not exceed five cents for each $1 of a scheduled installment."
+  - TX-P-0043 (Tex. Fin. Code §342.203): "(e) Interest under this section may not be collected more than once on the same installment."
+  - TX-P-0044 (Tex. Fin. Code §342.205): "Sec. 342.205. COLLECTION OF DEFAULT OR DEFERMENT INTEREST. Interest for default under Section 342.203 or for installment deferment under Section 342.204 may be collected when it accrues or at any time after it accrues."
+- TX requirement TX-Q-0020 The default charge only on day 11 or later, counting Sundays and holidays
+  - TX-P-0039 (Tex. Fin. Code §342.203): "(a) A loan contract that includes precomputed interest or uses the scheduled installment earnings method and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
+  - TX-P-0040 (Tex. Fin. Code §342.203): "(b) A loan contract that uses the scheduled installment earnings method and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
+  - TX-P-0041 (Tex. Fin. Code §342.203): "(c) A loan contract that includes simple interest and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
+
+## LA-0020 No NSF fee is charged **(provisional: rests on an open question)**
+- **What:** A returned or failed payment never adds a fee to the loan, in NLS or anywhere else, until OQ-0005 is answered.
+- **To whom:** ops
+- **When:** On every returned or failed payment.
+- **Applies to:** every Texas loan with a returned payment
+- **Built:** not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
+- **Proof:** none (finding)
+
+**Rule BR-0014 No NSF or returned-payment fee is charged until OQ-0005 is answered**
+- TX requirement TX-Q-0021 No other charge or fee unless chapter 651 authorizes it
+  - TX-P-0036 (Tex. Ins. Code §651.108): "Sec. 651.108. CERTAIN CHARGES PROHIBITED. In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
+  - TX-P-0045 (Tex. Fin. Code §306.006): "Sec. 306.006. CERTAIN AUTHORIZED CHARGES ON COMMERCIAL LOANS. In addition to the interest authorized by this chapter, the parties to a commercial loan may agree and stipulate for: (1) a delinquency charge on the amount of any installment or other amount in default for a period of not less than 10 days in an amount not to exceed five percent of the total amount of the installment; and (2) a returned check fee in an amount that does not exceed the maximum fee authorized in Section 3.506, Business & Commerce Code, on any check, draft, order, or other instrument or form of remittance that is returned unpaid or dishonored for any reason."
+  - TX-P-0046 (Tex. Bus. & Com. Code §3.506): "(b) On return of a payment device to the holder following dishonor of the payment device by a payor, the holder, the holder's assignee, agent, or representative, or any other person retained by the holder to seek collection of the face value of the dishonored payment device may charge the drawer or indorser a maximum processing fee of $30."
+  - TX-P-0047 (Tex. Bus. & Com. Code §3.506): "(d) Notwithstanding Subtitle B, Title 4, Finance Code, or any other law, a contract made under Subtitle B, Title 4, Finance Code, may provide that on return of a dishonored payment device given in payment under the contract, the holder may charge the obligor under the contract the processing fee authorized by this section, and the fee may be added to the unpaid balance owed under the contract. Interest may not be charged on the fee during the term of the contract."
+
+## LA-0021 Every collection contact is logged
+- **What:** Each collection contact, ours or the insured's, is recorded on the loan the same day with date, method, party, who started it and what was said.
+- **To whom:** ops
+- **When:** The day of each contact.
+- **Applies to:** every Texas loan while delinquent
+- **Built:** partial (emails: communication_outbox (automatic); calls and inbound emails: no log exists)
+- **Proof:** ipf-portal DB / communication_outbox / sent_at
+
+**Rule BR-0016 One collection contact log per loan, written the same day**
+- TX requirement TX-Q-0023 Every collection contact is recorded
+  - TX-P-0049 (28 Tex. Admin. Code §25.61): "An insurance premium finance company or its designee shall preserve written record of each oral or written contact made by the company with the insured or any other person for the purpose of collecting late insurance premium finance payments. The record shall also include contacts made by the insured with the insurance premium finance company. The record shall include the date, method of contact, contacted party, person initiating the contact and essence of the contact. Each record shall be maintained in a manner that is readily understood."
+- TX requirement TX-Q-0022 We collect only by lawful means, without unfair debt collection practices
+  - TX-P-0048 (28 Tex. Admin. Code §25.60): "In attempting to collect money due on an insurance premium finance loan from the insured, and prior to implementing the power of attorney, a licensee shall not use unfair debt collection practices, but only lawful remedies authorized under the laws of this state."

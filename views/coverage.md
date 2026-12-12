@@ -4,15 +4,15 @@
 
 ## TX
 
-- BC3: 70 sections
+- BC3: 69 sections
 - FI302: 6 sections
 - FI303: 37 sections
-- FI306: 10 sections
-- FI342: 107 sections
-- IN651: 55 sections
+- FI306: 9 sections
+- FI342: 105 sections
+- IN651: 52 sections
 - PR72: 9 sections
 - PR74: 54 sections
-- TAC25: 54 sections
+- TAC25: 52 sections
 
 ## US
 

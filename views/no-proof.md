@@ -12,3 +12,5 @@
 - LA-0014 Surplus refunded to the insured
 - LA-0015 Shortfall closed out and demanded
 - LA-0016 Reinstatement request sent on the prescribed form
+- LA-0018 Ops is told the day a loan becomes delinquent
+- LA-0020 No NSF fee is charged

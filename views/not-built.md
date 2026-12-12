@@ -18,3 +18,8 @@
 - LA-0014 Surplus refunded to the insured: not_built (not built; would be a Modern Treasury credit from ipf-borrower)
 - LA-0015 Shortfall closed out and demanded: not_built (not built; manual today)
 - LA-0016 Reinstatement request sent on the prescribed form: manual (Word form (Reinstatement Request Form 2026-01-19), sent by hand)
+- LA-0017 Daily delinquency emails T+1 to T+15: partial (ipf-servicing: communications-scheduler, delinquency handler, outbox-sender)
+- LA-0018 Ops is told the day a loan becomes delinquent: not_built (not built; the delinquency emails alert no one internally)
+- LA-0019 The default charge is assessed in NLS on day 11, at 5%, once: partial (NLS late-loan event (set up in NLS); nothing checks NLS's charge against the rule)
+- LA-0020 No NSF fee is charged: not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
+- LA-0021 Every collection contact is logged: partial (emails: communication_outbox (automatic); calls and inbound emails: no log exists)
