@@ -24,7 +24,8 @@ rules: [BR-0001, BR-0003]
 build: not_built
 where: "ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no approval step"
 proof: none
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-12, applies_to_loans: all}
+superseded_by: BR-0018
 ```
 
 ## LA-0002 NOITC mailed to the insured
@@ -40,7 +41,8 @@ build: partial
 where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor"
 channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
-effective: {from: 2026-06-30, applies_to_loans: all}
+effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
+superseded_by: LA-0022
 ```
 
 Partial: the printed date is T+16 computed before mailing, and the stale check uses days past due at
@@ -62,7 +64,8 @@ build: partial
 where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor"
 channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
-effective: {from: 2026-06-30, applies_to_loans: all}
+effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
+superseded_by: LA-0023
 ```
 
 Same gaps as LA-0002. Evidence must show both pieces; one recipient without proof is a finding.
@@ -75,7 +78,7 @@ what: After the NOITC's printed date passes with the installment still unpaid, t
 to_whom: ops (Tripp)
 when: The day after the NOITC's printed cancellation date.
 applies_to: every Texas loan with a mailed NOITC whose printed date has passed uncured
-rules: [BR-0001, BR-0003]
+rules: [BR-0018, BR-0003]
 build: not_built
 where: "ipf-portal: approval queue (not built)"
 proof: none
@@ -126,7 +129,7 @@ what: Copies of the NOITC and of the cancellation request mailed to the Texas Me
 to_whom: TMLIUA
 when: With each NOITC and NOC on the loan.
 applies_to: Texas loans financing a TMLIUA policy (none today)
-rules: [BR-0002, BR-0004]
+rules: [BR-0019, BR-0004]
 build: not_built
 where: "manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA"
 channel: mail
@@ -181,7 +184,7 @@ effective: {from: 2026-12-11, applies_to_loans: all}
 ```
 
 Differs: the current pass is built to send the cancellation email with the NOC on the T+16 schedule;
-under BR-0001 and BR-0005 it must not run ahead of an approved, mailed NOC.
+under BR-0018 and BR-0005 it must not run ahead of an approved, mailed NOC.
 
 ## LA-0011 Unearned premium receivable opened and chased
 
@@ -272,3 +275,44 @@ where: "Word form (Reinstatement Request Form 2026-01-19), sent by hand"
 proof: none
 effective: {from: 2026-06-30, applies_to_loans: all}
 ```
+
+## LA-0022 NOITC mailed to the insured, automatically
+
+```yaml
+stage: cancellation
+what: The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA, with no approval step. A failed or refused mailing alerts ops the same day.
+to_whom: insured
+when: Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
+rules: [BR-0019, BR-0003]
+build: partial
+where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor"
+channel: mail
+proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
+effective: {from: 2026-12-12, applies_to_loans: all}
+```
+
+Replaces LA-0002 (no approval). Already automatic in code, so the approval gap is gone. Still partial:
+the printed date is T+16 computed before mailing; the stale check uses days past due at request time,
+not the mailed date; a refused request is marked processed with no alert; and the current vendor
+(LetterStream, being replaced) has refused every API request since 2026-11-02, so recent NOITCs were
+mailed by hand and are not in `mail_outbox`.
+
+## LA-0023 NOITC copy mailed to the agent, automatically
+
+```yaml
+stage: cancellation
+what: The same notice mailed to the agent or broker named in the PFA, with no approval step.
+to_whom: agent
+when: Same day as LA-0022.
+applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
+rules: [BR-0019]
+build: partial
+where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor"
+channel: mail
+proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
+effective: {from: 2026-12-12, applies_to_loans: all}
+```
+
+Replaces LA-0003. Same gaps as LA-0022. Evidence must show both pieces; one recipient without proof is a
+finding.

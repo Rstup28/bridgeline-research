@@ -2,9 +2,6 @@
 
 # Not built or not fully built
 
-- LA-0001 Tripp approves the NOITC before it is mailed: not_built (ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no approval step)
-- LA-0002 NOITC mailed to the insured: partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
-- LA-0003 NOITC copy mailed to the agent: partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
 - LA-0004 Tripp approves the cancellation: not_built (ipf-portal: approval queue (not built))
 - LA-0005 NOC mailed to the insurer: differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to the mail vendor)
 - LA-0006 NOC copies mailed to the insured and the agent, and filed: differs (ipf-servicing: same NOC mail request, one piece per recipient)
@@ -23,3 +20,5 @@
 - LA-0019 The default charge is assessed in NLS on day 11, at 5%, once: partial (NLS late-loan event (set up in NLS); nothing checks NLS's charge against the rule)
 - LA-0020 No NSF fee is charged: not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
 - LA-0021 Every collection contact is logged: partial (emails: communication_outbox (automatic); calls and inbound emails: no log exists)
+- LA-0022 NOITC mailed to the insured, automatically: partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
+- LA-0023 NOITC copy mailed to the agent, automatically: partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)

@@ -14,10 +14,10 @@ Written 2026-12-12. Two loans are delinquent today (BPF-7664806, BPF-4232738).
 2. **Check the loan file.** The NOPFA went to each insurer (not the agent or MGA), with its mailing
    date: without it, unearned premium paid to the agent may be lost (TX-Q-0012). Note which policies are
    surplus lines (TX-Q-0013) and whether any is TMLIUA (TX-Q-0008).
-3. **Approve** (LA-0001). Tripp approves in writing: a note in the loan folder with the date, the
-   missed installment and the days past due. If not cancelling, record why.
+3. **No approval needed** (BR-0018). Once steps 1 and 2 check out, send the notice. Only the
+   cancellation itself (step 8) needs Tripp's approval.
 
-## Notice of intent to cancel (LA-0002, LA-0003)
+## Notice of intent to cancel (LA-0022, LA-0023)
 
 4. **Generate it the day you will mail it.** Title "Notice of Intent to Cancel". It must show the
    insured's and agent's names and mailing addresses, the date of mailing, the date of cancellation,

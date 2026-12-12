@@ -2,7 +2,6 @@
 
 # Actions that leave no proof
 
-- LA-0001 Tripp approves the NOITC before it is mailed
 - LA-0004 Tripp approves the cancellation
 - LA-0007 TMLIUA copies of the NOITC and the cancellation request
 - LA-0008 The insurer's receipt of the NOC is recorded

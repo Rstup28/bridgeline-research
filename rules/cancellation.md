@@ -20,7 +20,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-12, applies_to_loans: all}
+superseded_by: BR-0018
 alternatives:
   - Automatic NOITC and NOC on the ladder with no approval. Rejected; volume is small and the cost of a wrong cancellation is high.
   - Approve the NOC only. Rejected 2026-12-11; the NOITC sets the cure date the NOC depends on.
@@ -45,7 +46,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-06-30
-effective: {from: 2026-06-30, applies_to_loans: all}
+effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
+superseded_by: BR-0019
 alternatives:
   - Email the NOITC. Rejected; the statute requires mailing (TX-I-0001).
   - Print the cure date before mailing and mail whenever the cart is approved. Rejected; a late mailing shortens the statutory period.
@@ -99,7 +101,7 @@ alternatives:
   - Gate on NOITC mailing date + 10. Rejected; the statute's test is the time stated in the notice.
 ```
 
-After Tripp approves (BR-0001): mail to the insurer, the insured at its last known address and the
+After Tripp approves (BR-0018): mail to the insurer, the insured at its last known address and the
 agent, and keep a copy in the loan file. TMLIUA policies: a copy of the cancellation request to TMLIUA.
 Record the insurer's receipt date (from tracking or the insurer) because it sets the cancellation date.
 
@@ -269,3 +271,56 @@ alternatives: []
 
 When the insured pays the full balance before unearned premium comes back and asks for reinstatement
 (Cancellation SOP section 5.3).
+
+## BR-0018 Tripp approves every notice of cancellation; NOITCs go out automatically
+
+```yaml
+requirements: {TX: [TX-Q-0001, TX-Q-0005]}
+interpretations: [TX-I-0003]
+trigger: legal_deadline
+priorities:
+  legal: The NOC ends cover, so a person checks each one (right ground, cure date passed from the actual mailing, default not cured). The NOITC changes nothing by itself; sending it on time is the legal protection, and automation does that better than a queue.
+  financial: A wrongful cancellation costs the loan and the relationship; a late NOITC delays recovery of unearned premium.
+  agency: The agent is told on the same day as the insured, every time.
+  insured: Notice as early as the law and our ladder allow, with the full cure period.
+constraints: []
+decider: Tripp
+decided: 2026-12-12
+effective: {from: 2026-12-12, applies_to_loans: all}
+alternatives:
+  - Approve every NOITC and every NOC (BR-0001). Replaced 2026-12-12; the risk is in the NOC, and an approval step only makes NOITCs late.
+  - No approval of either. Rejected; a wrong cancellation is the most serious servicing error we can make.
+```
+
+Replaces BR-0001. What changed: the NOITC needs no approval and is sent by the system on its own.
+Each NOC still appears on the approval queue, and a decision not to cancel is recorded with who, when
+and why. The system must still refuse to send a NOITC whose ground is not a missed installment (BR-0003).
+
+## BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing
+
+```yaml
+requirements: {TX: [TX-Q-0002, TX-Q-0003, TX-Q-0004, TX-Q-0008]}
+interpretations: [TX-I-0001, TX-I-0002]
+decisions: [DEC-0001, DEC-0002]
+questions: [OQ-0007]
+trigger: legal_deadline
+priorities:
+  legal: The 10-day cure period runs from the actual mailing date; DEC-0002 keeps a day of margin and the check is against the mailing date, not the generation date.
+  financial: The NOITC is the first step to recovering unearned premium (TX-I-0002); a defective one can cost the collateral.
+  agency: The agent gets the same notice the same day and can help the insured cure.
+  insured: As much cure time as the ladder allows; the T+1 to T+16 emails run alongside.
+constraints: []
+decider: Tripp
+decided: 2026-12-12
+effective: {from: 2026-12-12, applies_to_loans: all}
+alternatives:
+  - Mail once Tripp approves (BR-0002). Replaced 2026-12-12 with BR-0018.
+  - Email the NOITC. Rejected; the statute requires mailing (TX-I-0001).
+```
+
+Replaces BR-0002. What changed: no approval; the system requests the notice at T+1 and it is mailed
+without a person in the loop, never after DEC-0001's last day. Everything else is unchanged: one piece
+to the insured and one to the agent, a third to TMLIUA for a TMLIUA policy (TX-Q-0008), proof of mailing
+for each, and the printed date set from the actual mailing date. Mail class: OQ-0007 (meanwhile,
+Certificate of Mailing or certified). A failed or refused mailing alerts ops the same day, because no
+person is watching each notice any more.

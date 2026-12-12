@@ -4,22 +4,6 @@
 
 Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever vendor prints it. A vendor must give, for each piece and each recipient, the mailing date and proof of mailing kept as evidence; for `mail_tracking`, the delivery date.
 
-## LA-0002 NOITC mailed to the insured
-
-- **Channel:** mail
-- **To:** insured
-- **When:** The day it is approved; never after DEC-0001's last day.
-- **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
-- **Requirements:** TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
-
-## LA-0003 NOITC copy mailed to the agent
-
-- **Channel:** mail
-- **To:** agent
-- **When:** Same day as LA-0002.
-- **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
-- **Requirements:** TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
-
 ## LA-0005 NOC mailed to the insurer
 
 - **Channel:** mail
@@ -51,3 +35,19 @@ Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever ve
 - **When:** Warn 7 days after the NOC is mailed with no delivery date; then ask the insurer.
 - **Proof recorded:** none
 - **Requirements:** TX-Q-0005 The NOC goes to the insurer only after the NOITC's date has passed; TX-Q-0006 The NOC is also mailed to the insured and the agent, and filed; TX-Q-0007 The NOC is titled, contains what 25.31(g) lists, and tells the insurer it has 60 days; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA; TX-Q-0009 The policy's cancellation date is the later of the day after the insurer receives the NOC and the date on it; TX-Q-0010 The insurer returns unearned premium directly to us within 60 days; TX-Q-0012 If the insurer pays the producing agent, the insurer stays liable only if we gave the NOPFA; TX-Q-0013 A surplus lines agent returns gross unearned premium within 60 days of notice of cancellation
+
+## LA-0022 NOITC mailed to the insured, automatically
+
+- **Channel:** mail
+- **To:** insured
+- **When:** Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+- **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
+- **Requirements:** TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps; TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
+
+## LA-0023 NOITC copy mailed to the agent, automatically
+
+- **Channel:** mail
+- **To:** agent
+- **When:** Same day as LA-0022.
+- **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
+- **Requirements:** TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA

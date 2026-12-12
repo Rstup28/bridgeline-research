@@ -2,79 +2,7 @@
 
 # Loan stage: cancellation
 
-## LA-0001 Tripp approves the NOITC before it is mailed **(provisional: rests on an open question)**
-- **What:** The loan appears on the daily approval queue with the missed installment, days past due and the cure date the notice would print; Tripp approves or records why not.
-- **To whom:** ops (Tripp)
-- **When:** From T+1 on a missed installment, until DEC-0001's last day.
-- **Applies to:** every Texas loan with an installment past due (down payment settled, not paid off)
-- **Built:** not_built (ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no approval step)
-- **Proof:** none (finding)
-
-**Rule BR-0001 Tripp approves every NOITC and every cancellation before anything is mailed**
-- TX requirement TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps
-  - TX-P-0001 (Tex. Ins. Code §651.160): "Sec. 651.160. POWER OF ATTORNEY. A premium finance agreement may contain a power of attorney that enables the insurance premium finance company to cancel any or all of the insurance contracts listed in the agreement as provided by Section 651.161."
-  - TX-P-0002 (Tex. Ins. Code §651.161): "(a) An insurance premium finance company may not cancel an insurance contract listed in a premium finance agreement except as provided by this section for an insured's failure to make a payment at the time and in the amount provided in the agreement."
-- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
-  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0005 The NOC goes to the insurer only after the NOITC's date has passed
-  - TX-P-0005 (Tex. Ins. Code §651.161): "(d) After the time stated in the notice required by Subsection (b), the insurance premium finance company may cancel each applicable insurance contract by mailing a notice of cancellation to the insurer. Each insurance contract shall be canceled as if the insured had canceled the contract, except that the return of a canceled contract is not required."
-  - TX-P-0031 (28 Tex. Admin. Code §25.59): "(a) A notice of cancellation because of default shall be titled "Notice of Cancellation" and may not be sent to the insurer before the ten-day waiting period of the notice of intent-to-cancel has expired. Copies of the Notice of Cancellation shall be sent to the insured, insurance agent, and insured's permanent account file. The insurance company policy cancellation date shall be the day following receipt of the notice of cancellation issued by the insurance premium finance company or the date specified on the notice of cancellation, whichever is later, unless otherwise stated in the insurance policy or by applicable law."
-
-**Rule BR-0003 Only a missed installment triggers cancellation; payments go to the installment before any fee**
-- TX requirement TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps
-  - TX-P-0001 (Tex. Ins. Code §651.160): "Sec. 651.160. POWER OF ATTORNEY. A premium finance agreement may contain a power of attorney that enables the insurance premium finance company to cancel any or all of the insurance contracts listed in the agreement as provided by Section 651.161."
-  - TX-P-0002 (Tex. Ins. Code §651.161): "(a) An insurance premium finance company may not cancel an insurance contract listed in a premium finance agreement except as provided by this section for an insured's failure to make a payment at the time and in the amount provided in the agreement."
-
-## LA-0002 NOITC mailed to the insured **(provisional: rests on an open question)**
-- **What:** The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA.
-- **To whom:** insured
-- **When:** The day it is approved; never after DEC-0001's last day.
-- **Applies to:** every Texas loan approved under LA-0001
-- **Built:** partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
-- **Proof:** ipf-portal DB / mail_outbox / mailed_at
-
-**Rule BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing**
-- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
-- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
-- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
-  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0003 A copy of the NOITC is mailed to the agent
-  - TX-P-0004 (Tex. Ins. Code §651.161): "(c) The insurance premium finance company must also mail a copy of the notice to the insurance agent or broker identified in the premium finance agreement."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed
-  - TX-P-0023 (28 Tex. Admin. Code §25.31): "(f) The format of the Notice of Intent-to-Cancel form shall be in accordance with the Insurance Code, Article 24.17(c). The form must include: (1) Insured's name and mailing address; (2) Agent's name and mailing address; (3) Date of mailing; (4) Date of cancellation; (5) Policy number; (6) Amount of payment due; and (7) Amount of late payment due if after ten days past due."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
-  - TX-P-0030 (28 Tex. Admin. Code §25.58): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
-  - TX-P-0032 (28 Tex. Admin. Code §25.59): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
-
-## LA-0003 NOITC copy mailed to the agent **(provisional: rests on an open question)**
-- **What:** The same notice mailed to the agent or broker named in the PFA.
-- **To whom:** agent
-- **When:** Same day as LA-0002.
-- **Applies to:** every Texas loan approved under LA-0001
-- **Built:** partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
-- **Proof:** ipf-portal DB / mail_outbox / mailed_at
-
-**Rule BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing**
-- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
-- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
-- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
-  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0003 A copy of the NOITC is mailed to the agent
-  - TX-P-0004 (Tex. Ins. Code §651.161): "(c) The insurance premium finance company must also mail a copy of the notice to the insurance agent or broker identified in the premium finance agreement."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed
-  - TX-P-0023 (28 Tex. Admin. Code §25.31): "(f) The format of the Notice of Intent-to-Cancel form shall be in accordance with the Insurance Code, Article 24.17(c). The form must include: (1) Insured's name and mailing address; (2) Agent's name and mailing address; (3) Date of mailing; (4) Date of cancellation; (5) Policy number; (6) Amount of payment due; and (7) Amount of late payment due if after ten days past due."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
-- TX requirement TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
-  - TX-P-0030 (28 Tex. Admin. Code §25.58): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
-  - TX-P-0032 (28 Tex. Admin. Code §25.59): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
-
-## LA-0004 Tripp approves the cancellation **(provisional: rests on an open question)**
+## LA-0004 Tripp approves the cancellation
 - **What:** After the NOITC's printed date passes with the installment still unpaid, the loan appears on the approval queue; Tripp approves the NOC or records why not.
 - **To whom:** ops (Tripp)
 - **When:** The day after the NOITC's printed cancellation date.
@@ -82,13 +10,10 @@
 - **Built:** not_built (ipf-portal: approval queue (not built))
 - **Proof:** none (finding)
 
-**Rule BR-0001 Tripp approves every NOITC and every cancellation before anything is mailed**
+**Rule BR-0018 Tripp approves every notice of cancellation; NOITCs go out automatically**
 - TX requirement TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps
   - TX-P-0001 (Tex. Ins. Code §651.160): "Sec. 651.160. POWER OF ATTORNEY. A premium finance agreement may contain a power of attorney that enables the insurance premium finance company to cancel any or all of the insurance contracts listed in the agreement as provided by Section 651.161."
   - TX-P-0002 (Tex. Ins. Code §651.161): "(a) An insurance premium finance company may not cancel an insurance contract listed in a premium finance agreement except as provided by this section for an insured's failure to make a payment at the time and in the amount provided in the agreement."
-- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
-  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
-  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
 - TX requirement TX-Q-0005 The NOC goes to the insurer only after the NOITC's date has passed
   - TX-P-0005 (Tex. Ins. Code §651.161): "(d) After the time stated in the notice required by Subsection (b), the insurance premium finance company may cancel each applicable insurance contract by mailing a notice of cancellation to the insurer. Each insurance contract shall be canceled as if the insured had canceled the contract, except that the return of a canceled contract is not required."
   - TX-P-0031 (28 Tex. Admin. Code §25.59): "(a) A notice of cancellation because of default shall be titled "Notice of Cancellation" and may not be sent to the insurer before the ten-day waiting period of the notice of intent-to-cancel has expired. Copies of the Notice of Cancellation shall be sent to the insured, insurance agent, and insured's permanent account file. The insurance company policy cancellation date shall be the day following receipt of the notice of cancellation issued by the insurance premium finance company or the date specified on the notice of cancellation, whichever is later, unless otherwise stated in the insurance policy or by applicable law."
@@ -162,7 +87,7 @@
 - **Built:** not_built (manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA)
 - **Proof:** none (finding)
 
-**Rule BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing**
+**Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
 - Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
 - Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
 - TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
@@ -363,3 +288,56 @@
 **Rule BR-0012 A reinstatement request is sent on our Reinstatement Request form, never as a promise to reinstate**
 - TX requirement TX-Q-0018 A reinstatement request uses a form with the boldface disclaimer
   - TX-P-0025 (28 Tex. Admin. Code §25.31): "(h) The format of the Reinstatement Request form must include: (1) Insured's name and mailing address; (2) Agent's name and mailing address; and (3) Insurance company's name and mailing address; (4) Disclaimer, in boldface type, notifying that only a reinstatement has been requested and that the licensed insurance premium finance company cannot reinstate the policy."
+
+## LA-0022 NOITC mailed to the insured, automatically **(provisional: rests on an open question)**
+- **What:** The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA, with no approval step. A failed or refused mailing alerts ops the same day.
+- **To whom:** insured
+- **When:** Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+- **Applies to:** every Texas loan with an installment past due (down payment settled, not paid off)
+- **Built:** partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
+- **Proof:** ipf-portal DB / mail_outbox / mailed_at
+
+**Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
+- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
+- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
+- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
+  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0003 A copy of the NOITC is mailed to the agent
+  - TX-P-0004 (Tex. Ins. Code §651.161): "(c) The insurance premium finance company must also mail a copy of the notice to the insurance agent or broker identified in the premium finance agreement."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed
+  - TX-P-0023 (28 Tex. Admin. Code §25.31): "(f) The format of the Notice of Intent-to-Cancel form shall be in accordance with the Insurance Code, Article 24.17(c). The form must include: (1) Insured's name and mailing address; (2) Agent's name and mailing address; (3) Date of mailing; (4) Date of cancellation; (5) Policy number; (6) Amount of payment due; and (7) Amount of late payment due if after ten days past due."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
+  - TX-P-0030 (28 Tex. Admin. Code §25.58): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
+  - TX-P-0032 (28 Tex. Admin. Code §25.59): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
+
+**Rule BR-0003 Only a missed installment triggers cancellation; payments go to the installment before any fee**
+- TX requirement TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps
+  - TX-P-0001 (Tex. Ins. Code §651.160): "Sec. 651.160. POWER OF ATTORNEY. A premium finance agreement may contain a power of attorney that enables the insurance premium finance company to cancel any or all of the insurance contracts listed in the agreement as provided by Section 651.161."
+  - TX-P-0002 (Tex. Ins. Code §651.161): "(a) An insurance premium finance company may not cancel an insurance contract listed in a premium finance agreement except as provided by this section for an insured's failure to make a payment at the time and in the amount provided in the agreement."
+
+## LA-0023 NOITC copy mailed to the agent, automatically **(provisional: rests on an open question)**
+- **What:** The same notice mailed to the agent or broker named in the PFA, with no approval step.
+- **To whom:** agent
+- **When:** Same day as LA-0022.
+- **Applies to:** every Texas loan with an installment past due (down payment settled, not paid off)
+- **Built:** partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
+- **Proof:** ipf-portal DB / mail_outbox / mailed_at
+
+**Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
+- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
+- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
+- TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
+  - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0003 A copy of the NOITC is mailed to the agent
+  - TX-P-0004 (Tex. Ins. Code §651.161): "(c) The insurance premium finance company must also mail a copy of the notice to the insurance agent or broker identified in the premium finance agreement."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed
+  - TX-P-0023 (28 Tex. Admin. Code §25.31): "(f) The format of the Notice of Intent-to-Cancel form shall be in accordance with the Insurance Code, Article 24.17(c). The form must include: (1) Insured's name and mailing address; (2) Agent's name and mailing address; (3) Date of mailing; (4) Date of cancellation; (5) Policy number; (6) Amount of payment due; and (7) Amount of late payment due if after ten days past due."
+  - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
+- TX requirement TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
+  - TX-P-0030 (28 Tex. Admin. Code §25.58): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."
+  - TX-P-0032 (28 Tex. Admin. Code §25.59): "(b) If the insurance policy financed by an insurance premium finance company is written under the authority of the Texas Medical Liability Insurance Underwriting Association (Insurance Code, Article 21.49-3), a copy of the notice of intent-to-cancel and the request for cancellation shall be sent to the Texas Medical Liability Insurance Underwriting Association."

@@ -83,7 +83,7 @@ legacy_ids: [C11]
 status: open
 meanwhile: 'Certificate of Mailing or certified; email is a courtesy'
 who_can_answer: counsel
-depends: [TX-I-0001, BR-0002, BR-0004]
+depends: [TX-I-0001, BR-0019, BR-0004]
 ```
 
 Is first-class mail with a Certificate of Mailing enough for 651.161? Is email notice to a carrier or SL agent valid for 651.165 / TAC 25.11? Does an MGA address count as the insurer?
