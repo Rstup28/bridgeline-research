@@ -33,10 +33,13 @@ reasoning about it, so the two can't drift (section 12).
 
 Every rule records how it serves these, in this order:
 
-1. **Legal and financial protection.** Full compliance, and protection of our money and collateral.
-   Non-negotiable: a rule may never trade this away.
-2. **The agency's experience.**
-3. **The insured's experience.**
+1. **Legal compliance.** Non-negotiable: a rule may never trade it away.
+2. **Financial protection.** We want to be customer-friendly, but we protect ourselves first. Access
+   to debt capital is what will ultimately limit this business's growth, and keeping our lenders
+   depends on every servicing decision being financially sound. A rule may trade experience for
+   financial protection, never the reverse, and says so when it does.
+3. **The agency's experience.**
+4. **The insured's experience.**
 
 Every trigger (a reminder, an escalation, a void, a cancellation) is justified against these. A
 trigger is one of three kinds:
@@ -203,7 +206,7 @@ built on it.
 A business rule (`BR-0031`) is behaviour, not wording. It says what we do, within the law. It holds:
 - the states it covers, and for each, the requirements it satisfies;
 - its trigger kind (legal deadline / financial exposure / experience reminder);
-- how it serves each of the three priorities (required for set points; brief elsewhere);
+- how it serves each of the four priorities (required for set points; brief elsewhere);
 - any outside constraint (e.g. NACHA, with `last_verified`);
 - **decider:** Tripp, for every rule for now;
 - the date decided, and its **effective** block (section 6);
@@ -213,7 +216,7 @@ A business rule (`BR-0031`) is behaviour, not wording. It says what we do, withi
 wait, the NOITC approval step) each get a **decision record** (`DEC-0004`). It holds:
 - **the value** (machine-readable);
 - **the bound:** the requirement it must stay within, per state;
-- the options, each scored against the three priorities;
+- the options, each scored against the four priorities;
 - Claude's recommendation;
 - Tripp's choice;
 - the options rejected.
@@ -237,10 +240,9 @@ research is done.
 strictest value among licensed states, by each slot's direction). A business rule holds the reasoning
 for the default, not the copied values.
 
-**Governing state:** the insured's state. This is a working assumption, recorded as open question
-OQ-0001. Before the first loan whose insured is outside a licensed state, a decision record must
-settle what happens when the insured's state differs from the policy's state or from the PFA's
-choice of law.
+**Governing state (settled, 2026-12-12):** the insured's home state governs the loan. For a business
+insured, the home state is the state of the insured's address on the PFA, meaning its principal place
+of business. The policy's state and the PFA's choice-of-law clause don't change it.
 
 ### 4.6 Actions
 
@@ -409,6 +411,25 @@ tools/corpus.py
 runs/                   dated research runs, as today
 ```
 
+**Record format.** A source is one file with a YAML header and the verbatim text as its body. Every
+other record lives in a Markdown file that holds several records, each written as:
+
+````
+## TX-Q-0031 NOITC gives at least 10 days
+
+```yaml
+provisions: [TX-P-0120, TX-P-0201]
+topic: cancellation.noitc.min_days
+value: 10
+effective: {from: 2005-04-01, applies_to_loans: new}
+```
+
+Plain-English explanation for a reader with no context.
+````
+
+The heading carries the ID and a short title. The YAML block holds the fields the script checks. The
+prose below it is for people.
+
 Later: `taxonomy.yaml` and a state-matrix view (Florida), `views/values.json` (once product code reads
 it), `tools/` fetchers and `ground_truth/` (first re-fetch), and `licensing/` from legal-os.
 
@@ -445,27 +466,24 @@ uncommitted work first):
 
 | Carry over | To | When |
 |---|---|---|
-| Verified Texas statute text (608 current sections incl. 28 TAC ch. 25), from Supabase project `bridgeline-compliance` | `sources/TX/` | First |
 | `counsel_guidance/TX.md` (Pipkin, 2026-01-13, eight issues) | `counsel/`, split into issues; one interpretation per servicing issue | First |
 | `negative_findings/` (Arkansas) | `negative/` | First |
 | `LESSONS.md` L1–L14 (keep the numbers) | `LESSONS.md` | First |
 | `business_profile.md` scoping (commercial only) | `README.md` and the provision rules | First |
 | `forms/` (PFA 2026.08.03, NOPFA, NOITC, NOC) | `forms/files/` | With section C |
-| FL, IL, GA, TN, Reg Z Part 226 text | `sources/` | With each state; "not yet researched" until then |
+| FL, IL, GA, TN text | fetched fresh into `sources/` | With each state; "not yet researched" until then |
 | Fetchers, sources registries, ground-truth tests | `tools/`, `ground_truth/` | At the first re-fetch |
 | `licensing/`, `_playbook`, skills `add-state`, `license-application`, `counsel-memo` | `licensing/`, `.claude/skills/` | Later; licensing isn't servicing |
 | `outputs/` (TX crosscheck answers, counsel memo work, the 14-state survey) | `runs/`, as dated research. **Leads, not authority.** | First |
 
-**Access to the database:** the Supabase project isn't visible to this session's connector. The
-options are:
-- connect the account that owns it;
-- Tripp runs the export script locally;
-- fetch Texas fresh. Texas has ground-truth copies and the key texts are already in
-  `runs/2026-12-10-texas-premium-finance-obligations/primary/`. Every other state would need its
-  fetcher re-run.
+**No database export.** The Texas texts already in
+`runs/2026-12-10-texas-premium-finance-obligations/primary/` were fetched on 2026-12-10 from the
+Legislature's file server and the Cornell LII copy of the TAC, which is newer than the legal-os
+database (June to August 2026). Every other state is fetched fresh when it is added, with legal-os's
+fetchers. So the database isn't exported; legal-os stays on GitHub for reference.
 
 **Retired:** the Supabase database, the `ask`/`interpret`/`compare` commands and the MCP server.
-Claude reads the files instead. Retire them only once every state's text is exported and checked.
+Claude reads the files instead. Retire them when Tripp is ready; nothing here depends on them.
 
 **From the earlier servicing work** (`obligations-work/`): Texas is re-read fresh from the source
 text. The settled decisions (the settled ledger, catalogue v1, the verified statutes and rules) are
@@ -475,7 +493,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 ## 13. Build order
 
 1. **Skeleton:** layout, `states.yaml`, `LESSONS.md`, README, `corpus.py check`/`build`.
-2. **Bring in** the Texas text, counsel (split into issues), the Arkansas negative and the legal-os
+2. **Bring in** the Texas text (split per section from the 2026-12-10 fetch), counsel (split into issues), the Arkansas negative and the legal-os
    outputs as runs.
 3. **Texas loan actions end to end**, one stage at a time: origination, funding, servicing,
    delinquency, cancellation, payoff and refund. For each stage, in order:
@@ -502,7 +520,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 | Counsel | Full text in a labelled folder; counsel's words only there; never shared outside |
 | Values | Held in requirements and decision records; a machine-readable export once code reads it |
 | No-statute states | Each researched and tiered first; the computed house default fills only verified-empty slots |
-| Governing state | The insured's state (working assumption) |
+| Governing state | The insured's home state (settled) |
 | IDs | Permanent ID plus the printed current citation |
 | Upkeep | Claude drafts, Tripp approves by merging |
 | Rule scope | Behaviour, not wording |
@@ -513,6 +531,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 | Change ripple | Fingerprints on source versions and provision passages; dependants listed |
 | Law changes | Supersede, never edit; effective dates; new loans only unless decided |
 | Set points | One decision record each, holding the value and its legal bound |
+| Priorities | Legal compliance, then financial protection (lender relationships), then the agency, then the insured |
 | Decider | Tripp, all rules |
 | Code links | System and job, plus a build status |
 | Evidence | Every action names its proof, or `none` as a finding |
@@ -524,6 +543,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 
 ## 15. Alternatives considered
 
+- **Export legal-os's database.** Rejected: the 2026-12-10 Texas fetch is newer, and other states are fetched fresh when added.
 - **Keep legal-os's database and cite into it.** Rejected: readers would need Supabase, which pauses
   when idle, and two homes drift.
 - **One file per stage with everything inline (requirements, rules and actions together, no separate
@@ -542,11 +562,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 
 ## 16. Open items
 
-1. **Access to the legal-os database** (section 12).
-2. **Private rule sets (NACHA and similar):** a constraint inside a business rule with
+1. **Private rule sets (NACHA and similar):** a constraint inside a business rule with
    `last_verified`. Proposed; confirm.
-3. **Governing state:** to put to counsel, and settled by a decision record, before the first loan
-   with an out-of-state insured.
-4. **Uncommitted work in the PC copy of legal-os:** run `git status` there before retiring it.
-5. **The repo's home:** Tripp's personal GitHub for now. Move it to the Crosstimbers-Capital org
+2. **The repo's home:** Tripp's personal GitHub for now. Move it to the Crosstimbers-Capital org
    later, together with the pointers from the product repos' CLAUDE.md files.

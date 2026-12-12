@@ -1,0 +1,18 @@
+# One entry per state. coverage_enforced turns the coverage warning into an error (SPEC.md 4.2):
+# set it once a state's step-1 coverage is done.
+# tier applies to states with no premium finance act: license_required | conduct_rules_elsewhere | silent
+TX:
+  licensed: yes
+  serving: yes
+  research: in_progress
+  tier: null
+  coverage_enforced: false
+FL:
+  licensed: applying
+  serving: no
+  research: not_started
+  tier: null
+  coverage_enforced: false
+US:
+  note: Federal law, brought in only where a Texas loan action needs it.
+  coverage_enforced: false
