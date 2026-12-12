@@ -21,6 +21,7 @@ Every legal, regulatory and operations research run we do, kept so we never pay 
 |---|---|---|
 | 2026-12-10 | [agentic-servicing-ops-best-practices](runs/2026-12-10-agentic-servicing-ops-best-practices/report.md) | How to build supervised AI agents for servicing exceptions and graduate them to coded rules: approvals for money and notices, architecture, case records, escalation, failure modes, US regulatory view |
 | 2026-12-10 | [texas-premium-finance-obligations](runs/2026-12-10-texas-premium-finance-obligations/) | Every Texas statute (Ins. Code ch. 651; Fin. Code chs. 302, 303, 306, 342; Prop. Code chs. 72, 74) and 28 TAC ch. 25 rule behind a premium finance loan's obligations, verified against official text; federal Reg Z / Reg B reach; counsel's positions; LetterStream proof-of-mailing options |
+| 2026-12-12 | [regulatory-knowledge-corpus](runs/2026-12-12-regulatory-knowledge-corpus/report.md) | Best practice for a regulatory knowledge corpus: examiner expectations, legal-informatics standards (what to borrow, what to skip), obligation extraction and AI controls, traceability and decision records, multi-state rule modelling and choice of law |
 
 ## Not legal advice
 
