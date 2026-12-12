@@ -1,0 +1,96 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: rates
+question_id: fdccecad-2db3-48c2-821f-6a566a3bf9d2
+cited sections: ['25.54', '302.002', '302.002.', '303', '303.003', '303.009', '303.011', '303.011.', '303.012', '303.012.', '303.013', '303.015', '342.201', '342.351', '342.351-style', '651.109']
+
+# RULE
+
+The operative maximum finance-charge rate Bridgeline may take or receive from an insured on a commercial premium finance agreement is the **computed, T-bill-indexed annualized ceiling** under Tex. Fin. Code Subchapter A, Chapter 303, **bounded by an 18% per annum floor and, for commercial transactions, a 28% per annum cap**. The 28% figure is NOT the rate in force; it is the upper bound the computed ceiling cannot exceed for commercial transactions. The 18% figure is the floor below which the ceiling cannot fall. The actual operative ceiling at any given time is the rate published by the Consumer Credit Commissioner in the Texas Register under Tex. Fin. Code §303.011.
+
+# STATUTORY BASIS
+
+**Insurance Code routing to Chapter 342:**
+- Tex. Ins. Code §651.109(a): "An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code."
+
+**Chapter 342 routing to Chapter 303:**
+- Tex. Fin. Code §342.201(d): "A loan contract under this chapter that is not secured by real property may provide for a rate or amount of interest computed using the true daily earnings method or the scheduled installment earnings method that does not exceed **the alternative interest rate as computed under Subchapter A, Chapter 303**."
+
+**Chapter 303 floor/cap structure:**
+- Tex. Fin. Code §303.009(a): "If the rate computed for the weekly, monthly, quarterly, or annualized ceiling is **less than 18 percent a year, the ceiling is 18 percent a year**."
+- Tex. Fin. Code §303.009(b): "Except as provided by Subsection (c), if the rate computed for the weekly, monthly, quarterly, or annualized ceiling is more than 24 percent a year, the ceiling is 24 percent a year."
+- Tex. Fin. Code §303.009(c): "For a contract made, extended, or renewed under which credit is extended for a business, commercial, investment, or similar purpose, **the limitation on the ceilings determined by those computations is 28 percent a year**."
+- Tex. Fin. Code §303.009(f): "In this chapter, 'weekly ceiling,' 'monthly ceiling,' 'quarterly ceiling,' or 'annualized ceiling' refers to that ceiling **as determined after the application of this section**."
+
+**Publication of the in-force ceiling:**
+- Tex. Fin. Code §303.011(a): "The consumer credit commissioner shall send the rate ceilings computed under this subchapter to the secretary of state for publication in the Texas Register."
+
+**Counsel reference to 18% maximum:**
+- Per outside counsel memo, 2026-01-13, Pipkin (Issue 3): "You are permitted to collect interest at the lawful rate specified in the policy [PFA] (subject to the **18% maximum allowed by law**) or if no rate is specified then the rate is the 6% default rate."
+
+# DISTINCT OBLIGATIONS / DISTINCT NUMERICAL ROLES
+
+The question asks about three numbers playing three different roles. They are NOT coequal alternatives; they are floor, cap, and in-force rate.
+
+| Number | Statutory Role | Source | What It Means Operationally |
+|---|---|---|---|
+| **18% per year** | **FLOOR** on the ceiling | §303.009(a) | If the T-bill-indexed computation produces a number below 18%, the ceiling is deemed to BE 18%. The operative ceiling cannot drop below 18%. |
+| **Computed T-bill-indexed ceiling** | **The actual in-force ceiling** when between 18% and 28% | §§303.003, 303.005, 303.008, 303.011 | This is the published rate. It floats with 26-week T-bill auction averages. |
+| **28% per year** | **CAP** on the ceiling for commercial credit | §303.009(c) | The computed ceiling cannot exceed 28% for business/commercial credit. It is a ceiling-on-the-ceiling, not the rate Bridgeline charges. |
+
+**These are three distinct concepts; they do NOT substitute for one another.** Stating "the rate is 28%" misstates the law because 28% is the maximum the ceiling can reach, not the operative ceiling itself. Stating "the rate is 18%" is correct ONLY when the T-bill computation actually falls below 18% (or as the practical minimum reference rate counsel relies on). Stating "the rate is the computed annualized ceiling" is the operative truth, with 18% and 28% as the boundary conditions.
+
+# NUANCES / EXCEPTIONS
+
+**(1) Direct answer to the question:** The operative ceiling is the **computed, T-bill-indexed annualized (or weekly/monthly/quarterly) ceiling, bounded by an 18% floor and a 28% commercial cap** — NOT a flat 28%. The chain of authority is §651.109(a) → §342.201(d) → Subchapter A, Chapter 303 → §303.009 as applied to the computed rate under §§303.003–303.008.
+
+**(2) Role of 28% under §303.009(c):** Section 303.009(c) is captioned within "Maximum and minimum weekly, monthly, quarterly, or annualized ceiling." It operates as a **limitation on the ceilings determined by those computations** — i.e., it caps how high the computed ceiling can go for commercial credit. It is not a free-standing authorization to charge 28%. Per §303.009(f), the operative "ceiling" referenced elsewhere in Chapter 303 "refers to that ceiling as determined after the application of this section" — meaning after applying the 18% floor and the 24%/28% cap to the underlying T-bill computation.
+
+**(3) Role of 18% under §303.009(a):** When the underlying T-bill-indexed computation produces a rate below 18%, §303.009(a) raises it to 18%. In low-interest-rate environments this floor is the effective binding constraint, and the operative ceiling is 18%.
+
+**(4) The published rate controls in real time:** Under §303.011, the actual numerical ceiling in force at any moment is the rate published by the Consumer Credit Commissioner in the Texas Register. The corpus does not contain the current published figure; that is information external to the loaded statutory text. A court may take judicial notice of the published rate under §303.012.
+
+**(5) Counsel's "18% maximum" reference:** Outside counsel memo (Pipkin, 2026-01-13, Issue 3) refers to "the 18% maximum allowed by law" in the context of post-default/post-cancellation interest accrual under 28 TAC §25.54 and Tex. Fin. Code §302.002. Counsel's "18%" reference appears to track the §303.009(a) floor as a conservative reference point, not to assert that 18% is a static cap. In current low-rate conditions the §303.009(a) floor commonly IS the operative ceiling, which would explain counsel's phrasing. The corpus does not resolve whether counsel was (a) treating 18% as the practical operative maximum because the computed ceiling currently floors there, or (b) referring to a different statutory anchor. Treat counsel's "18% maximum" as consistent with the §303.009(a) floor operating as the binding constraint when the T-bill-indexed computation is low.
+
+**(6) Method-specific application:** §342.201(d) authorizes interest computed using the **true daily earnings method or scheduled installment earnings method**. Per Issue 2 of the Pipkin memo, Bridgeline uses §342.351 (sum of the periodic balances / Rule of 78) for refund calculations, which is consistent with a regular-installment PFA structure. The rate ceiling under Chapter 303 applies regardless of computation method.
+
+**(7) Acquisition charge separate:** Under Issue 1 of the Pipkin memo, Ch. 342's other provisions apply to commercial PFAs via §651.109 incorporation. Note that §342.201(f) administrative fees and any other authorized charges under Ch. 342 are separate from the interest-rate ceiling analysis; they are not "interest" for §303.009 ceiling purposes.
+
+**(8) What the corpus resolves vs. leaves open:**
+- **Resolved by the corpus:** The chain of authority (§651.109 → §342.201(d) → Ch. 303 Subchapter A); the existence of an 18% floor and a 28% commercial cap; the rule that the operative ceiling is the computed, published rate within those bounds.
+- **Not resolved by the corpus:** The current numerical value of the published annualized/quarterly/weekly ceiling at any given moment (that is a Texas Register lookup under §303.011). The corpus is silent on the specific published rate as of any particular date.
+
+**(9) Bridgeline-specific scoping:** All Bridgeline transactions are commercial-purpose. Therefore §303.009(c)'s 28% commercial cap applies, NOT the §303.009(b) 24% consumer cap. The §303.009(a) 18% floor applies to both consumer and commercial because subsection (a) is not limited by purpose.
+
+# GAPS
+
+- **Current published rate:** The corpus does not contain the current numerical value of the annualized, quarterly, weekly, or monthly ceiling published under §303.011. Bridgeline must consult the Texas Register or the OCCC website to determine the in-force ceiling at any moment.
+- **Counsel's "18% maximum" basis:** The corpus contains counsel's reference to "18% maximum allowed by law" but does not explain whether counsel was (a) referring to §303.009(a) operating as the floor that is currently binding, (b) referring to a different industry convention, or (c) referring to a contractual cap typically used in Bridgeline's PFAs. Bridgeline should request clarification from counsel if precision is needed for a specific transaction.
+- **PFA rate-disclosure mechanics:** Section 303.015(c) requires a specific 24% conspicuous-disclosure notice in variable-rate consumer credit agreements; that requirement is for personal/family/household use and does NOT apply to Bridgeline's commercial transactions. The corpus does not impose an analogous commercial-credit conspicuous-notice requirement tied to the 28% cap.
+- **Interaction with §303.013 (renewals/extensions):** For PFA amendments financing additional premium or extending term, the operative ceiling is the ceiling in effect when the renewal/extension contract is made, not when the original PFA was entered. The corpus is clear on this, but Bridgeline should track effective dates carefully.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / fabricated quotation in §342.201(d).** The draft presents §342.201(d) in quotation marks as: *"A loan contract under this chapter that is not secured by real property may provide for a rate or amount of interest computed using the true daily earnings method or the scheduled installment earnings method that does not exceed the alternative interest rate as computed under Subchapter A, Chapter 303."* The question itself paraphrases §342.201(d) more narrowly ("routes a non-real-property loan to 'the alternative interest rate as computed under Subchapter A, Chapter 303'"). The draft's longer quoted formulation may not match the statute verbatim and should not be presented as a direct quote unless verified. Corrected framing: paraphrase, or quote only the verified fragment.
+
+2. **Quote drift in §303.009(c).** The draft quotes §303.009(c) as: *"For a contract made, extended, or renewed under which credit is extended for a business, commercial, investment, or similar purpose, the limitation on the ceilings determined by those computations is 28 percent a year."* The question's framing of (c) is shorter ("for business/commercial purposes the limitation on the ceilings is 28 percent a year"). Confirm verbatim text before presenting in quotes; if unverified, paraphrase.
+
+3. **Quote drift in §303.009(f).** The draft quotes §303.009(f) verbatim. The question does not supply (f) text. If §303.009(f) text was not in the loaded corpus, the quotation is unsupported. Verify or remove the quotation marks.
+
+4. **Internal contradiction on the §303.009(b) 24% cap and the "24/28" framing.** The question's framing posits an "18 percent floor and a 24/28 percent cap" structure, and §303.009(b) ("more than 24 percent ... the ceiling is 24 percent") applies *except as provided by subsection (c)*. The draft's RULE statement and table say the commercial cap is 28% — correct for commercial — but the §303.009(c) quoted language ("the limitation on the ceilings determined by those computations is 28 percent") is ambiguous as between (i) replacing the 24% cap with a 28% cap for commercial and (ii) imposing 28% as an outer limit on top of (b)'s 24%. The draft assumes interpretation (i) without flagging that ambiguity. Corrected framing: explicitly note that the corpus does not unambiguously resolve whether commercial credit is capped at 28% in lieu of 24%, or whether (b)'s 24% still applies with (c) as a further outer limit; the prevailing reading is the former, but the statutory text as quoted is not self-resolving.
+
+5. **Over-claim by omission on the 6% default rate reference.** The Pipkin quote includes "if no rate is specified then the rate is the 6% default rate." The draft surfaces this quote but does not address whether the 6% default is consistent with, or in tension with, the Chapter 303 ceiling analysis for commercial PFAs. A quick reader could infer 6% is an alternative operative figure. Corrected framing: state that the 6% reference (likely Tex. Fin. Code §302.002) is the *default contract rate when no rate is specified*, not a ceiling, and is unrelated to the §303.009 ceiling analysis.
+
+6. **Scope-mismatch flag is correct but buried.** GAPS bullet 3 correctly notes §303.015(c)'s 24% conspicuous-disclosure notice is consumer-only and does NOT apply to Bridgeline. Good. No correction needed — flagging only to confirm this is the right treatment.
+
+7. **Ambiguity in NUANCE (5) presented with mixed confidence.** The draft says counsel's "18% maximum" reference is "consistent with the §303.009(a) floor operating as the binding constraint" but also concedes the corpus "does not resolve" counsel's basis. The closing sentence ("Treat counsel's '18% maximum' as consistent with...") nudges toward a resolution the prior sentence disclaims. Given the standing instruction that "anything surfaced cannot be wrong," the directive to "treat" counsel's reference a particular way overclaims. Corrected framing: stop at "the corpus does not resolve" and recommend confirming with counsel rather than instructing the reader how to treat it.
+
+8. **Potential over-claim in NUANCE (6) regarding §342.351 / Rule of 78.** The draft asserts "The rate ceiling under Chapter 303 applies regardless of computation method." That is a legal conclusion not directly supported by the quoted statutory text in the answer (§342.201(d) authorizes only true daily earnings or scheduled installment earnings methods at the alternative ceiling; the relationship between §342.351's sum-of-periodic-balances method and the §303 ceiling is not established in the surfaced corpus). Corrected framing: note that §342.201(d)'s alternative-ceiling authorization is tied to specific computation methods, and the corpus does not expressly confirm that the same ceiling caps a §342.351-style computation; flag as open.
+
+9. **Table cell labeled "Computed T-bill-indexed ceiling … §§303.003, 303.005, 303.008, 303.011."** These section citations are introduced for the first time in the table without any supporting quotation or paraphrase in the STATUTORY BASIS section. A reader relying on the table will treat these as established authorities. Corrected framing: either surface the operative text/role of §§303.003, 303.005, 303.008 or remove the pinpoint cites and state the mechanism generically.
+
+10. **§303.012 judicial-notice claim unsupported.** NUANCE (4) states "A court may take judicial notice of the published rate under §303.012." §303.012 is cited without quotation or paraphrase elsewhere in the answer. Verify the section actually addresses judicial notice; if not in the corpus, do not assert it.

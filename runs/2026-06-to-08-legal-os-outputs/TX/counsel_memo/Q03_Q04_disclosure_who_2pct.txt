@@ -1,0 +1,114 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: disclosures
+question_id: ef28f3f6-65ca-415c-b189-d82cdbde18b4
+cited sections: ['651.001', '651.110', '651.151', '651.151-651.152', '651.153']
+
+# RULE
+
+For a commercial-lines premium finance transaction relying on the Tex. Ins. Code §651.110(f) safe harbor, the statute imposes the (f)(1) source-of-compensation disclosure and (f)(2) percentage-amount disclosure on "the insurance agent" — singular, undifferentiated as between retail and wholesale tiers. The statute does NOT expressly resolve (Q3) which agent in a two-tier distribution chain must make the disclosure, or whether a single retail-agent disclosure covering the entire compensation stack discharges the duty as to a wholesale agent's separate compensation; and does NOT expressly resolve (Q4) whether the two-percent threshold in (f)(2) is applied per-payee or to aggregate compensation. Both questions are STATUTORILY SILENT on the dispositive point.
+
+# STATUTORY BASIS
+
+Tex. Ins. Code §651.110(f) provides:
+
+> "Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+> (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+> (2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+> (3) the amount of compensation is based only on actual premiums financed and is not paid as:
+>   (A) an advance on future premium finance agreements; or
+>   (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+The persons to whom §651.110(a-1)'s anti-inducement and profit-sharing prohibitions apply are defined in §651.110(a):
+
+> "(1) an insurance premium finance company;
+> (2) an insurance agent;
+> (3) a premium finance agreement servicer; or
+> (4) an affiliate, employee, agent, or other representative of an insurance premium finance company or a premium finance agreement servicer."
+
+"Insurance agent" is defined at §651.001(2-a) as "a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153." That definition encompasses BOTH retail general property and casualty agents (Chapter 4051) AND managing general agents/wholesalers/surplus lines agents (Chapters 4053, 981 Subch. E). The statute uses the singular "the insurance agent" / "the agent" in §651.110(f)(1)-(2) without differentiating tiers.
+
+# DISTINCT OBLIGATIONS
+
+| # | Who owes | What | To whom | When | Authority | Independent? |
+|---|----------|------|---------|------|-----------|--------------|
+| 1 | "The insurance agent" (retail) receiving compensation tied to the PFA | Written disclosure of the SOURCE of that compensation | The insured | At/before PFA execution (statute does not specify timing; see GAPS) | §651.110(f)(1) | This is the retail agent's own (f)(1) duty as to its OWN compensation |
+| 2 | "The insurance agent" (wholesaler/QuoteWell) receiving compensation tied to the PFA | Written disclosure of the SOURCE of that compensation | The insured | At/before PFA execution | §651.110(f)(1) | This is the wholesaler's own (f)(1) duty as to its OWN compensation — see NUANCES on whether retail can discharge it |
+| 3 | "The agent" (retail) if its compensation exceeds 2% of premium financed | Written disclosure of the AMOUNT, as a percentage of premiums financed | The insured | At/before PFA execution | §651.110(f)(2) | Triggered by retail's OWN compensation crossing 2% — see NUANCES on per-payee vs. aggregate |
+| 4 | "The agent" (wholesaler/QuoteWell) if its compensation exceeds 2% of premium financed | Written disclosure of the AMOUNT, as a percentage of premiums financed | The insured | At/before PFA execution | §651.110(f)(2) | Triggered by wholesaler's OWN compensation crossing 2% — see NUANCES |
+| 5 | "The insurance agent" (each of retail and wholesaler) | Ensure compensation is based only on actual premiums financed; not an advance; not a bonus | (Conduct standard; not a disclosure) | Continuously | §651.110(f)(3) | Each agent's own compliance |
+
+**These are obligations attaching to EACH "insurance agent" that receives compensation as a result of the insured entering into the PFA.** The statute uses the singular "the insurance agent" / "the agent" but defines "insurance agent" broadly enough at §651.001(2-a) to encompass both tiers. Because the statute does not say the retail agent's disclosure substitutes for the wholesaler's, the safest reading is that each insurance agent receiving compensation through the PFA owes its own (f)(1) and (f)(2) compliance.
+
+**Critically:** the (f) safe harbor is a per-person carve-out. §651.110(f) opens by exempting "a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions" the (f)(1)-(3) conditions are met. The carve-out runs to "a person" — meaning each agent who wants the benefit of (f) for its own compensation must individually satisfy (f)(1)-(3). If the wholesaler does not satisfy (f) as to its own compensation, the wholesaler does not get out from under §651.110(a-1)(2)'s and (a-1)(3)'s prohibitions on profit and fee sharing.
+
+# NUANCES / EXCEPTIONS
+
+**(Q3) Single retail disclosure covering the entire stack — sufficient?**
+
+The statute is genuinely silent on whether one agent in the chain can make a consolidated disclosure that satisfies the (f)(1) and (f)(2) duties of another agent in the chain. Several textual signals bear on this:
+
+- **Singular "the insurance agent" / "the agent" in (f)(1)-(2).** Read literally, the obligation runs to whichever insurance agent is receiving the compensation. There is no agency-of-disclosure provision allowing one agent to discharge another agent's duty.
+- **Per-person structure of the (f) carve-out.** §651.110(f) exempts a "person … if, with respect to those transactions" the conditions are met. The conditions are framed per-person. To preserve the carve-out for the wholesaler's own compensation, the wholesaler's compensation has to be the subject of compliant (f)(1)-(3) treatment.
+- **Practical/textual silence on who delivers the writing.** Nothing in §651.110(f) forbids a single written disclosure that itemizes both the retail agency's compensation AND the wholesaler's compensation, identifies the source of each, and (where applicable) states each amount as a percentage of premium financed. If that single instrument is provided in writing to the insured at or before PFA execution, both agents arguably satisfy their own (f)(1) and (f)(2) duties through that one document.
+
+**The interpretive tension is this:** the statute does not say "the retail agent may make the wholesaler's disclosure"; it says each agent receiving compensation owes the disclosure. A consolidated disclosure prepared by the retail agency and delivered to the insured can substantively satisfy BOTH agents' duties only if (a) it identifies the wholesaler by name as a recipient and source, (b) it identifies the source of the wholesaler's compensation, and (c) it states the wholesaler's amount as a percentage of premium financed when the threshold is crossed. A retail-agency disclosure that only references "compensation to the agent" without separately surfacing the wholesaler's compensation does NOT, on the statutory text, discharge the wholesaler's separate (f)(1) and (f)(2) duties.
+
+**TWO SEPARATE obligations: the retail agency's (f)(1)-(2) duties as to its own compensation, and the wholesaler's (f)(1)-(2) duties as to its own compensation. Satisfying the retail agency's duties does NOT discharge the wholesaler's duties unless the disclosure on its face identifies and discloses the wholesaler's compensation and source.** The statute does not expressly so provide either way; the conservative reading is that disclosure must reach each agent's own compensation.
+
+**(Q4) Two-percent threshold — per payee or aggregate?**
+
+The text reads: "if the amount of compensation received by the agent exceeds two percent of the premium amount financed." Three observations:
+
+1. **"Received by the agent" — singular.** The grammatical antecedent is the same "agent" who is making the disclosure under (f)(1). On a literal reading, the threshold tests each agent's own compensation against premium financed. That favors a per-payee test.
+2. **No aggregation language.** Nowhere does the statute say "the aggregate compensation received by all agents" or "the total compensation paid out of the financed premium." Compare other parts of this code that DO use aggregation language when intended. The absence of aggregation language in (f)(2) is meaningful.
+3. **Consequence of per-payee reading.** Under a per-payee reading, if QuoteWell's spread is 1.5% and the retail agency's spread is 1.5%, neither agent's compensation alone crosses 2%, so neither agent owes (f)(2)'s percentage-amount disclosure — even though aggregate agent compensation extracted from the financed premium is 3%. This is a real interpretive gap and is the consumer-protection weak point of the per-payee reading.
+
+**The statute is genuinely silent on aggregation.** The literal text supports a per-payee test. A regulator or court applying a remedial-purpose reading could push toward aggregation, but there is no textual hook to compel that result. Note also that §651.110(f)(1) — the source disclosure — has NO threshold and applies regardless of amount; so even where (f)(2)'s 2% trigger is not hit by either agent individually, both agents still owe (f)(1) source disclosures.
+
+**Independence of (f)(1) and (f)(2):** (f)(1) is unconditional; (f)(2) is conditional on the 2% threshold. Each agent owes (f)(1) regardless of amount. Each agent owes (f)(2) only if its own (per the literal text) compensation crosses 2%. **These are TWO SEPARATE obligations within the (f) safe harbor; (f)(1) compliance does NOT discharge (f)(2) and vice versa.**
+
+**(f)(3) is also independent and applies to BOTH agents.** Even if disclosure under (f)(1)-(2) is properly made, the (f) carve-out is forfeited as to any agent whose compensation is structured as an advance on future PFAs or a bonus for placement with the premium finance company. §651.110(f)(3). This is a conduct condition, not a disclosure condition.
+
+**Form requirement.** Both (f)(1) and (f)(2) require disclosure "in writing." Oral disclosure does not satisfy the safe harbor.
+
+**Consequence of failure.** If the (f) safe harbor is not satisfied as to an agent's compensation, that agent's compensation arrangement is tested under §651.110(a-1), which prohibits (i) paying or offering to pay an insurance agent any consideration "for soliciting, accepting an application for, delivering, or administering premium finance agreements," (ii) sharing profits where any portion is determined by the amount of premium dollars financed or PFAs placed, and (iii) sharing "any portion of fees, including late fees, that are related to the premium finance agreement." Loss of (f) protection therefore puts the underlying compensation flow itself at legal risk, not merely the disclosure paperwork.
+
+**Scoping note — Bridgeline's business profile.** Bridgeline is the premium finance company, not the insurance agent. Bridgeline's own role in this question is to ensure that the agents through whom its PFAs flow (retail and wholesale) have made the required (f)(1)-(3) disclosures and structured compensation in a (f)(3)-compliant way, because Bridgeline itself is a "person… described by Subsection (a)" under §651.110(a)(1) and the (f) carve-out is what permits Bridgeline to participate in a compensation arrangement that would otherwise violate (a-1). If the agents fail their (f) duties, Bridgeline loses the carve-out for the same arrangement. Bridgeline's contractual and operational controls — requiring agents to deliver, and produce evidence of delivering, written (f)(1)-(2) disclosures to the insured — are how Bridgeline preserves its own (a-1) safe harbor.
+
+# GAPS
+
+The statute does not address the following points that are material to a two-tier (retail + wholesale) commercial PFA program:
+
+1. **Whether a single consolidated written disclosure prepared by one agent can satisfy the (f)(1) and (f)(2) duties of another agent in the chain.** Silent. The conservative compliance posture is that the disclosure must identify each agent's compensation and source, regardless of who physically delivers the document to the insured.
+2. **Whether the 2% threshold in (f)(2) is per-payee or aggregate.** Silent. Literal text supports per-payee; consumer-protection logic might support aggregate; no Texas court or TDI interpretation in the loaded corpus resolves this.
+3. **Timing of the (f)(1) and (f)(2) disclosures.** §651.110(f) does not specify when the written disclosure must be delivered. By analogy to §651.151 (the PFA itself is signed by the insured) and the protective purpose of the section, disclosure at or before PFA execution is the only timing that meaningfully informs the insured's decision; but the statute does not say so expressly.
+4. **Form and content specifics of the (f)(1) source disclosure.** The statute says "discloses in writing the source of any compensation." It does not prescribe a form, font, conspicuousness standard, or required content elements (e.g., whether "source" means the premium finance company by name, the type of payment, or the mechanism). Compare §651.153, which prescribes form/font for §§651.151-651.152 disclosures; no equivalent form rule applies to §651.110(f).
+5. **Whether the (f)(2) percentage must be stated for each individual PFA or may be stated as a typical/maximum range.** Silent.
+6. **Whether the (f) carve-out applies to compensation paid to an "affiliate, employee, agent, or other representative" of the premium finance company or the agent (§651.110(a)(3), (4)) the same way it applies to the insurance agent itself.** The (f) text refers to "the insurance agent" and "the agent" — not to affiliates or employees. If a wholesaler's affiliate (rather than the wholesaler itself) is the payee, the (f) carve-out's applicability is unclear.
+7. **No TDI rule, no Texas appellate opinion in the loaded corpus interprets §651.110(f).** Outside counsel guidance from Pipkin (memo 2026-01-13) does not address §651.110(f). Absent authority, Bridgeline should not extrapolate from the statute's silence.
+8. **Absent authority, the only defensible posture is: (a) require BOTH the retail agency and the wholesaler to make their own written (f)(1) source disclosures as to their own compensation; (b) require each agent independently to test its own compensation against the 2% threshold and provide the (f)(2) percentage disclosure if crossed; (c) permit, but do not require, the use of a single consolidated written disclosure that on its face separately identifies and discloses each agent's compensation and source; and (d) document each agent's compliance because failure as to either agent jeopardizes Bridgeline's (a-1) safe harbor for the entire arrangement.**
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / citation accuracy on §651.001(2-a) definition.** The draft states: *"'Insurance agent' is defined at §651.001(2-a) as 'a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153.'"* The quoted chapter list is presented as verbatim statutory text and is then used to do real work (it grounds the conclusion that wholesalers/MGAs are "insurance agents" subject to (f)). If the actual subsection number or the chapter enumeration is off by even one chapter, the entire two-tier analysis is undermined. Corrected framing: either confirm the quote against the code and pin-cite precisely, or paraphrase ("the definition encompasses surplus lines agents and MGAs in addition to retail P&C agents") without quotation marks.
+
+2. **Internal contradiction between Table rows 1–2 and the Q3 narrative regarding consolidated disclosure.** Table rows 1 and 2 state flatly that each agent owes its own (f)(1) duty and characterize them as independent. The Q3 narrative, however, says *"both agents arguably satisfy their own (f)(1) and (f)(2) duties through that one document"* if a single consolidated writing itemizes both. A quick reader of the table alone would conclude two physically separate disclosures are required; a quick reader of the narrative alone would conclude one document suffices. Corrected framing: add a parenthetical to table rows 1–4 cross-referencing the NUANCES section ("may be satisfied via a single consolidated writing that separately identifies this agent's compensation and source — see NUANCES"), or reconcile by stating the obligations are separate but the *delivery vehicle* may be consolidated.
+
+3. **"Arguably" in Q3 understates the uncertainty the GAPS section acknowledges.** The Q3 narrative says a consolidated disclosure *"arguably"* satisfies both agents' duties if it itemizes each. GAPS item 1 then says this point is statutorily silent and the "conservative compliance posture" requires per-agent identification. The word "arguably" in the narrative reads as a soft endorsement; under the client's standing instruction that "anything surfaced cannot be wrong," this is over-confident for a point the draft elsewhere concedes is unresolved. Corrected framing: replace "arguably satisfy" with "may, on a textual reading, satisfy — but no authority confirms this, and the conservative posture is per-agent disclosure."
+
+4. **(f)(2) per-payee conclusion stated more firmly in places than the silence supports.** Observation 1 under Q4 says *"On a literal reading, the threshold tests each agent's own compensation against premium financed. That favors a per-payee test."* This is appropriately hedged. But Table row 3 says the (f)(2) trigger is *"Triggered by retail's OWN compensation crossing 2%"* and row 4 mirrors it for the wholesaler — stated as the operative rule, with only a "see NUANCES" tag. A reader who relies on the table will treat per-payee as settled. Given GAPS item 2 expressly says this is silent and a regulator could push to aggregation, the table overstates. Corrected framing: table cells should read "Triggered if, on the per-payee reading (which is textually supported but unresolved), this agent's compensation crosses 2%; aggregation reading not foreclosed."
+
+5. **"Comparison to other parts of this code that DO use aggregation language" is asserted without citation.** Q4 observation 2 says: *"Compare other parts of this code that DO use aggregation language when intended. The absence of aggregation language in (f)(2) is meaningful."* No specific provision is cited. If the client or a regulator asks for the comparator, the argument collapses. Corrected framing: either cite the comparator provision(s) or drop the comparative argument and rest on the plain-text singular "the agent."
+
+6. **§651.110(a-1) summary in "Consequence of failure" is presented as a quote-like enumeration without quotation marks but with quoted fragments.** The passage interleaves quoted phrases (*"for soliciting, accepting an application for, delivering, or administering premium finance agreements"*; *"any portion of fees, including late fees, that are related to the premium finance agreement"*) with paraphrase. A sharp reader could treat the entire (i)/(ii)/(iii) structure as the statutory structure of (a-1). If (a-1)'s actual subdivision structure differs, this misrepresents the statute. Corrected framing: pin-cite each quoted fragment to its specific (a-1) subdivision, or label the (i)/(ii)/(iii) list as a paraphrased summary.
+
+7. **GAPS item 6 raises the affiliate/employee payee issue but the rest of the answer assumes QuoteWell is itself the licensed "insurance agent."** The question describes QuoteWell as "a wholesaler." If QuoteWell is in fact a corporate entity holding an agency license, the analysis holds; if compensation actually flows to an affiliate or unlicensed entity, GAPS item 6 flags that (f) may not be available at all — a far more serious problem than a disclosure question. Corrected framing: state upfront, as a predicate assumption, that the analysis assumes QuoteWell itself holds a license under one of the chapters enumerated in §651.001(2-a); if it does not, the (f) safe harbor analysis changes materially and (a-1) liability is the live issue.
+
+8. **"The (f) carve-out is what permits Bridgeline to participate" — overstated as to Bridgeline's own exposure pathway.** The Scoping note says *"the (f) carve-out is what permits Bridgeline to participate in a compensation arrangement that would otherwise violate (a-1)."* This frames Bridgeline's safe harbor as derivative of agent compliance. Whether (f)'s per-person carve-out, which by its terms exempts "a person… described by Subsection (a)" who meets (f)(1)-(3), operates to exempt Bridgeline (a premium finance company, which itself does not make (f)(1)/(f)(2) disclosures because it is not "the insurance agent") is a real question the draft does not analyze. The draft elsewhere correctly notes (f)(1)-(2) are agent duties — so how does Bridgeline, who cannot itself satisfy (f)(1)-(2), claim the (f) carve-out? Corrected framing: either explain the mechanism by which Bridgeline (a non-agent) benefits from a carve-out conditioned on agent conduct, or flag this as an additional GAP — the statute does not clearly explain how the (f) carve-out flows to non-agent (a) persons whose conduct is not what (f)(1)-(3) regulate.
+
+9. **Timing assertion in table rows 1–4 ("At/before PFA execution") is stated as the operative rule, then conceded as silent in GAPS item 3.** The table says "At/before PFA execution (statute does not specify timing; see GAPS)" in row 1 but rows 2–4 omit the parenthetical caveat and read as if the timing rule is settled. Corrected framing: repeat the "statute does not specify; see GAPS" caveat in every row, or move timing out of the table entirely.

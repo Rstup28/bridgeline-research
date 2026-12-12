@@ -13,4 +13,4 @@ Loan stages:
 
 Also: [company actions](company.md), [forms](forms.md), [not built](not-built.md), [no proof](no-proof.md), [open questions](open-questions.md), [needs review](needs-review.md), [coverage](coverage.md).
 
-Records: negative 1, question 14, source 427
+Records: counsel 12, negative 1, question 14, source 427

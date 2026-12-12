@@ -1,0 +1,89 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: licensing
+question_id: 8f4e98bb-640a-4271-bc54-a5bf5728c41f
+cited sections: ['651.001', '651.110', '651.110.']
+
+# RULE
+
+Under Tex. Ins. Code §651.001(2-a), "insurance agent" is defined by reference to specific licensing chapters: "a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153." Because QuoteWell holds **both** an active Texas General Lines Agency license (Property & Casualty under Chapter 4051) **and** an active Texas Surplus Lines Agency license (under Subchapter E, Chapter 981), QuoteWell is an "insurance agent" within the §651.001(2-a) definition. The §651.110(a-1) compensation prohibitions therefore facially apply to payments made by an insurance premium finance company (IPFC) to QuoteWell in connection with financed transactions, regardless of whether QuoteWell holds the insured relationship or solicits the insured directly. The statute keys "insurance agent" status to licensure, not to functional role in the distribution chain. To avoid the §651.110(a-1) prohibition for commercial-lines transactions, the arrangement must satisfy the §651.110(f) carve-out conditions.
+
+# STATUTORY BASIS
+
+**Definition of "insurance agent" — Tex. Ins. Code §651.001(2-a):**
+"'Insurance agent' means a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153."
+
+**Core prohibitions — Tex. Ins. Code §651.110(a)–(a-1):**
+Subsection (a) applies to "(1) an insurance premium finance company; (2) an insurance agent; (3) a premium finance agreement servicer; or (4) an affiliate, employee, agent, or other representative of an insurance premium finance company or a premium finance agreement servicer."
+
+Subsection (a-1): "A person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums may not:
+(1) directly or indirectly pay, allow, give, or offer to pay, allow, or give in any manner to **an insurance agent or an employee of an insurance agent** any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements;
+(2) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share the profits of any person, partnership, or other entity if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or
+(3) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share any portion of fees, including late fees, that are related to the premium finance agreement."
+
+**Commercial-lines carve-out — Tex. Ins. Code §651.110(f):**
+"Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+(1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+(2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+(3) the amount of compensation is based only on actual premiums financed and is not paid as:
+(A) an advance on future premium finance agreements; or
+(B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+# DISTINCT OBLIGATIONS
+
+QuoteWell's wholesaler-in-the-middle posture does **not** create a separate legal framework. Two distinct compliance pathways are in play, and the answer enumerates each:
+
+| # | Who Owes | What | To Whom | When | Authority |
+|---|----------|------|---------|------|-----------|
+| 1 | Bridgeline (IPFC) | Must NOT pay QuoteWell any consideration, compensation, or inducement for "soliciting, accepting an application for, delivering, or administering" PFAs; must NOT pay profit-shares tied to premium dollars financed or PFAs placed; must NOT pay any share of PFA-related fees | QuoteWell (as a licensed "insurance agent" under §651.001(2-a)) | At all times the arrangement is in effect | §651.110(a-1)(1)–(3) |
+| 2 | Bridgeline + QuoteWell | If the financed transactions are commercial lines AND Bridgeline wishes to lawfully pay a per-loan spread, must satisfy ALL THREE §651.110(f) conditions: (i) written disclosure to the insured of the source of QuoteWell's compensation; (ii) written disclosure of the percentage if compensation exceeds 2% of premiums financed; (iii) compensation tied only to actual premiums financed, with no advance/bonus structure | The insured | At or before placement of the financed transaction | §651.110(f)(1)–(3) |
+
+These are **independent** obligations in the sense that Obligation 2 is the **only** statutory mechanism by which an otherwise-prohibited Obligation 1 payment becomes lawful in the commercial context. Failing the §651.110(f) carve-out does not give rise to a separate violation — it leaves the §651.110(a-1) prohibition in force unrelieved. Conversely, satisfying §651.110(f) does NOT excuse compliance with the carve-out's literal terms; the disclosure must actually be made, in writing, to the insured.
+
+**Critical point on substitution:** Satisfying Texas Department of Insurance licensing obligations (i.e., the fact that QuoteWell holds both a General Lines and a Surplus Lines license) does NOT discharge the §651.110(f) commercial-lines disclosure obligation. Conversely, providing the §651.110(f) disclosures does NOT cure a payment structure that would violate §651.110(a-1)(2) (profit share tied to premium dollars financed) or §651.110(a-1)(3) (sharing PFA fees) outside the carve-out's three permitted conditions.
+
+# NUANCES / EXCEPTIONS
+
+1. **The "fixed per-loan spread" structure must be tested against §651.110(f)(3).** A spread paid per financed loan tied to "actual premiums financed" can satisfy §651.110(f)(3) only if it is NOT structured as (A) an advance on future PFAs, or (B) a "form of bonus for the agent agreeing to place finance agreements with the premium finance company." A fixed-amount-per-loan structure that compensates QuoteWell for the act of placing loans with Bridgeline raises a real interpretive question whether it constitutes a "bonus for the agent agreeing to place finance agreements." The statute does not define "bonus." If the per-loan spread is paid only on each consummated loan and is calculated solely from the actual premiums financed on that loan (rather than as a flat placement fee independent of premium amount), it is more defensible. If it is a flat per-loan dollar amount unrelated to premium size, the §651.110(f)(3)(B) issue is sharper. The corpus is silent on the resolution.
+
+2. **Built-into-the-rate vs. paid-by-the-IPFC is not a distinction the statute draws.** §651.110(a-1)(1) prohibits payment "directly or indirectly … in any manner." Embedding QuoteWell's spread in the rate paid by the insured does not move the payment outside the statute; it is still "indirectly" paid by Bridgeline to QuoteWell. Counsel cannot rely on the embedded-in-rate structure to avoid §651.110 analysis.
+
+3. **Wholesaler/no-insured-relationship argument is unavailing under the statute as written.** §651.001(2-a) defines "insurance agent" by licensure, not by whether the agent holds the insured relationship or solicits the insured directly. §651.110(a-1)(1) prohibits payment for "soliciting, accepting an application for, delivering, or administering premium finance agreements" — the words "accepting an application for" and "administering" reach intermediary/wholesaler conduct, not only direct insured-facing solicitation. The corpus does not contain a wholesaler exemption.
+
+4. **Disclosure must be made by "the agent" to "the insured."** §651.110(f)(1)–(2) places the disclosure obligation on "the insurance agent." Where the agent receiving compensation (QuoteWell) is not the same agent who holds the insured relationship (the retail/producing agent), the statute does not expressly address which agent must make the disclosure, or whether the producing agent's disclosure of QuoteWell's compensation satisfies the statute. This is a genuine textual gap. The conservative reading is that the disclosure of QuoteWell's compensation must reach the insured, in writing, regardless of which licensed person physically delivers it; the safer practice is to have both the retail agent and QuoteWell make written disclosure, or for the retail agent to disclose QuoteWell's compensation as part of a unified disclosure package.
+
+5. **2% threshold triggers a percentage disclosure.** Under §651.110(f)(2), if QuoteWell's compensation exceeds 2% of the premiums financed, the written disclosure to the insured must state the amount "as a percentage of the premiums financed." If the per-loan spread is at or under 2%, only the source-of-compensation disclosure under §651.110(f)(1) is required (not the percentage figure).
+
+6. **Insurance-agent ownership of an IPFC — §651.110(e) — is a different carve-out and does not apply.** §651.110(e) addresses an insurance agent being sole owner of an IPFC. Bridgeline's profile does not indicate that QuoteWell owns Bridgeline, so §651.110(e) is not the operative pathway.
+
+7. **No alternative legal framework displaces §651.110.** The question asks whether QuoteWell's compensation is analyzed "outside 651.110 entirely or as something other than insurance-agent compensation." Under the loaded corpus, the answer is no: §651.001(2-a) supplies a licensure-based definition that captures QuoteWell, and §651.110(a) extends the prohibition's reach to "an insurance agent" without functional carve-outs for wholesalers.
+
+# GAPS
+
+1. **No statutory definition of "bonus" in §651.110(f)(3)(B).** Whether a fixed per-loan spread constitutes a "bonus for the agent agreeing to place finance agreements" is not addressed in the corpus. There is no commissioner rule in the loaded corpus interpreting this term.
+
+2. **No statutory guidance on which agent makes the §651.110(f) disclosure when compensation flows to an intermediary agent rather than the producing agent.** The statute uses the singular "the agent" but the commercial wholesaler structure routinely involves multiple licensed agents in the chain. The corpus is silent.
+
+3. **No statutory definition of "commercial lines of insurance" for §651.110(f) purposes.** The carve-out turns on the transaction being for "commercial lines," but the corpus does not contain a definition. Bridgeline's business profile confirms its book is entirely commercial-purpose, which is the relevant factual predicate, but the statutory term itself is undefined in the loaded text.
+
+4. **No outside counsel memo in the loaded guidance addresses §651.110 wholesaler/intermediary compensation.** The Pipkin memo dated 2026-01-13 does not opine on §651.110(a-1)/(f) as applied to a wholesale intake channel like QuoteWell. The interpretive questions identified above remain unresolved by counsel guidance in the loaded corpus.
+
+5. **No statutory guidance on whether building the spread into the APR (rather than paying it as a separate fee) affects disclosure mechanics.** §651.110(f)(2) requires disclosure as a "percentage of the premiums financed," not as a percentage of the APR. The corpus does not address how to present the disclosure when the compensation is embedded in the rate.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Table Row 2 "To Whom" cell misidentifies the obligor and the recipient of disclosure relative to the narrative.** The table states the §651.110(f) obligation is owed by "Bridgeline + QuoteWell" to "the insured." But Nuance #4 explicitly concedes a textual gap: §651.110(f)(1)–(2) places the disclosure duty on "the insurance agent" (singular), and the statute does not address which agent must disclose when compensation flows to a wholesaler rather than the producing agent. The table presents as settled ("Bridgeline + QuoteWell" jointly owe the disclosure) what the narrative concedes is unresolved. Corrected framing: the table cell should read something like "the insurance agent (statutory ambiguity — see Nuance 4 / Gap 2 on which licensed agent in a wholesaler chain bears the duty)," and should not list Bridgeline as an obligor of the disclosure duty at all, since §651.110(f)(1)–(2) runs to "the agent," not to the IPFC.
+
+2. **Table Row 2 framing "the only statutory mechanism by which an otherwise-prohibited Obligation 1 payment becomes lawful" risks reading §651.110(f) as a safe harbor for ALL three §651.110(a-1) prohibitions when it is only a carve-out from the subsection as a whole subject to its own three conditions.** The narrative immediately after the table says "satisfying §651.110(f) does NOT excuse compliance with the carve-out's literal terms" — but a quick reader of just the table could conclude that ticking the three (f) boxes legitimizes a profit-share tied to premium dollars financed (a-1)(2) or a fee-share (a-1)(3). The narrative's "Critical point on substitution" partially addresses this but is in tension with the table's blanket statement that (f) is the mechanism by which "an otherwise-prohibited Obligation 1 payment becomes lawful." Corrected framing: state explicitly that §651.110(f) lifts subsections (a-1) and (e) for commercial-lines transactions ONLY where the compensation structure itself fits within (f)(3)(A)–(B)'s permitted forms; a profit-share or fee-share structure that satisfies (f)(1) and (f)(2) disclosures but violates (f)(3) is NOT cured.
+
+3. **Quote drift risk in §651.110(f) headline.** The draft states "Subsections (a-1) and (e) do not apply…" — this is presented as a direct quote. The auditor cannot verify, but flag for the drafter to confirm the actual statutory text says "Subsections (a-1) and (e)" and not, e.g., "Subsection (a-1)" alone, because the answer relies on this scope elsewhere (Nuance 6 distinguishes (e) as a separate carve-out, which would be inconsistent with (f) lifting (e) as well). If (f) lifts both (a-1) and (e), Nuance 6's framing of (e) as a "different carve-out [that] does not apply" is at minimum confusingly worded — (e) is a separate prohibition that (f) also lifts in the commercial context, not a parallel alternative pathway.
+
+4. **Nuance #3 over-claims by paraphrasing statutory verbs.** The draft asserts that the words "'accepting an application for' and 'administering' reach intermediary/wholesaler conduct." This is interpretive, not textual. The statute lists the prohibited bases for compensation; it does not define those verbs or expressly state they capture wholesaler intake. Presenting this as what the statute does rather than as a defensible reading risks the client treating an unsettled construction as settled. Corrected framing: identify this as the better reading given the absence of a wholesaler exemption, and acknowledge it as an interpretive conclusion rather than statutory text.
+
+5. **Gap #3 / commercial-lines scope assumption.** The draft says "Bridgeline's business profile confirms its book is entirely commercial-purpose, which is the relevant factual predicate." The question's facts establish QuoteWell's profile, not Bridgeline's; the draft assumes Bridgeline's book is entirely commercial without that being stated in the question. If any portion of the financed transactions are personal lines, §651.110(f) is unavailable for those and the (a-1) prohibition applies unrelieved. Flag the assumption explicitly so the client confirms the commercial-lines predicate transaction-by-transaction.
+
+6. **Nuance #5 states the under-2% rule with unwarranted certainty.** "If the per-loan spread is at or under 2%, only the source-of-compensation disclosure under §651.110(f)(1) is required (not the percentage figure)." This is a reasonable read of (f)(2)'s "if … exceeds two percent" trigger, but the draft does not flag that (f)(2) could be read to require the percentage disclosure as a baseline with a 2% de minimis exception versus a triggered obligation. Given the client's "cannot be wrong" standing instruction, the safer framing is to note both readings or to recommend disclosing the percentage regardless.

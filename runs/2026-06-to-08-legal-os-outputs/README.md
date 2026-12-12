@@ -11,7 +11,7 @@ against it.
 | Folder | What it is |
 |---|---|
 | `TX/crosscheck/` | Q&A answers on Texas servicing topics (rate ceiling, late charge, NSF fee, default charges, post-cancellation interest, refund method, NOPFA, cancellation notices, TILA, records, PFA content, down payment, complaints, training, applicability), 2026-06/07 |
-| `TX/counsel_memo/` | Our own pre-counsel analysis (§651.110 compensation, entity structure, affiliate receivables facility) and the questions put to counsel. Prepared for counsel: treat as confidential. Kept out of git until Tripp decides |
+| `TX/counsel_memo/` | Our own pre-counsel analysis (§651.110 compensation, entity structure, affiliate receivables facility) and the questions put to counsel. Prepared for counsel: treat as confidential. |
 | `TX/audit.md`, `FL/audit.md` | Cross-references in the loaded library whose targets weren't loaded |
 | `compare/` | Multi-state comparisons (late fees, licensing, producer compensation, trucking) |
 | `multistate/expansion_14.md` | The 14 non-licensing states survey (2026-08-10). Web-sourced, not verified text |

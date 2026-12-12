@@ -1,0 +1,118 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: other
+question_id: fdcaf374-a3c6-4610-9acc-a01006f66f6c
+cited sections: ['651.110']
+
+# RULE
+
+**Q5a.** Section 651.110(f)(3) imposes substantive limits on the *basis* and *form* of agent compensation in commercial-lines premium finance transactions, but it does NOT regulate who sets the spread, and it does NOT distinguish discretionary from fixed or tiered spreads. The statute is silent on the identity of the spread-setter and on the discretionary-vs-fixed distinction.
+
+**Q5b.** A discretionary agency-set spread computed as a markup on each loan's actual financed premium is "based only on actual premiums financed" within the meaning of §651.110(f)(3) so long as the computation is, in fact, tied to the actual premium financed on that loan. The one fact pattern that fails: compensation paid that is *not* keyed to an actually-funded loan's financed premium — e.g., a lump sum or credit paid before the loan exists or paid without reference to the financed premium of a specific funded loan (which collapses into the prohibited "advance on future" agreements or "bonus for agreeing to place" categories of (f)(3)(A) and (B)).
+
+**Q5c.** The TIERED spread that scales with volume carries the most §651.110(f)(3)(B) "bonus for agreeing to place" exposure. A discretionary spread set per-loan and a fixed published spread are both computed on the actual premium financed for each individual loan; a volume-scaling tier, by contrast, increases compensation based on the *number or aggregate volume* of finance agreements placed, which is the paradigmatic structure of a "bonus for the agent agreeing to place finance agreements."
+
+**Q6.** The statute is silent on clawback of unearned compensation on cancellation/prepayment/default. Section 651.110(f)(3) speaks to how compensation is *structured and paid*, not to whether previously-paid compensation may be recouped when the underlying loan unwinds. A clawback that returns the agent's compensation to the level of *actual premiums financed and retained* is consistent with — indeed reinforces — the (f)(3) requirement that compensation be "based only on actual premiums financed." The corpus does not address clawback mechanics, and there is no provision that either authorizes or prohibits the practice.
+
+# STATUTORY BASIS
+
+**Section 651.110(f), Insurance Code** (verbatim):
+
+> "Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+>
+> (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+>
+> (2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+>
+> (3) the amount of compensation is based only on actual premiums financed and is not paid as:
+>
+> (A) an advance on future premium finance agreements; or
+>
+> (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+**Section 651.110(a-1)** (the consumer-lines baseline that is switched OFF in commercial transactions meeting (f)) (verbatim, in relevant part):
+
+> "A person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums may not:
+>
+> (1) directly or indirectly pay, allow, give, or offer to pay, allow, or give in any manner to an insurance agent or an employee of an insurance agent any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements;
+>
+> (2) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share the profits of any person, partnership, or other entity if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or
+>
+> (3) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share any portion of fees, including late fees, that are related to the premium finance agreement."
+
+Note the structural pivot: §651.110(a-1)(2) would prohibit sharing profits "determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed" — but §651.110(f) expressly turns that prohibition off for commercial-lines transactions meeting the three (f) conditions, replacing it with the narrower §651.110(f)(3) standard ("based only on actual premiums financed" and not "an advance on future" or "a bonus for agreeing to place").
+
+# DISTINCT OBLIGATIONS
+
+| # | Who | Owes What | To Whom | By When | Authority | Independent? |
+|---|-----|-----------|---------|---------|-----------|--------------|
+| 1 | Producing agent | Written disclosure of the **source** of any compensation received as a result of the insured entering the PFA | Insured | At or before placement (statute does not specify; commercial-reasonable interpretation = at placement) | §651.110(f)(1) | Independent of #2 and #3 |
+| 2 | Producing agent | Written disclosure of the **amount** of compensation, as a percentage of premiums financed, IF compensation exceeds 2% of the premium amount financed | Insured | At or before placement | §651.110(f)(2) | Triggered only when the 2% threshold is met; independent of #1 and #3 |
+| 3 | Lender + agent (joint structural obligation) | Ensure compensation is "based only on actual premiums financed" and NOT paid as (A) an advance on future PFAs or (B) a bonus for agreeing to place | The structural integrity of the (f) exemption itself | Continuously, at the time of each transaction | §651.110(f)(3) | Independent; failure of any of #1, #2, or #3 collapses the entire (f) safe harbor, dropping the transaction back into the (a-1) prohibitions |
+
+These are FOUR SEPARATE compliance vectors (one for each subdivision of (f), plus the (a-1) baseline that snaps back if (f) fails). Satisfying #1 (source disclosure) does NOT discharge #2 (amount disclosure when > 2%), and neither discloses obligation #3 (structural compensation design). Compliance with #3 does not excuse the disclosure duties in #1 and #2. **If any one of the three (f) conditions fails, §651.110(a-1) reattaches in full, and the broader profit-sharing prohibition in (a-1)(2) governs the transaction.**
+
+# NUANCES / EXCEPTIONS
+
+**On Q5a (silence on identity of spread-setter and discretionary-vs-fixed).** Section 651.110(f)(3) is written in functional terms — what the compensation is *based on* and what form it is *paid as*. The statute contains no language addressing (i) who sets the spread (lender, agent, or jointly), (ii) whether the spread is fixed by schedule or discretionary per-loan, or (iii) whether the spread is uniform across loans. The corpus is silent on these points, and no provision of §651.110 turns on these distinctions. Counsel guidance does not address spread mechanics. **State plainly: the statute does not regulate who sets the spread or distinguish a discretionary spread from a fixed spread.**
+
+**On Q5b (the one fact pattern that fails "based only on actual premiums financed").** "Based only on actual premiums financed" means each unit of compensation must trace to a specific premium that was actually financed under a specific PFA. The discretionary-vs-fixed character of the markup is irrelevant; what matters is the *anchor*. A discretionary agency-set spread, computed as a percentage or per-dollar markup applied to the actual financed premium of each funded loan, satisfies the "based only on actual premiums financed" prong because it is mathematically tied to that loan's actual financed premium. The fact pattern that fails: **compensation paid in advance of, or untethered from, a specific funded loan's actual financed premium** — for example, a sign-on payment, a quarterly bonus pool funded by the lender without reference to specific loans' financed premiums, a guaranteed minimum payment regardless of loans funded, or a credit applied to "future loans." Each of these collapses into either (f)(3)(A) ("advance on future premium finance agreements") or (f)(3)(B) ("bonus for agreeing to place").
+
+**On Q5c (which design has the most (f)(3)(B) exposure).**
+
+- *Discretionary per-loan spread*: The agency sets the markup on each loan; compensation is computed on that loan's actual financed premium. There is no volume trigger and no forward-looking inducement; the agent earns only on loans actually funded. Low (f)(3)(B) exposure.
+- *Fixed published spread*: The lender publishes the spread; the agent earns the same per-loan amount regardless of volume. No volume trigger, no inducement to place additional agreements. Low (f)(3)(B) exposure.
+- *Tiered spread scaling with volume*: The agent earns a *higher* per-loan markup once a volume threshold is crossed. The economic effect is to reward the agent for *placing more* finance agreements, which is the exact behavioral incentive that §651.110(f)(3)(B) prohibits as "a form of bonus for the agent agreeing to place finance agreements with the premium finance company." Even though each individual loan's compensation is technically "based on" that loan's actual premium, the *structure* of the tier ties the rate of compensation to the volume of agreements placed. This is the design that most squarely implicates (f)(3)(B).
+
+Interpretive tension to flag: §651.110(f)(3)(B) prohibits compensation "paid as ... a form of bonus for the agent agreeing to place finance agreements." A literal reading targets compensation that is *paid as* a bonus (i.e., a discrete bonus payment). A purposive reading — consistent with the structure of §651.110, which was clearly designed to police inducements to steer financing — would reach a tiered spread that functions economically as a volume bonus, even if each individual loan's payment is computed on that loan's premium. The statute does not resolve this tension, and the corpus contains no commissioner interpretation or appellate decision on it. **A tiered volume-scaling spread should be treated as carrying material (f)(3)(B) risk until resolved.**
+
+**On Q6 (clawback tension).** Section 651.110(f)(3) governs how compensation is structured and paid going *in*. It does not address the recoupment of compensation when a loan unwinds. Two readings are possible:
+
+- *Clawback is consistent with (f)(3)*: The phrase "based only on actual premiums financed" is naturally read to refer to premiums actually financed *and retained* in the transaction. When a borrower cancels or defaults and the carrier returns unearned premium, the financed premium that ultimately existed is less than the originally contracted amount. Clawing back agent compensation to the level of premium actually financed-and-retained is precisely what "based only on actual premiums financed" would require if read in the present-perfect sense. Under this reading, clawback *enforces* (f)(3) rather than violating it.
+- *Clawback as creating an "advance" problem*: One could argue that paying full commission at origination and then clawing back creates a transient state in which the agent has received an "advance" relative to the ultimately-earned amount. But (f)(3)(A) prohibits advances "on future premium finance agreements" — that is, advances against agreements not yet made — not advances within a single agreement that are later trued up. The corpus does not collapse intra-agreement trueups into the (f)(3)(A) prohibition, and reading it to do so would be in tension with ordinary commission-accounting practice.
+
+**The statute is silent on clawback mechanics.** The corpus contains no provision either authorizing or prohibiting agent compensation clawback on cancellation/prepayment/default in the commercial premium finance context. Counsel guidance does not address this issue. The better-supported reading is that clawback to the level of premium actually financed-and-retained is consistent with (f)(3), but this is an interpretive inference, not a textual resolution.
+
+**Reminder of (a-1) inapplicability.** Per the express terms of §651.110(f), Subsection (a-1) does NOT apply to Bridgeline's commercial-lines transactions that satisfy (f)(1), (f)(2), and (f)(3). This means the broader (a-1)(2) prohibition on profit-sharing "determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed" does NOT govern Bridgeline's commercial-lines agent compensation arrangements, provided the (f) conditions are continuously satisfied. Should any one of the (f) conditions fail for a given transaction, (a-1) reattaches in full, and the more restrictive profit-sharing prohibition applies retroactively to that transaction.
+
+**Client profile scoping.** Bridgeline finances only commercial-purpose premiums. The (a-1) consumer-lines baseline is therefore not the operative rule for Bridgeline's transactions, and the (f) exemption is the controlling framework. The TILA/Reg Z disclosure regime does not bear on §651.110(f); the (f)(1) and (f)(2) disclosures are stand-alone state-law obligations and are not satisfied by TILA disclosures.
+
+# GAPS
+
+1. **Statutory silence on spread mechanics.** Section 651.110 does not address (i) who sets the spread, (ii) whether spreads may be discretionary or must be fixed, (iii) whether spreads may scale with volume, or (iv) the maximum permissible spread. The statute regulates the *basis* and *form* of compensation, not its *amount* (except that (f)(2) triggers an amount-disclosure duty when compensation exceeds 2% of financed premium).
+
+2. **No commissioner interpretation in the corpus on tiered volume-scaling spreads.** Whether a volume-tiered per-loan markup constitutes a prohibited "bonus for agreeing to place" under (f)(3)(B) is unresolved in the loaded materials. There is no TDI rule, advisory bulletin, appellate decision, or counsel memo on this specific structure. **This is a live risk area where Bridgeline should obtain outside counsel guidance before deploying a tiered-spread program.**
+
+3. **No statutory or regulatory text on clawback of agent compensation on cancellation/prepayment/default.** The corpus does not address whether clawback is required, permitted, or prohibited. Industry practice and the natural reading of "based only on actual premiums financed" support clawback to the level of premium actually retained, but this is not textually resolved.
+
+4. **No guidance on what "actual premiums financed" means in the context of mid-term endorsements or premium adjustments.** When an endorsement increases or decreases the financed premium during the term of the PFA, the corpus does not specify whether agent compensation should be re-computed on the adjusted financed premium.
+
+5. **No guidance on the timing or form of the (f)(1) and (f)(2) disclosures.** Section 651.110(f) requires "written" disclosure but does not specify whether the disclosure must be (i) a stand-alone document, (ii) integrated into the PFA, (iii) provided before, at, or after PFA signing, or (iv) signed/acknowledged by the insured. Best practice (and the conservative reading) is a separate or clearly-segregated written disclosure delivered at or before PFA execution, but the statute does not compel a specific form.
+
+6. **No guidance on disclosure of the source of compensation when the agent receives compensation from multiple sources** (e.g., both a commission from the carrier and a spread from the lender). Section 651.110(f)(1) requires disclosure of "the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement," which textually targets PFA-related compensation only. Whether the carrier-paid commission must also be disclosed under (f)(1) is not addressed; it likely is not, because that commission is not received "as a result of the insured entering into a premium finance agreement," but the corpus does not resolve the point.
+
+7. **No appellate construction in the loaded corpus of "a form of bonus for the agent agreeing to place finance agreements."** The phrase "a form of bonus" could be read narrowly (only discrete bonus payments) or broadly (any compensation structure that functions as an inducement to place additional agreements). The choice between readings materially affects the legality of tiered-spread programs.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Q5b "one fact pattern that would FAIL" — answer gives multiple, not one.** The question asks for THE one fact pattern. The RULE section names a single category ("compensation paid that is not keyed to an actually-funded loan's financed premium") but then the NUANCES section expands to a list ("a sign-on payment, a quarterly bonus pool…, a guaranteed minimum payment…, a credit applied to 'future loans'"). A sharp reader comparing the two sections will see inconsistency on what the "one" failing pattern is. Corrected framing: state the single unifying fact pattern (compensation not anchored to a specific funded loan's actual financed premium) and present the examples explicitly as illustrations of that one pattern, not as separate failure modes.
+
+2. **Q5c — internal contradiction between confident headline and conceded interpretive openness.** The RULE answer to Q5c states flatly that the tiered spread "carries the most §651.110(f)(3)(B) 'bonus for agreeing to place' exposure" and treats this as settled. But the NUANCES section concedes that "[a] literal reading targets compensation that is *paid as* a bonus (i.e., a discrete bonus payment)" and that under a literal reading a per-loan tiered markup might NOT be reached, and that "[t]he statute does not resolve this tension." Under the client's "cannot be wrong" standard, the Q5c headline overstates certainty. Corrected framing: the RULE-level answer should itself flag that the conclusion depends on a purposive reading and that a literal reading is textually available.
+
+3. **Q6 — "better-supported reading" language exceeds what the corpus supports.** The NUANCES section concludes "[t]he better-supported reading is that clawback to the level of premium actually financed-and-retained is consistent with (f)(3)." But the answer also states the corpus is silent and contains no commissioner interpretation, no appellate decision, and no counsel guidance. Calling one reading "better-supported" without any cited support is an over-claim. Corrected framing: state both readings as textually available, identify which is more consistent with ordinary commission-accounting practice, and stop short of ranking them as "better-supported" by the corpus.
+
+4. **Q6 — quoted phrase "based only on actual premiums financed *and retained*" risks quote drift.** The NUANCES section says the phrase "is naturally read to refer to premiums actually financed *and retained*." A quick reader may carry away "financed and retained" as statutory language. The statute says only "actual premiums financed." Corrected framing: make explicit that "and retained" is an interpretive gloss, not statutory text, and italicize or bracket it as such.
+
+5. **DISTINCT OBLIGATIONS table, Row 1 and Row 2 "By When" column — invented deadline presented as compliance guidance.** Both rows state "At or before placement" as the deadline; Row 1 parenthetically concedes "statute does not specify; commercial-reasonable interpretation = at placement." Row 2 omits even that hedge and states "At or before placement" without qualification. GAP #5 confirms the statute does not specify timing. Under the client's standard, the table cell as written reads like a statutory deadline. Corrected framing: in both rows, the "By When" cell should read "Statute does not specify timing; conservative practice = at or before PFA execution" — and Row 2 must carry the same hedge as Row 1.
+
+6. **DISTINCT OBLIGATIONS table introduction — arithmetic inconsistency.** The narrative immediately below the table states "These are FOUR SEPARATE compliance vectors (one for each subdivision of (f), plus the (a-1) baseline…)." But the table contains only three rows, and (f) has three subdivisions, not four. The "(a-1) baseline" is not an independent affirmative obligation — it is the default that snaps back if (f) fails. A reader counting obligations will be confused about whether there is a fourth duty being under-described. Corrected framing: "three separate (f) compliance vectors, with (a-1) as the snap-back default if any (f) condition fails."
+
+7. **Row 3 "Owes What … To Whom = 'The structural integrity of the (f) exemption itself.'"** This is not an obligation owed to a party; it is a structural condition. Framing it as an "obligation … to" a concept blurs the fact that (f)(3) is a safe-harbor condition rather than a duty running to an identifiable obligee. A sharp reader may misread Row 3 as creating a private right of action or a discrete disclosure duty parallel to Rows 1–2. Corrected framing: identify (f)(3) as a structural safe-harbor condition (not a duty owed to a counterparty) whose failure forfeits the (f) exemption.
+
+8. **"Retroactively" in the (a-1) snap-back reminder — over-claim.** The closing reminder states that if any (f) condition fails, "(a-1) reattaches in full, and the more restrictive profit-sharing prohibition applies *retroactively* to that transaction." The statute's text quoted in the answer does not establish retroactive application; it establishes that (f) "do[es] not apply" only when the conditions are met. Whether a failed (f) condition voids the exemption ab initio (retroactive) or only prospectively is not resolved by the quoted text. Corrected framing: drop "retroactively" or flag it expressly as an inference not compelled by the statutory text.
+
+9. **Q5a — "ANY other provision of 651.110" scope not fully addressed.** The question asks whether (f)(3) OR ANY OTHER provision of 651.110 regulates who sets the spread. The answer addresses (f)(3) and references (a-1), but does not affirmatively confirm a sweep of the other subsections of §651.110 (e.g., (a), (b)–(e), (g) and beyond). A reader may assume the sweep was done. Corrected framing: state explicitly that no subsection of §651.110 — having reviewed (a) through the end of the section — regulates spread-setter identity or discretionary-vs-fixed character, OR narrow the answer to the subsections actually surveyed.

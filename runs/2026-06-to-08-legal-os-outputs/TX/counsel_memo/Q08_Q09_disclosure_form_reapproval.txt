@@ -1,0 +1,116 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: disclosures
+question_id: d576015a-be5a-4585-9ce3-f3e2536e0e42
+cited sections: ['25.31', '25.84', '25.85', '651.110', '651.151', '651.151-implementing', '651.152', '651.153', '651.155']
+
+# RULE
+
+**Q8 — Form, Timing, and Placement of §651.110(f) Disclosures.** Section 651.110(f) requires two written disclosures from the insurance agent to the commercial-lines insured when relying on the carve-out: (1) the source of any compensation the agent will receive as a result of the insured entering into the PFA, and (2) if the agent's compensation exceeds 2% of the premium amount financed, the amount of compensation expressed as a percentage of the premiums financed. The statute requires both disclosures to be "in writing" but **does not prescribe** the document in which they must appear, the timing relative to PFA execution, any "magic language," or any prescribed format. The statute is silent on whether the disclosures must appear in the PFA itself or may be made in a separate writing.
+
+**Q9 — Form Re-Approval Consequences.** Section 651.151(a) requires a premium finance agreement to be "in writing on a form approved by the commissioner." The loaded corpus does not expressly address whether adding §651.110(f) compensation disclosures to (or referencing them within) a previously approved PFA form triggers a re-approval obligation. The statute is silent on this specific question.
+
+# STATUTORY BASIS
+
+**Section 651.110(f)** (verbatim, in relevant part):
+
+> "Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+> (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+> (2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+> (3) the amount of compensation is based only on actual premiums financed and is not paid as:
+>   (A) an advance on future premium finance agreements; or
+>   (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+Section 651.110(f) does not specify: (a) the document in which the writing must appear; (b) when the writing must be delivered relative to PFA execution; (c) any prescribed wording; (d) any font, size, or conspicuousness requirement; or (e) whether the writing must be signed or acknowledged by the insured.
+
+**Section 651.151(a)** (verbatim): "A premium finance agreement must be in writing on a form approved by the commissioner."
+
+**Section 651.151(c)** enumerates ten required contents of the PFA (parties, policy descriptions, premium amounts, down payment, principal balance, finance charge, balance payable). Compensation source/percentage to the agent is **not** among the enumerated items.
+
+**Section 651.152** enumerates additional required PFA contents (APR, installments, default-charge method, prepayment refund method). Agent compensation disclosure is **not** among them.
+
+**Section 651.153** prescribes the form of the §651.151/§651.152 disclosures (clear, conspicuous, meaningful sequence; "finance charge" and "APR" more conspicuous; 10-point type or equivalent). By its terms, §651.153 governs only the disclosures required by §§651.151 and 651.152 — it does not by its terms reach §651.110(f).
+
+**Section 651.155** (responsibilities of insurance agent): "An insurance agent shall: (1) prepare a premium finance agreement; and (2) deliver to the insured each disclosure statement required by law." This contemplates that "disclosure statement[s]" may exist as separate documents from the PFA itself.
+
+# DISTINCT OBLIGATIONS
+
+The question implicates the following distinct obligations. **These are separate obligations; satisfying one does NOT discharge the others unless the statute expressly so provides.**
+
+| # | Who Owes | What | To Whom | By When | Authority | Notes on Independence |
+|---|----------|------|---------|---------|-----------|----------------------|
+| 1 | Insurance agent | Written disclosure of **source of compensation** receivable as a result of the insured entering the PFA | Commercial-lines insured | Statute is silent on timing | Tex. Ins. Code §651.110(f)(1) | Independent statutory condition for the carve-out from §651.110(a-1) and (e). |
+| 2 | Insurance agent | Written disclosure of **compensation as a percentage of premiums financed**, IF compensation exceeds 2% of the premium amount financed | Commercial-lines insured | Statute is silent on timing | Tex. Ins. Code §651.110(f)(2) | Independent of obligation #1. Conditional on the 2% threshold; the source disclosure (#1) is unconditional. |
+| 3 | Insurance agent / premium finance company | Compensation must be based only on actual premiums financed (no advances on future PFAs; no bonus for placement) | (Substantive structural requirement) | At all times the carve-out is relied on | Tex. Ins. Code §651.110(f)(3) | Independent substantive condition; not a disclosure obligation. Even perfect disclosure does NOT cure a §651.110(f)(3) structural violation. |
+| 4 | Insurance premium finance company (Bridgeline) | Use a PFA "on a form approved by the commissioner" | Commissioner / TDI | Before use | Tex. Ins. Code §651.151(a) | Independent of §651.110(f). The §651.110(f) disclosures are obligations of the **agent**, not Bridgeline; whether they appear in the PFA form Bridgeline files is a separate question (see GAPS). |
+| 5 | Insurance agent | Deliver each disclosure statement required by law to the insured | Insured | At/before PFA delivery (implied by §651.155) | Tex. Ins. Code §651.155 | Treats "disclosure statement[s]" as a category potentially distinct from the PFA itself, supporting (but not requiring) separate-writing delivery. |
+
+**Critical distinction.** Obligation #1 (source disclosure) is unconditional; obligation #2 (percentage disclosure) is triggered only if the >2% threshold is met. A compliant program must handle both. Disclosing only source while compensation exceeds 2% fails §651.110(f)(2); disclosing only percentage without source fails §651.110(f)(1).
+
+**Critical distinction on whose obligation this is.** §651.110(f)(1) and (2) impose duties on the "insurance agent," not on the premium finance company. Bridgeline as the licensed premium finance company is not the statutorily designated discloser, though as a practical matter Bridgeline has a strong commercial interest in ensuring the agent complies because non-compliance defeats the carve-out and exposes the entire compensation arrangement to §651.110(a-1)'s anti-inducement prohibitions.
+
+# NUANCES / EXCEPTIONS
+
+1. **Statutory silence on placement.** §651.110(f) requires the disclosures to be "in writing" but does not specify whether they must appear in the PFA, in a separate writing, in the application, in a cover letter, or elsewhere. Either approach — embedding the disclosures in the PFA or delivering them in a separate writing — appears facially compliant with the literal text of §651.110(f). The statute is silent.
+
+2. **Statutory silence on timing.** §651.110(f) does not specify whether the disclosures must be made before the insured signs the PFA, contemporaneously with PFA execution, or after. Practical compliance logic — and the language "as a result of the insured entering into a premium finance agreement" — strongly suggests the disclosures should be made before or at PFA execution so the insured has the information when making the financing decision, but the statute does not say so expressly. §651.155(2)'s duty to "deliver to the insured each disclosure statement required by law" implies delivery contemporaneous with PFA delivery, but this provision does not itself fix §651.110(f) timing.
+
+3. **Statutory silence on magic language and format.** Unlike §651.151(b) (which prescribes the verbatim "This insurance contract is with an insurer not licensed…" surplus lines legend — wait, that is from Chapter 981, not 651; the §651.151(b) reference here is to PFA form, not magic language) — the loaded corpus contains **no prescribed wording, no required font size, no required conspicuousness standard, and no signature/acknowledgment requirement** for the §651.110(f) disclosures. §651.153's conspicuousness and 10-point-type rules apply by their terms only to §§651.151 and 651.152 disclosures, not to §651.110(f).
+
+4. **Interaction with §651.153 if disclosures are placed in the PFA.** If Bridgeline (via the agent) chooses to embed the §651.110(f) disclosures within the PFA document itself, §651.153 does not by its terms govern them, but as a practical matter mixing differently-formatted disclosures within a single document creates clarity risk. The statute does not require §651.153 formatting for §651.110(f) disclosures, but nothing prohibits applying that formatting voluntarily.
+
+5. **Form re-approval — statutory silence.** §651.151(a) requires the PFA to be "on a form approved by the commissioner" but the loaded corpus does not address:
+   - Whether amendments to a previously approved form trigger re-approval;
+   - What constitutes a "material" change requiring re-filing;
+   - Whether adding optional disclosures (such as §651.110(f) language) constitutes an amendment requiring re-approval;
+   - Whether the form-approval requirement is triggered each time the form is materially modified or only on initial use.
+
+   28 TAC §25.31(a) (in the loaded corpus) provides: "The Department shall review and approve, prior to use, all insurance premium finance business forms submitted as part of the initial application for license. Thereafter, each licensee shall insure that any business form used complies with the requirements of the Insurance Code, Chapter 24, and this chapter." The regulatory text suggests initial-application review by TDI, with ongoing licensee responsibility for compliance — but does not expressly require TDI re-approval for subsequent form amendments. There is interpretive tension between §651.151(a)'s "form approved by the commissioner" language and 28 TAC §25.31(a)'s "thereafter, each licensee shall insure that any business form used complies" language. The corpus does not resolve this tension.
+
+6. **Inapplicability of consumer-lines provisions.** Because Bridgeline finances only commercial premiums, §651.110(f) is the operative carve-out track. The personal-lines anti-inducement regime of §651.110(a-1) is the general rule that §651.110(f) carves Bridgeline out of, conditional on satisfying (f)(1)–(3). The §651.151(b) PFA legend and §651.153 formatting rules still apply to the PFA itself (those are not consumer-specific) — what is consumer-specific is §651.151(b)'s personal/family/household reference within the PFA context, which is not at issue here.
+
+7. **Counsel guidance.** The loaded outside-counsel memo (Pipkin, 2026-01-13) does not address §651.110(f) disclosure form, timing, placement, or form re-approval. No counsel resolution is available on these questions, so the statutory silence stands unresolved by counsel.
+
+# GAPS
+
+The loaded statutory corpus does NOT address the following points relevant to the question:
+
+1. **Document placement.** Whether the §651.110(f) disclosures must appear in the PFA itself or may be made in a separate writing is not specified.
+
+2. **Timing.** Whether the disclosures must be delivered before, at, or after PFA execution is not specified, though §651.155(2) supports contemporaneous delivery.
+
+3. **Prescribed wording.** No "magic language" is prescribed; the agent appears free to use any wording that accurately discloses the source and (if applicable) the percentage.
+
+4. **Format requirements.** No font size, conspicuousness standard, signature requirement, separate-acknowledgment requirement, or boldface/capitalization requirement applies to §651.110(f) disclosures under the loaded corpus.
+
+5. **Form re-approval consequence.** Whether adding or referencing §651.110(f) disclosures in a previously commissioner-approved PFA form triggers re-approval under §651.151(a) is not addressed. 28 TAC §25.31(a) requires initial review of business forms submitted with the license application and imposes an ongoing licensee duty to ensure form compliance, but does not expressly require re-submission for subsequent amendments. **Note on potentially relevant unloaded authority:** TDI bulletins, commissioner orders, or §651.151-implementing regulations may exist that address form-amendment re-submission procedures; if so, they are not in the loaded corpus, and Bridgeline should not rely on the absence of an answer here as evidence that no obligation exists. Recommend confirming with TDI directly whether material PFA amendments require re-submission.
+
+6. **Recordkeeping of §651.110(f) disclosures.** The corpus does not specify whether the agent (or Bridgeline) must retain copies of the §651.110(f) disclosures, though general PFA recordkeeping under 28 TAC §25.84 and §25.85 (four-year retention of premium finance agreements and related documents) would likely capture them if they are embedded in or attached to the PFA.
+
+7. **Allocation between agent and finance company.** The corpus does not address whether Bridgeline can shift the §651.110(f) disclosure duty to the agent by contract, or whether Bridgeline retains residual responsibility (or exposure) if the agent fails to make the required disclosures. Because the carve-out itself is conditional on the disclosures being made, a failure by the agent likely defeats the carve-out and exposes the underlying compensation arrangement to §651.110(a-1), regardless of any contractual indemnity between Bridgeline and the agent. This is a practical risk-allocation gap that the statute does not directly address.
+
+8. **Counsel guidance is silent.** As noted, the loaded outside-counsel memo does not interpret §651.110(f) on these points.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / fabricated regulatory citation in §651.151(a) and 28 TAC §25.31(a) treatment.** The draft quotes 28 TAC §25.31(a) as: *"The Department shall review and approve, prior to use, all insurance premium finance business forms submitted as part of the initial application for license. Thereafter, each licensee shall insure that any business form used complies with the requirements of the Insurance Code, Chapter 24, and this chapter."* The reference to "Chapter 24" is facially suspect — the premium finance statute is Chapter 651 of the Insurance Code (the draft cites it as such throughout), and Chapter 24 (if it exists) is not the premium finance chapter. Either the quote is drifting or the chapter cross-reference is wrong. Corrected framing: verify the regulation text and chapter number against the loaded corpus before relying; if the chapter reference is a transcription artifact, correct it; if the quote cannot be verified, present the substance without quotation marks.
+
+2. **Quote drift / self-corrected aside left in the answer at NUANCES ¶3.** The passage *"Unlike §651.151(b) (which prescribes the verbatim 'This insurance contract is with an insurer not licensed…' surplus lines legend — wait, that is from Chapter 981, not 651; the §651.151(b) reference here is to PFA form, not magic language)"* contains a visible mid-draft self-correction ("— wait, that is from Chapter 981, not 651"). This is unprofessional in a compliance deliverable and signals the writer was unsure what §651.151(b) actually says. Corrected framing: delete the aside and either (a) accurately state what §651.151(b) provides from the loaded corpus, or (b) omit the comparison.
+
+3. **Internal contradiction between NUANCES ¶6 and the question's premise re §651.151(b).** NUANCES ¶6 states: *"The §651.151(b) PFA legend and §651.153 formatting rules still apply to the PFA itself (those are not consumer-specific)."* But ¶3 just disclaimed knowledge of what §651.151(b) prescribes (the "wait, that is from Chapter 981" aside). The answer cannot simultaneously not-know what §651.151(b) says and assert that its "legend… still appl[ies]." Corrected framing: either accurately describe §651.151(b) from the loaded corpus or remove the assertion that its "legend" applies.
+
+4. **Over-claim by omission re §651.151(c) enumerated contents.** The draft states §651.151(c) *"enumerates ten required contents of the PFA (parties, policy descriptions, premium amounts, down payment, principal balance, finance charge, balance payable)."* The parenthetical lists seven items, not ten. Either the count is wrong or three items are silently dropped. A reader designing a PFA from this answer could miss required contents. Corrected framing: list all ten or do not assert the count.
+
+5. **Ambiguity hidden in confident phrasing — "facially compliant" conclusion at NUANCES ¶1.** *"Either approach — embedding the disclosures in the PFA or delivering them in a separate writing — appears facially compliant with the literal text of §651.110(f)."* Given the client's "anything surfaced cannot be wrong" standing instruction and the acknowledged statutory silence, the "facially compliant" framing over-claims. The honest framing is that the statute does not prohibit either approach, but TDI interpretive guidance (not in the loaded corpus) could constrain the choice. Corrected framing: state that the loaded corpus does not prohibit either placement and flag that TDI guidance outside the corpus could narrow the options.
+
+6. **False-alternative / scope creep at NUANCES ¶6.** The paragraph imports §651.151(b) and §651.153 formatting rules into the analysis ("still apply to the PFA itself") without establishing they are in the loaded corpus as described or that their scope reaches the question asked. If §651.151(b) is in fact a different provision than the draft assumes (see flag 2), the entire ¶6 reassurance is unsupported. Corrected framing: ground each cited subsection in the loaded corpus text before asserting its application.
+
+7. **Conflation risk in DISTINCT OBLIGATIONS row 4 ("To Whom: Commissioner / TDI").** Row 4 lists Bridgeline's §651.151(a) form-approval obligation as running "To Whom: Commissioner / TDI." The Commissioner and TDI are not interchangeable parties for filing purposes — the Commissioner is the approving official; TDI is the agency. A reader could read the slash as "either is sufficient." Corrected framing: state that approval is by the Commissioner (with filings administered through TDI), not that the obligation runs to "Commissioner or TDI" as alternatives.
+
+8. **Recordkeeping citation unverified (GAPS ¶6).** The draft cites *"general PFA recordkeeping under 28 TAC §25.84 and §25.85 (four-year retention…)"* without quoted text and without confirming these sections are in the loaded corpus. Given the questionable §25.31(a) quote (flag 1), the §25.84/§25.85 references should also be verified before the client relies on a four-year retention figure. Corrected framing: quote or cite-check; if not in the loaded corpus, say so.
+
+9. **Over-claim by omission re Q9 form-filing consequences.** Q9 expressly asks about "form-filing consequences in the loaded corpus (e.g., under 651.151 or related TDI filing provisions)." The draft addresses re-approval but does not separately address whether mere *referencing* of §651.110(f) disclosures in collateral materials (vs. embedding them in the PFA form itself) has any filing consequence — a distinction the question explicitly draws ("ADDING or REFERENCING"). The answer collapses "adding" and "referencing" into a single silence finding. Corrected framing: address the two scenarios separately, even if the conclusion for both is statutory silence.

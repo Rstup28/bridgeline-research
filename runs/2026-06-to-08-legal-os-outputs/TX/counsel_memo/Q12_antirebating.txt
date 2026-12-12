@@ -1,0 +1,123 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: other
+question_id: 4720a4b2-38b1-46ab-ac0a-43a34b5d66c2
+cited sections: ['25.63', '651.001', '651.101', '651.102', '651.108', '651.109', '651.109.', '651.110', '651.110.', '651.111', '651.111.', '651.151', '651.152', '651.201.']
+
+# RULE
+
+The loaded corpus does NOT contain Texas Insurance Code Chapter 1806 (anti-rebating) or Chapter 541 (unfair methods of competition and unfair or deceptive acts or practices in the business of insurance). Without those primary authorities loaded, I cannot render outside-counsel-grade guidance on whether Bridgeline's three-tier compensation structure (Bridgeline → QuoteWell wholesaler → retail producing agency) creates exposure under those chapters. Those statutes must be retrieved and reviewed by counsel before any reliance.
+
+What I CAN say based on the loaded corpus: TIC §651.110 is the only anti-inducement / compensation-sharing statute governing premium-finance-derived compensation that is in the loaded corpus, and it operates as a specific limit on the very practice the question raises. That section, plus the unauthorized-charge prohibitions in TIC §§651.108 and 651.111, are the in-corpus authorities that bear on this question. I address those below and flag Chapter 1806 and Chapter 541 as unloaded but plainly relevant.
+
+# STATUTORY BASIS
+
+**1. TIC §651.110 — Limitations on Certain Inducements or Sharing of Profits and Fees (LOADED).**
+
+Section 651.110(a)/(a-1) provides that an insurance premium finance company, an insurance agent, a premium finance agreement servicer, or "an affiliate, employee, agent, or other representative of an insurance premium finance company or a premium finance agreement servicer" "involved in transactions related to the financing of insurance premiums may not:
+
+> "(1) directly or indirectly pay, allow, give, or offer to pay, allow, or give in any manner to an insurance agent or an employee of an insurance agent any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements;
+> (2) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share the profits of any person, partnership, or other entity if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or
+> (3) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share any portion of fees, including late fees, that are related to the premium finance agreement."
+
+Section 651.110(f) provides a **commercial-lines exception**:
+
+> "Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+> (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+> (2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+> (3) the amount of compensation is based only on actual premiums financed and is not paid as:
+>   (A) an advance on future premium finance agreements; or
+>   (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+**2. TIC §651.108 — Certain Charges Prohibited (LOADED).** "In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
+
+**3. TIC §651.111 — Deceptive Advertising Prohibited (LOADED).** "A license holder may not advertise or cause to be advertised in any manner any false, misleading, or deceptive statement or representation with regard to the rates, terms, or conditions of a premium finance agreement."
+
+**4. Chapter 1806 (Anti-Rebating) and Chapter 541 (Unfair Methods/Unfair or Deceptive Acts) — NOT LOADED.** Neither chapter appears in the corpus. I cannot quote, paraphrase, or apply their contents.
+
+# DISTINCT OBLIGATIONS
+
+The question asks whether the three-tier structure creates exposure under Chapter 1806 or unfair-trade-practice provisions, **independent of §651.110**. I treat each potential source of exposure as a separate obligation/risk vector. **These are independent inquiries; satisfying one does NOT discharge the others.**
+
+| # | Statutory source | Who is potentially exposed | What is restricted | Status in loaded corpus |
+|---|---|---|---|---|
+| 1 | TIC §651.110(a-1) | Bridgeline (IPF co.), QuoteWell (if an "agent" — see Nuances), retail producing agency, and any "affiliate, employee, agent, or other representative" of Bridgeline | Paying/allowing/giving any consideration, compensation, or inducement to an agent for soliciting/accepting/delivering/administering PFAs; sharing profits tied to financed premium volume; sharing PFA-related fees including late fees | **LOADED** — fully analyzable, subject to the §651.110(f) commercial-lines safe harbor |
+| 2 | TIC §651.108 | Bridgeline as license holder | Imposing on the insured any "charge or fee" not authorized by Chapter 651 (relevant to how the spread is funded — if built into APR or fees charged to the insured, must be authorized) | **LOADED** |
+| 3 | TIC §651.111 | Bridgeline as license holder | False/misleading/deceptive advertising or representations about rates, terms, or conditions of the PFA — relevant if compensation flows are disclosed misleadingly or not at all to the insured | **LOADED** |
+| 4 | **TIC Chapter 1806 (anti-rebating)** | Potentially Bridgeline, QuoteWell, retail agent — depending on whether Chapter 1806 applies to premium-finance-derived compensation (a question Chapter 1806's loaded text would resolve) | Generally prohibits rebates, inducements, and special favors in connection with the sale of insurance; specific scope unknown without the loaded text | **NOT LOADED — cannot analyze** |
+| 5 | **TIC Chapter 541 (unfair methods/unfair or deceptive acts)** | Potentially Bridgeline, QuoteWell, retail agent | Unfair methods of competition and unfair or deceptive acts/practices in the business of insurance; specific scope unknown without the loaded text | **NOT LOADED — cannot analyze** |
+
+**Independence note:** Obligation 1 (§651.110) and Obligations 4–5 (Chapters 1806 and 541) are independent statutory regimes. The §651.110(f) commercial-lines exception is, on its face, an exception to **§651.110(a-1) and (e)** only. Nothing in the loaded text of §651.110 purports to immunize compensation arrangements from Chapter 1806 or Chapter 541. **Satisfying §651.110(f) therefore does NOT, on the loaded record, discharge any obligation under Chapter 1806 or Chapter 541.** Whether those chapters in fact apply to PFA-derived compensation — and whether they contain their own commercial-purchaser carve-outs — cannot be determined without the loaded text.
+
+# NUANCES / EXCEPTIONS
+
+1. **§651.110 IS in the corpus and IS in play even though the question says "independent of" it.** The question asks about exposure independent of §651.110, but the in-corpus authority that most directly governs PFA-derived compensation flows to agents is §651.110. The proper answer is that §651.110 — through its commercial-lines exception in §651.110(f) — is Bridgeline's primary in-corpus compliance pathway, and the three-tier structure must satisfy §651.110(f)'s three conditions:
+   - (1) the retail agent must disclose **in writing** the source of any compensation received as a result of the insured entering into the PFA;
+   - (2) if the retail agent's compensation exceeds **2% of premiums financed**, the agent must disclose to the insured **the amount as a percentage** of premiums financed; and
+   - (3) the compensation must be based **only on actual premiums financed** and must NOT be paid as an advance on future PFAs or as a bonus for placing finance agreements with Bridgeline.
+
+   A "three-tier finance-charge-derived spread" — Bridgeline retaining its margin, paying a spread to QuoteWell, paying a spread to the retail agency — is *facially capable* of fitting within §651.110(f) **if and only if** each of those three conditions is satisfied for the retail agent leg. The wholesaler leg (Bridgeline → QuoteWell) is analyzed separately below.
+
+2. **Is QuoteWell an "insurance agent" for §651.110 purposes?** §651.001(2-a) defines "insurance agent" as "a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153." If QuoteWell holds a license under any of those chapters (Chapter 981 surplus lines agent, Chapter 4051 general property & casualty agent, Chapter 4053 managing general agent, etc.), then QuoteWell is an "insurance agent" under §651.110, and the prohibitions in §651.110(a-1)(1)–(3) apply to compensation flowing from Bridgeline to QuoteWell — subject to the §651.110(f) commercial-lines exception. The business profile describes QuoteWell as a "licensed wholesaler," which strongly suggests Chapter 981 surplus lines licensure or Chapter 4053 MGA licensure. **The corpus does not resolve whether QuoteWell's licensure status brings it within §651.001(2-a); this must be verified.** If QuoteWell is an "insurance agent" within §651.001(2-a), then every leg of the three-tier compensation flow is subject to §651.110 and must satisfy §651.110(f) at each tier where an "insurance agent" receives compensation.
+
+3. **The §651.110(f) carve-out is narrowly drafted.** Three textual constraints:
+   - It applies only to "commercial lines of insurance." Bridgeline's profile confirms 100% commercial — so the line-of-business gate is satisfied.
+   - It does not exempt the conduct from §651.110 as a whole; it exempts the conduct only from "Subsections (a-1) and (e)." It is not, by its terms, a safe harbor against §651.108 or §651.111, nor against any external regime (Chapter 1806, Chapter 541, deceptive trade practices).
+   - The disclosure obligations under §651.110(f)(1)–(2) are **the retail agent's obligations**, not Bridgeline's. But because Bridgeline cannot lawfully pay or allow the compensation without the carve-out being satisfied, Bridgeline has a strong **contractual** interest in requiring the agent to make the disclosure and in obtaining written evidence of compliance.
+
+4. **Compensation paid to the wholesaler (QuoteWell) versus the retail producing agent.** §651.110(a-1) prohibits payments "to an insurance agent or an employee of an insurance agent." If both QuoteWell and the retail agent are "insurance agents" under §651.001(2-a), then *both* legs of the compensation chain must satisfy §651.110(f) — meaning **both** must (i) make the source-of-compensation disclosure to the insured in writing, (ii) disclose the percentage if it exceeds 2% of premiums financed, and (iii) take compensation based only on actual premiums financed without forward advances or volume bonuses. The corpus is silent on whether the disclosures from each tier may be consolidated into a single disclosure to the insured. Counsel should confirm.
+
+5. **"Bonus for placing finance agreements" — §651.110(f)(3)(B).** A finance-charge-derived spread that varies with the *rate* of finance charge (rather than being a fixed percentage of premiums financed) raises a question whether the structure is being used as a "form of bonus for the agent agreeing to place finance agreements with the premium finance company." The corpus does not define "bonus" for this purpose. The safest design under the loaded text is to structure agent compensation as a flat percentage of *premiums financed* — not a share of *finance charges earned* — to stay clearly within §651.110(f)(3)(A)–(B).
+
+6. **Charges to the insured (§651.108).** If the three-tier spread is funded out of the finance charge built into the APR (and therefore ultimately borne by the insured), the APR itself must remain within the Chapter 342, Finance Code ceilings incorporated through §651.109 (per outside counsel memo, 2026-01-13, Pipkin). Spreads built into the APR are not separate "charges or fees" so long as the APR conforms to §651.109. If, however, any portion of the spread is structured as a separate identifiable fee charged to the insured outside the APR, §651.108 prohibits it unless authorized by Chapter 651 — and Chapter 651 does not authorize wholesaler or producer compensation fees as standalone insured charges.
+
+7. **Disclosure adequacy (§651.111).** The PFA disclosure under §§651.151–651.153 must reflect actual rates, terms, and conditions. If the PFA's finance-charge box understates or obscures the economics because of how the spread is allocated, that risks a §651.111 deceptive-advertising claim and/or a misrepresentation claim. The §651.110(f)(1) "source of any compensation" disclosure is the affirmative cure for this on the agent side, but Bridgeline should ensure the PFA itself accurately states the finance charge and APR.
+
+8. **The counsel memo does not address §651.110 or the three-tier structure.** The Pipkin memo (2026-01-13) addresses refund methodology, post-default interest, POA, perfection, 28 TAC §25.63, and P.O. Box addresses. It does not opine on three-tier compensation, §651.110, or anti-rebating exposure. Bridgeline should not assume the existing counsel guidance covers these issues.
+
+9. **Ambiguity on aggregation across tiers.** The corpus does not address whether, for the §651.110(f)(2) 2% threshold, the percentage is measured (i) per tier (each agent's own compensation), or (ii) cumulatively (combined wholesaler + retail compensation). Conservative reading: each agent computes its own percentage against premiums financed and discloses if its share exceeds 2%. But the consumer-protection purpose of the disclosure suggests cumulative disclosure may be required. The statute is silent.
+
+# GAPS
+
+1. **Chapter 1806 (Anti-Rebating) is NOT in the loaded corpus.** I cannot determine whether Chapter 1806's prohibitions reach (i) PFA-derived compensation to agents, (ii) compensation flowing from a premium finance company to a wholesaler, (iii) compensation flowing through a multi-tier distribution chain, or (iv) commercial-purchaser transactions at all. Counsel must retrieve and review Chapter 1806 before Bridgeline relies on this answer. A specific question to put to counsel: does Chapter 1806 contain a commercial-purchaser or sophisticated-insured exception, and does Chapter 1806 treat §651.110(f)-compliant compensation as outside its scope? The loaded text of §651.110 does not say so.
+
+2. **Chapter 541 (Unfair Methods of Competition and Unfair or Deceptive Acts) is NOT in the loaded corpus.** I cannot assess whether the three-tier structure could be characterized as an unfair method of competition (e.g., tied selling, coercion of agents, undisclosed compensation) under Chapter 541. Counsel must retrieve and review Chapter 541.
+
+3. **Chapter 4005 (Sanctions for Agent Conduct) and Chapter 4054 limits on agent compensation are NOT in the loaded corpus** in any provision that would directly govern PFA-derived agent compensation. The corpus contains references to Chapter 4005 (Section 981.221) but not its substantive content. Counsel should confirm whether agent licensing law contains additional restrictions on compensation source or disclosure.
+
+4. **Texas DTPA exposure is NOT addressable from the corpus.** The Texas Deceptive Trade Practices–Consumer Protection Act is not loaded. Although Bridgeline finances only commercial transactions, DTPA exposure for commercial transactions is fact-specific (e.g., business-consumer below the $500,000 threshold). Counsel should review.
+
+5. **No definition of "bonus" in §651.110(f)(3)(B).** The statute does not specify whether finance-charge-derived spreads constitute a prohibited "bonus." The loaded corpus does not resolve this. Counsel should opine.
+
+6. **No guidance on consolidated vs. tier-by-tier disclosure under §651.110(f)(1)–(2).** The loaded corpus does not specify the form, timing, or aggregation of the source-of-compensation disclosure. Counsel should provide a recommended disclosure form.
+
+7. **Specific items to address in agreements and insured disclosures (based on the loaded corpus only):**
+   - **Agency/wholesaler agreements** (Bridgeline ↔ QuoteWell; QuoteWell ↔ retail agency): (a) representation and warranty that each agent leg complies with §651.110(f)(1)–(3) at every transaction; (b) requirement that the retail agent deliver the §651.110(f)(1) written source-of-compensation disclosure to each insured at or before PFA execution; (c) requirement that the retail agent deliver the §651.110(f)(2) percentage disclosure when compensation exceeds 2% of premiums financed; (d) prohibition on advances against future PFAs and on volume bonuses (§651.110(f)(3)); (e) compensation structured as a fixed percentage of premiums financed, not as a share of finance charges, to avoid the "bonus" risk; (f) indemnification for §651.110, §651.108, §651.111, and Chapter 1806/541 violations; (g) a flow-down clause ensuring QuoteWell binds the retail agent to the same obligations.
+   - **Insured disclosures** (in or accompanying the PFA): (a) the §651.110(f)(1) source-of-compensation statement identifying Bridgeline as the source of any agent compensation derived from the financing; (b) the §651.110(f)(2) percentage disclosure if triggered; (c) ensure the §651.151/§651.152 PFA disclosures accurately state the finance charge and APR after taking the compensation spread into account; (d) avoid any statement that could be characterized as misleading under §651.111.
+   - **Internal controls:** (a) recordkeeping under §651.101 sufficient to demonstrate §651.110(f) compliance on audit; (b) annual report under §651.102 reflecting the compensation structure if requested by TDI; (c) examination cooperation under §651.201.
+
+8. **Counsel sign-off needed before the structure goes live.** Because Chapters 1806 and 541 are NOT in the loaded corpus and because §651.110(f) is, by its express terms, an exception only to §651.110(a-1) and (e), the loaded corpus is insufficient to clear the three-tier compensation structure of anti-rebating and unfair-trade-practice risk. The unloaded chapters must be retrieved and reviewed by counsel of record before Bridgeline relies on any answer here.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift / fabricated subsection label in §651.110(a-1) lead-in.** The draft prefaces the block quote with "Section 651.110(a)/(a-1) provides that…" and then quotes a lead-in clause ending in "involved in transactions related to the financing of insurance premiums may not:". The reader cannot tell whether the quoted prohibitions sit in (a), (a-1), or both, and whether the "affiliate, employee, agent, or other representative" language is part of the same subsection as the (1)–(3) prohibitions. Corrected framing: identify the exact subsection that contains each quoted clause, or remove the conjunctive "(a)/(a-1)" label and quote only the subsection actually being reproduced. This matters because §651.110(f) is described as exempting only "(a-1) and (e)" — if the prohibitions are in (a), the carve-out does not reach them at all, and the entire commercial-lines pathway analysis collapses.
+
+2. **§651.001(2-a) definition quoted without confirmation it is in the loaded corpus.** Nuance 2 quotes a precise statutory definition of "insurance agent" and a list of chapters (981, 4051–4056, 4153). The draft elsewhere states Chapters 4005, 4054, etc. are NOT loaded. If §651.001(2-a) is loaded but the cross-referenced licensing chapters are not, the draft should say so; if §651.001(2-a) itself is not loaded as quoted, the quotation is unsupported. Corrected framing: confirm §651.001(2-a) is in the loaded corpus and flag that the cross-referenced licensing chapters are not, so the QuoteWell-status analysis depends on facts (license type) plus unloaded licensing statutes.
+
+3. **Nuance 6 cites §651.109 and a Pipkin memo dated 2026-01-13 — verify these are real loaded items.** The draft references "Chapter 342, Finance Code ceilings incorporated through §651.109" and an "outside counsel memo, 2026-01-13, Pipkin." If either citation is to material not actually in the loaded corpus, this is quote drift / unsupported authority. Corrected framing: confirm §651.109 text is loaded and confirm the memo is a real corpus item; otherwise remove or flag as unverified.
+
+4. **Gap item 3 internal inconsistency on Chapter 4005.** The draft says "Chapter 4005 … [is] NOT in the loaded corpus" and then immediately says "The corpus contains references to Chapter 4005 (Section 981.221) but not its substantive content." The reader is told both that it is not loaded and that it is referenced. Corrected framing: state plainly that only cross-references to Chapter 4005 appear in the loaded corpus and that the substantive provisions of Chapter 4005 are not loaded.
+
+5. **Nuance 1 reframes the question in a way that risks contradicting the client's instruction.** The question expressly asks for analysis "independent of §651.110." Nuance 1 responds that "§651.110 … IS in play even though the question says 'independent of' it" and pivots most of the answer back to §651.110(f). A sharp reader may take the §651.110(f) compliance roadmap as the answer to the Chapter 1806 / 541 question. Corrected framing: keep the §651.110(f) discussion clearly segregated as background, and state explicitly that §651.110(f) compliance is neither necessary nor sufficient to address Chapter 1806 / 541 exposure, which remains un-analyzable on the loaded corpus.
+
+6. **Table row 1 "Status: LOADED — fully analyzable, subject to the §651.110(f) commercial-lines safe harbor" overstates certainty.** The narrative (Nuances 5, 9) concedes ambiguity on (i) whether finance-charge spreads are a prohibited "bonus" and (ii) whether the 2% threshold is per-tier or cumulative. "Fully analyzable" in the table row contradicts those concessions. Corrected framing: in the table, qualify as "loaded; analyzable subject to interpretive ambiguities identified in Nuances 5 and 9."
+
+7. **Gap item 4 raises a consumer/personal-vs-commercial scope issue.** The draft flags DTPA exposure and notes "business-consumer below the $500,000 threshold." The business profile is described as 100% commercial. Without confirming Bridgeline's insureds fall above the DTPA business-consumer threshold (or do not), the bare flag may either over-warn or under-warn. Corrected framing: state that DTPA generally excludes business consumers with assets over $25M (or applicable threshold) and that the applicability turns on each insured's size — counsel must confirm the threshold figure from the unloaded DTPA text rather than relying on the "$500,000" figure stated in the draft, which appears unsupported by any loaded authority.
+
+8. **Gap item 7(a) "source-of-compensation statement identifying Bridgeline as the source" — potential over-claim about what §651.110(f)(1) requires.** §651.110(f)(1) as quoted requires the agent to disclose "the source of any compensation to be received by the agent." The draft's recommendation phrases this as identifying "Bridgeline as the source," which assumes the answer to a question the statute's loaded text does not clearly resolve (i.e., whether "source" means the ultimate payor, the immediate payor, or the transactional origin). Corrected framing: recommend that the disclosure identify each upstream source in the compensation chain (Bridgeline and, if applicable, QuoteWell) until counsel confirms the statutory meaning of "source."
+
+9. **"Independence note" is correct but the table's framing of Chapters 1806 and 541 as "Potentially Bridgeline, QuoteWell, retail agent" could be misread as a substantive conclusion.** The table rows 4 and 5 identify exposed parties despite the draft's repeated statement that the chapters are not loaded and cannot be analyzed. Listing parties as "potentially exposed" implies a degree of analysis the draft elsewhere disclaims. Corrected framing: in rows 4 and 5, replace the "Who is potentially exposed" cell with "Cannot be determined without loaded text" to maintain consistency with the narrative.

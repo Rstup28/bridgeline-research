@@ -1,0 +1,159 @@
+interpret: jurisdiction=TX
+  running clarity-check audit ...
+
+# 1. PROPOSED ACTION
+
+Bridgeline pays the retail producing agency a per-loan "agency spread" added to Bridgeline's buy rate. The spread is (a) computed against the premium financed on each loan, (b) built into the rate the insured pays, (c) paid monthly, (d) subject to clawback on cancellation/prepayment/default, and (e) **set per loan at the agency's discretion** (the agency selects its own markup on each transaction). All financed transactions are commercial-purpose and satisfy the disclosure/percentage/non-bonus conditions of TIC §651.110(f). The narrow question: does TIC Ch. 651 — principally §651.110 — prohibit the agency from setting its own (discretionary) spread, as opposed to Bridgeline publishing a fixed or tiered spread?
+
+# 2. VERDICT
+
+**PERMITTED** — but with one residual area of regulator-facing risk (see §7).
+
+No provision of Chapter 651 turns on **who sets** the spread, and no provision distinguishes a discretionary spread from a fixed or tiered spread, provided the §651.110(f) commercial-lines conditions are satisfied and the maximum interest rate ceiling in §651.109 (via Tex. Fin. Code Ch. 342) is not exceeded.
+
+# 3. GOVERNING RULE
+
+- **Tex. Ins. Code §651.110(a-1)** — general prohibition on inducements/profit-sharing/fee-sharing with insurance agents.
+- **Tex. Ins. Code §651.110(f)** — express commercial-lines carve-out from §651.110(a-1) and §651.110(e).
+- **Tex. Ins. Code §651.109** — interest rate ceiling (incorporates Tex. Fin. Code Ch. 342). See also per outside counsel memo, 2026-01-13, Pipkin (Issue 1).
+- **Tex. Ins. Code §651.111** — false/misleading advertising; rates "stated fully and clearly."
+- **Tex. Ins. Code §651.151–.153** — required disclosure content/form on the PFA, including the "finance charge" and "annual percentage rate."
+
+# 4. DISTINCT OBLIGATIONS
+
+These are SEPARATE obligations; satisfying one does NOT discharge the others.
+
+| # | Who | What | To Whom | By When | Authority |
+|---|-----|------|---------|---------|-----------|
+| 1 | Bridgeline + agency | Aggregate finance charge (buy rate + spread) must not exceed the §342 ceiling incorporated by §651.109 | Borrower / regulator | Each loan, at inception and on any amendment | TIC §651.109; Tex. Fin. Code Ch. 342 |
+| 2 | Agency | Written disclosure of source of compensation received as a result of insured entering the PFA | Insured (commercial) | At placement | TIC §651.110(f)(1) |
+| 3 | Agency | If compensation exceeds 2% of premium financed, disclose the amount **as a percentage of the premium financed**, in writing | Insured (commercial) | At placement | TIC §651.110(f)(2) |
+| 4 | Bridgeline + agency | Compensation must be based only on actual premiums financed; not paid as (A) advance on future PFAs or (B) a bonus for agreeing to place finance agreements | Each other / regulator | Continuous | TIC §651.110(f)(3) |
+| 5 | Bridgeline | Accurate PFA disclosures: amount financed, finance charge, APR, schedule, etc. | Insured | At/before execution | TIC §§651.151–.153 |
+| 6 | Bridgeline / agency | No false, misleading, or deceptive advertising of rates, terms, or conditions | Public | Continuous | TIC §651.111 |
+| 7 | Bridgeline | Maintain books/records sufficient to demonstrate compliance, including spread calculations on each loan | TDI on examination | Continuous; retain 4 years after final entry | TIC §651.101; 28 TAC §25.84 |
+
+# 5. REASONING
+
+**Step 1 — The general prohibition (§651.110(a-1)) would, on its face, capture this arrangement.**
+
+Section 651.110(a-1) prohibits a premium finance company and its affiliates from:
+
+> "(1) directly or indirectly pay[ing], allow[ing], giv[ing], or offer[ing] to pay, allow, or give in any manner to an insurance agent ... any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements;
+> (2) pay[ing] ... an insurance agent ... to share the profits of any person ... if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or
+> (3) pay[ing] ... an insurance agent ... to share any portion of fees, including late fees, that are related to the premium finance agreement."
+
+An agency spread computed as a percentage of premium financed and built into the rate would, absent more, look like profit-sharing keyed to "the amount of premium dollars financed" (§651.110(a-1)(2)) and/or sharing in interest/fees on the PFA (§651.110(a-1)(3)).
+
+**Step 2 — §651.110(f) switches the (a-1) prohibition off for commercial lines that meet three conditions.**
+
+The statute is explicit:
+
+> "(f) Subsections (a-1) and (e) **do not apply** to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums **for commercial lines of insurance** if, with respect to those transactions:
+> (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+> (2) the agent provides in writing to the insured the amount of compensation, **as a percentage of the premiums financed**, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+> (3) the amount of compensation is based only on actual premiums financed and is not paid as:
+>   (A) an advance on future premium finance agreements; or
+>   (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+Three observations are decisive:
+
+(a) **Subsection (f)(2) presupposes percentage-of-premium-financed compensation.** It only requires disclosure where the percentage exceeds 2%. The Legislature could not have required the disclosure of a percentage-of-premiums-financed compensation amount unless percentage-of-premiums-financed compensation is permitted in commercial-line transactions. Put differently, the very practice that (a-1)(2) prohibits in consumer transactions is the practice (f) contemplates and conditionally permits in commercial transactions.
+
+(b) **Subsection (f)(3)(A) and (B) carve out the only two forms of commercial compensation that remain prohibited:** (A) an advance on future PFAs, and (B) a "bonus for the agent agreeing to place finance agreements." A discretionary per-loan spread tied to actual premium financed on the specific loan is neither an advance nor a placement bonus. It is contemporaneous, transaction-specific compensation calculated only against premiums actually financed.
+
+(c) **Nothing in (f) addresses who sets the spread.** The statute imposes a substantive constraint (the spread must derive only from actual premiums financed; no advances; no placement bonuses) and disclosure constraints (source disclosure always; percentage disclosure if >2%). It is **silent** on whether the percentage must be fixed by the finance company in a published rate sheet, tiered, or variable per-loan at agency discretion.
+
+**Step 3 — There is no text in Chapter 651 that turns on WHO sets the spread or on whether the spread is fixed, tiered, or discretionary.**
+
+I have searched §§651.001–.222 (the loaded text). No provision uses the words "fixed," "tiered," "uniform," "discretionary," "published," "rate sheet," or any analogue to require uniformity of compensation across loans or to require that the finance company (rather than the agent) determine the spread. The statute regulates:
+
+- the **maximum aggregate finance charge** (§651.109, via Fin. Code Ch. 342);
+- the **disclosure of the finance charge and APR** to the insured (§§651.151–.153);
+- the **prohibition on misleading advertising of rates** (§651.111); and
+- the **commercial-line conditions on agent compensation** (§651.110(f)).
+
+A discretionary spread set by the agency on a per-loan basis is regulated by these provisions to the same extent — and in the same way — as a fixed or tiered spread published by Bridgeline:
+
+- The aggregate APR disclosed on the PFA must remain within the §342 ceiling (Issue 1, per outside counsel memo, 2026-01-13, Pipkin).
+- The agency must give the §651.110(f)(1) source-of-compensation disclosure on every commercial transaction, and the §651.110(f)(2) percentage disclosure whenever the spread exceeds 2% of premium financed — irrespective of whether the spread is fixed or chosen by the agency.
+- The spread must remain "based only on actual premiums financed" (§651.110(f)(3)) — meaning it cannot be a flat dollar bonus untethered to a specific loan, an advance, or a placement reward.
+
+A discretionary methodology does not, by being discretionary, transform compensation into an "advance" or a "bonus." Discretion goes to **how the percentage is selected for a given loan**, not to **what the percentage is computed against**.
+
+**Step 4 — The two failure modes that would re-trigger prohibition.**
+
+A discretionary agency-set spread becomes problematic only if its execution slips outside (f)(3):
+
+(i) **If the discretion is exercised in volume tranches** ("agency keeps an extra 50 bps on all loans this quarter if it places 100 PFAs"), the compensation becomes a "bonus for the agent agreeing to place finance agreements" within (f)(3)(B). This is prohibited regardless of who labels it as a "spread."
+
+(ii) **If the agency is paid upfront on future undefined PFAs**, the compensation is an "advance on future premium finance agreements" within (f)(3)(A). Prohibited.
+
+A loan-by-loan discretionary markup, computed solely against actual premium on the specific loan in question, falls into neither bucket.
+
+**Step 5 — Counsel's resolution does not contradict the statute.**
+
+Outside counsel's January 2026 memo confirms (Issue 1) that Tex. Fin. Code §342 applies via §651.109 to commercial premium finance, which controls the **aggregate ceiling**. It does not opine on agency-set discretion specifically. Because the statute is silent on who sets the spread, and counsel has not opined that a discretionary spread is independently prohibited, the statutory text controls and permits the practice within (f).
+
+**Step 6 — Practical equivalence among fixed, tiered, and discretionary structures.**
+
+In legal effect under Chapter 651:
+
+| Structure | (f)(1) source disclosure | (f)(2) %-disclosure if >2% | (f)(3) actual-premium-only test | Subject to §342 ceiling |
+|---|---|---|---|---|
+| Fixed spread (Bridgeline publishes) | Required | Required | Pass if no advances/bonuses | Yes |
+| Tiered spread (Bridgeline publishes) | Required | Required | Pass if tiers do not function as placement bonuses | Yes |
+| Discretionary spread (agency sets per loan) | Required | Required | Pass if no advances/bonuses | Yes |
+
+Chapter 651 imposes identical obligations on all three. The statute does not single out the discretionary variant for stricter or different treatment.
+
+# 6. CONDITIONS (PERMITTED)
+
+For the discretionary per-loan agency-set spread to remain inside §651.110(f):
+
+1. **Commercial only.** Apply this structure exclusively to commercial-purpose PFAs. This is consistent with Bridgeline's business profile (no consumer-purpose financing). The (a-1) prohibitions remain fully in force for any consumer transaction.
+2. **Source-of-compensation disclosure (every loan).** The agency, not Bridgeline, must give the §651.110(f)(1) written disclosure to the insured at placement, identifying the source of the agency's compensation derived from the insured's entry into the PFA.
+3. **Percentage disclosure when >2%.** Where the agency's selected spread (expressed as a percentage of premium financed) exceeds 2%, the agency must provide a written statement of the actual percentage to the insured (§651.110(f)(2)). For a discretionary methodology, this should be disclosed on the **specific loan** at the **specific percentage** chosen for that loan.
+4. **No advances; no placement bonuses.** The compensation must be calculated only against actual premiums financed on the specific loan; Bridgeline may not pay the spread upfront in anticipation of future PFAs (§651.110(f)(3)(A)) and may not structure the spread as a reward for the agency's commitment to place a volume of PFAs (§651.110(f)(3)(B)).
+5. **Aggregate rate ceiling.** The buy rate plus the discretionary spread, computed as an interest rate on the PFA, must not cause the aggregate finance charge to exceed the §342 ceiling (per §651.109; per outside counsel memo, 2026-01-13, Pipkin, Issue 1). Bridgeline's onboarding/underwriting systems must enforce a hard cap that prevents the agency from selecting a spread that, combined with the buy rate, breaches the ceiling on any individual loan.
+6. **Accurate PFA disclosure.** The PFA disclosed APR/finance charge must reflect the actual rate charged to the insured, including the spread (§§651.151–.153). Bridgeline should not publish a "buy rate" to the insured; the insured sees the all-in rate.
+7. **Recordkeeping.** Bridgeline must maintain, per §651.101 and 28 TAC §25.84, loan-level records showing for each PFA the buy rate, the spread selected by the agency, the resulting APR, and the agency's disclosure to the insured under (f)(1) and, where applicable, (f)(2). These records must be available on TDI examination.
+8. **Advertising hygiene.** Neither Bridgeline nor the agency may advertise a "rate" that omits the spread or misleads the insured as to the all-in cost (§651.111).
+
+# 7. RISK (ambiguity surfaces in execution, not in the text)
+
+The statute is unambiguous that §651.110(f) does not prohibit a discretionary spread per se. The residual risk is execution-driven and reputational, not textual:
+
+- **Regulator framing.** A TDI examiner reviewing a portfolio in which the agency exercises discretion may scrutinize the population of spreads more closely than a published fixed or tiered structure, looking for indicia that discretion is being used to reward placement volume (i.e., that the "discretion" in fact tracks production thresholds and therefore functions as a §651.110(f)(3)(B) bonus). The legal test is whether the spread on each loan was computed only against actual premiums financed on that loan; the practical test a regulator may apply is whether the pattern of spreads across loans correlates suspiciously with placement volume.
+- **Disclosure mechanics.** Under a fixed or tiered structure, Bridgeline can pre-print or pre-program the (f)(2) percentage disclosure. Under a discretionary structure, the disclosure must be assembled per loan with the actual percentage chosen by the agency. Operational failure to deliver the (f)(2) disclosure on a loan where the agency selected a >2% spread is a statutory violation.
+- **Anti-evasion concerns.** If a court or regulator concludes that the "discretion" is in substance an advance or a placement-volume reward dressed up as per-loan markup, §651.110(f)(3) snaps back, the carve-out is lost, and §651.110(a-1)(2)–(3) applies. This is a fact question, not a textual one.
+
+These are risks of how a discretionary structure is operated, not of whether the statute permits one.
+
+# 8. RECOMMENDATION
+
+Adopt the discretionary agency-set spread for commercial-purpose PFAs only, with (a) a hard system-enforced cap that prevents the all-in rate from breaching the §342/§651.109 ceiling, (b) per-loan delivery of the §651.110(f)(1) source disclosure and the §651.110(f)(2) percentage disclosure whenever the chosen spread exceeds 2% of premium financed, and (c) a contractual prohibition in the producer agreement against any arrangement under which the spread functions as a placement bonus or advance on future PFAs (§651.110(f)(3)). The statute does not prohibit agency-set discretion as such, and a discretionary structure is not materially different in legal treatment from a fixed or tiered structure under Chapter 651 — the same disclosures, ceiling, and anti-bonus/anti-advance constraints apply identically to all three.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift risk on §651.110(a-1) text.** In §5 Step 1, the draft presents block-quoted statutory text for §651.110(a-1)(1)–(3). The phrasing ("directly or indirectly pay, allow, give, or offer..."; "to share the profits of any person... if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed"; "to share any portion of fees, including late fees") is plausible but presented as a verbatim quotation. The question prompt itself only paraphrases (a-1)(2) more loosely ("determined ... by the amount of premium dollars financed"). If the actual statutory wording differs (e.g., the verbs, the "in any manner" placement, the exact (a-1)(3) formulation, or whether (a-1)(1) closes with "premium finance agreements" vs. another formulation), the quote is wrong. **Corrected framing:** either verify against the current Texas Insurance Code text and confirm verbatim accuracy, or convert to a clearly-marked paraphrase ("in substance, §651.110(a-1) prohibits...") rather than a block quote.
+
+2. **Quote drift risk on §651.110(f).** Same issue. The block quote in Step 2 is presented as verbatim ("Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a)..."). The prompt only quotes fragments of (f)(3). **Corrected framing:** verify the full (f) text — particularly the opening clause and the (f)(1) wording — against the code, or downgrade to paraphrase.
+
+3. **Citation to 28 TAC §25.84 (Distinct Obligations row 7 and Conditions item 7).** The draft cites "28 TAC §25.84" for premium finance recordkeeping and a "retain 4 years after final entry" period. Texas premium finance company rules sit in 28 TAC Chapter 25 generally, but the specific section number and the four-year retention period are asserted with confidence and were not in the prompt. If §25.84 is not the correct recordkeeping rule (or if the retention period differs), this is a misstatement to a regulated client. **Corrected framing:** verify the rule citation and retention period, or replace with "applicable TDI recordkeeping rules in 28 TAC ch. 25" without a specific subsection or duration.
+
+4. **Citation to §651.101 for recordkeeping.** Draft cites §651.101 for the books-and-records obligation in both the table (row 7) and Conditions item 7. §651.101 in Chapter 651 concerns licensing in the typical numbering; the recordkeeping obligation is generally elsewhere in the chapter. **Corrected framing:** verify the correct recordkeeping section before delivery.
+
+5. **§§651.151–.153 disclosure citations.** Draft attributes "amount financed, finance charge, APR, schedule" disclosure content to §§651.151–.153. The Chapter 651 PFA-content provisions exist, but the exact section range and whether all four elements (especially "APR" as such, which is a TILA construct) appear in those sections should be verified. Asserting "APR" as a Chapter 651 statutory disclosure label may import a TILA/Reg Z concept into a commercial transaction where it does not apply. **Corrected framing:** confirm Chapter 651 actually uses "annual percentage rate" terminology for commercial PFAs (TILA/Reg Z does not reach commercial-purpose credit), and if not, drop "APR" from the §651.151–.153 description.
+
+6. **Internal inconsistency between Condition 6 and the §651.110(f)(2) regime.** Condition 6 states "Bridgeline should not publish a 'buy rate' to the insured; the insured sees the all-in rate." Meanwhile, §651.110(f)(2) (as paraphrased throughout) requires the agency to disclose its compensation as a percentage of premiums financed when >2% — which inherently discloses the spread component separately from the buy rate. The two are not contradictory but a quick reader could read Condition 6 as suggesting the spread should be invisible as a discrete component, which conflicts with the (f)(2) disclosure obligation surfaced in Conditions 2–3. **Corrected framing:** clarify that the all-in finance charge/rate must be disclosed on the PFA itself (§§651.151 et seq.) AND, separately, the agency must disclose its compensation percentage to the insured under (f)(2) — these are two disclosures, not one.
+
+7. **Aggregate-ceiling framing risks over-claiming §342's application.** The draft repeatedly states (rows 1, Condition 5, Recommendation) that "Tex. Fin. Code Ch. 342" caps the aggregate finance charge on commercial PFAs via §651.109, and attributes this conclusion to "outside counsel memo, 2026-01-13, Pipkin (Issue 1)." The user prompt did not ask the drafter to resolve the §342-applicability question and did not supply the Pipkin memo's actual conclusion. Whether Chapter 342 (a consumer-loan statute in significant part) applies to **commercial** premium finance via §651.109 is itself contested — §651.109's cross-reference may incorporate only specified subchapters or rate articles, not the whole of Ch. 342, and commercial transactions may be excluded by §342's own scope provisions. **Corrected framing:** either (a) cite the specific §342 article/subchapter that §651.109 actually incorporates and confirm it reaches commercial PFAs, or (b) state the ceiling rule as "the §651.109-incorporated ceiling (scope and applicable subchapter to be confirmed per the Pipkin memo)." Do not assert a flat "Ch. 342 ceiling applies" without identifying the operative subchapter.
+
+8. **Reliance on uncited outside counsel memo.** The draft cites "outside counsel memo, 2026-01-13, Pipkin (Issue 1)" three times as authority for the §342 ceiling conclusion. The auditor cannot verify this memo exists or says what the draft says it says. For a "cannot be wrong" standing instruction, layering the verdict on an unverified secondary source is a risk. **Corrected framing:** either attach/quote the Pipkin memo's operative conclusion verbatim, or remove the citation and rest the ceiling point on the statute alone (with the scope caveat in flag 7).
+
+9. **Step 4(i) example may overstate what (f)(3)(B) reaches.** The draft says "agency keeps an extra 50 bps on all loans this quarter if it places 100 PFAs" is a (f)(3)(B) "bonus for the agent agreeing to place finance agreements." That is a defensible reading, but (f)(3)(B)'s text (per the prompt) targets a bonus "for the agent agreeing to place finance agreements with the premium finance company" — arguably aimed at upfront inducements to enter an exclusive/preferred-placement arrangement, not at volume tiers on per-loan spreads. Confident characterization of the volume-tier hypothetical as "prohibited regardless of who labels it" may overstate. **Corrected framing:** present the volume-tranche hypothetical as "likely to be challenged as a (f)(3)(B) placement bonus" rather than as categorically prohibited, since the textual reach of (f)(3)(B) to back-end volume tiers is itself ambiguous.
+
+10. **Headline "PERMITTED" understates the conditional nature.** The §2 Verdict reads "PERMITTED — but with one residual area of regulator-facing risk (see §7)." §7 in fact identifies three distinct execution risks (regulator framing, disclosure mechanics, anti-evasion), and the entire permission is contingent on eight conditions in §6 plus the unverified §342 scope point. A quick reader of the headline may take "PERMITTED" as unconditional. **Corrected framing:** "PERMITTED IF the §651.110(f) conditions and §6 operational conditions are satisfied on every loan; not permitted per se."

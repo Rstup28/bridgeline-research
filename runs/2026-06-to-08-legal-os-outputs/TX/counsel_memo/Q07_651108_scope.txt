@@ -1,0 +1,128 @@
+qa: jurisdiction=TX
+  [TX] calling claude-opus-4-7 ...
+  [TX] running clarity-check audit ...
+
+category: fees
+question_id: 6375aa90-6351-457d-a016-3ed543fa1bad
+cited sections: ['1', '25.63', '4', '5', '651.001', '651.108', '651.108.', '651.109', '651.110', '651.110.', '651.151', '651.159', '651.166', '7.']
+
+## RULE
+
+Texas Insurance Code §651.108 prohibits charges or fees "imposed" on the insured "in connection with a premium finance agreement" unless authorized by Chapter 651. The provision regulates what may be charged to the insured (the principal balance plus permitted finance charge, administrative add-ons, and default/cancellation-related charges) — it does not, by its terms, regulate how a licensed premium finance company distributes finance-charge revenue it has lawfully earned. Bridgeline's election to pay compensation to a wholesaler or retail agent out of its own finance-charge yield is not, on the face of §651.108, a "charge or fee" "imposed" in connection with the PFA. However, a separate provision — §651.110 — specifically regulates inducements, profit-sharing, and fee-sharing between premium finance companies and insurance agents, and that statute (not §651.108) is where the corpus does impose substantive restrictions on Bridgeline's downstream compensation arrangements.
+
+## STATUTORY BASIS
+
+**§651.108 — text and scope.** Texas Insurance Code §651.108 provides in full: "In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
+
+The operative verb is **"imposed."** The statute does not say "paid," "received," "distributed," or "shared." It speaks to what is laid upon the counterparty to the PFA — i.e., the insured.
+
+**Chapter 651's charge architecture confirms the insured-facing scope.** The "charges" Chapter 651 authorizes and regulates are uniformly framed as charges the insured pays:
+
+- §651.109(a): "An insurance premium finance company may not take or receive **from an insured** a greater rate or charge than is authorized by Chapter 342, Finance Code."
+- §651.109(c): "The finance charge is computed on the balance of the premiums due after subtracting any down payment made by **the insured** in accordance with the premium finance agreement."
+- §651.151(c)(9): the PFA must disclose "the total amount of the finance charge, which must describe each amount included and use the term 'finance charge'."
+- §651.151(c)(10): the PFA must disclose "the balance payable by the insured."
+- §651.159: a "default charge by the insured."
+- §651.166(a): "Taking or receiving from an insured or the charging of an insured by an insurance premium finance company of a charge greater than authorized…"
+- §651.166(c): the private cause of action runs to "[a] person who pays an unauthorized charge."
+
+Every operative anti-overcharge mechanism in Chapter 651 is framed in terms of what is taken from or imposed on the insured.
+
+**§651.110 — the provision that DOES govern downstream compensation.** Texas Insurance Code §651.110(a-1) prohibits an insurance premium finance company (and its affiliates, employees, agents, and representatives) and premium finance agreement servicers from:
+
+> "(1) directly or indirectly pay, allow, give, or offer to pay, allow, or give in any manner to an insurance agent or an employee of an insurance agent any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements;
+> (2) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share the profits of any person, partnership, or other entity if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or
+> (3) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share any portion of fees, including late fees, that are related to the premium finance agreement."
+
+§651.110(f) provides a **commercial-lines safe harbor**: subsections (a-1) and (e) "do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions:
+(1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement;
+(2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and
+(3) the amount of compensation is based only on actual premiums financed and is not paid as: (A) an advance on future premium finance agreements; or (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+## DISTINCT OBLIGATIONS
+
+The question conflates two analytically separate compliance regimes. They must be enumerated separately.
+
+| # | Provision | Who is regulated | What is regulated | Scope |
+|---|---|---|---|---|
+| 1 | §651.108 | Premium finance company vis-à-vis insured | Charges/fees **imposed on the insured** in connection with the PFA | Caps what the insured can be required to pay; does NOT speak to lender's internal distribution of earned revenue |
+| 2 | §651.109 | Premium finance company vis-à-vis insured | Rate the lender may **take or receive from an insured** | Maximum finance-charge rate ceiling (incorporates Ch. 342, Finance Code) |
+| 3 | §651.110 | Premium finance company vis-à-vis insurance agent | Compensation, profit-sharing, and fee-sharing **paid by the PFC to the agent** | Regulates downstream distribution of revenue/profits to producing agents; this is where the embedded-spread question actually lives |
+
+**These are distinct regulatory regimes. Compliance with §651.108 (insured-facing) does NOT discharge §651.110 (agent-facing), and vice versa.** The statute expressly addresses different sides of the transaction.
+
+## NUANCES / EXCEPTIONS
+
+**1. What §651.108 resolves vs. leaves open.**
+
+The corpus resolves that §651.108 polices the **charge stack imposed on the insured**. The mandatory PFA disclosures in §651.151(c) — principal balance, down payment, finance charge, total balance payable by the insured — define the universe of what is "imposed" on the insured in connection with the PFA. If Bridgeline charges the insured a finance charge that is within the §651.109/Ch. 342 ceiling, and does not charge the insured any additional unauthorized fee, the amount that ends up on the insured's PFA is statutorily authorized.
+
+The corpus does **not** contain language treating a lender's downstream payment of compensation out of earned finance-charge revenue as itself a "charge or fee imposed" on the insured. There is no provision saying that economic incidence (i.e., the lender's election to pay producer compensation out of its yield rather than as a separately invoiced item) converts that compensation into an unauthorized §651.108 charge.
+
+**2. Why §651.110 — not §651.108 — is the operative restriction on producer compensation.**
+
+The Legislature addressed lender-to-agent compensation in a dedicated provision (§651.110). That statute would be largely superfluous if §651.108 already prohibited any compensation paid by the PFC to an agent out of finance-charge revenue. The proper reading is: §651.108 governs what the insured is charged; §651.110 governs what the lender pays to producers from its own revenue. Counsel guidance is silent on this specific question, so this conclusion rests on the statutory architecture itself.
+
+**3. The commercial-lines safe harbor under §651.110(f) is the operative compliance pathway for Bridgeline.**
+
+Bridgeline finances exclusively commercial premiums (business profile). Section 651.110(f) creates a safe harbor specifically for commercial-lines transactions. Under that safe harbor, Bridgeline may pay compensation to the producing agent (and the analysis extends to wholesalers acting as agents) **if**:
+
+- (a) the agent discloses in writing to the insured the **source** of compensation received as a result of the PFA;
+- (b) if the compensation exceeds 2% of premium financed, the agent discloses to the insured **in writing** the compensation as a percentage of premiums financed; and
+- (c) compensation is based only on actual premiums financed (not as an advance on future PFAs or as a bonus for placement).
+
+The general prohibitions in §651.110(a-1) — including the bar on profit-sharing tied to premium volume and the bar on sharing PFA fees — do **not** apply to commercial transactions that satisfy this safe harbor.
+
+**4. Wholesaler (QuoteWell) treatment — ambiguity.**
+
+Section 651.110 regulates payments to "an insurance agent or an employee of an insurance agent." Chapter 651 does not define "insurance agent" except by reference (§651.001(2-a)) to a person licensed under Subchapter E, Chapter 981 or Chapter 4051, 4052, 4053, 4054, 4055, 4056, or 4153. A surplus lines wholesaler is typically licensed under Chapter 981, Subchapter E (surplus lines agent license) and/or Chapter 4053 (managing general agent). On the face of §651.001(2-a), a Chapter 981 or Chapter 4053 licensee falls within "insurance agent" for §651.110 purposes. **Therefore, payments to QuoteWell as a wholesaler are within §651.110's scope and must satisfy the commercial-lines safe harbor in §651.110(f) just as payments to a retail agent must.**
+
+**5. Disclosure burden falls on the agent, not Bridgeline — but Bridgeline bears the consequence of noncompliance.**
+
+The §651.110(f) safe harbor disclosures are framed as the agent's obligations ("the insurance agent discloses…"; "the agent provides in writing to the insured…"). However, the consequence of the agent's failure to make those disclosures is that the safe harbor does not apply, which would expose the **lender's** payment to the §651.110(a-1) prohibitions. As a practical matter, Bridgeline should obtain documentation that the producing agent and wholesaler have made the required §651.110(f) disclosures to the insured. The statute does not specify how the lender confirms this.
+
+**6. Statutory silence on "embedded spread" terminology.**
+
+Chapter 651 does not use the term "embedded spread" or expressly address structures in which producer compensation is funded out of the finance-charge yield rather than from a separately invoiced fee. The compliance analysis proceeds entirely by analogy from the statute's structural distinction between insured-facing charges (§§651.108, 651.109, 651.151) and producer-facing compensation (§651.110). The corpus is silent on whether economic substance (i.e., the insured ultimately bears the cost through a higher finance charge) ever collapses the §651.108/§651.110 distinction.
+
+**7. Limit on the rate ceiling.**
+
+Even if the §651.108 question is correctly answered on the insured-facing side, the finance charge from which Bridgeline pays producer compensation must remain within the §651.109/Chapter 342 ceiling. If Bridgeline raised the finance charge specifically to fund producer compensation and that resulted in a rate exceeding the ceiling, §651.109 (not §651.108) is the binding constraint — and §651.166 supplies the private cause of action and forfeiture remedy for overcharge.
+
+## GAPS
+
+**1. No statutory definition of "imposed."** Chapter 651 does not define what it means for a charge or fee to be "imposed" in connection with a PFA. The conclusion that "imposed" reaches only insured-facing charges is the most natural reading given the surrounding sections, but the statute does not foreclose an aggressive interpretation that economic incidence on the insured is enough to trigger §651.108. The corpus is silent on which view controls.
+
+**2. No express coordination clause between §651.108 and §651.110.** The statute does not say "compensation governed by §651.110 is not a 'charge or fee' for purposes of §651.108." The two-track reading is structurally compelled but not textually stated.
+
+**3. No counsel guidance addressing this question.** The outside counsel memorandum (Pipkin, 2026-01-13) addresses refund methods, post-default interest, POA adequacy, perfection of carrier-side rights, 28 TAC §25.63 mechanics, and other operational issues. It does **not** address §651.108's scope, §651.110's application to wholesaler/retail-agent compensation funded from finance-charge yield, or the §651.110(f) commercial-lines safe harbor. The compliance answer here therefore relies on the statutory text alone and is not buttressed by an authoritative interpretive memo.
+
+**4. No regulatory rule on point.** 28 TAC Chapter 25 (the operational rules for Texas premium finance companies in the corpus) addresses recordkeeping, cancellation, notices of premium finance agreements, unearned-premium return mechanics, and advertising. It does not address the embedded-spread question or interpret §651.108 as reaching downstream compensation.
+
+**5. No express treatment of wholesaler payments distinct from retail agent payments.** §651.110 speaks of "an insurance agent." Whether a managing general agent or surplus lines wholesaler is on identical footing with a retail producing agent for safe-harbor disclosure purposes is structurally implied by the §651.001(2-a) definition but not explicitly confirmed in the statute. The corpus is silent on operational mechanics — e.g., whether the wholesaler's disclosure to the retail agent (which in turn discloses to the insured) satisfies §651.110(f), or whether each tier of compensation requires separate disclosure to the insured.
+
+**6. No corpus treatment of whether a single insured-facing disclosure encompassing both wholesaler and retail compensation satisfies §651.110(f) for both recipients.** The statute requires "the insurance agent" to make disclosures; it does not address multi-tier compensation structures.
+
+**Recommendation for outside counsel review:** Given the absence of counsel guidance directly addressing the §651.108 / §651.110 boundary and the wholesaler-tier disclosure question, Bridgeline should seek a written counsel opinion confirming (i) that finance-charge-funded compensation to QuoteWell and retail agents is governed by §651.110, not §651.108; (ii) the operational form of §651.110(f) disclosures sufficient to preserve the commercial-lines safe harbor across both tiers; and (iii) that the lender bears no independent §651.110(f) disclosure obligation beyond confirming agent compliance.
+
+---
+
+## CLARITY CHECK (auditor flags)
+
+1. **Quote drift in §651.108 text.** The draft quotes §651.108 as: *"In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."* The question stem quotes the same provision without the word "imposed" appearing in that form — the question's quote reads *"an insurance charge or any other charge or fee may not be imposed"* as well, so the quoted text is internally consistent with the question. However, the entire analytical weight of the answer rests on the verb "imposed" being the operative term. If the actual statutory text uses a different verb (e.g., "charged," "contracted for," "received") or includes additional qualifiers, the rule-construction argument collapses. Confirm the quote against the official text before relying on the "imposed = insured-facing only" reading.
+
+2. **Quote drift / paraphrase risk in §651.109(a).** The draft quotes §651.109(a) as referring to "Chapter 342, Finance Code." Verify — §651.109's cross-reference to the Finance Code rate ceiling has a specific chapter/subchapter designation, and a wrong chapter number would propagate into the §651.166 overcharge analysis.
+
+3. **Over-claim by omission: §651.110(a-1) quoted but §651.110(a) and (e) referenced without text.** The safe harbor in §651.110(f) is described as exempting transactions from "(a-1) and (e)," but subsection (e) is never quoted or summarized. A reader applying the safe harbor would not know what (e) prohibits and thus cannot confirm that the safe harbor actually covers Bridgeline's full exposure. Either summarize (e) or state expressly that (e)'s scope was not analyzed.
+
+4. **Ambiguity hidden in confident phrasing — wholesaler as "insurance agent."** The NUANCES §4 states: *"Therefore, payments to QuoteWell as a wholesaler are within §651.110's scope and must satisfy the commercial-lines safe harbor in §651.110(f) just as payments to a retail agent must."* This is stated as a conclusion. But GAPS §5 concedes: *"Whether a managing general agent or surplus lines wholesaler is on identical footing with a retail producing agent for safe-harbor disclosure purposes is structurally implied by the §651.001(2-a) definition but not explicitly confirmed in the statute."* These two passages contradict each other in tone. The NUANCES section should be softened to match the GAPS concession (e.g., "likely within scope, but the statute does not expressly confirm wholesaler treatment").
+
+5. **Internal contradiction on Bridgeline's disclosure obligation.** NUANCES §5 states the §651.110(f) disclosures are "the agent's obligations" and that "Bridgeline should obtain documentation" — i.e., practical/prudential only. But the Recommendation asks counsel to confirm "that the lender bears no independent §651.110(f) disclosure obligation beyond confirming agent compliance." The draft simultaneously asserts the lender has no direct disclosure duty and flags it as an open question requiring counsel sign-off. Pick one framing: either the statute is clear that the obligation runs to the agent (in which case the recommendation should be framed as confirming a known position), or the allocation is unsettled (in which case NUANCES §5 should not assert that the burden "falls on the agent, not Bridgeline").
+
+6. **Over-claim by omission: §651.110(f)(1) "source of compensation" disclosure trigger.** The draft summarizes (f)(1) as requiring disclosure of "the **source** of any compensation." It does not address whether this disclosure obligation is triggered at any compensation level (i.e., even below 2%) — the 2% threshold in (f)(2) governs only the percentage-amount disclosure. A quick reader could conflate the two and assume no disclosure is required below 2%. Clarify that (f)(1) source disclosure is required regardless of amount; only (f)(2) percentage-amount disclosure is gated by the 2% threshold.
+
+7. **False-alternative risk — §651.108 / §651.109 boundary in NUANCES §7.** The passage states: *"If Bridgeline raised the finance charge specifically to fund producer compensation and that resulted in a rate exceeding the ceiling, §651.109 (not §651.108) is the binding constraint."* The parenthetical "(not §651.108)" presents these as mutually exclusive, but §651.108's prohibition on unauthorized "charges or fees" arguably overlaps with §651.109's rate ceiling for an above-ceiling finance charge (the excess could be characterized as an unauthorized charge under §651.108 AND a ceiling violation under §651.109). The "not §651.108" parenthetical understates Bridgeline's exposure. Reframe as "§651.109 supplies the rate ceiling and §651.166 the remedy; §651.108 may also be implicated to the extent the excess is treated as an unauthorized charge."
+
+8. **Table row 1 — substitute-language risk.** The table cell for §651.108 reads: *"Caps what the insured can be required to pay; does NOT speak to lender's internal distribution of earned revenue."* The "does NOT speak to" formulation is stated as settled, but GAPS §1 concedes the statute "does not foreclose an aggressive interpretation that economic incidence on the insured is enough to trigger §651.108." The table should not state the negative as categorical when the narrative concedes the point is textually open. Suggest: "Best read as capping insured-facing charges only; aggressive economic-incidence reading not foreclosed by text."
+
+9. **Omission: relationship between §651.110(f)(3) and yield-funded compensation.** Section (f)(3) requires that compensation be "based only on actual premiums financed and is not paid as . . . a bonus for the agent agreeing to place finance agreements with the premium finance company." If Bridgeline's embedded-spread compensation varies based on the finance-charge yield (rather than strictly on premium amount financed), there is a real question whether (f)(3) is satisfied. The draft does not analyze whether yield-based compensation (as opposed to premium-volume-based compensation) fits within "based only on actual premiums financed." This is the core operational question for the embedded-spread structure and is unaddressed.
