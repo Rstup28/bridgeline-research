@@ -13,3 +13,7 @@
 - LA-0016 Reinstatement request sent on the prescribed form
 - LA-0018 Ops is told the day a loan becomes delinquent
 - LA-0020 No NSF fee is charged
+- LA-0025 County mutual check before notice and payout
+- LA-0027 Delay notice to the insured and the agent
+- LA-0028 Ops alerted after one business day waiting for approval or for a payee
+- LA-0029 Financing statement sent with each payout

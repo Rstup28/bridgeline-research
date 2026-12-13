@@ -7,17 +7,22 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 ## Claude
 
 - **TD-0005** Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it. For: OQ-0007, OQ-0016, TX-I-0001.
+- **TD-0011** Find hand-mailed NOPFAs in Dropbox for the 35 live loans accepted since 2026-07-22. For: LA-0024.
 
 ## Tripp
 
 - **TD-0002** Confirm with WBD that the live PFA wording lets us accrue up to 18% after acceleration. For: OQ-0012, BR-0011.
 - **TD-0003** Update the PFA if WBD says its wording does not state a post-maturity rate. For: OQ-0012, BR-0011. After TD-0002.
 - **TD-0006** File Pipkin's written advice against the NSF fee in counsel/. For: OQ-0005, BR-0020.
+- **TD-0012** Get the held NOPFAs mailed. For: BR-0021, LA-0024. After TD-0011.
 
 ## development
 
 - **TD-0007** Development: send the NOITC whenever a loan becomes past due, with no cut-off day. For: DEC-0001, LA-0022, LA-0023.
 - **TD-0010** Development: a collection contact log on the loan in the admin portal. For: BR-0016, LA-0021.
+- **TD-0013** Development: request the NOPFA at funding, without waiting for policy numbers, naming every payee. For: DEC-0010, BR-0021, LA-0024.
+- **TD-0014** Development: county-mutual flag on carriers and a release-gate check. For: BR-0022, LA-0025.
+- **TD-0015** Development: alerts after one business day of waiting, and a daily approval queue. For: BR-0025, DEC-0011, LA-0028, LA-0026.
 
 ## ops
 

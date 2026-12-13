@@ -2,4 +2,88 @@
 
 # Loan stage: funding
 
-No actions written for this stage yet.
+## LA-0024 NOPFA mailed to each insurer
+- **What:** The Notice of Premium Finance Agreement, naming every party paid premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
+- **To whom:** insurer
+- **When:** At funding; never later than 30 days after the insured signs (DEC-0010), with or without policy numbers.
+- **Applies to:** every Texas loan
+- **Built:** differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, NOPFA mail type, notices/nopfa-data.ts)
+- **Proof:** ipf-portal DB / mail_outbox / mailed_at
+
+**Rule BR-0021 The NOPFA goes to every insurer at funding, names every payee, and never waits for a policy number**
+- Decision DEC-0010 The NOPFA is mailed at funding, and never later than 30 days after the insured signs: value **30**
+- TX requirement TX-Q-0024 Every insurer is told of the PFA and of who was paid the premium, at its own address
+  - TX-P-0050 (Tex. Ins. Code §651.165): "(a) An insurance premium finance company that enters into a premium finance agreement that includes an assignment or power of attorney shall notify the insurer or the Texas Windstorm Insurance Association, the Texas Automobile Insurance Plan Association, or the Texas Medical Liability Insurance Underwriting Association whose premiums are being financed: (1) of the existence of the agreement; and (2) to whom the premium payment has been made."
+  - TX-P-0034 (28 Tex. Admin. Code §25.63): "(a) An insurance premium finance company may cancel an insurance policy pursuant to a power of attorney. However, it must notify the insurer in advance or at the time of financing that an insurance premium is being financed and that the insurance premium finance company has a power of attorney in accordance with the Insurance Code, Article 24.22. The cancellation notice shall advise the insurer that it has 60 days from the policy cancellation date to return the gross unearned premium."
+  - TX-P-0035 (28 Tex. Admin. Code §25.64): "(b) The word "insurer," as used in the Insurance Code, Articles 24.17 and 24.22, means the company or other entity formally liable on the insurance risk. It does not mean an insurance agent. Accordingly, notice to an insurance agent or to a managing general agency of the insurer is not notice under the Insurance Code, Article 24.22, unless the premium finance company has received written authorization from a county mutual insurance company to notify an agent or managing general agent. If the insurance premium finance company gave notice to the insurer in accordance with the Insurance Code, Article 24.22, the insurer shall, as provided in the Insurance Code, Article 24.17, return whatever unearned premiums are due under the insurance contract directly to the insurance premium finance company within 60 days. Return of unearned premium through an accounts current with an agent or agency does not satisfy the insurer's obligation under the Insurance Code, Article 24.17."
+- TX requirement TX-Q-0025 The notice goes within 30 days after the insured signs
+  - TX-P-0053 (28 Tex. Admin. Code §25.64): "(a) An insurance premium finance company which enters into an insurance premium finance agreement with an insured to finance an insurance policy or policies shall notify the insurer whose premiums are being financed of the existence of such agreement within a reasonable period of time not to exceed 30 days after the date such agreement is received by the insurance premium finance company."
+  - TX-P-0052 (Tex. Ins. Code §651.165): "(c) Notice required under this section must be made before the 31st day after the date the premium finance agreement is accepted by the insurance premium finance company."
+
+## LA-0025 County mutual check before notice and payout **(provisional: rests on an open question)**
+- **What:** Each carrier on the loan is checked for county-mutual status; for a county mutual, the notice goes to the mutual and the payout to an agent or MGA is refused without the mutual's written authorization on file.
+- **To whom:** ops
+- **When:** Before the NOPFA is generated and before any payout is created.
+- **Applies to:** every Texas loan
+- **Built:** not_built (no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred)
+- **Proof:** none (finding)
+
+**Rule BR-0022 A county mutual is notified and funded directly; the payout refuses an agent or MGA without written authorization**
+- TX requirement TX-Q-0026 A county mutual is notified and funded directly unless it authorizes otherwise in writing
+  - TX-P-0051 (Tex. Ins. Code §651.165): "(b) An insurance premium finance company shall notify and fund all premiums to a county mutual insurance company unless the insurance premium finance company is authorized in writing by the county mutual insurance company to notify or fund an agent or managing general agent."
+  - TX-P-0035 (28 Tex. Admin. Code §25.64): "(b) The word "insurer," as used in the Insurance Code, Articles 24.17 and 24.22, means the company or other entity formally liable on the insurance risk. It does not mean an insurance agent. Accordingly, notice to an insurance agent or to a managing general agency of the insurer is not notice under the Insurance Code, Article 24.22, unless the premium finance company has received written authorization from a county mutual insurance company to notify an agent or managing general agent. If the insurance premium finance company gave notice to the insurer in accordance with the Insurance Code, Article 24.22, the insurer shall, as provided in the Insurance Code, Article 24.17, return whatever unearned premiums are due under the insurance contract directly to the insurance premium finance company within 60 days. Return of unearned premium through an accounts current with an agent or agency does not satisfy the insurer's obligation under the Insurance Code, Article 24.17."
+
+## LA-0026 Premium paid out within five working days of acceptance **(provisional: rests on an open question)**
+- **What:** The gross credit, or every split payout, is sent within five working days of the agency's countersignature, and the time taken is measured for each loan.
+- **To whom:** agency, billing parties
+- **When:** Within five working days after acceptance (Monday to Friday, not federal bank holidays).
+- **Applies to:** every Texas loan
+- **Built:** partial (ipf-borrower: release gate, payouts sweeper, Modern Treasury approval; ipf-portal: payout-watch)
+- **Proof:** ipf-portal DB / disbursement_outbox / mt_credit_sent_at
+
+**Rule BR-0025 Premium is paid within five working days of acceptance; ops is alerted after one business day of waiting**
+- Decision DEC-0011 Ops is alerted when a payout has waited one business day for approval or for a payee: value **1**
+- TX requirement TX-Q-0028 Process within five working days of acceptance and pay promptly, or tell the insured and the agent of the delay
+  - TX-P-0055 (28 Tex. Admin. Code §25.44): "An insurance premium finance company shall exercise reasonable care in the processing of insurance premium finance agreements and shall promptly pay amounts due under such agreements. Reasonable time for processing of insurance premium finance agreements shall be within five working days after acceptance. If this time limitation cannot be met, the insurance premium finance company shall give notice of the delay to both insured and agent before the expiration of the five day period."
+
+**Rule BR-0023 We pay premium to the agency or a billing party, never to the insurer**
+- TX requirement TX-Q-0027 A premium check delivered to an insurer carries the financing statement
+  - TX-P-0054 (28 Tex. Admin. Code §25.63): "(b) Each premium financing check delivered to an insurance company shall contain with it a statement officially notifying the insurance company that the insurance policy has been financed and that the financier holds a power of attorney enabling it to recover monies in case of default by the insured. This document shall accompany the insurance application and premium finance company check as part of the total insurance application. These requirements shall also apply to the financing of insurance policies written through the Texas Workers' Compensation Insurance Fund and the Texas Medical Liability Insurance Underwriting Association."
+
+## LA-0027 Delay notice to the insured and the agent **(provisional: rests on an open question)**
+- **What:** If the premium will not be paid within five working days, the insured and the agent are told of the delay before the five days run out.
+- **To whom:** insured, agent
+- **When:** Before the fifth working day after acceptance, for any loan not yet paid.
+- **Applies to:** every Texas loan not paid by working day 4
+- **Built:** not_built (not built)
+- **Proof:** none (finding)
+
+**Rule BR-0025 Premium is paid within five working days of acceptance; ops is alerted after one business day of waiting**
+- Decision DEC-0011 Ops is alerted when a payout has waited one business day for approval or for a payee: value **1**
+- TX requirement TX-Q-0028 Process within five working days of acceptance and pay promptly, or tell the insured and the agent of the delay
+  - TX-P-0055 (28 Tex. Admin. Code §25.44): "An insurance premium finance company shall exercise reasonable care in the processing of insurance premium finance agreements and shall promptly pay amounts due under such agreements. Reasonable time for processing of insurance premium finance agreements shall be within five working days after acceptance. If this time limitation cannot be met, the insurance premium finance company shall give notice of the delay to both insured and agent before the expiration of the five day period."
+
+## LA-0028 Ops alerted after one business day waiting for approval or for a payee **(provisional: rests on an open question)**
+- **What:** A payout waiting one business day for Modern Treasury approval, or held with no payee, alerts ops; a daily approval queue lists the rest.
+- **To whom:** ops
+- **When:** One business day after the payout started waiting (DEC-0011).
+- **Applies to:** every Texas loan
+- **Built:** partial (ipf-borrower: Slack alerts on creation (notifyDisbursementPendingApproval, held alerts); no alert on age; no daily queue)
+- **Proof:** none (finding)
+
+**Rule BR-0025 Premium is paid within five working days of acceptance; ops is alerted after one business day of waiting**
+- Decision DEC-0011 Ops is alerted when a payout has waited one business day for approval or for a payee: value **1**
+- TX requirement TX-Q-0028 Process within five working days of acceptance and pay promptly, or tell the insured and the agent of the delay
+  - TX-P-0055 (28 Tex. Admin. Code §25.44): "An insurance premium finance company shall exercise reasonable care in the processing of insurance premium finance agreements and shall promptly pay amounts due under such agreements. Reasonable time for processing of insurance premium finance agreements shall be within five working days after acceptance. If this time limitation cannot be met, the insurance premium finance company shall give notice of the delay to both insured and agent before the expiration of the five day period."
+
+## LA-0029 Financing statement sent with each payout
+- **What:** Each premium payout to an agency or billing party is accompanied by the NOPFA or a like statement that the policy is financed and we hold a power of attorney.
+- **To whom:** agency, billing parties
+- **When:** With each payout.
+- **Applies to:** every Texas loan
+- **Built:** not_built (not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it)
+- **Proof:** none (finding)
+
+**Rule BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney**
+- TX requirement TX-Q-0027 A premium check delivered to an insurer carries the financing statement
+  - TX-P-0054 (28 Tex. Admin. Code §25.63): "(b) Each premium financing check delivered to an insurance company shall contain with it a statement officially notifying the insurance company that the insurance policy has been financed and that the financier holds a power of attorney enabling it to recover monies in case of default by the insured. This document shall accompany the insurance application and premium finance company check as part of the total insurance application. These requirements shall also apply to the financing of insurance policies written through the Texas Workers' Compensation Insurance Fund and the Texas Medical Liability Insurance Underwriting Association."

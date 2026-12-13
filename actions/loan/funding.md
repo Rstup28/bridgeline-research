@@ -1,0 +1,118 @@
+# Loan actions: funding stage
+
+From the agreement's acceptance until the premium is paid out. As read on 2026-12-13 (ipf-portal
+0d3645b, ipf-servicing 63e7d0f, production database).
+
+## LA-0024 NOPFA mailed to each insurer
+
+```yaml
+stage: funding
+what: The Notice of Premium Finance Agreement, naming every party paid premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
+to_whom: insurer
+when: At funding; never later than 30 days after the insured signs (DEC-0010), with or without policy numbers.
+applies_to: every Texas loan
+rules: [BR-0021]
+build: differs
+where: "ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, NOPFA mail type, notices/nopfa-data.ts"
+channel: mail
+proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Differs, on four counts:
+- **Timing.** The request waits for confirmed policy numbers and for activation (down payment settled),
+  not funding and day 30, so a quote-based PFA can pass day 30 with no notice.
+- **Switched off.** `mail.nopfa` has been off since 2026-11-11; requests pile up and all mail the day it
+  is turned on.
+- **Payee.** The notice prints one "Premium Payee", always the agency's name, so a wholesaler or a split
+  payout's billing parties are not named.
+- **Vendor.** LetterStream refused or never finished every NOPFA sent to it (codes -105, HTTP 403).
+
+Production on 2026-12-13: of 35 live loans accepted since 2026-07-22, none has a NOPFA recorded as mailed.
+22 are past day 30. Some may have been mailed by hand; that evidence would be in Dropbox (TD-0011).
+
+## LA-0025 County mutual check before notice and payout
+
+```yaml
+stage: funding
+what: Each carrier on the loan is checked for county-mutual status; for a county mutual, the notice goes to the mutual and the payout to an agent or MGA is refused without the mutual's written authorization on file.
+to_whom: ops
+when: Before the NOPFA is generated and before any payout is created.
+applies_to: every Texas loan
+rules: [BR-0022]
+build: not_built
+where: "no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred"
+proof: none
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+## LA-0026 Premium paid out within five working days of acceptance
+
+```yaml
+stage: funding
+what: The gross credit, or every split payout, is sent within five working days of the agency's countersignature, and the time taken is measured for each loan.
+to_whom: agency, billing parties
+when: Within five working days after acceptance (Monday to Friday, not federal bank holidays).
+applies_to: every Texas loan
+rules: [BR-0025, BR-0023]
+build: partial
+where: "ipf-borrower: release gate, payouts sweeper, Modern Treasury approval; ipf-portal: payout-watch"
+proof: {system: ipf-portal DB, table: disbursement_outbox, field: mt_credit_sent_at}
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Partial: nothing measures the five days.
+- **Gross:** records accepted since 2026-07-15 had their credit sent within 3 working days.
+- **Split:** records took up to 12 working days, and four are not yet paid.
+- **Failed:** 15 gross records ended `failed`, and their final payment, if made by hand, is not timed by
+  the system.
+- **Proof:** for a split payout it is the payouts' own status times, not this field.
+
+## LA-0027 Delay notice to the insured and the agent
+
+```yaml
+stage: funding
+what: If the premium will not be paid within five working days, the insured and the agent are told of the delay before the five days run out.
+to_whom: insured, agent
+when: Before the fifth working day after acceptance, for any loan not yet paid.
+applies_to: every Texas loan not paid by working day 4
+rules: [BR-0025]
+build: not_built
+where: "not built"
+proof: none
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+Provisional: whether it is needed when the hold is the agency's own missing step is OQ-0009.
+
+## LA-0028 Ops alerted after one business day waiting for approval or for a payee
+
+```yaml
+stage: funding
+what: A payout waiting one business day for Modern Treasury approval, or held with no payee, alerts ops; a daily approval queue lists the rest.
+to_whom: ops
+when: One business day after the payout started waiting (DEC-0011).
+applies_to: every Texas loan
+rules: [BR-0025]
+build: partial
+where: "ipf-borrower: Slack alerts on creation (notifyDisbursementPendingApproval, held alerts); no alert on age; no daily queue"
+proof: none
+effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+## LA-0029 Financing statement sent with each payout
+
+```yaml
+stage: funding
+what: Each premium payout to an agency or billing party is accompanied by the NOPFA or a like statement that the policy is financed and we hold a power of attorney.
+to_whom: agency, billing parties
+when: With each payout.
+applies_to: every Texas loan
+rules: [BR-0024]
+build: not_built
+where: "not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it"
+proof: none
+effective: {from: 2026-12-13, applies_to_loans: all}
+```
+
+Rests on a proposed rule (BR-0024).

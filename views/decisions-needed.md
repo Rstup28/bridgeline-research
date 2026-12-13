@@ -6,15 +6,16 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
+- **BR-0024** Every premium payout carries a statement that the policy is financed and that we hold a power of attorney. Stages: funding. `rules/funding.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Open questions
 
-- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Stages: no action yet.
+- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Stages: funding.
 - **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Stages: no action yet.
 - **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Stages: delinquency.
 - **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Stages: no action yet.
-- **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Stages: no action yet.
+- **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Stages: funding.
 - **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Stages: cancellation.
 - **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Stages: cancellation.
 - **OQ-0013** Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it? Stages: no action yet.

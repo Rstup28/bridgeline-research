@@ -11,7 +11,7 @@ legacy_ids: [C2]
 status: open
 meanwhile: 'Fund and notify directly unless authorized in writing'
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0026, BR-0022]
 ```
 
 County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)?
@@ -122,7 +122,7 @@ legacy_ids: [C18]
 status: open
 meanwhile: 'Send delay notices'
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0028, BR-0025]
 ```
 
 TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step?
@@ -208,7 +208,7 @@ legacy_ids: [C11]
 status: open
 meanwhile: 'Mail to the insurer at its own address; email is a courtesy.'
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0024, BR-0021]
 ```
 
 Split from OQ-0007 on 2026-12-13. Funding stage (NOPFA) and cancellation (NOC to the insurer).

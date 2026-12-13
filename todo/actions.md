@@ -124,3 +124,63 @@ method, party contacted, who started it, what was said), entered the same day, n
 day it is made (a correction is a new entry). The delinquency emails from `communication_outbox` show
 in the same list. Ops uses it on every call or email with an insured or agent about a late payment;
 it is the record an examiner asks for and our evidence if a cancellation or shortfall is disputed.
+
+## TD-0011 Find hand-mailed NOPFAs in Dropbox for the 35 live loans accepted since 2026-07-22
+
+```yaml
+owner: Claude
+status: open
+for: [LA-0024]
+```
+
+The system has no NOPFA recorded as mailed for any of them. Record each hand mailing found (date,
+carrier, proof) so the true-up can tell a late notice from a missing one (settled T2).
+
+## TD-0012 Get the held NOPFAs mailed
+
+```yaml
+owner: Tripp
+status: open
+for: [BR-0021, LA-0024]
+after: [TD-0011]
+```
+
+22 loans are past day 30 with no system record of a NOPFA. A late notice is still worth mailing. Choose
+the route: by hand through the LetterStream web app now, or wait for the new vendor and turn
+`mail.nopfa` on.
+
+## TD-0013 Development: request the NOPFA at funding, without waiting for policy numbers, naming every payee
+
+```yaml
+owner: development
+status: open
+for: [DEC-0010, BR-0021, LA-0024]
+```
+
+ipf-portal `requestNopfaMail`: ready at funding (or by day 30 after the insured signs, whichever is first),
+not at confirmed policy numbers and activation. ipf-servicing NOPFA: print every payee (gross: the
+frozen recipient; split: each payout's payee) instead of the agency's name, and allow a policy without a
+confirmed number.
+
+## TD-0014 Development: county-mutual flag on carriers and a release-gate check
+
+```yaml
+owner: development
+status: open
+for: [BR-0022, LA-0025]
+```
+
+Settled A1. A flag on `carriers`, written authorizations on file per county mutual, the release gate
+refusing an agency or MGA payout without one, and the NOPFA addressed to the mutual.
+
+## TD-0015 Development: alerts after one business day of waiting, and a daily approval queue
+
+```yaml
+owner: development
+status: open
+for: [BR-0025, DEC-0011, LA-0028, LA-0026]
+```
+
+ipf-borrower or ipf-portal payout-watch: alert when a payout has waited one business day for Modern
+Treasury approval or with no payee; a daily list of everything waiting; and the working days from
+acceptance to payout recorded per loan.
