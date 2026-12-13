@@ -1,471 +1,453 @@
-# Workflow map: return premium
+---
+title: "Return premium: how it runs today, and what automating it depends on"
+subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 1)"
+---
 
-Mapped 2026-12-13 from evidence dated 2026-01-01 to 2026-12-13. Sources searched: this corpus; all 24
-Bridgeline mailboxes in both domains, including partners@, support@, processing@ and payables@
-(2026-03-01 on); Dropbox; Granola; Slack; Linear; Notion; ipf-portal, ipf-borrower, ipf-servicing and
-bridgeline-close; production Supabase (IPF); Modern Treasury (read-only). Not reached: NLS production
-transaction history (only the daily snapshots in Supabase), the Susser operating account (1018) feed, and
-email attachments (the endorsement, QuoteWell's return premium invoice).
+This memo maps what happens when return premium reaches XT IPF, for whoever writes the spec to automate it.
 
-## In short
+- **Grades.** Every step carries an evidence grade, and every fact traces to the evidence ledger in Appendix A.
+- **Window.** Evidence dated 2026-01-01 to 2026-12-13.
+- **Sources searched:**
+  - this corpus;
+  - all 24 Bridgeline mailboxes in both domains (2026-03-01 on);
+  - Dropbox, Granola, Slack, Linear and Notion;
+  - ipf-portal, ipf-borrower, ipf-servicing and bridgeline-close;
+  - production Supabase and Modern Treasury, read-only.
+- **Not reached:**
+  - NLS production transaction history (only the daily snapshots in Supabase);
+  - the Susser operating account feed;
+  - email attachments.
+- **Handling.** Internal. Counsel is cited by issue ID or by date and firm only.
 
-Return premium is premium an insurer gives back on a financed policy. It comes from an audit, a coverage
-reduction, a policy cancelled mid-term, or a cancellation after our notice. Texas says it is ours to
-receive and must be credited to the loan the day it arrives. Bridgeline has never received a true carrier
-return premium. In 2026 there is one pending case and one small near-case:
+**Defined terms.**
 
-- **Pending, BPF-7410346 (Mac And Tac).** The insured asked to cancel. The policy was cancelled on 11/24
-  with $3,933.38 gross to return. As of 12/12 nothing had been received, and the loan was still
-  performing on autopay.
-- **Near-case, BPF-2090044 (Blue Prairie).** On 7/29 an agency returned $31.47 of overfunded premium.
-  NLS snapshots show it was never credited to the loan.
+- **Parties:**
+  - **"XT IPF"** is the lender.
+  - **"The insured"** is the borrower.
+  - **"The agency"** is the retail agent on the PFA.
+  - **"The wholesaler"** is the wholesale broker or MGA that placed the policy (QuoteWell in the case traced).
+  - **"The insurer"** is the carrier bearing the risk.
+- **Money terms:**
+  - **"Return premium"** is premium an insurer gives back on a financed policy, whatever the reason: an audit, a reduction, a cancellation.
+  - **"Mid-term"** return premium arrives while the loan is live and some financed coverage remains.
+  - **"Surplus"** is return premium beyond what the insured owes.
+  - **"Shortfall"** is what the insured still owes after the last expected return.
+  - **"Posted"** means entered on the loan in NLS.
+- **Systems:** **"MT"** is Modern Treasury.
+- **Grades:**
+  - **VERIFIED:** seen in a system of record and re-opened by the verifier.
+  - **REPORTED:** stated in mail, a meeting or a document.
+  - **INFERRED:** our own reading, with its inputs shown.
+  - **REQUIRED:** no case shows it; a corpus rule says it must happen.
+  - **UNKNOWN:** looked for, not found.
 
-Nothing in the system supports any step: no intake, no matching, no NLS posting, no notice to the insured,
-no surplus refund, no tracking of what is still owed. Tripp does all of it by email. Three things matter
-most for automating it:
+# 1. Executive summary
 
-1. **Where the cash lands and how we know which loan it is for.** It comes from wholesalers by ACH,
-   referenced by insured and policy. The amount is known only from paperwork the agency forwards.
-2. **One posting rule in NLS** with the receipt date as the effective date (BR-0053, BR-0008), plus the
-   same-day notice (BR-0029).
-3. **Deciding what a whole-loan voluntary cancel is.** It could be a mid-term credit with the insured
-   paying on (LA-0035), or a cancellation that accelerates the loan (the Credit Loss Policy, NLS status
-   26). The records and the practice disagree.
+**What happens today.** XT IPF has never received return premium from an insurer or wholesaler [E1, E2].
 
-## Scope
+There is one pending case, BPF-7410346:
 
-- **Starts:** an insurer, wholesaler, MGA, surplus lines agent or agency tells us of, or sends, premium
-  returned on a policy we financed.
-- **Ends:** the money is posted to the loan in NLS effective the day received. The insured (and agent) are
-  told the new figures the same day. Any surplus over the balance is refunded by ACH within 20 days. Any
-  shortfall left after the last expected return is billed or closed out.
-- **In:**
-  - (a) mid-term return premium on a live loan: an audit, a reduction, one policy of several cancelled,
-    a premium-reducing endorsement, an overfunded premium returned;
-  - (b) the money side of a cancellation, whether the insured asked for it or we cancelled for
-    non-payment: receipt, posting, surplus, shortfall.
-- **Out:**
-  - sending the notices of intent and of cancellation (`views/stage-cancellation.md`,
-    `procedures/TX-first-cancellation.md`);
-  - additional premium endorsements (workstream 3, `ipf-portal/docs/plans/2026-10-26-additional-premium-endorsements.md`);
-  - borrower overpayments (BR-0027, LA-0032);
-  - chasing an insurer that is late on a cancellation refund. Here that is only a pointer, to LA-0011 and
-    LA-0012.
+- The insured cancelled their only policy on 11/24, with $3,933.38 gross to return [E8].
+- As of the 12/12 sync, nothing had arrived. The loan is still performing, and autopay is set to debit again on 12/23 [E3, E4].
 
-## Objectives
+There is one near-case, BPF-2090044:
+
+- An agency returned $31.47 of overfunded premium by ACH on 7/29 [E14].
+- It has never been posted to the loan [E16].
+
+No system supports any step: no intake, no matching, no posting, no notice to the insured, no surplus refund, no tracking of what is still owed [E20–E24]. Tripp does every step by email.
+
+**Basis.**
+
+- **The two cases** were traced across mail, Dropbox, Granola, Supabase and MT.
+- **The absence of other cases** comes from data, not silence:
+  - one inbound non-borrower payment in MT's whole history [E2];
+  - no NLS principal drop outside an installment across 3,660 daily snapshots [E1].
+- **The weakest load-bearing claim** is the wholesaler's routing rule: it pays whoever remitted the premium, which is us. It rests on QuoteWell's own words, so it is REPORTED [E10].
+
+**What automating it depends on, and what is still open.**
+
+- **The keystone (K1)** is knowing about a return, and the cash, on the day they arrive. Every legal deadline in the workflow runs from the day of receipt.
+- **The single most important open question (Q1)** is what a loan becomes when every financed policy is cancelled:
+  - keep billing and credit the return (today's practice);
+  - or accelerate it into status 26 (the Credit Loss Policy).
+
+  Tripp answers it.
+- **Two live items need action before any spec:**
+  - confirm QuoteWell has the remittance instructions before the 12/23 debit on BPF-7410346;
+  - post BPF-2090044's $31.47.
+
+# 2. The workflow
+
+**Parties.**
+
+| Party | Role in this workflow |
+|---|---|
+| The insurer | Computes the return. It also owes XT IPF notice of any return premium.[^p137] |
+| The wholesaler | Collects from the insurer and pays whoever remitted the premium [E10]. |
+| The agency | Learns first and forwards the paperwork [E6, E8]. |
+| XT IPF | Receives the cash into MT, posts in NLS, and notifies and refunds the insured. |
+
+**Scope.**
+
+- **Starts** when XT IPF learns of, or receives, premium returned on a policy it financed.
+- **Ends** when:
+  - the return is posted effective the day received;
+  - the insured and the agency are told the new figures;
+  - any surplus is refunded;
+  - any shortfall is billed or closed out.
+- **Out of scope:**
+  - sending the notices of intent and of cancellation (`views/stage-cancellation.md`);
+  - additional premium (workstream 3);
+  - borrower overpayments (BR-0027);
+  - chasing a late insurer after a non-payment cancellation (LA-0011, LA-0012), which is touched only where it shares a step.
+
+**How it runs, and what the rules add.** Solid boxes are what people do today. Dashed boxes are steps the rules require that no case shows.
+
+![Return premium as practiced and as required. Gold is the money path.](flow.png){width=100%}
+
+| Step | What happens | Who, in which tool | Manual or automated | Grade |
+|---|---|---|---|---|
+| 1 | The insurer reduces or cancels the policy. The wholesaler issues an endorsement and sends a return premium invoice to the agency. | Wholesaler | Manual | VERIFIED [E8] |
+| 2 | The agency forwards the paperwork to XT IPF. | Agency, email | Manual | VERIFIED [E6, E8] |
+| 3 | Tripp tells the agency what to do and estimates the shortfall. | Tripp, email | Manual | VERIFIED [E6, E9] |
+| 4 | The wholesaler collects from the insurer, asks where to pay, and pays by ACH. | Wholesaler | Manual | REPORTED [E10, E11] |
+| 5 | The cash lands in MT. No system picks it up. | MT | Manual | VERIFIED [E14, E20] |
+| 6 | It is posted to the loan. | Nobody yet | None | VERIFIED as not done [E16] |
+
+**What the rules require that no one has done yet:**
+
+| Step | What happens | Rule | Grade |
+|---|---|---|---|
+| 7 | Record the expected return on the day we learn of it, with the amount, the policy and the payer. | LA-0011 | REQUIRED |
+| 8 | Match the cash to the loan on the day it lands. | BR-0053 | REQUIRED |
+| 9 | Post in NLS effective the receipt date, as a current payment that reduces the next payments. | BR-0053, BR-0008 | REQUIRED |
+| 10 | Email the insured and the agency the new figures the same day. | BR-0029 | REQUIRED |
+| 11 | Refund any surplus of $5 or more by ACH within 20 days. | BR-0009, DEC-0005 | REQUIRED |
+| 12 | Recover the agent's unearned commission. | LA-0012 | REQUIRED |
+| 13 | Bill or close out the shortfall, and set the NLS status. | LA-0015, DEC-0006 | REQUIRED |
+| 14 | Book it in the close (accounts 1220, 1230 and 2030). | none in the close yet | REQUIRED |
+
+**What to do when it arrives.** The decision tree below is the rules applied to each receipt. The two warm boxes depend on Q1.
+
+![Deciding what to do with a receipt of return premium.](tree.png){width=100%}
+
+# 3. Objectives
 
 1. **Legal compliance.**
-   - Credit the return the day it arrives, effective that day (TX-Q-0056, TX-Q-0014).
-   - Tell the insured promptly (TX-Q-0033; same day by BR-0029).
-   - Refund any surplus within 20 days, none under $5 (TX-Q-0015).
-   - Success: every receipt posted with its receipt date and the email sent the same day.
-2. **Financial protection.**
-   - Every return premium owed actually reaches us: not via the agent's account current (TX-P-0035), and
-     the agent's unearned commission comes back too.
-   - Cash is matched to the right loan, and nothing sits unapplied.
-   - Success: no receipt unapplied for more than a day, and no expected return forgotten.
-3. **Agency.** Agents know what to do when an insured cancels or is audited, where to send money, and
-   that they will hear from us. Today Tripp explains it case by case.
-4. **Insured.**
-   - They see their balance and schedule fall and understand why.
-   - They stop being billed when the loan is satisfied.
-   - They get any surplus back fast, to the account they pay from.
+   - Credit the return the day it arrives, effective that day.[^q56]
+   - Tell the insured promptly.[^q33]
+   - Refund a surplus within 20 days.[^q15]
 
-## Constraints
+   Success means every receipt is posted with its receipt date and the email goes out the same day.
+2. **Financial protection.**
+   - Every return owed reaches XT IPF, including the agent's unearned commission.
+   - Nothing sits unapplied.
+
+   Success means no receipt is unapplied past the day it lands, and no expected return is forgotten.
+3. **The agency.** Agents know what to do when an insured cancels or is audited, and where to send money, without a bespoke email from Tripp.
+4. **The insured.**
+   - They see the balance fall and understand why.
+   - They stop being billed once the loan is satisfied.
+   - Any surplus comes back to the account they pay from.
+
+# 4. The constraints the design rests on
 
 **Law and rules**
-- **TX-Q-0056 / TX-P-0132, TX-P-0134.** A decrease is effective the day we receive the return. It is
-  credited as a current payment that reduces the next payments (method 1), or with a finance charge credit
-  and a revised schedule (method 2).
-- **BR-0053** (decided 2026-12-13). Method 1, credited the day it arrives. Method 2 was the rejected
-  alternative.
-- **BR-0008 / TX-Q-0014.** The NLS effective date equals the receipt date, and finance charge stops on
-  that amount that day. Decided for the cancellation stage; the same rule as BR-0053 for live loans.
-- **BR-0029 / TX-Q-0033.** Any change to what the insured owes or when they owe it is emailed to them the
-  same day. The agent is copied where the change came from the agency.
-- **TX-P-0136 (§25.56) and BR-0054** (proposed). An amount owed to an insured may be credited to the next
-  payments with written notice of the next payment. BR-0054's note says we refund in full instead and do
-  not use the 25.56 route.
-- **TX-Q-0015, BR-0009, DEC-0005.** A surplus over the balance is refunded by ACH within 20 days of
-  receipt, none under $5. Not refunding is a licence ground (TX-P-0017).
-- **TX-P-0137 (§25.8).** An insurer that knows of our PFA must tell us whenever it tells the insured or
-  agent of a return premium. This is a third-party duty; the NOPFA is what gives the insurer notice.
-- **Cancellation clocks.**
-  - The insurer has 60 days to pay us directly (TX-Q-0010), 90 on an audit.
-  - The producing agent has until day 120 if the insurer paid it, but only where we gave the NOPFA
-    (TX-Q-0012).
-  - A surplus lines agent has 60 days (TX-Q-0013).
-  - Account current through an agent is not payment to us (TX-P-0035).
-  - Tracked under BR-0006 and DEC-0004 (chase at day 45).
-- **Counsel:** COUNSEL-TX-2026-07-28#2 (PFA review: refunds, cancellation, return premium) and
-  COUNSEL-TX-2026-01-07#4 (what perfects the right to unearned premium). A meeting with WBD on
-  2026-12-04 covered the first cancellation. Privileged; not summarized.
+
+**K1. A return is effective, and must be credited, the day XT IPF receives it (keystone).**\
+*Source.* TX-Q-0056 and TX-Q-0014.[^q56] BR-0053 chose method 1, a current payment that reduces the next payments, on 2026-12-13. BR-0008 requires the NLS effective date to equal the receipt date.\
+*What it forces.* Same-day visibility of the cash and of which loan it belongs to. Every other deadline runs from this date.
+
+**K2. The insured is told the same day.**\
+*Source.* TX-Q-0033;[^q33] BR-0029. TX-P-0136 requires written notice of the next payment's date and amount when an amount owed to the insured is credited forward.[^p136]\
+*What it forces.* An automatic email whose content comes from the new NLS schedule.
+
+**K3. A surplus goes back within 20 days, none under $5.**\
+*Source.* TX-Q-0015;[^q15] BR-0009 and DEC-0005. Failing to return it is a licence ground.\
+*What it forces.* A refund rail to the insured's account on file, with a clock. None exists today [E22].
+
+**K4. Payment through an agent's account current is not payment by the insurer.**\
+*Source.* TX-P-0035.[^p35] The insurer owes notice of any return premium.[^p137]\
+*What it forces.* The workflow must track money held by the agency and chase it, not treat the agency's paperwork as the end of the insurer's duty.
+
+**K5. After a cancellation, the insurer has 60 days and a surplus lines agent 60 days. Account current does not count.**\
+*Source.* TX-Q-0010, TX-Q-0013; BR-0006 and DEC-0004 (chase at day 45).\
+*What it forces.* An expected-return receivable with clocks, shared with the cancellation stage.
 
 **Systems**
-- **NLS.** Status codes 26 CARRIER REFUND PEND and 27 BORROWER REFUND PEND exist
-  (`ipf-portal/src/lib/services/nls/nls-client/rest-client.ts:392-405`). No code sets them, and BRI-444
-  (set 26 when the NOC is released) is in Backlog. No transaction code or recipe exists for posting a
-  return premium; the known codes are 100–250 and 50x.
-- **Modern Treasury.**
-  - The ipf-borrower webhook handles payment orders only. An incoming payment from a wholesaler
-    falls through to `unhandled_event` (`ipf-borrower/src/app/api/webhooks/mt/route.ts:123-193`).
-  - There is no MT credit to a borrower anywhere, so a surplus refund has no rail. LA-0014 says it
-    "would be" an ipf-borrower MT credit.
-- **bridgeline-close.**
-  - No posting rule exists for return premium.
-  - The chart carries 1220 Unearned Premium Refund Receivables, 1230 Unearned Commission Refund
-    Receivables, 1023 Borrower Refund Trust and 2030 Borrower Refunds Payable, all unused.
-  - A receipt would land in the Classify residual and be booked by hand (inference).
-  - Early termination is refused at Generate (D127, `_refuse_terminations`). The first loan that
-    pays off with return premium will block the close until that is built.
-- **Borrower portal.**
-  - Shows NLS figures directly. Every history row other than a 502 is labelled "monthly"
-    (`ipf-borrower/src/lib/nls/fetchPayments.ts`), so a return premium credit would read as a monthly
-    payment.
-  - Statuses 27–29 map to "Unknown" (`ipf-borrower/src/app/api/loan/[loanNumber]/route.ts:18-27`).
-- **Agency comp.**
-  - The offset fires at charge-off (31) or payoff (30), not at 26 (`ipf-servicing` `_shared/agency-comp/offset.ts`).
-  - A flat cancel is a manual ledger adjustment (`ipf-portal/docs/agency-comp-ledger.md`).
+
+**K6. Nothing ingests inbound third-party cash.**\
+*Source.* `ipf-borrower/src/app/api/webhooks/mt/route.ts`, which handles payment-order events only [E20].\
+*What it forces.* A new MT incoming-payment path, or a person watching for it.
+
+**K7. NLS has the statuses but no posting recipe.**\
+*Source.* `ipf-portal/src/lib/services/nls/nls-client/rest-client.ts`: 26 CARRIER REFUND PEND and 27 BORROWER REFUND PEND exist, and no code sets them [E21]. BRI-444 is in Backlog.\
+*What it forces.* A choice of transaction code and status sequence (Q2).
+
+**K8. The close has no rule for it.**\
+*Source.* `bridgeline-close`: accounts 1220, 1230 and 2030 are unused, and early termination is refused at Generate (D127) [E23].\
+*What it forces.* The first loan paid off by return premium blocks the month-end close until that rule is built.
+
+**K9. The borrower portal mislabels it.**\
+*Source.* `ipf-borrower/src/lib/nls/fetchPayments.ts` labels any non-502 row with no payment record, such as a carrier refund, "monthly", and statuses 27–29 read "Unknown" [E24].\
+*What it forces.* A label and a status mapping for the insured's dashboard.
 
 **Counterparties**
-- **QuoteWell** (wholesaler; Kayla Hadden, Granola 11/16 and email 12/07):
-  - it returns premium to whoever remitted the original premium, so for loans we funded that means us;
-  - it collects from the carrier first, then pays;
-  - it sends its return premium invoice to the agent, not to us.
-- **Agencies:**
-  - Securance's stated practice (email 7/28): apply an overpayment to future installments, apply return
-    premium to the balance, and re-amortize a large one;
-  - an agency partner said returns come back short and are hard to track, because of minimum earned
-    premium, short rate and filing timing (Granola, 9/30).
-- **Wholesalers may take up to 120 days** to process cancellation refunds (Notion advisory note,
-  2026-05-15).
+
+**K10. The wholesaler pays whoever remitted the premium, after it collects from the insurer, and invoices the agency rather than XT IPF.**\
+*Source.* QuoteWell, meeting 11/16 and email 12/07 [E10, E11]. Up to 120 days to process (Notion advisory, 2026-05-15) [E26].\
+*What it forces.* We hear of the return through the agency, and wait on the wholesaler for the cash.
 
 **People and time**
-- Tripp does every step, with Grant copied. There is no named owner for watching payables@ or matching
-  inbound cash.
-- "The day it arrives" needs someone to see the ACH the day it lands.
 
-## The workflow as practiced
+**K11. Tripp is the only person who does any step. No one owns payables@ or inbound cash.**\
+*Source.* Every case [E6–E16].\
+*What it forces.* Same-day posting depends on one person reading mail.
 
-It has rarely run, so this section is split. Confidence: **high** = seen in data or mail; **medium** = stated
-in mail or a meeting but not seen done; **low** = required by the rules, never done.
+# 5. Cases traced
 
-### What has happened
+## BPF-7410346, Mac And Tac Industrial (pending)
 
-1. **The agency tells us the insured wants to cancel, or that premium changed** (high).
-   - The agent emails Tripp. For Mac And Tac, IPG asked how to cancel (11/25).
-   - Bridgeline learns of the event from the agency, never from the insurer, despite TX-P-0137.
-2. **Tripp tells the agency what to do** (high; email 11/25, from a Claude artifact shared with Grant).
-   - Cancel as usual and copy processing@.
-   - The easiest route is for the insured to pay the loan off in the borrower portal; the refund then
-     goes to the insured.
-   - Otherwise the carrier's refund comes to Bridgeline: short rate, with minimum earned premium and fees
-     not returned, and the insured owes any shortfall.
-   - Any refund or unearned commission that reaches the agency must be sent to Bridgeline within 10
-     business days.
-   - This is guidance written for this one case; no template or SOP exists.
-3. **The insured chooses** (high).
-   - Mac And Tac would not pay off (11/30), so the return premium is to go against the balance.
-   - The loan stays at NLS status 24 PERFORMING with autopay active. One installment settled on 11/27 and
-     the next debit is scheduled for 12/23 (Supabase, 12/12 sync). No status 26 was set.
-4. **The wholesaler issues its paperwork, routed through the agency** (high).
-   - QuoteWell's cancellation endorsement and credit #10744 (12/02, billed to IPG): premium $3,750,
-     commission $375, surplus lines tax $181.88, stamping fee $1.50. Gross $3,933.38; net of commission
-     $3,558.38.
-   - Bridgeline received it from the agency, not from QuoteWell. It was filed in Dropbox on 12/07.
-5. **The wholesaler asks where to send the money; Bridgeline produces remittance instructions** (high).
-   - QuoteWell asked for ACH details (12/07).
-   - "ACH Remittance Instructions_2026.12.08.pdf" (Dropbox, Operations/ACH Authorization) directs
-     premium, return premium and related funds to XT IPF at Cross River Bank, with the loan number,
-     insured and policy number, and remittance advice to payables@.
-   - Mail shows no reply sending it. Before this there was no standing instruction anywhere.
-6. **Bridgeline estimates the shortfall and asks counsel how to collect it** (high).
-   - Tripp expects about $500 still owed (12/03). The inferred gap is about $920 on the net credit, or
-     about $545 if IPG also returns the $375 commission. Neither figure counts interest.
-   - Counsel was consulted 12/02–12/04 (privileged). A collection agency was ruled out for under $1k
-     (Slack DM, 11/25).
-7. **Money arrives** (high for the near-case; not yet for Mac And Tac).
-   - Blue Prairie: Tripp sent Securance a Modern Treasury payment link (7/28), and $31.47 arrived by ACH
-     on 7/29 (MT incoming payment).
-   - Mac And Tac: nothing in MT as of 12/12.
-8. **It is posted to the loan** (Blue Prairie: high that it was **not** posted).
-   - Tripp decided on 7/31 to apply the refund to future installments.
-   - Every drop in BPF-2090044's NLS principal from June to November equals that month's billed
-     principal, so the $31.47 has not reached the loan in 4.5 months.
-   - Where it sits (MT, 1019, unbooked) is unknown.
+The only true return premium XT IPF has faced. It shows that we hear of a return through the agency, wait on the wholesaler, and keep billing in the meantime.
 
-### What the rules require that no one has done yet
+- **Parties:** agency IPG, wholesaler QuoteWell, carrier LIO Specialty; one GL policy.
+- **Loan:** $4,903.61 financed, 25% minimum earned premium.
 
-9. **Record the expected return the day we learn of it** (low): amount, policy, source, and whether it
-   comes from the insurer, wholesaler, surplus lines agent or agent. For a cancellation, open the
-   receivable and its clocks (LA-0011, BR-0006).
-10. **Match the incoming cash to the loan the day it lands** (low): MT incoming payment or Susser deposit
-    to the loan, by the reference on the remittance.
-11. **Post in NLS, effective the receipt date, as a current payment reducing the next payments** (low;
-    BR-0053, BR-0008). Decide how the tax and fee components are treated (open question 4).
-12. **Email the insured and the agent the new figures the same day** (low; BR-0029, LA-0035), naming the
-    next payment's date and amount.
-13. **Refund any surplus ≥ $5 by ACH within 20 days**, warning at day 10 and at risk at day 15 (low;
-    BR-0009, DEC-0005, LA-0014).
-14. **Recover the agent's unearned commission, or record why not** (low; LA-0012, the 11/25 guidance).
-15. **If the return leaves a balance on a loan with no collateral left,** bill the shortfall or close out
-    (low; LA-0015, DEC-0006), set the NLS status (26, then 30 or 31), and take the agency comp offset.
-16. **Book it in the close** (low): receivable 1220 or 1230 at notice, cash on receipt, refund payable 2030.
+| Date | Source | Event | Grade |
+|---|---|---|---|
+| 10/23 | Supabase | Down payment $865.34, settled 10/28 | VERIFIED [E3] |
+| 11/16 | Granola | QuoteWell explains it returns premium to whoever remitted it | REPORTED [E10] |
+| 11/23 | Supabase | First installment $470.88 by autopay, settled 11/27 | VERIFIED [E3] |
+| 11/24 | Endorsement | Policy cancelled at the insured's request, pro rata | VERIFIED [E8] |
+| 11/25 | Mail, Slack | Tripp's guidance to IPG; internal discussion of a loss under $1k | VERIFIED [E6, E7] |
+| 11/30 | Mail | The insured declines to pay off; the return is to go against the loan | VERIFIED [E9] |
+| 12/02 | Mail | IPG forwards the endorsement; counsel contacted | VERIFIED [E8] |
+| 12/07 | Mail | QuoteWell sends its credit #10744 with the return premium invoice | VERIFIED [E8, E11] |
+| 12/07 | Mail | QuoteWell has not collected from the carrier; asks for ACH details | VERIFIED [E11] |
+| 12/08 | Dropbox | ACH remittance instructions created | VERIFIED [E12] |
+| 12/12 | Supabase | Principal $4,478.74, status 24, 0 days past due; autopay active, next debit 12/23 | VERIFIED [E4] |
 
-## Cases traced
+- **Elapsed:** 19 days from cancellation, and no cash yet.
+- **Where it left the documented path:** the nearest written procedure, the Credit Loss Policy, would move the loan to status 26 and accelerate it [E25]. That policy is written for a cancellation after a borrower default, not one the insured asked for, so this loan was left performing and no rule says otherwise.
+- **The shortfall** is about $920 if XT IPF receives the $3,558.38 net credit, or about $545 if IPG also returns its $375 commission. Both are before interest (INFERRED from E4, E8).
 
-**BPF-7410346, Mac And Tac Industrial.** Agency IPG, wholesaler QuoteWell, carrier LIO Specialty; one GL
-policy. Financed $4,903.61, minimum earned premium 25%. Marvin noted on 11/25 that the loan was
-under-collateralized from signing.
+## BPF-2090044, Blue Prairie (received, never posted)
 
-| Date | Source | Event |
-|---|---|---|
-| 10/23 | Supabase | Down payment $865.34; settled 10/28 |
-| 11/16 | Granola | QuoteWell explains it returns premium to whoever remitted it |
-| 11/23–27 | Supabase | First installment $470.88 by autopay, settled |
-| 11/24 | Endorsement | Policy cancelled at the insured's request, pro rata |
-| 11/25 | Mail, Slack DM | IPG asks; Tripp's guidance to the agency; Tripp and Grant discuss the role, the fee and a loss under $1k |
-| 11/30 | Mail | Insured declines to pay off; return premium to go against the loan |
-| 12/02 | Mail, Dropbox | Endorsement and QuoteWell credit #10744 forwarded by the agency; counsel contacted |
-| 12/04 | Granola | Counsel meeting (privileged) |
-| 12/07 | Mail | QuoteWell: not yet collected from the carrier; asks for ACH details |
-| 12/08 | Dropbox | Remittance instructions PDF created |
-| 12/12 | Supabase | NLS principal $4,478.74, status 24, 0 days past due; autopay active, next debit 12/23 |
+A premium reduction under §25.50: the broker fee fell at binding, so XT IPF overfunded the premium by about $31. It shows that money can sit for months with nothing to flag it.
 
-- **Elapsed:** 19 days from cancellation with no cash yet.
-- **What it shows:**
-  - The insurer never told us directly; the agency did.
-  - The money waits on the wholesaler collecting from the carrier.
-  - We had no remittance instructions until a counterparty asked.
-  - The insured keeps paying meanwhile.
-  - The policy left the documented path at step 3: the Credit Loss Policy would put the loan in status
-    26 and accelerate it, but it was left performing.
+| Date | Source | Event | Grade |
+|---|---|---|---|
+| 7/13–14 | Mail | Tripp notices the overfunding and asks Securance to return it | VERIFIED [E13] |
+| 7/28 | Mail | Securance asks how to send it; Tripp sends an MT payment link | VERIFIED [E13] |
+| 7/29 | MT | $31.47 ACH in from Securance, "Refund Overpayment for Loan# BPF-2090044" | VERIFIED [E14] |
+| 7/31 | Mail | Tripp: apply it to future installments, and re-amortize when an amount is substantial | VERIFIED [E15] |
+| 7/17–11/17 | Supabase | Each principal drop equals that month's billed principal; no $31.47 credit | VERIFIED [E16] |
 
-**BPF-2090044, Blue Prairie.** Agency Securance. Premium overfunded by about $31 because the broker fee
-fell at binding.
+- **Elapsed:** 4.5 months unposted, and counting.
 
-| Date | Source | Event |
-|---|---|---|
-| 7/13–14 | Mail | Tripp notices the overfunding and asks Securance to return it; revised binder received |
-| 7/28 | Mail | Securance asks how to send it; Tripp sends his first Modern Treasury invoice link |
-| 7/29 | Modern Treasury | $31.47 ACH in from Securance, "Refund Overpayment for Loan# BPF-2090044" |
-| 7/31 | Mail | Tripp: apply to future installments; re-amortize when the amount is substantial |
-| 6/18–11/17 | Supabase | Each principal drop equals the billed principal; no $31.47 credit |
+# 6. Volumes and timings
 
-- **Elapsed:** about 4.5 months held without being credited.
-- **What it shows:** this is a premium reduction under §25.50 ("improperly calculated premium"). It was
-  never posted, and nothing in the system would show that it hadn't been.
+| Measure | Value | Period | Source | Grade |
+|---|---|---|---|---|
+| Return premium received from an insurer or wholesaler | 0 | all history | MT, NLS snapshots | VERIFIED [E1, E2] |
+| Premium returned by an agency | 1 ($31.47) | all history | MT | VERIFIED [E14] |
+| Pending returns | 1 ($3,558.38 net to $3,933.38 gross) | as of 12/12 | Mail, Supabase | VERIFIED [E4, E8] |
+| Cancellations by XT IPF | 0 (no Notice of Cancellation ever created) | all history | Supabase mail tables | VERIFIED [E5] |
+| Executed agreements | 45 | all history | Supabase | VERIFIED [E5] |
+| Receipt to posting | 4.5 months and open (one case) | 7/29 to 12/12 | MT, NLS snapshots | VERIFIED [E16] |
+| Wholesaler processing time | up to 120 days | advisory | Notion | REPORTED [E26] |
 
-**Nearby, not return premium on our loans:**
-- **Maximus Universal Protection (December, new IPG deal).** QuoteWell netted $8,194.69 of credits from
-  the insured's cancelled prior policies into the new policies, after taking back $863.60 of IPG's
-  commission. IPG kept that commission as earned, and Tripp accepted.
-- **BPF-8996381, Academia Del Valle.** An additional premium of $78.67, collected by the agency through
-  QuoteWell's processor rather than added to the loan.
+# 7. Variations and edge cases
 
-## Volumes and timings
+| Variation | Seen | How it was handled | Grade |
+|---|---|---|---|
+| Every policy on the loan cancelled at the insured's request | 1 | Loan left performing; return to be credited; shortfall to be collected | VERIFIED [E4, E9] |
+| One policy of several cancelled, an audit, or a reduction | 0 | No case | UNKNOWN |
+| Return net of commission, with the commission billed to the agency | 1 | Not yet resolved | VERIFIED [E8] |
+| Taxes and fees in the return ($181.88 surplus lines tax, $1.50 stamping fee) | 1 | Not addressed | VERIFIED [E8] |
+| Short rate and minimum earned premium shrink the return | 1 | Shortfall expected | REPORTED [E6, E27] |
+| Return sent to the agency, not to us | 0 here | The wholesaler returns premium to whoever paid it; agencies apply returns to the balance | REPORTED [E10, E27] |
+| Overfunding at binding returned by the agency | 1 | Received; not posted | VERIFIED [E14, E16] |
+| Insured pays off before the return arrives | 0 | Tripp's preferred route; the return would then be a surplus | REPORTED [E6] |
+| Risk retention group or captive | 0 | Whether they return premium at all is open | REPORTED [E28] |
 
-- **Carrier or wholesaler return premium received:** 0 in 2026 (MT incoming payment details; NLS
-  snapshots 2026-04-22 to 12-12, 3,660 rows, 61 loans).
-- **Other premium returned:** 1, an agency's overfunding refund of $31.47 (7/29).
-- **Pending:** 1 (BPF-7410346, $3,558.38 net to $3,933.38 gross).
-- **Unexplained principal changes in NLS** (outside installments): none that are return premium. Two
-  are explained otherwise: BPF-8425553 on 5/7, a payment outside the portal; BPF-4232738 on 12/5–12/12,
-  a reversal and re-post.
-- **Cancellations by Bridgeline:** 0. There are no NOC mail rows and no cancellation emails queued.
-  36 notices of intent to cancel went out on 11 loans, all cured or still open.
-- **Book size:** 45 executed agreements. As the book grows, expect audit and endorsement returns on
-  auditable policies and voluntary cancels. No base rate exists yet (estimate: low single digits a month
-  within a year, unverified).
-- **Timings:** carrier to wholesaler is unknown. Wholesaler payout may take up to 120 days (Notion,
-  2026-05-15). Receipt to posting is 4.5 months and counting for the one receipt.
+# 8. Pain points
 
-## Variations and edge cases
+- **The insurer never tells us.** In every case we heard through the agency [E6, E8], although the insurer owes notice.[^p137]
+- **No standing remittance instructions** existed until a wholesaler asked, on 12/07 [E11, E12].
+- **Received money is not applied.** BPF-2090044's $31.47 has been held for 4.5 months [E16].
+- **One person.** Tripp gives the guidance, does the maths and talks to counsel. A Claude artifact served as the procedure [E7].
+- **Billing continues on a cancelled policy** while the return is pending. That is correct under method 1, but the insured has not been told why [E4].
 
-- **Whole-loan voluntary cancel versus one policy of several cancelled** (seen: 1 of the first kind). The
-  first leaves no collateral; the second is a true mid-term reduction.
-- **Gross versus net of commission** (seen: 1). The wholesaler may net the agent's commission out and bill
-  the agent for it, so part of what is owed to us sits with the agency.
-- **Taxes and fees in the return** (seen: 1). The surplus lines tax ($181.88) and stamping fee were
-  financed. Whether they are credited to the loan, and whether the stamping fee is refundable at all, is
-  not addressed.
-- **Minimum earned premium and short rate** (seen: 1). The return is smaller than the unearned share of
-  the premium, which creates a shortfall.
-- **Return through the agency instead of to us** (stated as practice by Securance and the agency partner).
-  Not valid payment for the insurer under TX-P-0035.
-- **Insured pays off before the return arrives** (Tripp's preferred route, 11/25). The return then
-  belongs to the insured. The wholesaler still sends it to us, because we remitted the premium, so it
-  becomes a surplus refund within 20 days.
-- **Audit returns** (not seen). The insurer may take 90 days; carriers collect audit premium themselves
-  (QuoteWell, 10/09).
-- **Risk retention groups and captives** (not seen; open in Granola 10/29 and 11/23): whether they return
-  unearned premium at all.
-- **Overfunding at binding** (seen: 1). An agency, not an insurer, returns premium we over-remitted.
+# 9. What exists today
 
-## Pain points
-
-- **We don't hear about it from the insurer** (every case). We depend on the agent forwarding paperwork.
-  The amount, timing and payer are known only through them.
-- **No remittance instructions existed until a wholesaler asked** (12/07). Payers have no standing way to
-  reference which loan the money is for.
-- **Received money is not applied** (Blue Prairie, 4.5 months). Nothing flags cash in MT that hasn't
-  reached a loan.
-- **Everything depends on Tripp** (every case). He gives guidance, decides, does the math and talks to
-  counsel. A Claude artifact served as the procedure.
-- **The insured keeps being billed** on a cancelled policy while the return is pending. That is correct
-  under method 1 until the credit lands, but nobody has told them so.
-- **Shortfall collection has never been run.** The amount is small (under $1k), and the only options
-  discussed are demand letters.
-
-## What exists today
-
-- **Automated:** nothing for this workflow.
+- **Automated:** nothing.
 - **Built but unused:**
-  - NLS statuses 26 and 27 and the nls-sync capture of `custom_status_code`;
-  - the NOC wording telling insurers to pay us and stating that the insured owes the rest
-    (`generate-notice-of-cancellation.ts`);
-  - the NOPFA and NOA wording that return premium belongs to us;
-  - the receivable and payable accounts in the close's chart.
+  - NLS statuses 26 and 27, captured by nls-sync [E21];
+  - the notice of cancellation and NOPFA wording that tells insurers return premium belongs to XT IPF;
+  - accounts 1220, 1230 and 2030 in the close's chart [E23].
 - **Not built:**
-  - LA-0035 (manual), LA-0011, LA-0012, LA-0014, LA-0015 (not built), LA-0013 (manual);
-  - TD-0021 (development item, open);
-  - BRI-444 (set status 26 at NOC, Backlog);
-  - the close's refund and recovery rules (`bridgeline-close/SPEC.md` §5.5, §5.6, §10; D127).
+  - LA-0035 (manual);
+  - LA-0011, LA-0012, LA-0014 and LA-0015;
+  - TD-0021 (the development item);
+  - BRI-444 (Backlog).
 - **Plans:**
-  - the additional premium spec excludes decreases (D3) and leaves a refund across a loan family manual
-    (D15);
-  - the loan servicing events brief (2026-12-06) describes return premium to agencies;
-  - the email copy deck has a placeholder "#27 Borrower Refund Notification (v2)";
+  - `ipf-portal/docs/plans/2026-10-26-additional-premium-endorsements.md` (draft v4) excludes decreases (D3);
+  - the email copy deck holds a placeholder, "#27 Borrower Refund Notification (v2)";
   - no return premium spec exists.
-- **Documents (Dropbox):**
-  - Collection Policy (2026-03-04): 60 days, unearned commission, 20-day surplus refund;
-  - Credit Loss Policy FIN-CL-001 (2026-01-28): status 26 accelerates maturity and writes off unearned
-    interest; charge-off 45 days after the final refund;
-  - NLS maturity and write-off scripts (2026-03-09, placeholders);
-  - ACH Remittance Instructions (2026-12-08).
+- **Documents:**
+  - Collection Policy (2026-03-04);
+  - Credit Loss Policy FIN-CL-001 (2026-01-28) [E25];
+  - ACH Remittance Instructions (2026-12-08) [E12].
 - **Skills:**
   - none covers receiving or posting return premium;
-  - `bridgeline-agency-comp` says a voluntary cancel repaid by return premium ends in status 30 and
-    triggers the commission offset;
-  - `nls-prod` lists the statuses but gives no posting recipe.
+  - `bridgeline-agency-comp` says a voluntary cancel repaid by return premium ends in status 30, which triggers the commission offset.
 
-## Contradictions
+# 10. Contradictions
 
-1. **Mid-term credit or acceleration for a voluntary whole-loan cancel.**
-   - LA-0035 includes "a policy cancelled by the insured mid-term" and BR-0053 credits it as a current
-     payment, so the insured pays on.
-   - The Credit Loss Policy puts a cancelled loan in 26 CARRIER REFUND PEND, accelerates maturity and
-     writes off unearned interest.
-   - Practice on Mac And Tac: still status 24, autopay running.
-2. **Crediting method.**
-   - BR-0053 (12/13) chose method 1 and rejected method 2's revised schedule.
-   - Tripp's 7/31 practice: apply to future installments, and re-amortize when the amount is substantial.
-     Re-amortizing is method 2.
-3. **Money owed to the insured: credit forward or refund.**
-   - BR-0054's note (proposed) says money owed to an insured is refunded in full, never credited to
-     later payments.
-   - On 7/31 Tripp chose to credit the overfunding forward. Under §25.50, though, that is a premium
-     reduction, not money owed to the insured, so method 1 applies. The two records need to say which is
-     which.
-4. **"The day it arrives" versus practice.**
-   - BR-0053 and BR-0008 require same-day posting.
-   - The one receipt is unposted after 4.5 months.
-5. **Who tells us.**
-   - TX-P-0137 puts the duty on the insurer.
-   - In practice the agent forwards the wholesaler's paperwork, and the wholesaler bills the agent, not
-     us.
-6. **Unearned commission.**
-   - The 11/25 guidance, the Collection Policy and LA-0012 say the agent returns it.
-   - In Maximus, Tripp accepted IPG keeping commission QuoteWell took back. That was on policies we did
-     not finance, so it is consistent in substance, but the rule for our own loans has not been tested.
-7. **The close.** A loan paid off by return premium would be refused at Generate (D127) until early
-   termination is built.
+**Credit or accelerate a loan whose policies are all cancelled.**
 
-## Open questions for the spec
+- *The corpus:* LA-0035 includes "a policy cancelled by the insured mid-term", and BR-0053 credits it as a current payment.
+- *The Credit Loss Policy:* status 26, accelerated maturity, unearned interest written off [E25]. It is written for a cancellation after a borrower default; an insured-request cancellation is outside its scope.
+- *What happens:* status 24, autopay running [E4].
 
-1. **What happens to a loan whose only policy is cancelled?**
-   - Why it matters: it decides the NLS status, whether billing continues, whether interest stops,
-     agency comp, and the close.
-   - Options: credit and keep billing (LA-0035, today's practice); or accelerate with status 26 (Credit
-     Loss Policy).
-   - Who: Tripp.
-2. **Method 1 only, or re-amortize above a threshold?**
-   - Why: it decides what NLS posting does and what the email says.
-   - Options: BR-0053 as decided; or Tripp's 7/31 threshold, which would need a superseding rule.
-   - Who: Tripp.
-3. **Where return premium is paid, and how payers reference it.**
-   - Why: it decides what we can match automatically.
-   - Options: the 12/08 Cross River (MT) instructions on every NOPFA and remittance; a per-loan
-     reference; virtual accounts.
-   - Who: Tripp and ops.
-4. **Taxes, fees and commission in a return.**
-   - Is the surplus lines tax and stamping fee credited to the loan?
-   - Do we expect the gross amount from the wholesaler or net of commission, with the rest from the
-     agent?
-   - Why: it sets the expected amount, and so the shortfall and the receivable.
-   - Who: Tripp; counsel only if the statute is unclear.
-5. **What we record before the money comes.**
-   - Why: without an expected return, nothing can be late.
-   - Options: a receivable per policy entered by ops from the endorsement; or extend LA-0011's tracker to
-     mid-term returns.
-   - Who: Tripp.
-6. **Who sees incoming cash the day it lands, and what alerts if it is unapplied.**
-   - Why: "the day it arrives" is a legal deadline.
-   - Options: MT incoming payment webhook plus a Slack alert; a daily match in the close; a person on
-     payables@.
-   - Who: Tripp.
-7. **The surplus refund rail.**
-   - Why: it has a 20-day legal limit, and today there is no MT credit to a borrower.
-   - Options: an ipf-borrower MT credit to the insured's account on file; by hand in the MT dashboard.
-   - Who: Tripp and development.
-8. **The insured and agent notice.**
-   - Why: it has a same-day deadline (BR-0029); the content must give the next payment's date and amount
-     (TX-P-0136 if 25.56 is used).
-   - Options: a new co-branded or Bridgeline-voice email. Under the C7 rule, a balance reduction is not a
-     delinquency notice, so it could be co-branded.
-   - Who: Tripp.
-9. **Shortfall collection after a voluntary cancel.**
-   - Why: it happens on every cancel because of minimum earned premium and short rate.
-   - Options: keep the schedule; demand letter (LA-0015); write off under a floor.
-   - Who: Tripp (counsel was consulted 12/04).
-10. **The live case now.** Not a spec question, but a decision for this week.
-    - BPF-7410346's next autopay debit is 12/23, and the return premium is not in.
-    - Who confirms with QuoteWell that the remittance instructions reached them, and how the $3,558.38 or
-      $3,933.38 will be posted when it lands?
-    - Who: Tripp.
-11. **The unapplied $31.47 on BPF-2090044.** Post it now, as a current payment effective 7/29, and tell
-    the insured? Who: Tripp, ops.
+**Crediting method.**
 
-## Evidence log
+- *BR-0053:* method 1, which rejected re-amortizing.
+- *Practice:* on 7/31 Tripp chose to re-amortize when an amount is substantial [E15], which is method 2.
 
-- **Corpus:**
-  - read the workstream 4 brief, TX-Q-0056, TX-Q-0010/12/13/14/15, TX-Q-0033, TX-Q-0058, TX-P-0132–0137,
-    TX-P-0035, BR-0053, BR-0054, BR-0008, BR-0009, BR-0006, BR-0027, BR-0029, DEC-0004/5, LA-0011–0015,
-    LA-0035, TD-0021, `procedures/TX-first-cancellation.md`;
-  - counsel cited by issue ID only.
-- **Mail:** 24 mailboxes, 2026-03-01 to 12-13, three sweeps (the term list is in scratch). Threads read
-  in full: Mac And Tac (IPG, QuoteWell), Blue Prairie (Securance), Maximus, Academia Del Valle, and the
-  notice of intent to cancel threads. Not reached: attachments; anything after 12/07 on Mac And Tac.
-- **Dropbox:** found the Collection Policy, Credit Loss Policy, NOC form, NLS scripts, ACH Remittance
-  Instructions (12/08) and the Mac And Tac endorsement. No tracker exists.
-- **Granola:**
-  - QuoteWell's routing rule (11/16) and its audit premium practice (10/09);
-  - the agency partner on short returns (9/30);
-  - risk retention groups and captives (10/29, 11/23);
-  - counsel on 12/04, cited by date and firm only.
-- **Slack:**
-  - Grant's research post (8/11; no return premium ledger exists);
-  - the Tripp–Grant DM (11/25);
-  - two bot messages on BPF-7410346 with empty text.
-- **Linear:** BRI-444, BRI-437, BRI-626, BRI-475, BRI-476. None covers return premium.
-- **Notion:** one advisory note (2026-05-15). No SOP.
-- **Code:** all four repos, grep of return, returned and unearned premium and related terms; hits listed
-  above. Nothing found that posts or tracks return premium.
-- **Supabase:**
-  - nls_loan_sync and nls_loan_history (3,660 rows), payments, subscriptions, agreements, mail_outbox,
-    mail_requests, communication_outbox, reconciliation_records, activities;
-  - spot checks on BPF-7410346 and BPF-2090044 on 12/13.
-- **Modern Treasury:** incoming payment details (1 ever), payment orders (89 credits, none to a
-  borrower).
-- **Not reached:** NLS production transaction history (the nls-prod scripts are missing in this session)
-  and the Susser 1018 feed. A return paid by check or to Susser would not show in anything read.
+**Same-day posting.**
+
+- *BR-0053 and BR-0008:* post on the day of receipt.
+- *What happens:* the one receipt is unposted after 4.5 months [E16].
+
+**Who tells us.**
+
+- *The rule:* the insurer owes notice.[^p137]
+- *What happens:* the agency forwards the wholesaler's paperwork, and the wholesaler invoices the agency [E8, E11].
+
+**Credit forward or refund.**
+
+- *BR-0054's note (proposed):* money owed to an insured is refunded, not credited forward.
+- *The overfunding:* it was to be credited forward [E15].
+- *The resolution:* §25.50 treats an overfunding as a premium reduction, so method 1 applies. The records should say so.
+
+# 11. Open questions for the spec
+
+**Q1. What does a loan become when every financed policy is cancelled?**\
+*Why it matters.* It sets the NLS status, whether billing and interest continue, when the agency comp offset runs, and the close. The options are to credit and keep billing (LA-0035, today's practice), or to accelerate into status 26 (the Credit Loss Policy).\
+*Who answers.* Tripp.
+
+**Q2. Method 1 only, or re-amortize above a threshold, and with which NLS transaction code?**\
+*Why it matters.* It decides what posting does and what the email says. Keeping BR-0053 as decided needs no new record. A threshold would need a superseding rule.\
+*Who answers.* Tripp.
+
+**Q3. Where is return premium paid, and how do payers reference the loan?**\
+*Why it matters.* Matching cash to loans depends on it. The options:
+
+- the 12/08 instructions printed on every NOPFA and remittance;
+- a per-loan reference;
+- MT virtual accounts.
+
+*Who answers.* Tripp and ops.
+
+**Q4. Are taxes and fees credited to the loan, and do we expect the gross return or the net, with the commission collected from the agency?**\
+*Why it matters.* It sets the expected amount, the receivable and the shortfall.\
+*Who answers.* Tripp. Counsel only if the statute is unclear.
+
+**Q5. What is recorded before the money comes, and by whom?**\
+*Why it matters.* Without an expected return, nothing can be late. The options are an entry by ops from the endorsement, or extending LA-0011's tracker to mid-term returns.\
+*Who answers.* Tripp.
+
+**Q6. Who sees inbound cash the day it lands, and what alerts if it stays unapplied?**\
+*Why it matters.* K1 is a legal deadline. The options:
+
+- an MT incoming-payment webhook plus a Slack alert;
+- a daily match in the close;
+- a named person on payables@.
+
+*Who answers.* Tripp.
+
+**Q7. How is a surplus refunded?**\
+*Why it matters.* It has a 20-day limit, and there is no MT credit to a borrower today. The options are an ipf-borrower MT credit, or a manual payment in the MT dashboard.\
+*Who answers.* Tripp and development.
+
+**Q8. What does the notice to the insured say, and in whose voice?**\
+*Why it matters.* It has a same-day deadline and required content (K2). A balance reduction is not a delinquency notice, so it could be co-branded.\
+*Who answers.* Tripp.
+
+**Q9. How is a shortfall collected after a voluntary cancellation?**\
+*Why it matters.* It happens on every cancellation, because of minimum earned premium and short rate. The options are to keep the schedule, send a demand letter (LA-0015), or write off below a floor.\
+*Who answers.* Tripp; counsel was consulted on 12/04.
+
+**Needs action now.**
+
+1. **BPF-7410346.** Confirm QuoteWell has the 12/08 instructions, and decide whether the 12/23 autopay debit runs.
+2. **BPF-2090044.** Post the $31.47 effective 7/29, and tell the insured.
+
+# 12. Conclusion
+
+Return premium is a handful of manual emails around one person.
+
+- **What has happened:** it has happened once in full, and once in small form. Neither has been posted.
+- **The keystone:** knowing about the return and the cash on the day they arrive. Every deadline runs from that date.
+- **The decision that shapes the rest:** Q1, credit or accelerate.
+- **Next stage:** an audit adds little with two cases. The next stage is `spec-workflow`.
+
+# Appendix A — Evidence ledger (post-verification)
+
+| # | Fact | Source | Locator | Grade |
+|---|---|---|---|---|
+| E1 | No NLS principal drop outside an installment that could be return premium | Supabase `nls_loan_history` | 3,660 rows, 2026-04-22 to 12-12; queried 12/13 | VERIFIED |
+| E2 | One inbound payment from a non-borrower in MT's history | MT incoming payment details | Listed 12/13 | VERIFIED |
+| E3 | BPF-7410346: down payment settled 10/28; installment settled 11/27 | Supabase `payments` | Agreement for BPF-7410346; queried 12/13 | VERIFIED |
+| E4 | BPF-7410346: status 24, principal $4,478.74; autopay active, next debit 12/23 | Supabase `nls_loan_sync`, `subscriptions` | Sync 12/12 15:46 UTC | VERIFIED |
+| E5 | No Notice of Cancellation rows; 45 executed agreements | Supabase `mail_outbox`, `agreements` | Queried 12/13 | VERIFIED |
+| E6 | Tripp's 11/25 guidance to the agency on cancellation, refund routing, shortfall and the 10-day forwarding duty | Mail | bridgelinepf.com to the agency domain, 11/25 | VERIFIED |
+| E7 | Internal discussion: unsure of our role, loss under $1k, a Claude artifact as the procedure | Slack DM | 11/25 | VERIFIED |
+| E8 | Endorsement effective 11/24, insured request, pro rata, return premium $3,750. QuoteWell credit #10744 dated 12/02, billed to the agency: premium $3,750, commission $375, surplus lines tax $181.88, stamping $1.50; gross $3,933.38, net $3,558.38 | Mail, Dropbox | Endorsement: agency to Tripp 12/02, Dropbox upload 12/07. Credit memo: QuoteWell to Tripp 12/07, attached invoice PDF (not in Dropbox) | VERIFIED |
+| E9 | The insured will not pay off; the return goes against the loan; about $500 expected to remain | Mail | Agency thread, 11/30 and 12/03 | VERIFIED |
+| E10 | QuoteWell returns premium to whoever remitted it | Granola | Meeting 11/16 | REPORTED |
+| E11 | QuoteWell has not collected from the carrier, sends its invoice to the agent, asks for ACH details | Mail | Wholesaler domain to Tripp, 12/07 | VERIFIED |
+| E12 | ACH remittance instructions to XT IPF at Cross River Bank, advice to payables@ | Dropbox | Operations/ACH Authorization, 12/08 | VERIFIED |
+| E13 | Overfunding found ($15,961.11 financed against $15,929.64 final); Securance asks how to refund; MT payment link sent | Mail | Agency thread, 7/13–7/28 (subject lines say BPF-2090004, a typo for BPF-2090044) | VERIFIED |
+| E14 | $31.47 ACH in from Securance referencing BPF-2090044 | MT | Incoming payment detail, 2026-07-29 | VERIFIED |
+| E15 | Decision to credit forward, and re-amortize when substantial | Mail | Tripp to the agency, 7/31 | VERIFIED |
+| E16 | BPF-2090044 principal drops equal billed principal every month; no extra credit | Supabase `nls_loan_history` | 6/18 to 11/17; queried 12/13 | VERIFIED |
+| E20 | The MT webhook handles payment orders only; incoming payments are unhandled | Code | `ipf-borrower/src/app/api/webhooks/mt/route.ts:123-193` | VERIFIED |
+| E21 | NLS statuses 26 and 27 defined, set by no code | Code | `ipf-portal/src/lib/services/nls/nls-client/rest-client.ts:392-405` | VERIFIED |
+| E22 | No MT credit to a borrower exists | Code, MT | Grep of all repos; 89 credit orders, none to a borrower | VERIFIED |
+| E23 | No return premium rule in the close; refund accounts unused; early termination refused | Code | `bridgeline-close` chart; `engine/generate_journal_entries.py:1566` | VERIFIED |
+| E24 | Portal labels non-502 rows with no Supabase payment record (a carrier refund, for one) "monthly"; statuses 27–29 read "Unknown" | Code | `ipf-borrower/src/lib/nls/fetchPayments.ts`; `route.ts:18-27` | VERIFIED |
+| E25 | Credit Loss Policy §4: Carrier Refund Pend (status 26) accelerates maturity and writes off unearned interest; written for cancellation after a borrower default | Dropbox | FIN-CL-001, 2026-01-28 | VERIFIED |
+| E26 | Wholesalers may take up to 120 days to process cancellation refunds | Notion | Advisory note, 2026-05-15 | REPORTED |
+| E27 | Agents misquote minimum earned premium and short rate, so returns come back short; agencies apply returns to the balance | Granola, mail | Premium finance company president, meeting 9/30; Securance 7/28 | REPORTED |
+| E28 | Whether risk retention groups and captives return premium is open | Granola | Meetings 10/29, 11/23 | REPORTED |
+
+**Retraction log.**
+
+- *"QuoteWell's credit is $3,933.38 gross including commission"* was corrected. The gross is premium plus tax and fee; the $375 commission is netted out of it [E8].
+- *"Mac And Tac money arrived"* was removed. No MT record exists through 12/12 [E2].
+- *"The agency forwarded QuoteWell's credit memo on 12/02"* was corrected by the verifier. The agency forwarded only the endorsement; QuoteWell sent the credit memo on 12/07, and it is not in Dropbox [E8].
+- *"An agency partner said returns are hard to track"* was corrected by the verifier. The speaker runs a premium finance company, and said returns come back short because agents misquote minimum earned premium and short rate [E27].
+- *"The Credit Loss Policy sets the path for a cancelled loan"* was narrowed by the verifier. It covers cancellation after a borrower default only [E25].
+- *"Every non-502 row reads 'monthly'"* was narrowed by the verifier. That is the fallback for rows with no payment record [E24].
+- E25 was regraded from REPORTED to VERIFIED: the policy is a file of record.
+
+# Appendix B — Method
+
+1. The workflow was framed from the corpus's workstream 4.
+2. Four parallel evidence lanes swept the sources: mail; code and plans; data; and files, meetings, chat and skills. Each returned facts with locators.
+3. Two cases were traced across sources.
+4. The data facts were re-checked directly against Supabase on 12/13.
+5. An independent verifier re-opened the primary source for rows E6–E15 and E20–E28 without seeing the draft's conclusions. Of those 19 rows it confirmed 14, corrected 2 (E8, E27) and narrowed 3 (E13, E24, E25); every change is in the retraction log.
+6. Raw mail, transcripts and query results stayed in scratch.
+7. Counsel material is cited by date and firm only.
+
+[^p137]: 28 Tex. Admin. Code §25.8, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.8> (TX-P-0137).
+[^q56]: 28 Tex. Admin. Code §25.50, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.50>, and §25.52, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.52> (TX-Q-0056, TX-P-0132, TX-P-0134). Finance charge stops on returned premium the day received, §25.53, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.53> (TX-Q-0014).
+[^q33]: 28 Tex. Admin. Code §25.48, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.48> (TX-Q-0033, TX-P-0067).
+[^q15]: Tex. Ins. Code §651.162, <https://tcss.legis.texas.gov/resources/IN/htm/IN.651.htm#651.162>, and 28 Tex. Admin. Code §25.10, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.10> (TX-Q-0015).
+[^p136]: 28 Tex. Admin. Code §25.56, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.56> (TX-P-0136).
+[^p35]: 28 Tex. Admin. Code §25.64, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.64> (TX-P-0035).
