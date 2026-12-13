@@ -69,8 +69,8 @@ source: TX-S-FI342.352
 quote: '(a) This section applies to a loan contract: (1) that includes precomputed interest and to which
   Section 342.351 does not apply; (2) that includes interest contracted for under Section 342.201 or 342.260;
   or (3) that has a term of more than 60 months.'
-disposition: unclear
-question: OQ-0013
+disposition: not_applicable
+reason: "Counsel confirmed the Rule of 78s under 342.351 for our PFAs (OQ-0013, answered 2026-12-13)."
 ```
 
 Applies to a contract with interest under 342.201, among others. Whether an 18%-route PFA is such a contract, and so must use this method, is OQ-0013.

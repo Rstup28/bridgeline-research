@@ -19,7 +19,6 @@ prepayment (TX-P-0061 (§342.353)).
 ```yaml
 provisions: [TX-P-0058, TX-P-0059, TX-P-0060]
 interpretations: [TX-I-0005]
-questions: [OQ-0013]
 topic: payoff.refund_method
 effective: {from: 2005-06-17, applies_to_loans: all}
 ```
@@ -27,8 +26,8 @@ effective: {from: 2005-06-17, applies_to_loans: all}
 After the first installment date, the refund is the contracted interest times the share of the periodic
 balances scheduled after the next installment date (TX-P-0058 (§342.351)). Before it, we retain one
 thirtieth of the first month's interest for each day since the loan was made (TX-P-0059 (§342.351)).
-Counsel confirmed 342.351 (TX-I-0005). Whether an 18%-route loan must use 342.352 instead is OQ-0013
-(TX-P-0060 (§342.352)).
+Counsel confirmed 342.351 (TX-I-0005), including for a rate resting on 342.201 (OQ-0013, answered
+2026-12-13), so 342.352 is not used (TX-P-0060 (§342.352)).
 
 ## TX-Q-0031 The payoff amount is quoted to the insured or a co-obligor on request
 

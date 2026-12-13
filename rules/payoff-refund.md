@@ -5,7 +5,6 @@
 ```yaml
 requirements: {TX: [TX-Q-0029, TX-Q-0030, TX-Q-0031]}
 interpretations: [TX-I-0005]
-questions: [OQ-0013]
 trigger: experience_reminder
 priorities:
   legal: The figure must give the refund credit 342.351 requires; quoting it on demand is 25.46.

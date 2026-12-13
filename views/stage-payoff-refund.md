@@ -2,7 +2,7 @@
 
 # Loan stage: payoff-refund
 
-## LA-0030 The borrower portal shows a live payoff figure and takes payment of it **(provisional: rests on an open question)**
+## LA-0030 The borrower portal shows a live payoff figure and takes payment of it
 - **What:** The insured sees the payoff amount, with the Rule of 78s refund credit applied, and can pay it by ACH; a paid-in-full email follows.
 - **To whom:** insured
 - **When:** At any time while the loan is open.
@@ -22,7 +22,7 @@
 - TX requirement TX-Q-0031 The payoff amount is quoted to the insured or a co-obligor on request
   - TX-P-0062 (28 Tex. Admin. Code §25.46): "When an insured or co-obligor asks the licensee for the net amount necessary to pay the insured's indebtedness in full, the licensee shall quote the requested information to the person making such inquiry."
 
-## LA-0031 A payoff requested by phone or email is quoted the same day **(provisional: rests on an open question)**
+## LA-0031 A payoff requested by phone or email is quoted the same day
 - **What:** Ops quotes the same figure the portal shows, good through a stated date, and logs the contact.
 - **To whom:** insured or co-obligor
 - **When:** The day the request arrives.

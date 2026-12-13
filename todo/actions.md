@@ -207,11 +207,11 @@ credit matches the Rule of 78s and that no credit under $5 is given or withheld 
 ```yaml
 owner: Tripp
 status: open
-for: [TD-0002, OQ-0009, OQ-0013]
+for: [TD-0002, OQ-0009]
 ```
 
-The live PFA's post-maturity rate wording (TD-0002), 25.44 delay notices (OQ-0009), and the refund method
-when the rate rests on 342.201(d) (OQ-0013, with its explanation). County mutuals (OQ-0001) are on Tripp's
+The live PFA's post-maturity rate wording (TD-0002) and 25.44 delay notices (OQ-0009). The refund method
+(OQ-0013) was confirmed by counsel on 2026-12-13. County mutuals (OQ-0001) are on Tripp's
 research queue first (TD-0018); the per-program question (OQ-0011) is handled separately.
 
 ## TD-0018 Research: is one written authorization per county mutual enough under 651.165(b)?
@@ -224,3 +224,13 @@ for: [OQ-0001, BR-0022]
 ```
 
 Tripp is researching this himself; it goes to counsel only if the research leaves it open.
+
+## TD-0019 File counsel's written confirmation of the Rule of 78s refund path in counsel/
+
+```yaml
+owner: Tripp
+status: open
+for: [OQ-0013, TX-I-0005]
+```
+
+Recorded from Tripp's account (2026-12-13); the corpus has no copy of the confirmation itself.

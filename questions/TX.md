@@ -170,8 +170,9 @@ Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2
 
 ```yaml
 legacy_ids: [C5b]
-status: open
-meanwhile: "Rule of 78s (342.351), which counsel said complies (COUNSEL-TX-2026-01-13#1)"
+status: answered
+answered_by: TX-I-0005
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-Q-0030, BR-0026]
 ```
@@ -190,6 +191,9 @@ Tripp's follow-up on exactly this (COUNSEL-TX-2025-12-29#2).
 What is at stake: on a payoff mid-period, 342.352(c) lets us keep interest only for the days elapsed in
 the current period; the borrower portal's figure (LA-0030) keeps the whole current period's interest. If
 342.352 governs, payoffs can be overstated by up to one period's unearned interest. Linked to OQ-0004.
+
+Answered 2026-12-13: counsel confirmed the Rule of 78s refund path (342.351), as reported by Tripp.
+The written confirmation is to be filed in counsel/ (TD-0019).
 
 ## OQ-0014 Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter
 
