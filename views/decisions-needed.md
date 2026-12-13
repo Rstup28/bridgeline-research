@@ -6,7 +6,6 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0016** One collection contact log per loan, written the same day. Stages: delinquency. `rules/delinquency.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Open questions

@@ -19,6 +19,6 @@
 - LA-0018 Ops is told the day a loan becomes delinquent: not_built (not built; the delinquency emails alert no one internally)
 - LA-0019 The default charge is assessed in NLS on day 11, at 5%, once: partial (NLS late-loan event (set up in NLS); nothing checks NLS's charge against the rule)
 - LA-0020 No NSF fee is charged: not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
-- LA-0021 Every collection contact is logged: partial (emails: communication_outbox (automatic); calls and inbound emails: no log exists)
+- LA-0021 Every collection contact is logged: partial (ipf-portal admin application page: contact log (not built, TD-0010); emails today only in communication_outbox)
 - LA-0022 NOITC mailed to the insured, automatically: differs (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
 - LA-0023 NOITC copy mailed to the agent, automatically: partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)

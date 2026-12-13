@@ -79,7 +79,7 @@ when: The day of each contact.
 applies_to: every Texas loan while delinquent
 rules: [BR-0016]
 build: partial
-where: "emails: communication_outbox (automatic); calls and inbound emails: no log exists"
+where: "ipf-portal admin application page: contact log (not built, TD-0010); emails today only in communication_outbox"
 proof: {system: ipf-portal DB, table: communication_outbox, field: sent_at}
 effective: {from: 2026-12-12, applies_to_loans: all}
 ```

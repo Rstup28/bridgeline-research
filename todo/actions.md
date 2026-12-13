@@ -110,3 +110,17 @@ owner: ops
 status: open
 for: [LA-0019, BR-0013]
 ```
+
+## TD-0010 Development: a collection contact log on the loan in the admin portal
+
+```yaml
+owner: development
+status: open
+for: [BR-0016, LA-0021]
+```
+
+ipf-portal admin application page. One entry per contact with the five fields of TAC 25.61 (date,
+method, party contacted, who started it, what was said), entered the same day, never edited after the
+day it is made (a correction is a new entry). The delinquency emails from `communication_outbox` show
+in the same list. Ops uses it on every call or email with an insured or agent about a late payment;
+it is the record an examiner asks for and our evidence if a cancellation or shortfall is disputed.

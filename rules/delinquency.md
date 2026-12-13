@@ -79,16 +79,18 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-12, applies_to_loans: all}
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Rely on the email outbox and memory for calls. Rejected; calls and inbound emails would go unrecorded.
+  - Notes on the loan in NLS. Rejected by Tripp 2026-12-13; the admin portal is where the team works the loan.
 ```
 
-Recommended 2026-12-10 and accepted by default (ledger T9); Tripp to confirm. Outbound emails are logged
-by the system; calls and inbound emails are entered by hand on the loan with the five fields of 25.61.
+Decided by Tripp 2026-12-13. The log lives on the loan in the admin portal. Outbound emails appear in
+it from the system; calls and inbound emails are entered by hand the same day with the five fields of
+25.61: date, method, party contacted, who started it, and what was said. Building it is TD-0010.
 
-## BR-0020 No NSF or returned-payment fee is charged
+## BR-0020 No NSF or returned-payment fee is charged on a Texas loan
 
 ```yaml
 requirements: {TX: [TX-Q-0021]}
@@ -106,6 +108,7 @@ alternatives:
   - Charge the $30 the PFA mentions. Rejected on Pipkin's advice.
 ```
 
-Replaces BR-0014, which held the fee until OQ-0005 was answered. Answered 2026-12-13: never. The PFA
+Replaces BR-0014, which held the fee until OQ-0005 was answered. Answered 2026-12-13: never, in
+Texas. Other states may permit one; each state's own analysis decides it there. The PFA
 still mentions the fee; whether to take it out is for the next PFA revision. Pipkin's written advice is
 to be filed (TD-0006).

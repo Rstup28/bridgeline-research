@@ -17,6 +17,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 ## development
 
 - **TD-0007** Development: send the NOITC whenever a loan becomes past due, with no cut-off day. For: DEC-0001, LA-0022, LA-0023.
+- **TD-0010** Development: a collection contact log on the loan in the admin portal. For: BR-0016, LA-0021.
 
 ## ops
 

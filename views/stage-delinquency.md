@@ -66,7 +66,7 @@
 - **Built:** not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
 - **Proof:** none (finding)
 
-**Rule BR-0020 No NSF or returned-payment fee is charged**
+**Rule BR-0020 No NSF or returned-payment fee is charged on a Texas loan**
 - TX requirement TX-Q-0021 No other charge or fee unless chapter 651 authorizes it
   - TX-P-0036 (Tex. Ins. Code §651.108): "Sec. 651.108. CERTAIN CHARGES PROHIBITED. In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
   - TX-P-0045 (Tex. Fin. Code §306.006): "Sec. 306.006. CERTAIN AUTHORIZED CHARGES ON COMMERCIAL LOANS. In addition to the interest authorized by this chapter, the parties to a commercial loan may agree and stipulate for: (1) a delinquency charge on the amount of any installment or other amount in default for a period of not less than 10 days in an amount not to exceed five percent of the total amount of the installment; and (2) a returned check fee in an amount that does not exceed the maximum fee authorized in Section 3.506, Business & Commerce Code, on any check, draft, order, or other instrument or form of remittance that is returned unpaid or dishonored for any reason."
@@ -78,7 +78,7 @@
 - **To whom:** ops
 - **When:** The day of each contact.
 - **Applies to:** every Texas loan while delinquent
-- **Built:** partial (emails: communication_outbox (automatic); calls and inbound emails: no log exists)
+- **Built:** partial (ipf-portal admin application page: contact log (not built, TD-0010); emails today only in communication_outbox)
 - **Proof:** ipf-portal DB / communication_outbox / sent_at
 
 **Rule BR-0016 One collection contact log per loan, written the same day**
