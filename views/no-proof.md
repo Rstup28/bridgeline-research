@@ -23,3 +23,4 @@
 - LA-0031 A payoff requested by phone or email is quoted the same day
 - LA-0032 An overpayment is refunded by ACH within 20 days
 - LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment
+- LA-0035 Mid-term return premium is credited the day it arrives and the insured is told

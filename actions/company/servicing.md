@@ -14,8 +14,6 @@ proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-Rests on a proposed rule (BR-0032).
-
 ## CA-0003 A mailing address change is noticed to TDI and every insured 15 days ahead
 
 ```yaml

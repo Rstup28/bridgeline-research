@@ -20,7 +20,7 @@ reference to the PFA.
 ```yaml
 provisions: [TX-P-0072]
 reading: An unlicensed company may bill and collect for XT IPF under a servicing agreement, with XT IPF remaining responsible for compliance. Origination, initial processing and credit decisions stay at XT IPF, because those are what most risk being "negotiating and transacting" premium finance.
-why: Counsel on the proposed structure, citing a recent TDI order (COUNSEL-TX-2026-09-01#1).
+why: Counsel on the proposed structure, citing a recent TDI order (COUNSEL-TX-2026-09-01#1). Only this one email is in the corpus; later research on the structure is not, and supersedes this when it is brought in.
 decided_by: counsel
 counsel: COUNSEL-TX-2026-09-01#1
 privileged: true

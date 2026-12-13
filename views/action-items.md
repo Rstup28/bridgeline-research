@@ -29,6 +29,8 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0013** Development: request the NOPFA at funding, without waiting for policy numbers, naming every payee. For: DEC-0010, BR-0021, LA-0024.
 - **TD-0014** Development: county-mutual flag on carriers and a release-gate check. For: BR-0022, LA-0025.
 - **TD-0015** Development: alerts after one business day of waiting, and a daily approval queue. For: BR-0025, DEC-0011, LA-0028, LA-0026.
+- **TD-0020** Development: an endorsement flow (Memorandum of Agreement). For: BR-0030, BR-0029, LA-0034.
+- **TD-0021** Development: a mid-term return premium flow. For: BR-0029, LA-0035.
 
 ## ops
 

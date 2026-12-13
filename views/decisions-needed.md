@@ -6,14 +6,12 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0029** Every change to what the insured owes or when is told to the insured by email the same day. Stages: servicing. `rules/servicing.md`
-- **BR-0031** Origination and credit decisions stay at XT IPF; billing and collecting may be done by an affiliate under XT IPF's responsibility. Stages: no action yet. `rules/servicing.md`
-- **BR-0032** Nothing about a live loan is deleted; records are kept at least four years after its final entry. Stages: company. `rules/servicing.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams
 
 - **BR-0024** Every premium payout carries a statement that the policy is financed and that we hold a power of attorney. To: disbursement and NOPFA redesign workstream. `rules/funding.md`
+- **BR-0031** Origination and credit decisions stay at XT IPF; billing and collecting may be done by an affiliate under XT IPF's responsibility. To: entity structure workstream. `rules/servicing.md`
 
 ## Open questions
 

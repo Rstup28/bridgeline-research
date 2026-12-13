@@ -36,3 +36,4 @@
 - LA-0032 An overpayment is refunded by ACH within 20 days: manual (no refund flow in ipf-borrower; ops by hand)
 - LA-0033 The insured is emailed when the balance or the schedule changes: partial (ipf-servicing: late_fee_assessed email (T+11); ipf-borrower: failed-payment email, payment confirmations; nothing for a schedule change or a change made by hand in NLS)
 - LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment: manual (no system support (settled T11); ops by hand)
+- LA-0035 Mid-term return premium is credited the day it arrives and the insured is told: manual (no flow; ops by hand in NLS)

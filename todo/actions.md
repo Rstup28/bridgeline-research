@@ -234,3 +234,27 @@ for: [OQ-0013, TX-I-0005]
 ```
 
 Recorded from Tripp's account (2026-12-13); the corpus has no copy of the confirmation itself.
+
+## TD-0020 Development: an endorsement flow (Memorandum of Agreement)
+
+```yaml
+owner: development
+status: open
+for: [BR-0030, BR-0029, LA-0034]
+```
+
+Settled T11; the older spec needs updating. The agent starts it, the insured chooses whether to add the
+increase, the Memorandum is signed, the eleven 651.154(b) figures reach the insured in writing before the
+first amended payment, NLS is updated, and the insured and agent are emailed the new figures. Fix the
+form's late-charge and refund-method items given only by reference (TX-I-0006).
+
+## TD-0021 Development: a mid-term return premium flow
+
+```yaml
+owner: development
+status: open
+for: [BR-0029, LA-0035]
+```
+
+The opposite of an endorsement: premium returned on a live loan. Record it the day it arrives, post it in
+NLS, re-figure the balance or schedule, and email the insured and the agent the new figures.

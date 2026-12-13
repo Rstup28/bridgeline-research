@@ -12,15 +12,17 @@ priorities:
   insured: No surprises on the next statement.
 constraints: []
 decider: Tripp
-status: proposed
+decided: 2026-12-13
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Rely on the next billing statement. Weaker; a statement can be weeks away.
 ```
 
-The changes: a late charge (the T+11 email), a returned or reversed payment (the failed-payment email), a
-refund credit or overpayment refund, an endorsement financed by memorandum (BR-0030), and any schedule
-change made by hand in NLS. Drafted; Tripp to decide.
+Decided by Tripp 2026-12-13. The changes: a late charge (the T+11 email), a returned or reversed payment
+(the failed-payment email), a refund credit or overpayment refund, and any schedule change made by hand in
+NLS. The two that matter most, in Tripp's words, are endorsements (BR-0030), which raise the balance, and
+mid-term return premium, the opposite: the insurer returns premium on a live loan (an audit, a coverage
+reduction) and the balance falls. Both need a flow of their own (TD-0020, TD-0021).
 
 ## BR-0030 An endorsement is financed by Memorandum of Agreement, with the eleven disclosures sent before the first amended payment
 
@@ -58,14 +60,16 @@ priorities:
 constraints: []
 decider: Tripp
 status: proposed
+deferred_to: entity structure workstream
 privileged: true
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - All activity in XT IPF. Simplest; no outsourcing.
 ```
 
-Drawn from counsel's advice on the proposed structure (COUNSEL-TX-2026-09-01#1). Proposed, because the
-structure itself is not settled.
+Drawn only from counsel's email of 2026-09-01 (COUNSEL-TX-2026-09-01#1), the one piece of that work in
+this corpus. The month of research since, and its nuance, are not here. Deferred by Tripp on 2026-12-13
+until the structure is settled; this record is then rewritten from that work.
 
 ## BR-0032 Nothing about a live loan is deleted; records are kept at least four years after its final entry
 
@@ -79,7 +83,7 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
+decided: 2026-12-13
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Delete after four years. Possible later; no need to build it now.

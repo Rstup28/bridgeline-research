@@ -17,7 +17,7 @@ proof: {system: ipf-portal DB, table: communication_outbox, field: sent_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-Rests on a proposed rule (BR-0029). The failed-payment email is sent by ipf-borrower and logged in
+The failed-payment email is sent by ipf-borrower and logged in
 `application_emails`, not `communication_outbox`.
 
 ## LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment
@@ -33,4 +33,19 @@ build: manual
 where: "no system support (settled T11); ops by hand"
 proof: none
 effective: {from: 2026-12-10, applies_to_loans: all}
+```
+
+## LA-0035 Mid-term return premium is credited the day it arrives and the insured is told
+
+```yaml
+stage: servicing
+what: When an insurer returns premium on a live loan (an audit, a coverage reduction, a policy cancelled by the insured mid-term), the amount is posted in NLS the day it arrives, the schedule or balance is adjusted, and the insured and the agent are told the new figures.
+to_whom: insured, agent
+when: The day the return premium arrives.
+applies_to: every Texas loan with return premium while the loan is live
+rules: [BR-0029]
+build: manual
+where: "no flow; ops by hand in NLS"
+proof: none
+effective: {from: 2026-12-13, applies_to_loans: all}
 ```
