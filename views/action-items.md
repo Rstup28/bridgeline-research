@@ -26,7 +26,6 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0025** Tripp: the PFA eligibility workstream (signature and down-payment deadlines tied to the policy start date). For: OQ-0020, BR-0047.
 - **TD-0028** Tripp: items for the next PFA revision with counsel. For: FORM-TX-PFA, BR-0020, BR-0036. After TD-0002.
 - **TD-0030** Tripp: give Claude cloud sessions read-only access to NLS production. For: LA-0035, LA-0024, LA-0026.
-- **TD-0031** Tripp: give Claude read-only access to the operating bank feed. For: LA-0035, LA-0026.
 
 ## development
 

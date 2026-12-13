@@ -7,7 +7,8 @@ development requests. Each names its owner and the records it serves (`for:`). W
 Development requests come only from decided records (SPEC.md).
 
 TD-0022 (a JUA check item) was removed on 2026-12-13 when JUA policies were blocked outright (BR-0041,
-TD-0026); its number is not reused.
+TD-0026); its number is not reused. TD-0031 (bank feed access) was removed the same day: Tripp ruled
+the bank feed will not be brought in.
 
 ## TD-0001 Check how NLS applies a payment: installment first, then late charges and fees
 
@@ -366,17 +367,3 @@ scripts are not installed there, so nothing can read NLS production. Install the
 equivalent read-only client) in the environment, confirm the credentials are production's, and keep the
 production client free of any write command. Production has limited seats: the client must release its
 token when done. Until then, the daily NLS snapshots in Supabase (`nls_loan_history`) stand in.
-
-## TD-0031 Tripp: give Claude read-only access to the operating bank feed
-
-```yaml
-owner: Tripp
-status: open
-for: [LA-0035, LA-0026]
-```
-
-Money from insurers, agencies and wholesalers (return premium, refunds, unearned premium) lands in the
-bank account and is not matched to a loan anywhere today. A read-only feed of that account's
-transactions (or the monthly export bridgeline-close reads) lets the workflow maps and audits trace a
-case from the deposit to the loan. Modern Treasury already has a read-only key in the cloud environment
-(`MT_READONLY_ORG_ID`, `MT_READONLY_API_KEY`) and works.
