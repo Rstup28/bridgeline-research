@@ -25,7 +25,8 @@ Settled C1 and A3, with the payee clarified by Tripp on 2026-12-13. One notice p
 insurer's own address, never an agent or MGA (TX-Q-0024). The payee named is the party that received
 the net premium: on a gross payout, the agency or wholesaler paid; on a split payout, the billing company
 for that insurer's policies. The retail agency, paid only its commission on a split payout, is not named.
-Evidence: proof of mailing for each piece, as for the NOITC.
+Notice is by mail; email to a carrier or a surplus lines agent is not notice, and an MGA's address is not
+the insurer's (OQ-0017, answered 2026-12-13). Evidence: proof of mailing for each piece, as for the NOITC.
 
 The disbursement and NOPFA workflow is being redesigned as a separate workstream, informed by this stage.
 

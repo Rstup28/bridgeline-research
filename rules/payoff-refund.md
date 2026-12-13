@@ -35,13 +35,13 @@ priorities:
   insured: Gets the money back quickly, to the account they paid from.
 constraints: []
 decider: Tripp
-status: proposed
+decided: 2026-12-13
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Apply the $5 floor to overpayments too. Rejected in this draft; keeping an insured's money needs a reason the statute gives.
 ```
 
-Drafted from settled C13 and Q-T15 (refunds within 20 days, by ACH to the account on file), which were
+Decided by Tripp 2026-12-13. Drawn from settled C13 and Q-T15 (refunds within 20 days, by ACH to the account on file), which were
 answered for refunds generally. The 20 days for an overpayment is our own choice; the statute's 20 days is
 for a surplus after cancellation (TX-Q-0015).
 

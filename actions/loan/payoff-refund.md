@@ -53,5 +53,3 @@ where: "no refund flow in ipf-borrower; ops by hand"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
-
-Rests on a proposed rule (BR-0027).

@@ -10,7 +10,7 @@ What depends on each is filled in as the Texas stages are written.
 legacy_ids: [C2]
 status: open
 meanwhile: 'Fund and notify directly unless authorized in writing'
-who_can_answer: counsel
+who_can_answer: Tripp (research), then counsel if needed
 depends: [TX-Q-0026, BR-0022]
 ```
 
@@ -178,6 +178,19 @@ depends: [TX-Q-0030, BR-0026]
 
 Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it?
 
+What the ambiguity is (2026-12-13). It is not the price itself but which section authorizes the rate.
+Ch. 651 borrows ch. 342's ceilings (651.109). Above the small-loan brackets, the rate we charge rests on
+342.201(d), which allows the ch. 303 alternative rate (its floor is 18%, hence "18% route") and requires
+interest computed by the true daily or scheduled installment earnings method: simple interest on the
+balance, not precomputed. 342.352(a)(2) then says the refund method for a contract with interest under
+342.201 is the scheduled installment earnings method, not the Rule of 78s (342.351), which is written for
+precomputed interest. Counsel said either method complies (COUNSEL-TX-2026-01-13#1) but did not answer
+Tripp's follow-up on exactly this (COUNSEL-TX-2025-12-29#2).
+
+What is at stake: on a payoff mid-period, 342.352(c) lets us keep interest only for the days elapsed in
+the current period; the borrower portal's figure (LA-0030) keeps the whole current period's interest. If
+342.352 governs, payoffs can be overstated by up to one period's unearned interest. Linked to OQ-0004.
+
 ## OQ-0014 Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter
 
 ```yaml
@@ -205,10 +218,15 @@ Sets DEC-0002's margin. Depends on the vendor swap (views/mail-requirements.md) 
 
 ```yaml
 legacy_ids: [C11]
-status: open
-meanwhile: 'Mail to the insurer at its own address; email is a courtesy.'
+status: answered
+answered_by: BR-0021
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-Q-0024, BR-0021]
 ```
 
 Split from OQ-0007 on 2026-12-13. Funding stage (NOPFA) and cancellation (NOC to the insurer).
+
+Answered by Tripp, 2026-12-13: neither counts. Notice to the insurer is mailed to the insurer's own
+address; email to a carrier or a surplus lines agent is not notice, and an MGA's address is not the
+insurer's (consistent with TX-P-0035 (§25.64(b))).

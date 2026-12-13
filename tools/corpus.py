@@ -381,6 +381,8 @@ class Corpus:
                 self.err(f"{tid}: an action item names its owner")
             if not t.get("for"):
                 self.err(f"{tid}: an action item names the records it serves (for:)")
+            if t.get("kind") not in (None, "research"):
+                self.err(f"{tid}: kind, if set, is research")
             if t.get("status") == "done" and not t.get("done"):
                 self.err(f"{tid}: a done action item gives the date (done:)")
 
@@ -510,6 +512,11 @@ def render_views(c):
     ai = [banner, "# Action items\n\n", "Open to-dos (`todo/`), by owner. Done items stay in the file "
           "with their date.\n"]
     todos = [(t, r) for t, r in sorted(c.of_type("todo").items()) if r.get("status") == "open"]
+    research = [(t, r) for t, r in todos if r.get("kind") == "research"]
+    if research:
+        ai.append("\n## Research queue\n\n")
+        ai += [f"- **{tid}** {r['_title']} ({r['owner']}). For: {', '.join(r['for'])}.\n" for tid, r in research]
+    todos = [(t, r) for t, r in todos if r.get("kind") != "research"]
     for owner in sorted({r["owner"] for _, r in todos}):
         ai.append(f"\n## {owner}\n\n")
         for tid, r in todos:

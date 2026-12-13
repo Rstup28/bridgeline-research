@@ -4,9 +4,13 @@
 
 Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 
+## Research queue
+
+- **TD-0005** Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it (Claude). For: OQ-0007, OQ-0016, TX-I-0001.
+- **TD-0018** Research: is one written authorization per county mutual enough under 651.165(b)? (Tripp). For: OQ-0001, BR-0022.
+
 ## Claude
 
-- **TD-0005** Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it. For: OQ-0007, OQ-0016, TX-I-0001.
 - **TD-0011** Find hand-mailed NOPFAs in Dropbox for the 35 live loans accepted since 2026-07-22. For: LA-0024.
 - **TD-0016** Check the borrower portal's payoff figure against NLS and against 342.351. For: LA-0030, BR-0026, TX-Q-0030.
 
@@ -15,7 +19,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0002** Confirm with WBD that the live PFA wording lets us accrue up to 18% after acceleration. For: OQ-0012, BR-0011.
 - **TD-0003** Update the PFA if WBD says its wording does not state a post-maturity rate. For: OQ-0012, BR-0011. After TD-0002.
 - **TD-0006** File Pipkin's written advice against the NSF fee in counsel/. For: OQ-0005, BR-0020.
-- **TD-0017** Send WBD one memo with the open counsel questions. For: TD-0002, OQ-0001, OQ-0009, OQ-0013, OQ-0017.
+- **TD-0017** Send WBD one memo with the open counsel questions. For: TD-0002, OQ-0009, OQ-0013.
 
 ## development
 

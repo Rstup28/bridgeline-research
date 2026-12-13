@@ -55,6 +55,7 @@ Read what NLS does today when a loan is accelerated after cancellation, and reco
 
 ```yaml
 owner: Claude
+kind: research
 status: open
 for: [OQ-0007, OQ-0016, TX-I-0001]
 ```
@@ -206,9 +207,20 @@ credit matches the Rule of 78s and that no credit under $5 is given or withheld 
 ```yaml
 owner: Tripp
 status: open
-for: [TD-0002, OQ-0001, OQ-0009, OQ-0013, OQ-0017]
+for: [TD-0002, OQ-0009, OQ-0013]
 ```
 
-The live PFA's post-maturity rate wording (TD-0002), county-mutual authorizations (OQ-0001), 25.44 delay
-notices (OQ-0009), the refund method for an 18%-route loan (OQ-0013), and email or MGA addresses as notice
-to the insurer (OQ-0017). The per-program question (OQ-0011) is being handled separately.
+The live PFA's post-maturity rate wording (TD-0002), 25.44 delay notices (OQ-0009), and the refund method
+when the rate rests on 342.201(d) (OQ-0013, with its explanation). County mutuals (OQ-0001) are on Tripp's
+research queue first (TD-0018); the per-program question (OQ-0011) is handled separately.
+
+## TD-0018 Research: is one written authorization per county mutual enough under 651.165(b)?
+
+```yaml
+owner: Tripp
+kind: research
+status: open
+for: [OQ-0001, BR-0022]
+```
+
+Tripp is researching this himself; it goes to counsel only if the research leaves it open.

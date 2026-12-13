@@ -13,4 +13,3 @@
 - **OQ-0014** Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter. Meanwhile: Follow 25.27
 - **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Meanwhile: No Arkansas loans until answered; if we ever cancel an Arkansas policy, send a 10-day notice of intent to the insured and the agent of record before any notice to the insurer
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Meanwhile: Print the later of the due date plus 16 and the expected mailing date plus 11 (DEC-0002).
-- **OQ-0017** Is email notice to a carrier or surplus lines agent valid for 651.165 / TAC 25.11, and does an MGA address count as the insurer? Meanwhile: Mail to the insurer at its own address; email is a courtesy.
