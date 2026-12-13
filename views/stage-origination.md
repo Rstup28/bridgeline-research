@@ -25,6 +25,8 @@
   - TX-P-0086 (Tex. Ins. Code §651.109): "(b) For purposes of this section, a charge begins on the earlier of: (1) the date from which the insurer requires payment of the premium and payment was made to the insurer for the financed policy; or (2) the effective date of the policy."
   - TX-P-0087 (Tex. Ins. Code §651.109): "(c) The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."
   - TX-P-0104 (28 Tex. Admin. Code §25.45): "A licensee may make more than one insurance premium finance loan agreement with the same insured. However, no licensee shall induce or permit any person to be obligated directly or indirectly under more than one insurance premium finance agreement concurrently, for the purpose of obtaining a higher authorized charge than would otherwise be permitted."
+  - TX-P-0140 (Tex. Fin. Code §303.502): "(a) Except as inconsistent with this chapter: (1) a person subject to Chapter 651, Insurance Code, who contracts for, charges, or receives an interest rate authorized by this chapter remains subject to that chapter; and (2) a party to an insurance premium finance agreement, including an agreement for an open-end account, has all the rights provided by Chapter 651, Insurance Code."
+  - TX-P-0141 (Tex. Fin. Code §342.201): "(a) A loan contract under this chapter that is a regular transaction and is not secured by real property may provide for an interest charge on the cash advance that does not exceed the amount of add-on interest equal to the amount computed for the full term of the contract at an add-on interest amount equal to: (1) $18 for each $100 per year on the part of the cash advance that is less than or equal to the amount computed under Subchapter C, Chapter 341, using the reference base amount of $300; and (2) $8 for each $100 per year on the part of the cash advance that is more than the amount computed for Subdivision (1) but less than or equal to an amount computed under Subchapter C, Chapter 341, using the reference base amount of $2,500."
 
 **Rule BR-0045 Nothing about an insured's concurrent policies is split across PFAs to raise the charge**
 - TX requirement TX-Q-0041 Charges stay within ch. 342, start no earlier than the policy effective date or the insurer-payment date, and are computed on premiums less the down payment
@@ -32,6 +34,8 @@
   - TX-P-0086 (Tex. Ins. Code §651.109): "(b) For purposes of this section, a charge begins on the earlier of: (1) the date from which the insurer requires payment of the premium and payment was made to the insurer for the financed policy; or (2) the effective date of the policy."
   - TX-P-0087 (Tex. Ins. Code §651.109): "(c) The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."
   - TX-P-0104 (28 Tex. Admin. Code §25.45): "A licensee may make more than one insurance premium finance loan agreement with the same insured. However, no licensee shall induce or permit any person to be obligated directly or indirectly under more than one insurance premium finance agreement concurrently, for the purpose of obtaining a higher authorized charge than would otherwise be permitted."
+  - TX-P-0140 (Tex. Fin. Code §303.502): "(a) Except as inconsistent with this chapter: (1) a person subject to Chapter 651, Insurance Code, who contracts for, charges, or receives an interest rate authorized by this chapter remains subject to that chapter; and (2) a party to an insurance premium finance agreement, including an agreement for an open-end account, has all the rights provided by Chapter 651, Insurance Code."
+  - TX-P-0141 (Tex. Fin. Code §342.201): "(a) A loan contract under this chapter that is a regular transaction and is not secured by real property may provide for an interest charge on the cash advance that does not exceed the amount of add-on interest equal to the amount computed for the full term of the contract at an add-on interest amount equal to: (1) $18 for each $100 per year on the part of the cash advance that is less than or equal to the amount computed under Subchapter C, Chapter 341, using the reference base amount of $300; and (2) $8 for each $100 per year on the part of the cash advance that is more than the amount computed for Subdivision (1) but less than or equal to an amount computed under Subchapter C, Chapter 341, using the reference base amount of $2,500."
 
 ## LA-0037 An agent signs for the insured only above $1,000 of base premium
 - **What:** The portal refuses an agreement whose signer is the agent unless the financed policies' premium before taxes and fees exceeds $1,000, and PricingStage stops offering the agent as signer.
@@ -125,3 +129,15 @@
 **Rule BR-0041 We do not finance Texas Medical Liability JUA coverage; the portal blocks it**
 - TX requirement TX-Q-0045 Texas Medical Liability JUA coverage is financed only on its own PFA
   - TX-P-0105 (28 Tex. Admin. Code §25.47): "Insurance coverage provided by authority of the Insurance Code, Article 21.49-3 (Texas Medical Liability Insurance Underwriting Association Act) may not be financed in conjunction with other types of insurance under a single insurance premium finance agreement, but must be financed by a separate agreement."
+
+## LA-0045 Texas Automobile Insurance Plan policies are blocked
+- **What:** A policy written through the Texas Automobile Insurance Plan Association is blocked at pricing; we do not finance it.
+- **To whom:** agent
+- **When:** At extraction or pricing, when the carrier or plan is matched.
+- **Applies to:** every Texas deal with a TAIPA policy
+- **Built:** not_built (nothing; carrier matching does not flag TAIPA)
+- **Proof:** none (finding)
+
+**Rule BR-0056 We do not finance Texas Automobile Insurance Plan policies; the portal blocks them**
+- TX requirement TX-Q-0060 A Texas Automobile Insurance Plan policy is financed only after the TAIPA comparison disclosure, in English and Spanish
+  - TX-P-0139 (28 Tex. Admin. Code §25.9): "(a) Before an insurance premium finance company may finance a policy insured through the Texas Automobile Insurance Plan Association (TAIPA), it must require disclosure to the insured or prospective insured the payment plan available through TAIPA. A comparison between the terms of financing the policy with an insurance premium finance company and the use of the payment plan available through TAIPA must be made."

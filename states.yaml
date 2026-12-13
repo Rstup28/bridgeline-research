@@ -6,7 +6,7 @@ TX:
   serving: yes
   research: in_progress
   tier: null
-  coverage_enforced: false
+  coverage_enforced: true
 FL:
   licensed: applying
   serving: no
@@ -15,7 +15,7 @@ FL:
   coverage_enforced: false
 US:
   note: Federal law, brought in only where a Texas loan action needs it.
-  coverage_enforced: false
+  coverage_enforced: true
 AR:
   licensed: no
   serving: no

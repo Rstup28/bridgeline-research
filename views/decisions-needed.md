@@ -6,6 +6,13 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
+- **BR-0050** A move of the office, a new name or a move of accounts is filed with TDI 30 days ahead, and insureds are told. Stages: company. `rules/company.md`
+- **BR-0051** Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do. Stages: company. `rules/company.md`
+- **BR-0052** An advertising file is kept: every written solicitation, with its dates of use. Stages: company. `rules/company.md`
+- **BR-0053** Return premium on a live loan is credited the day it arrives as a current payment that reduces the next payments. Stages: servicing. `rules/company.md`
+- **BR-0054** We never offset money paid to an insured by mistake without telling them first in writing. Stages: servicing. `rules/company.md`
+- **BR-0055** Only insurance premiums, with their taxes and fees, are financed. Stages: no action yet. `rules/company.md`
+- **BR-0056** We do not finance Texas Automobile Insurance Plan policies; the portal blocks them. Stages: origination. `rules/company.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams
@@ -30,3 +37,4 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Stages: cancellation.
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Stages: origination.
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
+- **OQ-0021** Does the TDI licence carry "Bridgeline Premium Finance" as XT IPF's assumed name? Stages: no action yet.

@@ -39,13 +39,30 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 
 ```yaml
 stage: servicing
-what: When an insurer returns premium on a live loan (an audit, a coverage reduction, a policy cancelled by the insured mid-term), the amount is posted in NLS the day it arrives, the schedule or balance is adjusted, and the insured and the agent are told the new figures.
+what: When an insurer returns premium on a live loan (an audit, a coverage reduction, a policy cancelled
+  by the insured mid-term), the amount is posted in NLS the day it arrives, the schedule or balance is
+  adjusted, and the insured and the agent are told the new figures.
 to_whom: insured, agent
 when: The day the return premium arrives.
 applies_to: every Texas loan with return premium while the loan is live
-rules: [BR-0029]
+rules: [BR-0029, BR-0053]
 build: manual
-where: "no flow; ops by hand in NLS"
+where: no flow; ops by hand in NLS
+proof: none
+effective: {from: 2026-12-13, applies_to_loans: all}
+```
+
+## LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured
+
+```yaml
+stage: servicing
+what: Before any money paid to an insured by mistake is offset against the account, the insured is told in writing; a copy goes in the loan's file.
+to_whom: insured
+when: Before the offset.
+applies_to: every Texas loan with a mistaken payment
+rules: [BR-0054]
+build: manual
+where: "ops by hand"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

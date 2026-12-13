@@ -9,6 +9,11 @@
 - CA-0005 A move of the place of business is noticed to TDI first
 - CA-0006 Marketing is checked for rate claims before it is published
 - CA-0007 Every agency and partner agreement carries counsel's adoption language
+- CA-0008 The annual report and the assessment are filed by April 1
+- CA-0009 The licence is renewed by December 31
+- CA-0010 Office, name and account moves are filed 30 days ahead and insureds are told
+- CA-0011 Everyone working Texas loans is pointed to the corpus
+- CA-0012 The advertising file can be exported for an exam
 - LA-0004 Tripp approves the cancellation
 - LA-0007 TMLIUA copies of the NOITC and the cancellation request
 - LA-0008 The insurer's receipt of the NOC is recorded
@@ -32,3 +37,5 @@
 - LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
 - LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
 - LA-0044 Texas Medical Liability JUA coverage is blocked
+- LA-0045 Texas Automobile Insurance Plan policies are blocked
+- LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured

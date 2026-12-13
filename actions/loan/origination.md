@@ -133,3 +133,18 @@ where: nothing; carrier matching does not flag the JUA
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
+
+## LA-0045 Texas Automobile Insurance Plan policies are blocked
+
+```yaml
+stage: origination
+what: A policy written through the Texas Automobile Insurance Plan Association is blocked at pricing; we do not finance it.
+to_whom: agent
+when: At extraction or pricing, when the carrier or plan is matched.
+applies_to: every Texas deal with a TAIPA policy
+rules: [BR-0056]
+build: not_built
+where: "nothing; carrier matching does not flag TAIPA"
+proof: none
+effective: {from: 2026-12-13, applies_to_loans: all}
+```

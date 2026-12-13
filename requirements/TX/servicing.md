@@ -14,7 +14,7 @@ told to the insured promptly.
 ## TX-Q-0034 Additional premium is financed only by memorandum of agreement with the eleven disclosures, or by the insured's signature
 
 ```yaml
-provisions: [TX-P-0068, TX-P-0069, TX-P-0070]
+provisions: [TX-P-0068, TX-P-0069, TX-P-0070, TX-P-0153]
 interpretations: [TX-I-0006]
 topic: servicing.additional_premium
 effective: {from: 2005-04-01, applies_to_loans: all}

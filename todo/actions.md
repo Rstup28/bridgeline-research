@@ -292,13 +292,56 @@ for: [OQ-0020, BR-0047]
 
 Separate workstream. Answers OQ-0020 and sets DEC-0012, DEC-0014 and DEC-0015.
 
-## TD-0026 Development: block Texas Medical Liability JUA coverage at pricing
+## TD-0026 Development: block Texas Medical Liability JUA and Texas Automobile Insurance Plan policies at pricing
 
 ```yaml
 owner: development
 status: open
-for: [BR-0041, LA-0044]
+for: [BR-0041, LA-0044, BR-0056, LA-0045]
 ```
 
-Flag the Texas Medical Liability Insurance Underwriting Association in `carriers` and refuse a matched
-policy at pricing with a plain message to the agent.
+Flag the Texas Medical Liability Insurance Underwriting Association and the Texas Automobile Insurance
+Plan Association in `carriers` and refuse a matched policy at pricing with a plain message to the agent.
+
+
+## TD-0027 Development: print every PFA figure at 10 pt or larger and make the finance charge and APR stand out
+
+```yaml
+owner: development
+status: open
+for: [FORM-TX-PFA-LAYOUT, TX-Q-0038]
+```
+
+In `ipfa-pdf.service.ts`:
+- **Figures.** Raise box A, B and C values (9 pt), the first payment date (8 pt) and the schedule of
+  policies figures (7 pt) to at least 10 pt (651.153(c)).
+- **Titles.** Print the FINANCE CHARGE and ANNUAL PERCENTAGE RATE box titles larger or heavier than the
+  other two (651.153(b)).
+
+No wording changes, so counsel's confirmation stands.
+
+## TD-0028 Tripp: items for the next PFA revision with counsel
+
+```yaml
+owner: Tripp
+status: open
+for: [FORM-TX-PFA, BR-0020, BR-0036]
+after: [TD-0002]
+```
+
+1. **NSF fee.** Drop the $30 NSF fee for Texas (BR-0020).
+2. **Partner description.** A neutral description of a partner that is not a wholesale broker (an MGA).
+3. **Post-maturity rate.** The post-maturity rate wording, if TD-0002 says so (TD-0003).
+
+## TD-0029 Claude: bring the Memorandum of Agreement and any reinstatement request form into the corpus and check them
+
+```yaml
+owner: Claude
+status: open
+for: [FORM-TX-MOA, FORM-TX-REINSTATEMENT]
+```
+
+Find the current Memorandum of Agreement and any reinstatement request form in Dropbox. Copy them into
+`forms/files/` and check them:
+- **Memorandum of Agreement:** the eleven disclosures of 651.154(b).
+- **Reinstatement request:** the 25.31(h) contents, with the boldface disclaimer.

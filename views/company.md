@@ -15,3 +15,13 @@
 - **CA-0006** Marketing is checked for rate claims before it is published: Before publishing.; built: manual
 
 - **CA-0007** Every agency and partner agreement carries counsel's adoption language: At onboarding.; built: manual
+
+- **CA-0008** The annual report and the assessment are filed by April 1: By April 1 each year.; built: manual
+
+- **CA-0009** The licence is renewed by December 31: By December 31 each year.; built: manual
+
+- **CA-0010** Office, name and account moves are filed 30 days ahead and insureds are told: 30 days before the change.; built: manual
+
+- **CA-0011** Everyone working Texas loans is pointed to the corpus: On joining, and when a stage changes.; built: manual
+
+- **CA-0012** The advertising file can be exported for an exam: Kept continuously; exported for an exam.; built: partial

@@ -40,7 +40,7 @@ TX-P-0083 (§651.156) and TX-P-0084 (§651.164(c)).
 ## TX-Q-0041 Charges stay within ch. 342, start no earlier than the policy effective date or the insurer-payment date, and are computed on premiums less the down payment
 
 ```yaml
-provisions: [TX-P-0085, TX-P-0086, TX-P-0087, TX-P-0104]
+provisions: [TX-P-0085, TX-P-0086, TX-P-0087, TX-P-0104, TX-P-0140, TX-P-0141]
 topic: origination.rate
 effective: {from: 2005-04-01, applies_to_loans: all}
 ```

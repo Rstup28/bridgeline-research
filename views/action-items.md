@@ -14,6 +14,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0011** Find hand-mailed NOPFAs in Dropbox for the 35 live loans accepted since 2026-07-22. For: LA-0024.
 - **TD-0016** Check the borrower portal's payoff figure against NLS and against 342.351. For: LA-0030, BR-0026, TX-Q-0030.
 - **TD-0024** Claude: check the agency and partner agreements for counsel's adoption language. For: CA-0007.
+- **TD-0029** Claude: bring the Memorandum of Agreement and any reinstatement request form into the corpus and check them. For: FORM-TX-MOA, FORM-TX-REINSTATEMENT.
 
 ## Tripp
 
@@ -23,6 +24,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0017** Send WBD one memo with the open counsel questions. For: TD-0002, OQ-0009.
 - **TD-0019** File counsel's written confirmation of the Rule of 78s refund path in counsel/. For: OQ-0013, TX-I-0005.
 - **TD-0025** Tripp: the PFA eligibility workstream (signature and down-payment deadlines tied to the policy start date). For: OQ-0020, BR-0047.
+- **TD-0028** Tripp: items for the next PFA revision with counsel. For: FORM-TX-PFA, BR-0020, BR-0036. After TD-0002.
 
 ## development
 
@@ -34,7 +36,8 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0020** Development: an endorsement flow (Memorandum of Agreement). For: BR-0030, BR-0029, LA-0034.
 - **TD-0021** Development: a mid-term return premium flow. For: BR-0029, LA-0035.
 - **TD-0023** Development: the day-30 void-and-reprice queue. For: BR-0046, LA-0042.
-- **TD-0026** Development: block Texas Medical Liability JUA coverage at pricing. For: BR-0041, LA-0044.
+- **TD-0026** Development: block Texas Medical Liability JUA and Texas Automobile Insurance Plan policies at pricing. For: BR-0041, LA-0044, BR-0056, LA-0045.
+- **TD-0027** Development: print every PFA figure at 10 pt or larger and make the finance charge and APR stand out. For: FORM-TX-PFA-LAYOUT, TX-Q-0038.
 
 ## ops
 

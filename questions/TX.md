@@ -285,3 +285,15 @@ Most PFAs are signed before coverage is bound, so the clock rarely matters. When
 in force, the carrier can cancel for non-payment while we wait for a signature or a down payment, and a
 30-day window counted from sending is too long. Decide the deadlines and warnings measured from the
 policy start date, and how to handle a deal gracefully when the date has already passed.
+
+## OQ-0021 Does the TDI licence carry "Bridgeline Premium Finance" as XT IPF's assumed name?
+
+```yaml
+status: open
+meanwhile: 'Assume yes; counsel''s engagement is with "XT IPF, LLC dba Bridgeline Premium Finance".'
+who_can_answer: Tripp (look at the licence)
+depends: [BR-0050]
+```
+
+651.103 and 25.2 allow business only under the name on the licence. Every PFA, notice, email and the
+website say Bridgeline. If the licence shows only XT IPF, LLC, a name filing (25.29) is needed.

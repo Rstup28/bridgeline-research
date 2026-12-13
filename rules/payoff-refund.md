@@ -47,19 +47,16 @@ for a surplus after cancellation (TX-Q-0015).
 ## BR-0028 A refund we cannot deliver is held, and after three years reported and delivered to the Comptroller
 
 ```yaml
-requirements: {TX: [TX-Q-0032]}
+requirements:
+  TX: [TX-Q-0032, TX-Q-0055]
 trigger: legal_deadline
-priorities:
-  legal: Prop. Code chs. 72 and 74; a missed report is a penalty exposure of its own.
-  financial: Neutral; it is not our money.
-  agency: Neutral.
-  insured: Can still claim it from the Comptroller.
+priorities: {legal: Prop. Code chs. 72 and 74; a missed report is a penalty exposure of its own., financial: Neutral;
+    it is not our money., agency: Neutral., insured: Can still claim it from the Comptroller.}
 constraints: []
 decider: Tripp
 decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
-alternatives:
-  - Keep it on the books indefinitely. Not lawful.
+alternatives: [Keep it on the books indefinitely. Not lawful.]
 ```
 
 Settled C13. A refund is undeliverable when its ACH is returned and the insured cannot be reached for

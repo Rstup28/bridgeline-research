@@ -6,7 +6,7 @@ and processing and paying promptly.
 ## TX-Q-0024 Every insurer is told of the PFA and of who was paid the premium, at its own address
 
 ```yaml
-provisions: [TX-P-0050, TX-P-0034, TX-P-0035]
+provisions: [TX-P-0050, TX-P-0034, TX-P-0035, TX-P-0152]
 interpretations: [TX-I-0002]
 topic: funding.nopfa.content_and_recipient
 effective: {from: 2005-04-01, applies_to_loans: all}

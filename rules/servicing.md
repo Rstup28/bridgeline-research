@@ -27,20 +27,19 @@ reduction) and the balance falls. Both need a flow of their own (TD-0020, TD-002
 ## BR-0030 An endorsement is financed by Memorandum of Agreement, with the eleven disclosures sent before the first amended payment
 
 ```yaml
-requirements: {TX: [TX-Q-0034]}
+requirements:
+  TX: [TX-Q-0034, TX-Q-0056, TX-Q-0057]
 interpretations: [TX-I-0006]
 trigger: legal_deadline
-priorities:
-  legal: The disclosures before the first amended payment are what make the memorandum valid.
-  financial: Keeps the increase on the existing loan and its collateral.
-  agency: The agent signs the memorandum with the insured.
-  insured: Chooses whether to add the increase, and sees the new figures before paying them.
+priorities: {legal: The disclosures before the first amended payment are what make the memorandum valid.,
+  financial: Keeps the increase on the existing loan and its collateral., agency: The agent signs the
+    memorandum with the insured., insured: 'Chooses whether to add the increase, and sees the new figures
+    before paying them.'}
 constraints: []
 decider: Tripp
 decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
-alternatives:
-  - A new PFA for each endorsement. Heavier for the agent and the insured.
+alternatives: [A new PFA for each endorsement. Heavier for the agent and the insured.]
 ```
 
 Settled T11. The consolidation is at the insured's option. The form's late-charge and refund-method
@@ -74,19 +73,16 @@ until the structure is settled; this record is then rewritten from that work.
 ## BR-0032 Nothing about a live loan is deleted; records are kept at least four years after its final entry
 
 ```yaml
-requirements: {TX: [TX-Q-0036]}
+requirements:
+  TX: [TX-Q-0036, TX-Q-0054]
 trigger: legal_deadline
-priorities:
-  legal: Four years after the final entry; an examiner can ask for any of it.
-  financial: The records are also the lender audit's evidence.
-  agency: Neutral.
-  insured: Neutral.
+priorities: {legal: Four years after the final entry; an examiner can ask for any of it., financial: The
+    records are also the lender audit's evidence., agency: Neutral., insured: Neutral.}
 constraints: []
 decider: Tripp
 decided: 2026-12-13
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Delete after four years. Possible later; no need to build it now.
+alternatives: [Delete after four years. Possible later; no need to build it now.]
 ```
 
 Covers the database, NLS, the signed PFA and audit trail (settled C17), mailed notices and their proof,
