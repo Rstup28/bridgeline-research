@@ -370,3 +370,28 @@ scripts are not installed there, so nothing can read NLS production. Install the
 equivalent read-only client) in the environment, confirm the credentials are production's, and keep the
 production client free of any write command. Production has limited seats: the client must release its
 token when done. Until then, the daily NLS snapshots in Supabase (`nls_loan_history`) stand in.
+
+## TD-0032 Borrower portal payoff figure counts this period's interest twice
+
+```yaml
+owner: development
+status: open
+for: [LA-0030, BR-0026, TX-Q-0030, TD-0016]
+```
+
+ipf-borrower `calculatePayoffBalance` (`src/lib/nls/fetchLoanDetails.ts`). After the first payment the
+payoff is `principal + interestBalance + perdiem × daysInCurrentPeriod + fees + late charges`. NLS's
+`Current_Interest_Balance` already includes the interest earned so far in the current period, and
+`Days_In_Current_Period` is the whole period (31), so the interest from the period's start to today is
+counted twice. The insured is overcharged perdiem × days elapsed in the period. On NLS test loan 16 the
+portal's figure (9,141.40) closed the loan but left $29.01 in suspense; the right figure (principal plus
+the unpaid share of the full current period's interest, the 342.351 refund keeping interest through the
+next installment date) closed loans 15 and 17 cleanly with nothing left over (runs in
+`workflows/return-premium/notes/nls-runs-2026-12-13.txt`).
+
+The fix: perdiem × days remaining in the period, not the whole period. Equivalently, principal plus the
+full current period's interest less what has been paid toward it. Do not switch to NLS's own
+`Current_Payoff_Balance` either: after early payments it leaves principal outstanding and the loan does
+not close (test loans 8 and 14). The pre-first-payment branch (policy start date, prorated by
+days ÷ 30) is untested. No production loan has been paid off yet, so no insured has been overcharged.
+Close this item (`status: done`, `done: <date>`) when the fix ships, and update LA-0030's `build`.

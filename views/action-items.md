@@ -39,6 +39,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0023** Development: the day-30 void-and-reprice queue. For: BR-0046, LA-0042.
 - **TD-0026** Development: block Texas Medical Liability JUA and Texas Automobile Insurance Plan policies at pricing. For: BR-0041, LA-0044, BR-0056, LA-0045.
 - **TD-0027** Development: print every PFA figure at 10 pt or larger and make the finance charge and APR stand out. For: FORM-TX-PFA-LAYOUT, TX-Q-0038.
+- **TD-0032** Borrower portal payoff figure counts this period's interest twice. For: LA-0030, BR-0026, TX-Q-0030, TD-0016.
 
 ## ops
 

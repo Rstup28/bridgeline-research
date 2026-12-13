@@ -19,8 +19,9 @@ effective: {from: 2026-12-11, applies_to_loans: all}
 
 Partial: the figure re-derives NLS's payoff display rather than reading it. Before the first payment it
 counts days from the policy effective date; 342.351(c) counts from the date the loan was made. After the
-first payment it keeps interest through the next installment date, which is the Rule of 78s. Not yet
-checked against NLS for a live loan (TD-0016).
+first payment it means to keep interest through the next installment date, which is the Rule of 78s,
+but it counts the interest already earned this period twice, overcharging by perdiem × days elapsed
+(found in NLS test on 2026-12-13; fix is TD-0032). Not yet checked against NLS for a live loan (TD-0016).
 
 ## LA-0031 A payoff requested by phone or email is quoted the same day
 
