@@ -7,3 +7,11 @@
 - **CA-0002** Records are kept, and nothing about a live loan is deleted: Always.; built: partial
 
 - **CA-0003** A mailing address change is noticed to TDI and every insured 15 days ahead: At least 15 days before the change.; built: manual
+
+- **CA-0004** The rate and refund chart can be produced for an examiner or an insured: On request.; built: not_built
+
+- **CA-0005** A move of the place of business is noticed to TDI first: Before any move of the place of business.; built: manual
+
+- **CA-0006** Marketing is checked for rate claims before it is published: Before publishing.; built: manual
+
+- **CA-0007** Every agency and partner agreement carries counsel's adoption language: At onboarding.; built: manual

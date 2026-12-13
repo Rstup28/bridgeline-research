@@ -237,3 +237,28 @@ Split from OQ-0007 on 2026-12-13. Funding stage (NOPFA) and cancellation (NOC to
 Answered by Tripp, 2026-12-13: neither counts. Notice to the insurer is mailed to the insurer's own
 address; email to a carrier or a surplus lines agent is not notice, and an MGA's address is not the
 insurer's (consistent with TX-P-0035 (§25.64(b))).
+
+## OQ-0018 Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)?
+
+```yaml
+status: open
+meanwhile: 'Allow it under the agent attestation, with a placeholder that is never a blank (TX-I-0010).'
+who_can_answer: counsel
+depends: [TX-I-0010, BR-0037]
+```
+
+Common in practice: agencies send binders late (see BR-0024). A one-line confirmation from counsel would
+close it.
+
+## OQ-0019 Does the wholesaler need to be named by entity in the PFA's compensation disclosure?
+
+```yaml
+status: open
+meanwhile: 'Print counsel''s 2026-07-28 PFA wording ("the wholesale broker through which your coverage was placed"), as built.'
+who_can_answer: counsel
+depends: [TX-I-0008, BR-0036]
+```
+
+Counsel's 2026-07-20 memo says a non-retail party's disclosure "should include an entity name"; counsel's
+2026-07-28 PFA, which we print, names no entity. Ask which governs. Naming the entity is cheap: the
+portal knows the partner on every application (`applications.wholesaler_id`).

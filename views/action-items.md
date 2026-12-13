@@ -13,6 +13,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 
 - **TD-0011** Find hand-mailed NOPFAs in Dropbox for the 35 live loans accepted since 2026-07-22. For: LA-0024.
 - **TD-0016** Check the borrower portal's payoff figure against NLS and against 342.351. For: LA-0030, BR-0026, TX-Q-0030.
+- **TD-0024** Claude: check the agency and partner agreements for counsel's adoption language. For: CA-0007.
 
 ## Tripp
 
@@ -31,6 +32,8 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0015** Development: alerts after one business day of waiting, and a daily approval queue. For: BR-0025, DEC-0011, LA-0028, LA-0026.
 - **TD-0020** Development: an endorsement flow (Memorandum of Agreement). For: BR-0030, BR-0029, LA-0034.
 - **TD-0021** Development: a mid-term return premium flow. For: BR-0029, LA-0035.
+- **TD-0022** Development: a decline flow with an adverse action notice. For: BR-0039, LA-0040. After OQ-0008.
+- **TD-0023** Development: the acceptability review and the unsigned-PFA and down-payment queues. For: BR-0040, BR-0046, BR-0047, LA-0041, LA-0042, LA-0043.
 
 ## ops
 

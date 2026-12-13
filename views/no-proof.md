@@ -5,6 +5,10 @@
 - CA-0001 Each year, list undeliverable refunds and report and deliver the abandoned ones to the Comptroller
 - CA-0002 Records are kept, and nothing about a live loan is deleted
 - CA-0003 A mailing address change is noticed to TDI and every insured 15 days ahead
+- CA-0004 The rate and refund chart can be produced for an examiner or an insured
+- CA-0005 A move of the place of business is noticed to TDI first
+- CA-0006 Marketing is checked for rate claims before it is published
+- CA-0007 Every agency and partner agreement carries counsel's adoption language
 - LA-0004 Tripp approves the cancellation
 - LA-0007 TMLIUA copies of the NOITC and the cancellation request
 - LA-0008 The insurer's receipt of the NOC is recorded
@@ -24,3 +28,8 @@
 - LA-0032 An overpayment is refunded by ACH within 20 days
 - LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment
 - LA-0035 Mid-term return premium is credited the day it arrives and the insured is told
+- LA-0037 An agent signs for the insured only above $1,000 of base premium
+- LA-0040 A declined deal: the insured gets the reasons, the agent gets the decline
+- LA-0041 A signed PFA is checked for acceptability, and returned to the agent with the reason when it is not acceptable
+- LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
+- LA-0044 Texas Medical Liability JUA coverage goes on its own PFA

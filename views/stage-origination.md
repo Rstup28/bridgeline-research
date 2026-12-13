@@ -2,4 +2,137 @@
 
 # Loan stage: origination
 
-No actions written for this stage yet.
+## LA-0036 The PFA is generated from the Texas template with every required content and figure
+- **What:** The portal builds the PFA from the counsel-confirmed template, filling the 651.151(c) and 651.152 contents from the priced deal, and sends it through SignWell.
+- **To whom:** insured, agent
+- **When:** When the agent sends the agreement.
+- **Applies to:** every Texas loan
+- **Built:** built (ipf-portal: src/lib/services/ipfa-pdf/templates/pfa-2026-08-03.ts; createAgreementForApplication)
+- **Proof:** ipf-portal DB / agreements / ipfa_document_url
+
+**Rule BR-0034 Every Texas loan is written on the one counsel-confirmed Texas PFA template; only the deal's own fields change**
+- TX requirement TX-Q-0038 Every PFA is on our approved form and carries the required contents, clearly and conspicuously
+  - TX-P-0077 (Tex. Ins. Code §651.151): "(a) A premium finance agreement must be in writing on a form approved by the commissioner."
+  - TX-P-0079 (Tex. Ins. Code §651.151): "(c) A premium finance agreement must contain: (1) the name and business address of the insurance agent or broker negotiating the related insurance contract; (2) the name and residence or business address of the insured as specified by the insured; (3) the name and business location of the insurance premium finance company to which payments are to be made; (4) a description of each insurance contract involved; (5) the amount of the premium for each insurance contract; (6) the total amount of the premiums for all insurance contracts; (7) the amount of any down payment; (8) the principal balance, which is the difference between the amounts under Subdivisions (6) and (7); (9) the total amount of the finance charge, which must describe each amount included and use the term "finance charge"; and (10) the balance payable by the insured, which is the sum of the amounts under Subdivisions (8) and (9)."
+  - TX-P-0080 (Tex. Ins. Code §651.152): "Sec. 651.152. OTHER REQUIRED CONTENTS. In addition to the items required by Section 651.151, a premium finance agreement must contain the following, as applicable: (1) the finance charge expressed as an annual percentage rate, using the term "annual percentage rate"; (2) the number of installments required under the agreement; (3) the amount of each installment expressed in dollars; (4) the due date or period of each installment;"
+  - TX-P-0081 (Tex. Ins. Code §651.153): "Sec. 651.153. FORM OF DISCLOSURES. (a) The disclosures required by Sections 651.151 and 651.152 must be made clearly, conspicuously, and in meaningful sequence. (b) If the term "finance charge" or "annual percentage rate" is required to be used, the term must be printed more conspicuously than other required terminology. (c) Each numerical amount or percentage must be expressed as a figure and: (1) legibly handwritten; or (2) printed in not less than the equivalent of 10-point type, 75/1,000-inch computer type, or elite-size typewritten numerals."
+  - TX-P-0098 (28 Tex. Admin. Code §25.31): "(a) The Department shall review and approve, prior to use, all insurance premium finance business forms submitted as part of the initial application for license. Thereafter, each licensee shall insure that any business form used complies with the requirements of the Insurance Code, Chapter 24, and this chapter."
+  - TX-P-0100 (28 Tex. Admin. Code §25.31): "(c) The format of the Insurance Premium Finance Agreement shall be in accordance with the Insurance Code, Article 24.11."
+
+**Rule BR-0038 The finance charge accrues from the earliest policy effective date, on premiums less the down payment, at a rate within ch. 342**
+- TX requirement TX-Q-0041 Charges stay within ch. 342, start no earlier than the policy effective date or the insurer-payment date, and are computed on premiums less the down payment
+  - TX-P-0085 (Tex. Ins. Code §651.109): "(a) An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code."
+  - TX-P-0086 (Tex. Ins. Code §651.109): "(b) For purposes of this section, a charge begins on the earlier of: (1) the date from which the insurer requires payment of the premium and payment was made to the insurer for the financed policy; or (2) the effective date of the policy."
+  - TX-P-0087 (Tex. Ins. Code §651.109): "(c) The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."
+  - TX-P-0104 (28 Tex. Admin. Code §25.45): "A licensee may make more than one insurance premium finance loan agreement with the same insured. However, no licensee shall induce or permit any person to be obligated directly or indirectly under more than one insurance premium finance agreement concurrently, for the purpose of obtaining a higher authorized charge than would otherwise be permitted."
+
+**Rule BR-0045 Nothing about an insured's concurrent policies is split across PFAs to raise the charge**
+- TX requirement TX-Q-0041 Charges stay within ch. 342, start no earlier than the policy effective date or the insurer-payment date, and are computed on premiums less the down payment
+  - TX-P-0085 (Tex. Ins. Code §651.109): "(a) An insurance premium finance company may not take or receive from an insured a greater rate or charge than is authorized by Chapter 342, Finance Code."
+  - TX-P-0086 (Tex. Ins. Code §651.109): "(b) For purposes of this section, a charge begins on the earlier of: (1) the date from which the insurer requires payment of the premium and payment was made to the insurer for the financed policy; or (2) the effective date of the policy."
+  - TX-P-0087 (Tex. Ins. Code §651.109): "(c) The finance charge is computed on the balance of the premiums due after subtracting any down payment made by the insured in accordance with the premium finance agreement."
+  - TX-P-0104 (28 Tex. Admin. Code §25.45): "A licensee may make more than one insurance premium finance loan agreement with the same insured. However, no licensee shall induce or permit any person to be obligated directly or indirectly under more than one insurance premium finance agreement concurrently, for the purpose of obtaining a higher authorized charge than would otherwise be permitted."
+
+## LA-0037 An agent signs for the insured only above $1,000 of base premium
+- **What:** The portal refuses an agreement whose signer is the agent unless the financed policies' premium before taxes and fees exceeds $1,000, and PricingStage stops offering the agent as signer.
+- **To whom:** agent
+- **When:** When the agreement is created, and at the pricing to agreement_pending move.
+- **Applies to:** every Texas loan signed by the agent
+- **Built:** built (ipf-portal: src/lib/services/agreement/agent-signing.ts (409 AGENT_SIGNING_NOT_ALLOWED))
+- **Proof:** none (finding)
+
+**Rule BR-0035 The agent may sign for the insured only when the base premium financed exceeds $1,000, with the agency agreement as authority**
+- TX requirement TX-Q-0039 The insured dates and signs the PFA; the agent may sign for a commercial insured only when premiums exceed $1,000
+  - TX-P-0078 (Tex. Ins. Code §651.151): "(b) A premium finance agreement must be dated and signed by the insured. An agreement may be signed on behalf of the insured by the insured's agent if: (1) the agreement contains policies for other than personal, family, or household purposes; and (2) the premiums for the policies exceed $1,000."
+
+## LA-0038 The PFA prints each paid agent's compensation disclosure
+- **What:** Clause 11 prints, per deal, the agency's and the wholesaler's disclosure (existence below 2% of the amount financed, the percentage at 2% or more), computed from that party's own dollar compensation.
+- **To whom:** insured
+- **When:** In the PFA, at generation.
+- **Applies to:** every Texas loan where an agent is paid
+- **Built:** built (ipf-portal: src/lib/services/ipfa-pdf/compensation-disclosure.ts)
+- **Proof:** ipf-portal DB / agreements / ipfa_document_url
+
+**Rule BR-0036 Each paid agent's compensation is disclosed in the PFA: its source always, its percentage of the amount financed when 2% or more**
+- TX requirement TX-Q-0042 An agent is paid only under the commercial-lines exception: source disclosed in writing, percentage disclosed above 2%, based only on premiums actually financed
+  - TX-P-0088 (Tex. Ins. Code §651.110): "(a-1) A person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums may not: (1) directly or indirectly pay, allow, give, or offer to pay, allow, or give in any manner to an insurance agent or an employee of an insurance agent any consideration, compensation, or inducement for soliciting, accepting an application for, delivering, or administering premium finance agreements; (2) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share the profits of any person, partnership, or other entity if any portion of the share of profits is determined, either in whole or in part, by the amount of premium dollars financed or premium finance agreements placed; or (3) pay, allow, or offer to pay or allow an insurance agent or an employee of an insurance agent to share any portion of fees, including late fees, that are related to the premium finance agreement."
+  - TX-P-0089 (Tex. Ins. Code §651.110): "(f) Subsections (a-1) and (e) do not apply to a person, partnership, or other entity described by Subsection (a) and involved in transactions related to the financing of insurance premiums for commercial lines of insurance if, with respect to those transactions: (1) the insurance agent discloses in writing the source of any compensation to be received by the agent as a result of the insured entering into a premium finance agreement; (2) the agent provides in writing to the insured the amount of compensation, as a percentage of the premiums financed, if the amount of compensation received by the agent exceeds two percent of the premium amount financed; and (3) the amount of compensation is based only on actual premiums financed and is not paid as: (A) an advance on future premium finance agreements; or (B) a form of bonus for the agent agreeing to place finance agreements with the premium finance company."
+
+## LA-0039 A PFA with a policy number to follow needs the agent's attestation **(provisional: rests on an open question)**
+- **What:** Before the agreement is sent, any policy that is quote-only or lacks a usable policy number needs the agent's recorded attestation that the number will follow; the policy becomes a reconciliation target.
+- **To whom:** agent
+- **When:** At the pricing to agreement_pending move and at agreement creation.
+- **Applies to:** every Texas loan with a policy number still to come
+- **Built:** partial (ipf-portal: src/lib/services/attestations/; MISSING_POLICY_ATTESTATION_MODE (observe by default, enforce available))
+- **Proof:** ipf-portal DB / agreements / missing_policy_attestation_id
+
+**Rule BR-0037 A PFA goes out for signature only with every required content filled in; a policy number may follow under the agent's attestation**
+- TX requirement TX-Q-0040 We never take a PFA that is not fully completed and executed, or any waiver, wage assignment, real property lien or confession of judgment
+  - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
+  - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
+
+## LA-0040 A declined deal: the insured gets the reasons, the agent gets the decline
+- **What:** A written adverse action notice with the reasons to the insured, and a notice of the decline without reasons to the agent.
+- **To whom:** insured, agent
+- **When:** Within 30 days of the decision (OQ-0008's meanwhile).
+- **Applies to:** every Texas deal we decline
+- **Built:** not_built (nothing: applications.status 'rejected' is written by nothing)
+- **Proof:** none (finding)
+
+**Rule BR-0039 A declined PFA: the insured gets the reasons in writing; the agent is told of the decline without reasons**
+- TX requirement TX-Q-0043 A declined PFA: reasons go to the insured as Reg B requires; the agent is told of the denial without reasons
+  - TX-P-0101 (28 Tex. Admin. Code §25.41): "Notice of adverse action shall be sent to the insured, giving reasons for denial of any insurance premium finance agreement, as required by Regulation B of the Equal Credit Opportunity Act, 15 United States Code §§1691 et seq. Notice that the loan was denied shall be sent to the agent, but shall not include the reasons for denial."
+
+## LA-0041 A signed PFA is checked for acceptability, and returned to the agent with the reason when it is not acceptable
+- **What:** Within DEC-0016 of the insured's signature, a person or a check confirms the PFA is complete and acceptable (credit, OFAC, payee); if not, it is voided and the agent is told why.
+- **To whom:** agent
+- **When:** Within 1 working day of the insured's signature (DEC-0016).
+- **Applies to:** every Texas loan
+- **Built:** not_built (void path exists (void_agreement_to_ready); no acceptability review or return notice)
+- **Proof:** none (finding)
+
+**Rule BR-0040 We never change a PFA after it is sent; a change means void and re-send, and an unacceptable PFA goes back to the agent with the reason**
+- Decision DEC-0016 We decide whether a signed PFA is acceptable within 3 working days of receiving it: value **3**
+- TX requirement TX-Q-0044 We never alter a PFA without the insured's agreement, and return an unacceptable PFA to the agent within three working days
+  - TX-P-0103 (28 Tex. Admin. Code §25.43): "An insurance premium finance company may not alter any insurance premium finance agreement unless agreed to by the insured. The insurance premium finance company shall return any unacceptable agreement to the agent from whom it was received within three working days of the date of receipt."
+
+## LA-0042 An unsigned PFA is chased, flagged to ops at day 7 and queued for void at day 30 **(provisional: rests on an open question)**
+- **What:** The insured receives signing reminders; ops is warned at DEC-0012; at DEC-0013 the agreement goes to an approval queue to be voided.
+- **To whom:** insured, agent, ops
+- **When:** From the day the PFA is sent until it is signed or voided.
+- **Applies to:** every Texas PFA sent for signature
+- **Built:** partial (ipf-servicing: pfa-signing-reminder-scheduler (insured reminders, weekdays); no ops warning, no void queue)
+- **Proof:** ipf-portal DB / communication_outbox / sent_at
+
+**Rule BR-0046 An unsigned PFA is chased, then voided through an approval queue**
+- Decision DEC-0012 Ops is warned when a PFA sent for signature is still unsigned after 7 days: value **7**
+- Decision DEC-0013 A PFA still unsigned 30 days after it was sent goes to an approval queue to be voided: value **30**
+- TX requirement TX-Q-0040 We never take a PFA that is not fully completed and executed, or any waiver, wage assignment, real property lien or confession of judgment
+  - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
+  - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
+
+## LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
+- **What:** Ops is warned at DEC-0014 and asked to decide at DEC-0015 whether to keep chasing the agent or void the unfunded agreement.
+- **To whom:** ops, agent
+- **When:** Days 5 and 10 after the insured signs.
+- **Applies to:** every Texas loan
+- **Built:** not_built (nothing; the release gate holds the payout until the down payment clears (ipf-borrower release-gate.ts))
+- **Proof:** none (finding)
+
+**Rule BR-0047 A down payment that has not cleared is chased with the agent, and a person decides at day 10**
+- Decision DEC-0014 Ops is warned when a down payment has not cleared 5 days after the insured signs: value **5**
+- Decision DEC-0015 A person decides on a PFA whose down payment has not cleared 10 days after the insured signs: value **10**
+- TX requirement TX-Q-0044 We never alter a PFA without the insured's agreement, and return an unacceptable PFA to the agent within three working days
+  - TX-P-0103 (28 Tex. Admin. Code §25.43): "An insurance premium finance company may not alter any insurance premium finance agreement unless agreed to by the insured. The insurance premium finance company shall return any unacceptable agreement to the agent from whom it was received within three working days of the date of receipt."
+
+## LA-0044 Texas Medical Liability JUA coverage goes on its own PFA
+- **What:** A policy from the Texas Medical Liability Insurance Underwriting Association is financed only on its own agreement.
+- **To whom:** agent
+- **When:** At pricing.
+- **Applies to:** every Texas deal with JUA coverage
+- **Built:** not_built (nothing; carrier matching does not flag the JUA)
+- **Proof:** none (finding)
+
+**Rule BR-0041 Texas Medical Liability JUA coverage is financed only on its own PFA**
+- TX requirement TX-Q-0045 Texas Medical Liability JUA coverage is financed only on its own PFA
+  - TX-P-0105 (28 Tex. Admin. Code §25.47): "Insurance coverage provided by authority of the Insurance Code, Article 21.49-3 (Texas Medical Liability Insurance Underwriting Association Act) may not be financed in conjunction with other types of insurance under a single insurance premium finance agreement, but must be financed by a separate agreement."

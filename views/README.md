@@ -13,4 +13,4 @@ Loan stages:
 
 Also: [company actions](company.md), [forms](forms.md), [not built](not-built.md), [no proof](no-proof.md), [open questions](open-questions.md), [decisions needed](decisions-needed.md), [action items](action-items.md), [mail requirements](mail-requirements.md), [needs review](needs-review.md), [coverage](coverage.md).
 
-Records: company_action 3, counsel 30, decision 11, interpretation 7, loan_action 35, negative 1, provision 76, question 17, requirement 37, rule 32, source 427, todo 21
+Records: company_action 7, counsel 30, decision 16, interpretation 10, loan_action 44, negative 1, provision 105, question 19, requirement 48, rule 46, source 427, todo 24
