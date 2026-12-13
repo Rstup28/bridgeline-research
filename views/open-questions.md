@@ -13,4 +13,3 @@
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Meanwhile: Print the later of the due date plus 16 and the expected mailing date plus 11 (DEC-0002).
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Meanwhile: Allow it under the agent attestation, with a placeholder that is never a blank (TX-I-0010).
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Meanwhile: A 30-day window from the day the PFA is sent (DEC-0013); ops watches by hand any deal whose policy is already in force.
-- **OQ-0021** Does the TDI licence carry "Bridgeline Premium Finance" as XT IPF's assumed name? Meanwhile: Assume yes; counsel's engagement is with "XT IPF, LLC dba Bridgeline Premium Finance".

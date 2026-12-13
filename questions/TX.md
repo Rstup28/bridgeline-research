@@ -289,11 +289,13 @@ policy start date, and how to handle a deal gracefully when the date has already
 ## OQ-0021 Does the TDI licence carry "Bridgeline Premium Finance" as XT IPF's assumed name?
 
 ```yaml
-status: open
-meanwhile: 'Assume yes; counsel''s engagement is with "XT IPF, LLC dba Bridgeline Premium Finance".'
+status: answered
 who_can_answer: Tripp (look at the licence)
 depends: [BR-0050]
+answered_by: BR-0050
+answered: 2026-12-13
 ```
 
-651.103 and 25.2 allow business only under the name on the licence. Every PFA, notice, email and the
-website say Bridgeline. If the licence shows only XT IPF, LLC, a name filing (25.29) is needed.
+651.103 and 25.2 allow business only under the name on the licence. Answered by Tripp 2026-12-13: the
+TDI licence carries "Bridgeline Premium Finance" as XT IPF's assumed name, so no name filing is needed.
+

@@ -86,19 +86,17 @@ The corpus's stage views are the reference: what to do, and why.
 ## BR-0052 An advertising file is kept: every written solicitation, with its dates of use
 
 ```yaml
-requirements: {TX: [TX-Q-0053]}
+requirements:
+  TX: [TX-Q-0053]
 trigger: legal_deadline
-priorities:
-  legal: 25.73 asks for "all written communications soliciting the financing of insurance premiums", kept between examinations.
-  financial: Neutral.
-  agency: Neutral.
-  insured: Neutral.
+priorities: {legal: '25.73 asks for "all written communications soliciting the financing of insurance
+    premiums", kept between examinations.', financial: Neutral., agency: Neutral., insured: Neutral.}
 constraints: []
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Rely on C19 (advertising ignored). C19 dealt with deceptive advertising; the file is a separate duty an examiner can ask for.
+alternatives: [Rely on C19 (advertising ignored). C19 dealt with deceptive advertising; the file is a
+    separate duty an examiner can ask for.]
+decided: 2026-12-13
 ```
 
 Most of the file already exists in tools: the website and blog in git (bridgeline-pf-site), outreach email
@@ -108,19 +106,18 @@ with dates for an exam. Advertising names the licensee (25.72).
 ## BR-0053 Return premium on a live loan is credited the day it arrives as a current payment that reduces the next payments
 
 ```yaml
-requirements: {TX: [TX-Q-0056]}
+requirements:
+  TX: [TX-Q-0056]
 trigger: legal_deadline
-priorities:
-  legal: Method (1) of 25.50; effective the day received (25.52).
-  financial: No finance charge recomputed; the loan pays off sooner.
-  agency: Neutral.
-  insured: Pays less, sooner; told the new figures (BR-0029).
+priorities: {legal: Method (1) of 25.50; effective the day received (25.52)., financial: No finance charge
+    recomputed; the loan pays off sooner., agency: Neutral., insured: 'Pays less, sooner; told the new
+    figures (BR-0029).'}
 constraints: []
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Method (2), crediting the finance charge on the returned premium and revising the schedule. Fairer to the insured on a large return; more work in NLS.
+alternatives: ['Method (2), crediting the finance charge on the returned premium and revising the schedule.
+    Fairer to the insured on a large return; more work in NLS.']
+decided: 2026-12-13
 ```
 
 Sets how LA-0035 posts mid-term return premium.
@@ -167,19 +164,16 @@ Motor club dues never reach a commercial PFA in practice; recorded so the extrac
 ## BR-0056 We do not finance Texas Automobile Insurance Plan policies; the portal blocks them
 
 ```yaml
-requirements: {TX: [TX-Q-0060]}
+requirements:
+  TX: [TX-Q-0060]
 trigger: legal_deadline
-priorities:
-  legal: 25.9 requires a bilingual comparison form before financing a TAIPA policy.
-  financial: Neutral.
-  agency: Rare; assigned-risk auto.
-  insured: Neutral.
+priorities: {legal: 25.9 requires a bilingual comparison form before financing a TAIPA policy., financial: Neutral.,
+  agency: Rare; assigned-risk auto., insured: Neutral.}
 constraints: []
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Finance them with the TDI comparison form, in English and Spanish, kept for examiners.
+alternatives: ['Finance them with the TDI comparison form, in English and Spanish, kept for examiners.']
+decided: 2026-12-13
 ```
 
 The same treatment as the JUA (BR-0041).
