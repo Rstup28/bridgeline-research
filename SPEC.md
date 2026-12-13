@@ -353,6 +353,9 @@ ones by owner. When one is done, the records it serves change in the same commit
 - **Records are superseded, never edited in substance.** This applies to requirements, rules,
   decisions and actions. The new record cites the one it replaces and says what changed and why.
   Fixing a typo is an edit; changing what we do is a new record.
+- **A proposed record is a draft, not a version.** Until Tripp decides it, a `status: proposed` record is
+  revised in place; superseding applies only once a record is decided and in force. This keeps one version
+  of each rule while a design is still moving.
 - **Every requirement, rule, decision and action carries `effective`:**
   - `from`: a date;
   - `to`: a date, once superseded;

@@ -10,6 +10,10 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **BR-0051** Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do. Stages: company. `rules/company.md`
 - **BR-0054** We never offset money paid to an insured by mistake without telling them first in writing. Stages: servicing. `rules/company.md`
 - **BR-0055** Only insurance premiums, with their taxes and fees, are financed. Stages: no action yet. `rules/company.md`
+- **BR-0063** Each insurer gets its NOPFA by mail at its TDI address of record, once its policies are verified and paid, or by day 25, unless its carrier is in doubt. Stages: funding. `rules/funding.md`
+- **BR-0065** Each loan's payout waits on one list of requirements; the binder check is on it unless the agency's setting is off, and three can be waived per loan. Stages: funding. `rules/funding.md`
+- **BR-0066** Every agency is asked for its documents from countersignature, in one daily email per loan, worded by what they hold up. Stages: funding. `rules/funding.md`
+- **BR-0070** NLS status follows the loan's progress; a down payment that bounces before payout sends the loan back to down payment pending and keeps the countersignature. Stages: funding. `rules/funding.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams

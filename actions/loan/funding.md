@@ -133,7 +133,7 @@ what: The gross credit, or every split payout, is sent the business day the rele
 to_whom: agency, billing parties
 when: The business day the gate opens; ops alerted after one business day waiting (LA-0028).
 applies_to: every Texas loan
-rules: [BR-0062, BR-0064, BR-0068, BR-0070]
+rules: [BR-0062, BR-0064, BR-0065, BR-0070]
 build: partial
 where: 'ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p)'
 proof: {system: ipf-portal DB, table: disbursement_outbox, field: mt_credit_sent_at}
@@ -151,7 +151,7 @@ what: For each insurer on the loan, the Notice of Premium Finance Agreement nami
 to_whom: insurer
 when: Once every policy with that insurer is verified and its payout approved; never later than day 25 after countersignature (DEC-0017).
 applies_to: every Texas loan whose payout record isn't closed with no premium sent
-rules: [BR-0067]
+rules: [BR-0063]
 build: differs
 where: "ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9)"
 channel: mail
@@ -170,7 +170,7 @@ what: One email per loan each weekday to the agent of record, collaborators copi
 to_whom: agent
 when: From the first weekday run at least 12 hours after countersignature, until everything is in.
 applies_to: every Texas loan
-rules: [BR-0069]
+rules: [BR-0066]
 build: partial
 where: "ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7)"
 channel: email
@@ -186,7 +186,7 @@ what: The binder (read with the invoice) is compared with what was financed; a m
 to_whom: ops
 when: When the binder is uploaded.
 applies_to: every Texas loan with a policy financed off a quote
-rules: [BR-0068]
+rules: [BR-0065]
 build: differs
 where: "ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4)"
 proof: {system: ipf-portal DB, table: reconciliation_records, field: status}
