@@ -351,3 +351,32 @@ Find the current Memorandum of Agreement and any reinstatement request form in D
 `forms/files/` and check them:
 - **Memorandum of Agreement:** the eleven disclosures of 651.154(b).
 - **Reinstatement request:** the 25.31(h) contents, with the boldface disclaimer.
+
+## TD-0030 Tripp: give Claude cloud sessions read-only access to NLS production
+
+```yaml
+owner: Tripp
+status: open
+for: [LA-0035, LA-0024, LA-0026]
+```
+
+The workflow maps and audits need each loan's NLS transaction and status history: the only record of
+work posted by hand in NLS. The cloud environment holds NLS credentials, but the `nls-prod` skill's
+scripts are not installed there, so nothing can read NLS production. Install the skill's scripts (or an
+equivalent read-only client) in the environment, confirm the credentials are production's, and keep the
+production client free of any write command. Production has limited seats: the client must release its
+token when done. Until then, the daily NLS snapshots in Supabase (`nls_loan_history`) stand in.
+
+## TD-0031 Tripp: give Claude read-only access to the operating bank feed
+
+```yaml
+owner: Tripp
+status: open
+for: [LA-0035, LA-0026]
+```
+
+Money from insurers, agencies and wholesalers (return premium, refunds, unearned premium) lands in the
+bank account and is not matched to a loan anywhere today. A read-only feed of that account's
+transactions (or the monthly export bridgeline-close reads) lets the workflow maps and audits trace a
+case from the deposit to the loan. Modern Treasury already has a read-only key in the cloud environment
+(`MT_READONLY_ORG_ID`, `MT_READONLY_API_KEY`) and works.

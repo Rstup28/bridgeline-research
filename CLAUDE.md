@@ -31,6 +31,7 @@ ticket, Slack or a public artifact. Refer to it by issue ID (`COUNSEL-TX-2026-07
 | Action items by owner, and the research queue | `views/action-items.md` |
 | Forms and whether each meets the law | `views/forms.md` |
 | The four servicing workflows being designed | `todo/workstreams.md` |
+| A workflow's map, audit and the pipeline that automates it | `workflows/README.md` |
 | A record by ID | `grep -rn "^## BR-0030" --include=*.md .` (any ID: `TX-P-`, `TX-Q-`, `TX-I-`, `BR-`, `DEC-`, `LA-`, `CA-`, `FORM-TX-`, `OQ-`, `TD-`, `COUNSEL-TX-`) |
 | Everything that cites a record | `grep -rn "BR-0030" --include=*.md . \| grep -v views/` |
 | A manual procedure ops follows until the system does it | `procedures/` (linked from the stage view) |
