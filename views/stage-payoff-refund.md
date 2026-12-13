@@ -2,4 +2,56 @@
 
 # Loan stage: payoff-refund
 
-No actions written for this stage yet.
+## LA-0030 The borrower portal shows a live payoff figure and takes payment of it **(provisional: rests on an open question)**
+- **What:** The insured sees the payoff amount, with the Rule of 78s refund credit applied, and can pay it by ACH; a paid-in-full email follows.
+- **To whom:** insured
+- **When:** At any time while the loan is open.
+- **Applies to:** every Texas loan
+- **Built:** partial (ipf-borrower: calculatePayoffBalance (src/lib/nls/fetchLoanDetails.ts), payment/create, paid-in-full email)
+- **Proof:** ipf-portal DB / payments / created_at
+
+**Rule BR-0026 Payoff is self-serve in the borrower portal, from a live figure that applies the Rule of 78s refund credit**
+- TX requirement TX-Q-0029 The insured may pay off at any time and gets a refund credit of unearned finance charge; none under $5
+  - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
+  - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
+  - TX-P-0061 (Tex. Fin. Code §342.353): "Sec. 342.353. NO REFUND ON PARTIAL PREPAYMENT OR OF AMOUNT LESS THAN $1. A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."
+- TX requirement TX-Q-0030 The refund credit is computed by the Rule of 78s (342.351)
+  - TX-P-0058 (Tex. Fin. Code §342.351): "(b) If the contract is prepaid in full, including payment in cash or by a new loan or renewal of the loan, or if the lender demands payment in full of the unpaid balance, after the first installment due date but before the final installment due date, the lender shall refund or credit to the borrower the amount computed by: (1) dividing the sum of the periodic balances scheduled to follow the installment date after the date of the prepayment or demand, as appropriate, by the sum of all the periodic balances under the schedule of payments set out in the loan contract; and (2) multiplying the total interest contracted for under Section 342.252 or 342.301, as appropriate, by the result under Subdivision (1)."
+  - TX-P-0059 (Tex. Fin. Code §342.351): "(c) If the prepayment in full or demand for payment in full occurs before the first installment due date, the lender shall: (1) retain an amount computed by: (A) dividing 30 into the amount that could be retained if the first installment period were one month and the loan were prepaid in full on the date the first installment is due; and (B) multiplying the result under Paragraph (A) by the number of days in the period beginning on the date the loan was made and ending on the date of the prepayment or demand; and (2) refund or credit to the borrower the amount computed by subtracting the amount retained under Subdivision (1) from the interest contracted for under Section 342.252 or 342.301, as appropriate."
+  - TX-P-0060 (Tex. Fin. Code §342.352): "(a) This section applies to a loan contract: (1) that includes precomputed interest and to which Section 342.351 does not apply; (2) that includes interest contracted for under Section 342.201 or 342.260; or (3) that has a term of more than 60 months."
+- TX requirement TX-Q-0031 The payoff amount is quoted to the insured or a co-obligor on request
+  - TX-P-0062 (28 Tex. Admin. Code §25.46): "When an insured or co-obligor asks the licensee for the net amount necessary to pay the insured's indebtedness in full, the licensee shall quote the requested information to the person making such inquiry."
+
+## LA-0031 A payoff requested by phone or email is quoted the same day **(provisional: rests on an open question)**
+- **What:** Ops quotes the same figure the portal shows, good through a stated date, and logs the contact.
+- **To whom:** insured or co-obligor
+- **When:** The day the request arrives.
+- **Applies to:** every Texas loan
+- **Built:** manual (ops, from the borrower portal figure or NLS)
+- **Proof:** none (finding)
+
+**Rule BR-0026 Payoff is self-serve in the borrower portal, from a live figure that applies the Rule of 78s refund credit**
+- TX requirement TX-Q-0029 The insured may pay off at any time and gets a refund credit of unearned finance charge; none under $5
+  - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
+  - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
+  - TX-P-0061 (Tex. Fin. Code §342.353): "Sec. 342.353. NO REFUND ON PARTIAL PREPAYMENT OR OF AMOUNT LESS THAN $1. A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."
+- TX requirement TX-Q-0030 The refund credit is computed by the Rule of 78s (342.351)
+  - TX-P-0058 (Tex. Fin. Code §342.351): "(b) If the contract is prepaid in full, including payment in cash or by a new loan or renewal of the loan, or if the lender demands payment in full of the unpaid balance, after the first installment due date but before the final installment due date, the lender shall refund or credit to the borrower the amount computed by: (1) dividing the sum of the periodic balances scheduled to follow the installment date after the date of the prepayment or demand, as appropriate, by the sum of all the periodic balances under the schedule of payments set out in the loan contract; and (2) multiplying the total interest contracted for under Section 342.252 or 342.301, as appropriate, by the result under Subdivision (1)."
+  - TX-P-0059 (Tex. Fin. Code §342.351): "(c) If the prepayment in full or demand for payment in full occurs before the first installment due date, the lender shall: (1) retain an amount computed by: (A) dividing 30 into the amount that could be retained if the first installment period were one month and the loan were prepaid in full on the date the first installment is due; and (B) multiplying the result under Paragraph (A) by the number of days in the period beginning on the date the loan was made and ending on the date of the prepayment or demand; and (2) refund or credit to the borrower the amount computed by subtracting the amount retained under Subdivision (1) from the interest contracted for under Section 342.252 or 342.301, as appropriate."
+  - TX-P-0060 (Tex. Fin. Code §342.352): "(a) This section applies to a loan contract: (1) that includes precomputed interest and to which Section 342.351 does not apply; (2) that includes interest contracted for under Section 342.201 or 342.260; or (3) that has a term of more than 60 months."
+- TX requirement TX-Q-0031 The payoff amount is quoted to the insured or a co-obligor on request
+  - TX-P-0062 (28 Tex. Admin. Code §25.46): "When an insured or co-obligor asks the licensee for the net amount necessary to pay the insured's indebtedness in full, the licensee shall quote the requested information to the person making such inquiry."
+
+## LA-0032 An overpayment is refunded by ACH within 20 days
+- **What:** Any amount received beyond what the loan owes is refunded in full by ACH to the insured's account on file.
+- **To whom:** insured
+- **When:** Within 20 days of receiving it.
+- **Applies to:** every Texas loan with a credit balance
+- **Built:** manual (no refund flow in ipf-borrower; ops by hand)
+- **Proof:** none (finding)
+
+**Rule BR-0027 Any amount paid beyond what is owed is refunded in full by ACH within 20 days**
+- TX requirement TX-Q-0029 The insured may pay off at any time and gets a refund credit of unearned finance charge; none under $5
+  - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
+  - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
+  - TX-P-0061 (Tex. Fin. Code §342.353): "Sec. 342.353. NO REFUND ON PARTIAL PREPAYMENT OR OF AMOUNT LESS THAN $1. A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."

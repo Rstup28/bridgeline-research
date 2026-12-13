@@ -9,7 +9,7 @@
 - **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Meanwhile: Send delay notices
 - **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: n/a
 - **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Meanwhile: Accrue at the PFA rate, never above 18% a year (BR-0011, Tripp 2026-12-13, on COUNSEL-TX-2026-01-13#2 and #3). Confirm with WBD (TD-0002); update the PFA if needed (TD-0003).
-- **OQ-0013** Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it? Meanwhile: Ask counsel; Tripp's written question unanswered
+- **OQ-0013** Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it? Meanwhile: Rule of 78s (342.351), which counsel said complies (COUNSEL-TX-2026-01-13#1)
 - **OQ-0014** Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter. Meanwhile: Follow 25.27
 - **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Meanwhile: No Arkansas loans until answered; if we ever cancel an Arkansas policy, send a 10-day notice of intent to the insured and the agent of record before any notice to the insurer
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Meanwhile: Print the later of the due date plus 16 and the expected mailing date plus 11 (DEC-0002).

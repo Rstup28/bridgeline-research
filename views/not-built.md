@@ -2,6 +2,7 @@
 
 # Not built or not fully built
 
+- CA-0001 Each year, list undeliverable refunds and report and deliver the abandoned ones to the Comptroller: manual (Tripp, by hand; nothing in the system tracks undeliverable refunds)
 - LA-0004 Tripp approves the cancellation: not_built (ipf-portal: approval queue (not built))
 - LA-0005 NOC mailed to the insurer: differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to the mail vendor)
 - LA-0006 NOC copies mailed to the insured and the agent, and filed: differs (ipf-servicing: same NOC mail request, one piece per recipient)
@@ -28,3 +29,6 @@
 - LA-0027 Delay notice to the insured and the agent: not_built (not built)
 - LA-0028 Ops alerted after one business day waiting for approval or for a payee: partial (ipf-borrower: Slack alerts on creation (notifyDisbursementPendingApproval, held alerts); no alert on age; no daily queue)
 - LA-0029 Financing statement sent with each payout: not_built (not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it)
+- LA-0030 The borrower portal shows a live payoff figure and takes payment of it: partial (ipf-borrower: calculatePayoffBalance (src/lib/nls/fetchLoanDetails.ts), payment/create, paid-in-full email)
+- LA-0031 A payoff requested by phone or email is quoted the same day: manual (ops, from the borrower portal figure or NLS)
+- LA-0032 An overpayment is refunded by ACH within 20 days: manual (no refund flow in ipf-borrower; ops by hand)

@@ -188,3 +188,27 @@ Treasury approval or with no payee; a daily list of everything waiting; and the 
 acceptance to payout recorded per loan.
 Input to the disbursement and NOPFA redesign workstream.
 
+
+## TD-0016 Check the borrower portal's payoff figure against NLS and against 342.351
+
+```yaml
+owner: Claude
+status: open
+for: [LA-0030, BR-0026, TX-Q-0030]
+```
+
+For a few live loans: compare the portal figure with NLS's own payoff; confirm the pre-first-payment
+start date (policy effective date in code, date the loan was made in 342.351(c)); confirm the refund
+credit matches the Rule of 78s and that no credit under $5 is given or withheld wrongly.
+
+## TD-0017 Send WBD one memo with the open counsel questions
+
+```yaml
+owner: Tripp
+status: open
+for: [TD-0002, OQ-0001, OQ-0009, OQ-0013, OQ-0017]
+```
+
+The live PFA's post-maturity rate wording (TD-0002), county-mutual authorizations (OQ-0001), 25.44 delay
+notices (OQ-0009), the refund method for an 18%-route loan (OQ-0013), and email or MGA addresses as notice
+to the insurer (OQ-0017). The per-program question (OQ-0011) is being handled separately.

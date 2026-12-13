@@ -171,9 +171,9 @@ Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2
 ```yaml
 legacy_ids: [C5b]
 status: open
-meanwhile: "Ask counsel; Tripp's written question unanswered"
+meanwhile: "Rule of 78s (342.351), which counsel said complies (COUNSEL-TX-2026-01-13#1)"
 who_can_answer: counsel
-depends: []
+depends: [TX-Q-0030, BR-0026]
 ```
 
 Refund method: does an 18%-route loan have to use 342.352, and is the Rule of 78s allowed for it?
