@@ -113,13 +113,58 @@ priorities: {legal: Method (1) of 25.50; effective the day received (25.52)., fi
     figures (BR-0029).'}
 constraints: []
 decider: Tripp
-effective: {from: 2026-12-13, applies_to_loans: all}
+effective: {from: 2026-12-13, to: 2026-12-13, applies_to_loans: all}
+superseded_by: BR-0058
 alternatives: ['Method (2), crediting the finance charge on the returned premium and revising the schedule.
     Fairer to the insured on a large return; more work in NLS.']
 decided: 2026-12-13
 ```
 
 Sets how LA-0035 posts mid-term return premium.
+
+## BR-0058 A credit owed to the insured lowers the next installment when it is smaller than that installment; otherwise it erases the final installments
+
+```yaml
+requirements:
+  TX: [TX-Q-0056, TX-Q-0058, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: 25.50 and 25.56 each allow both treatments. Under one installment we use 25.50(1) / 25.56(a); otherwise 25.56(b), with 25.50(2)'s credit to the final maturing installments. Effective the day received (25.52), and the insured is told the amount, the date and the method (25.50(3), 25.56).
+  financial: The insured keeps paying the same amount every month, so a large credit never becomes months with no payment followed by a tail we have to collect. Interest accrues daily on the balance, so the credit cuts interest by itself.
+  agency: The client's monthly payment does not jump around; the loan simply ends sooner.
+  insured: Pays less interest and finishes early, the way an extra payment works on a car loan.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Always credit the next payments (BR-0053, 25.50(1)). Rejected; a large credit means several skipped months and then a tail of payments, often with no coverage behind them.
+  - Shrink every remaining payment and keep the end date (the other reading of 25.50(2)). Rejected; less protective, and payments change every time a credit lands.
+```
+
+Tripp, 2026-12-13: "If the overcharge is less than the next installment, we'll apply it against the next
+installment (simplest approach). If the overcharge is greater than the next installment, we'll use method 2
+and apply the credit to the final maturing installments", and "the insured keeps paying the same amount
+and finishes early. this is the most protective for us, and how auto loans, etc work, so people should be
+used to it. they end up paying less in interest because the final installments are erased."
+
+**What it covers.** Every amount we credit to a live loan on the insured's behalf: return premium on a live
+loan (an audit, a coverage reduction, a policy the insured cancels while others stay in force), an
+overcharge or other error found in the insured's favour (25.56), and any similar adjustment. A credit equal
+to the next installment counts as "one installment or more" and goes to the end.
+
+**What it does not cover.** A surplus beyond everything owed is refunded (BR-0009, BR-0027). Money we paid an
+insured by mistake is offset only with notice (BR-0054). Whether an insured's own payment above the
+installment follows the same rule is not decided: NLS today treats it as paid ahead (BPF-3374955's two
+$1,000 payments on a $524 installment, 10/14 and 11/23, left nothing due on 11/08 or 12/08 and the maturity
+unchanged).
+
+**How it lands in the systems.** A plain NLS PAYMENT pays ahead, so a credit of one installment or more needs
+a transaction that reduces principal without advancing the next due date (not yet identified; to be tested
+in NLS test). Autopay keeps debiting the full installment in that case. A credit under one installment
+lowers the next autopay debit through the subscription's pending credit. Every rule that credits a loan
+(LA-0035 and the cancellation and payoff stages) follows this one.
+
 
 ## BR-0054 We never offset money paid to an insured by mistake without telling them first in writing
 
