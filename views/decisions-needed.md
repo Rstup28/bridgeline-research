@@ -6,8 +6,6 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0041** Texas Medical Liability JUA coverage is financed only on its own PFA. Stages: origination. `rules/origination.md`
-- **BR-0042** The pricing grid and the Rule of 78s table are our rate and refund chart, printable on request. Stages: company. `rules/origination.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams

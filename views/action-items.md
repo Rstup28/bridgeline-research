@@ -34,6 +34,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0020** Development: an endorsement flow (Memorandum of Agreement). For: BR-0030, BR-0029, LA-0034.
 - **TD-0021** Development: a mid-term return premium flow. For: BR-0029, LA-0035.
 - **TD-0023** Development: the day-30 void-and-reprice queue. For: BR-0046, LA-0042.
+- **TD-0026** Development: block Texas Medical Liability JUA coverage at pricing. For: BR-0041, LA-0044.
 
 ## ops
 

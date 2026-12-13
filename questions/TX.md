@@ -115,6 +115,11 @@ depends: [BR-0039]
 
 Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Does TAC 25.41's "reasons in every case" add to it?
 
+Revenue is not needed to comply: the $1 million tiers nest. Meeting the $1 million-or-less tier (a
+statement of action, oral or written, and the right to request reasons, which may be disclosed at
+application with the ECOA notice, 1002.9(a)(3)(i)) also meets the larger-business tier
+(1002.9(a)(3)(ii)). Lenders that do not collect revenue treat every applicant as the smaller tier.
+
 ## OQ-0009 TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step?
 
 ```yaml

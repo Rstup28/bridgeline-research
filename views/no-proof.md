@@ -31,4 +31,4 @@
 - LA-0037 An agent signs for the insured only above $1,000 of base premium
 - LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
 - LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
-- LA-0044 Texas Medical Liability JUA coverage goes on its own PFA
+- LA-0044 Texas Medical Liability JUA coverage is blocked

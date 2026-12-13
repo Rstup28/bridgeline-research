@@ -118,17 +118,18 @@ proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-## LA-0044 Texas Medical Liability JUA coverage goes on its own PFA
+## LA-0044 Texas Medical Liability JUA coverage is blocked
 
 ```yaml
 stage: origination
-what: A policy from the Texas Medical Liability Insurance Underwriting Association is financed only on its own agreement.
+what: A policy from the Texas Medical Liability Insurance Underwriting Association is blocked at pricing;
+  we do not finance it.
 to_whom: agent
-when: At pricing.
+when: At extraction or pricing, when the carrier is matched.
 applies_to: every Texas deal with JUA coverage
 rules: [BR-0041]
 build: not_built
-where: "nothing; carrier matching does not flag the JUA"
+where: nothing; carrier matching does not flag the JUA
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

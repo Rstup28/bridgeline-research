@@ -3,13 +3,14 @@
 ## CA-0004 The rate and refund chart can be produced for an examiner or an insured
 
 ```yaml
-what: A printable chart of the pricing grid's rates and the Rule of 78s refund table, kept in step with the engine.
+what: A printable chart of the pricing grid's rates and the Rule of 78s refund table, kept in step with
+  the engine.
 to_whom: TDI examiners, insureds who ask
-when: On request.
+when: When the first TDI exam is scheduled; then on request.
 applies_to: the company
 rules: [BR-0042]
-build: not_built
-where: "nothing; the grid lives in src/lib/pricing/ and the refund in NLS"
+build: manual
+where: Tripp, when the exam is scheduled
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

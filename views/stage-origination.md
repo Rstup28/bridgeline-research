@@ -114,14 +114,14 @@
   - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
   - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
 
-## LA-0044 Texas Medical Liability JUA coverage goes on its own PFA
-- **What:** A policy from the Texas Medical Liability Insurance Underwriting Association is financed only on its own agreement.
+## LA-0044 Texas Medical Liability JUA coverage is blocked
+- **What:** A policy from the Texas Medical Liability Insurance Underwriting Association is blocked at pricing; we do not finance it.
 - **To whom:** agent
-- **When:** At pricing.
+- **When:** At extraction or pricing, when the carrier is matched.
 - **Applies to:** every Texas deal with JUA coverage
 - **Built:** not_built (nothing; carrier matching does not flag the JUA)
 - **Proof:** none (finding)
 
-**Rule BR-0041 Texas Medical Liability JUA coverage is financed only on its own PFA**
+**Rule BR-0041 We do not finance Texas Medical Liability JUA coverage; the portal blocks it**
 - TX requirement TX-Q-0045 Texas Medical Liability JUA coverage is financed only on its own PFA
   - TX-P-0105 (28 Tex. Admin. Code §25.47): "Insurance coverage provided by authority of the Insurance Code, Article 21.49-3 (Texas Medical Liability Insurance Underwriting Association Act) may not be financed in conjunction with other types of insurance under a single insurance premium finance agreement, but must be financed by a separate agreement."

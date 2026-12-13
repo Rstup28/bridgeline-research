@@ -164,43 +164,44 @@ Decided by Tripp 2026-12-13. Everything is checked before the PFA is sent, so a 
 happen in practice; the rule is here so that, if one ever does, it is handled by hand within DEC-0016.
 The void-and-re-send path exists (`void_agreement_to_ready`).
 
-## BR-0041 Texas Medical Liability JUA coverage is financed only on its own PFA
+## BR-0041 We do not finance Texas Medical Liability JUA coverage; the portal blocks it
 
 ```yaml
-requirements: {TX: [TX-Q-0045]}
+requirements:
+  TX: [TX-Q-0045]
 trigger: legal_deadline
-priorities:
-  legal: 25.47.
-  financial: Neutral.
-  agency: Rare; a medical practice's malpractice policy from the JUA.
-  insured: Two agreements instead of one.
+priorities: {legal: 25.47., financial: Neutral., agency: Rare; a medical practice's malpractice policy
+    from the JUA., insured: Two agreements instead of one.}
 constraints: []
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Not finance JUA coverage at all. Simpler; turns away a rare deal.
+alternatives: ['Finance JUA coverage on its own PFA, as 25.47 allows. Rare, and needs a split at pricing.']
+decided: 2026-12-13
 ```
 
-Needs the carrier match to flag the JUA so the portal splits it (or refuses it) at pricing.
+Decided by Tripp 2026-12-13. Blocking the JUA altogether is stricter than 25.47, which only requires a
+separate PFA, and it removes the need for a split. The JUA is the state's insurer of last resort for
+medical malpractice; a commercial P&C book should rarely see it.
 
-## BR-0042 The pricing grid and the Rule of 78s table are our rate and refund chart, printable on request
+## BR-0042 The rate and refund chart is written when the first TDI exam is scheduled
 
 ```yaml
-requirements: {TX: [TX-Q-0046]}
+requirements:
+  TX: [TX-Q-0046]
 trigger: legal_deadline
-priorities:
-  legal: 25.42.
-  financial: Neutral.
-  agency: Neutral.
-  insured: Can see how the charge and the refund are worked out.
+priorities: {legal: 25.42., financial: Neutral., agency: Neutral., insured: Can see how the charge and
+    the refund are worked out.}
 constraints: []
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - A separate static chart document. Drifts from the engine.
+alternatives: [Write it now and keep it in step with the engine.]
+decided: 2026-12-13
 ```
+
+Decided by Tripp 2026-12-13. A one-page document: the rate cap within the ch. 342 ceilings, the 5% late
+charge, and the Rule of 78s refund method with a table by term. Our pricing is solved per deal, so the
+chart states limits and methods rather than listing rates. An insured who asks before then gets the
+same in a letter.
 
 ## BR-0043 Any move of the place of business is noticed to TDI in writing before it happens
 

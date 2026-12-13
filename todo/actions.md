@@ -291,3 +291,14 @@ for: [OQ-0020, BR-0047]
 ```
 
 Separate workstream. Answers OQ-0020 and sets DEC-0012, DEC-0014 and DEC-0015.
+
+## TD-0026 Development: block Texas Medical Liability JUA coverage at pricing
+
+```yaml
+owner: development
+status: open
+for: [BR-0041, LA-0044]
+```
+
+Flag the Texas Medical Liability Insurance Underwriting Association in `carriers` and refuse a matched
+policy at pricing with a plain message to the agent.
