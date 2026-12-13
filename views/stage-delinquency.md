@@ -58,15 +58,15 @@
   - TX-P-0040 (Tex. Fin. Code §342.203): "(b) A loan contract that uses the scheduled installment earnings method and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
   - TX-P-0041 (Tex. Fin. Code §342.203): "(c) A loan contract that includes simple interest and that is a regular transaction may provide for additional interest for default if any part of an installment remains unpaid after the 10th day after the date on which the installment is due, including Sundays and holidays."
 
-## LA-0020 No NSF fee is charged **(provisional: rests on an open question)**
-- **What:** A returned or failed payment never adds a fee to the loan, in NLS or anywhere else, until OQ-0005 is answered.
+## LA-0020 No NSF fee is charged
+- **What:** A returned or failed payment never adds a fee to the loan, in NLS or anywhere else, ever (BR-0020).
 - **To whom:** ops
 - **When:** On every returned or failed payment.
 - **Applies to:** every Texas loan with a returned payment
 - **Built:** not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
 - **Proof:** none (finding)
 
-**Rule BR-0014 No NSF or returned-payment fee is charged until OQ-0005 is answered**
+**Rule BR-0020 No NSF or returned-payment fee is charged**
 - TX requirement TX-Q-0021 No other charge or fee unless chapter 651 authorizes it
   - TX-P-0036 (Tex. Ins. Code §651.108): "Sec. 651.108. CERTAIN CHARGES PROHIBITED. In connection with a premium finance agreement entered into under this chapter, an insurance charge or any other charge or fee may not be imposed unless the charge or fee is authorized by this chapter."
   - TX-P-0045 (Tex. Fin. Code §306.006): "Sec. 306.006. CERTAIN AUTHORIZED CHARGES ON COMMERCIAL LOANS. In addition to the interest authorized by this chapter, the parties to a commercial loan may agree and stipulate for: (1) a delinquency charge on the amount of any installment or other amount in default for a period of not less than 10 days in an amount not to exceed five percent of the total amount of the installment; and (2) a returned check fee in an amount that does not exceed the maximum fee authorized in Section 3.506, Business & Commerce Code, on any check, draft, order, or other instrument or form of remittance that is returned unpaid or dishonored for any reason."

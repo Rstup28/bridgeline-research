@@ -49,6 +49,7 @@ negative/      laws verified not to exist
 counsel/       privileged advice, in full
 views/         generated summaries; never edit by hand
 procedures/    step-by-step manual procedures, drawn from the actions, for work not yet built
+todo/          action items: checks, counsel questions, form updates, development requests, by owner
 ```
 
 **Scoping rules** (from legal-os; numbered rules in [LESSONS.md](LESSONS.md)):

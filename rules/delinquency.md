@@ -37,7 +37,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-13, applies_to_loans: all}
+superseded_by: BR-0020
 alternatives:
   - Charge the $30 the PFA mentions. Held until OQ-0005.
 ```
@@ -86,3 +87,25 @@ alternatives:
 
 Recommended 2026-12-10 and accepted by default (ledger T9); Tripp to confirm. Outbound emails are logged
 by the system; calls and inbound emails are entered by hand on the loan with the five fields of 25.61.
+
+## BR-0020 No NSF or returned-payment fee is charged
+
+```yaml
+requirements: {TX: [TX-Q-0021]}
+trigger: legal_deadline
+priorities:
+  legal: Counsel (Pipkin) advised against it; 651.108 bars any fee chapter 651 does not authorize.
+  financial: $30 per returned payment; small against the risk of a 651.166 forfeiture of all charges.
+  agency: Neutral.
+  insured: Never charged this fee.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Charge the $30 the PFA mentions. Rejected on Pipkin's advice.
+```
+
+Replaces BR-0014, which held the fee until OQ-0005 was answered. Answered 2026-12-13: never. The PFA
+still mentions the fee; whether to take it out is for the next PFA revision. Pipkin's written advice is
+to be filed (TD-0006).

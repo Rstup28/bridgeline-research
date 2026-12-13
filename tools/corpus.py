@@ -34,10 +34,11 @@ ID_TYPES = [
     (r"CA-\d{4}", "company_action", "actions"),
     (r"FORM-[A-Z]{2}-[A-Z0-9-]+", "form", "forms"),
     (r"OQ-\d{4}", "question", "questions"),
+    (r"TD-\d{4}", "todo", "todo"),
 ]
 ID_RE = re.compile(r"^(?:%s)$" % "|".join(p for p, _, _ in ID_TYPES))
 ID_IN_TEXT = re.compile(r"\b(?:%s)\b" % "|".join(p for p, _, _ in ID_TYPES))
-RECORD_DIRS = ["provisions", "requirements", "interpretations", "negative", "counsel", "rules",
+RECORD_DIRS = ["todo", "provisions", "requirements", "interpretations", "negative", "counsel", "rules",
                "decisions", "actions", "forms", "questions"]
 
 DISPOSITIONS = {"loan_obligation", "company_obligation", "form_requirement", "pricing_constraint",
@@ -196,6 +197,7 @@ class Corpus:
         self._check_forms()
         self._check_negatives()
         self._check_questions()
+        self._check_todos()
         self._check_printed_citations()
         self._check_coverage()
 
@@ -322,7 +324,8 @@ class Corpus:
                     self.err(f"{aid}: build must be one of {sorted(BUILD)}")
                 proof = a.get("proof")
                 if proof == "none":
-                    self.warn(f"{aid}: leaves no proof (finding)")
+                    if not a.get("superseded_by"):
+                        self.warn(f"{aid}: leaves no proof (finding)")
                 elif not (isinstance(proof, dict) and {"system", "table", "field"} <= set(proof)):
                     self.err(f"{aid}: proof must be {{system, table, field}} or none")
                 if kind == "loan_action" and a.get("stage") not in STAGES:
@@ -369,6 +372,17 @@ class Corpus:
                 self.err(f"{oid}: an open question states the conservative reading we follow meanwhile")
             if o.get("status") == "answered" and not o.get("answered_by"):
                 self.err(f"{oid}: an answered question names the record that answered it")
+
+    def _check_todos(self):
+        for tid, t in self.of_type("todo").items():
+            if t.get("status") not in ("open", "done"):
+                self.err(f"{tid}: status must be open or done")
+            if not t.get("owner"):
+                self.err(f"{tid}: an action item names its owner")
+            if not t.get("for"):
+                self.err(f"{tid}: an action item names the records it serves (for:)")
+            if t.get("status") == "done" and not t.get("done"):
+                self.err(f"{tid}: a done action item gives the date (done:)")
 
     def _check_printed_citations(self):
         pat = re.compile(r"\b([A-Z]{2}-P-\d{4}) \((§[^)]*)\)")
@@ -488,6 +502,21 @@ def render_views(c):
            for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open"]
     pages["decisions-needed.md"] = "".join(dn)
 
+    # Action items: open to-dos by owner, each with what it serves.
+    ai = [banner, "# Action items\n\n", "Open to-dos (`todo/`), by owner. Done items stay in the file "
+          "with their date.\n"]
+    todos = [(t, r) for t, r in sorted(c.of_type("todo").items()) if r.get("status") == "open"]
+    for owner in sorted({r["owner"] for _, r in todos}):
+        ai.append(f"\n## {owner}\n\n")
+        for tid, r in todos:
+            if r["owner"] != owner:
+                continue
+            after = f" After {', '.join(r['after'])}." if r.get("after") else ""
+            ai.append(f"- **{tid}** {r['_title']}. For: {', '.join(r['for'])}.{after}\n")
+    if not todos:
+        ai.append("\nNothing open.\n")
+    pages["action-items.md"] = "".join(ai)
+
     # What any mail vendor must support: every action sent by mail, with what it must prove.
     mr = [banner, "# Mail requirements\n\n",
           "Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever vendor prints it. "
@@ -519,7 +548,7 @@ def render_views(c):
     index += [f"- [{s}](stage-{s}.md)\n" for s in STAGES]
     index += ["\nAlso: [company actions](company.md), [forms](forms.md), [not built](not-built.md), "
               "[no proof](no-proof.md), [open questions](open-questions.md), "
-              "[decisions needed](decisions-needed.md), [mail requirements](mail-requirements.md), "
+              "[decisions needed](decisions-needed.md), [action items](action-items.md), [mail requirements](mail-requirements.md), "
               "[needs review](needs-review.md), [coverage](coverage.md).\n\n",
               f"Records: " + ", ".join(f"{k} {n}" for k, n in sorted(
                   ((k, sum(1 for r in c.records.values() if r['_type'] == k))

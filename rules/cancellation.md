@@ -70,14 +70,14 @@ priorities:
   insured: Cover is never lost over a fee.
 constraints: []
 decider: Tripp
-status: proposed
+decided: 2026-12-13
 privileged: true
-effective: {from: 2026-12-12, applies_to_loans: all}
+effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Apply payments to fees first, as the old PFA paragraph 9 did. Rejected on counsel's advice (struck in the 2026-07-28 redline).
 ```
 
-Check NLS payment application against this before the first cancellation: if NLS applies payments to
+Check NLS payment application against this before the first cancellation (TD-0001): if NLS applies payments to
 late charges first, an installment can show as short only because of a fee.
 
 ## BR-0004 The NOC goes to the insurer only after the NOITC's printed date, with copies to the insured and the agent
@@ -230,27 +230,28 @@ alternatives: []
 Collection practice after the demand (the first expected shortfall, December 2026) was discussed with
 counsel by phone on 2026-12-04; nothing is in writing yet.
 
-## BR-0011 After acceleration for default, accrue no more than 6% a year until OQ-0012 is answered
+## BR-0011 After acceleration for default, interest accrues at the PFA's rate, never above 18% a year
 
 ```yaml
 requirements: {TX: [TX-Q-0017]}
 questions: [OQ-0012]
-trigger: legal_deadline
+trigger: financial_exposure
 priorities:
-  legal: 6% is the rate 25.54 allows whether or not our PFA states one. Anything higher rests on OQ-0012.
-  financial: The difference on a short close-out period is small; an unlawful charge risks forfeiting all charges (651.166).
+  legal: 25.54 allows the lawful rate stated in the PFA for interest after maturity, or 6% if none is stated. Counsel (COUNSEL-TX-2026-01-13#2, #3) read our earlier wording as a stated rate, capped at 18%. Tripp treats the live wording the same way until WBD confirms (TD-0002).
+  financial: The loan keeps earning while the shortfall is collected.
   agency: Neutral.
-  insured: Pays the lower rate until the higher one is confirmed.
+  insured: Never more than 18% a year, the ceiling counsel named.
 constraints: []
 decider: Tripp
-status: proposed
+decided: 2026-12-13
 privileged: true
-effective: {from: 2026-12-12, applies_to_loans: all}
+effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
-  - Accrue at the contract APR after cancellation. Counsel (Pipkin, 2026-01-13) read the PFA's existing "maximum rate authorized by applicable state law" wording as compliant and allowed the lawful rate up to 18%; the live PFA's wording differs slightly ("permitted by applicable law"). If Tripp reads that advice as covering the live wording, answer OQ-0012 and supersede this rule.
+  - Accrue no more than 6% until counsel confirms the live wording. Drafted 2026-12-12; Tripp chose to rely on Pipkin's January advice.
 ```
 
-NLS must be set up to accrue at this rate from the acceleration date.
+If WBD says the live wording does not state a rate, the PFA is updated (TD-0003) and this rule is
+superseded for loans on the old form. NLS must accrue at this rate from the acceleration date (TD-0004).
 
 ## BR-0012 A reinstatement request is sent on our Reinstatement Request form, never as a promise to reinstate
 
@@ -318,9 +319,9 @@ alternatives:
   - Email the NOITC. Rejected; the statute requires mailing (TX-I-0001).
 ```
 
-Replaces BR-0002. What changed: no approval; the system requests the notice at T+1 and it is mailed
-without a person in the loop, never after DEC-0001's last day. Everything else is unchanged: one piece
+Replaces BR-0002. What changed: no approval; the system requests the notice as soon as the loan is
+past due (DEC-0001, no cut-off day; 2026-12-13) and it is mailed without a person in the loop. Everything else is unchanged: one piece
 to the insured and one to the agent, a third to TMLIUA for a TMLIUA policy (TX-Q-0008), proof of mailing
-for each, and the printed date set from the actual mailing date. Mail class: OQ-0007 (meanwhile,
-Certificate of Mailing or certified). A failed or refused mailing alerts ops the same day, because no
+for each, and the printed date set from the actual mailing date (DEC-0002). Mail class: first-class
+with a Certificate of Mailing (OQ-0007, answered 2026-12-13). A failed or refused mailing alerts ops the same day, because no
 person is watching each notice any more.

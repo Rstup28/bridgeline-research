@@ -40,7 +40,7 @@ Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever ve
 
 - **Channel:** mail
 - **To:** insured
-- **When:** Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+- **When:** Requested the day the loan is past due, however it became past due (DEC-0001); no cut-off day.
 - **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
 - **Requirements:** TX-Q-0001 We cancel only for a missed payment, and only by the NOITC-then-NOC steps; TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
 

@@ -6,49 +6,54 @@ to the decision. `bound` is the requirement the value must stay within, checked 
 Values taken from the delinquency ladder and the 2026-12-10/11 obligations interview are marked
 `decided`. Values drafted here for the first time are marked `status: proposed` until Tripp confirms.
 
-## DEC-0001 The NOITC is mailed no later than 5 days past due
+## DEC-0001 The NOITC is sent as soon as the loan is past due, with no cut-off day
 
 ```yaml
-value: 5
-unit: days past due (latest mailing day)
+value: 1
+unit: requested on the first day the loan is past due, however it became past due; no latest day
 options:
-  - {value: 1, note: "Mail at T+1 and refuse after that. Most time for the insured; any delay in approval or mailing blocks the notice."}
-  - {value: 5, note: "Request at T+1; refuse to mail after T+5. With the T+16 printed date this leaves at least 11 days."}
-  - {value: 6, note: "Last day that still leaves the 10-day minimum if mailed that day. No margin for the mailing slipping a day."}
-recommendation: 5
-choice: 5
+  - {value: 1, note: "Request the day the loan is past due, including when a returned payment makes it past due days later. No cut-off; the printed date is set from the mailing date (DEC-0002)."}
+  - {value: 5, note: "Request at T+1 and refuse after T+5, as the code does. Only needed while the printed date is fixed at the due date plus 16; it leaves a loan whose payment is returned late with no NOITC."}
+recommendation: 1
+choice: 1
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-12, applies_to_loans: all}
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-The NOITC prints a cancellation date of T+16 (the ladder in the Cancellation SOP of 2026-06-30, kept in
-code as `CANCELLATION_OFFSET_DAYS`). To keep at least 10 days between mailing and that date (TX-Q-0002),
-the notice must not be mailed after T+6; the code refuses at T+5 (`MAX_REQUEST_AGE_DAYS`). Priorities:
-legal first (the 10 days is absolute); the insured gets the most time we can give within the ladder.
-The T+16 ladder is Tripp's (SOP); the T+5 cut-off is what the code does and is proposed here for him to
-confirm.
+Tripp, 2026-12-13: a borrower paid on the due date, the payment came back five days later, and the
+loan was past due at once; the NOITC should have gone then. A cut-off protects nothing once the printed
+cancellation date is computed from the actual mailing date (DEC-0002): the 10 days always run in full.
+The code's T+5 refusal (`MAX_REQUEST_AGE_DAYS`) exists only because the printed date is fixed at the
+due date plus 16; removing it is TD-0007.
 
-## DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing
+## DEC-0002 The printed NOITC cancellation date is at least 11 days after the actual mailing date
 
 ```yaml
 value: 11
 unit: days from the actual mailing date to the printed cancellation date
 bound: {TX: {requirement: TX-Q-0002, direction: min}}
+questions: [OQ-0016]
 options:
-  - {value: 10, note: "The statutory floor. No margin if the mailing date is recorded a day late."}
-  - {value: 11, note: "What DEC-0001 already guarantees (T+16 printed, mailed by T+5). One day of margin."}
-  - {value: 15, note: "Recompute the printed date from the actual mailing. Most generous; moves the NOC later and lengthens exposure."}
+  - {value: 10, note: "The statutory floor. No margin if the mailing date is a day later than planned."}
+  - {value: 11, note: "One day of margin over the floor."}
+  - {value: 15, note: "Leaves room for postal delivery before the cure period starts to bite."}
 recommendation: 11
 choice: 11
 decider: Tripp
 status: proposed
-effective: {from: 2026-12-12, applies_to_loans: all}
+effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-The check that matters is the actual mailing date, not the date the notice was generated: a piece that
-sits in the LetterStream cart has not been mailed. If the mailing date would leave fewer than 11 days,
-the notice is regenerated with a later date, not mailed as is.
+The law counts the 10 days from the date the notice is mailed, not the date it is received
+(TX-P-0003 (§651.161(b)), TX-P-0029 (§25.58(a))). So what the printed date has to absorb is (a) the
+10 days and (b) the time between printing the date and the vendor actually mailing the piece. Postal
+delivery time is not a legal requirement; adding it gives the insured more real time to cure. Tripp
+will set the number once the new mail vendor's timing is known (OQ-0016).
+
+Meanwhile: print the later of the due date plus 16 (today's cushion) and the expected mailing date plus
+11. For a loan past due at T+1 that is the due date plus 16, as now; for a loan that becomes past due
+late, the later mailing date wins.
 
 ## DEC-0003 The NOC's printed cancellation date is its mailing date plus 5 days
 

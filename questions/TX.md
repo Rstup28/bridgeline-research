@@ -32,13 +32,16 @@ Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct
 
 ```yaml
 legacy_ids: [C4]
-status: open
-meanwhile: '342.203 only: 5%, not before day 11'
+status: answered
+answered_by: BR-0013
+answered: 2026-12-13
 who_can_answer: counsel
 depends: []
 ```
 
 Do 651.108 / 651.159 make Fin. Code 342.203 the exclusive late-charge authority (306.005/.006 unavailable)?
+
+Answered by Tripp, 2026-12-13: yes. 342.203 is the only authority; 306.005/.006 are not used.
 
 ## OQ-0004 Computation method required for the 18% route; does the default charge count toward the ceiling?
 
@@ -56,13 +59,16 @@ Computation method required for the 18% route; does the default charge count tow
 
 ```yaml
 legacy_ids: [C7]
-status: open
-meanwhile: "Don't charge"
+status: answered
+answered_by: BR-0020
+answered: 2026-12-13
 who_can_answer: counsel
 depends: []
 ```
 
 May we charge the $30 NSF fee (Bus. & Com. Code 3.506) on a PFA?
+
+Answered by Tripp, 2026-12-13: no. Pipkin advised against it (written advice to be filed, TD-0006).
 
 ## OQ-0006 Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link?
 
@@ -80,13 +86,16 @@ Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / 
 
 ```yaml
 legacy_ids: [C11]
-status: open
-meanwhile: 'Certificate of Mailing or certified; email is a courtesy'
+status: answered
+answered_by: TX-I-0001
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-I-0001, BR-0019, BR-0004]
 ```
 
-Is first-class mail with a Certificate of Mailing enough for 651.161? Is email notice to a carrier or SL agent valid for 651.165 / TAC 25.11? Does an MGA address count as the insurer?
+Is first-class mail with a Certificate of Mailing enough for 651.161?
+
+Answered by Tripp, 2026-12-13: yes, a Certificate of Mailing is enough. What it is and who issues it: TD-0005. The other two parts of the original question (email notice to a carrier or surplus lines agent; an MGA address) moved to OQ-0017.
 
 ## OQ-0008 Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured?
 
@@ -116,13 +125,16 @@ TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice need
 
 ```yaml
 legacy_ids: [C21]
-status: open
-meanwhile: 'Mailing date + 5 days'
+status: answered
+answered_by: TX-P-0031
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [DEC-0003, BR-0004]
 ```
 
 NOC cancellation date: margin over expected insurer receipt (25.59(a)).
+
+Answered 2026-12-13 by the rule's own text (TX-P-0031 (§25.59(a))): we print a date, and the policy is cancelled on the later of that date and the day after the insurer receives the notice. We do not need to predict receipt. When the insurer confirms a later date, that date governs the unearned premium clocks (LA-0008).
 
 ## OQ-0011 Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent
 
@@ -141,7 +153,7 @@ Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being rese
 ```yaml
 legacy_ids: [C6]
 status: open
-meanwhile: 'Accrue no more than 6% a year after acceleration (BR-0011) until counsel confirms the live wording states a rate. Counsel (COUNSEL-TX-2026-01-13#2, #3) found the earlier wording compliant up to 18%.'
+meanwhile: 'Accrue at the PFA rate, never above 18% a year (BR-0011, Tripp 2026-12-13, on COUNSEL-TX-2026-01-13#2 and #3). Confirm with WBD (TD-0002); update the PFA if needed (TD-0003).'
 who_can_answer: counsel
 depends: [TX-Q-0017, BR-0011]
 ```
@@ -171,3 +183,26 @@ depends: []
 ```
 
 Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter.
+
+## OQ-0016 How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added?
+
+```yaml
+status: open
+meanwhile: 'Print the later of the due date plus 16 and the expected mailing date plus 11 (DEC-0002).'
+who_can_answer: Tripp, once the mail vendor is chosen
+depends: [DEC-0002, BR-0019]
+```
+
+Sets DEC-0002's margin. Depends on the vendor swap (views/mail-requirements.md) and on TD-0005.
+
+## OQ-0017 Is email notice to a carrier or surplus lines agent valid for 651.165 / TAC 25.11, and does an MGA address count as the insurer?
+
+```yaml
+legacy_ids: [C11]
+status: open
+meanwhile: 'Mail to the insurer at its own address; email is a courtesy.'
+who_can_answer: counsel
+depends: []
+```
+
+Split from OQ-0007 on 2026-12-13. Funding stage (NOPFA) and cancellation (NOC to the insurer).

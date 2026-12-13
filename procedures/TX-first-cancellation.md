@@ -23,10 +23,12 @@ Written 2026-12-12. Two loans are delinquent today (BPF-7664806, BPF-4232738).
    insured's and agent's names and mailing addresses, the date of mailing, the date of cancellation,
    the policy numbers, the payment due, and the late payment if more than ten days past due
    (TX-Q-0004).
-5. **Set the printed cancellation date at least 11 days after the day it is actually mailed**
-   (DEC-0002). If the piece will not go out today, regenerate it with a later date.
+5. **Set the printed cancellation date** to the later of the due date plus 16 and the day it will
+   actually be mailed plus 11 (DEC-0002, meanwhile). If the piece will not go out today, regenerate it
+   with a later date. Send it as soon as the loan is past due, even if that is weeks after the due date
+   because a payment came back (DEC-0001).
 6. **Mail two pieces the same day:** the insured at the PFA mailing address and the agent named in the
-   PFA (TX-Q-0002, TX-Q-0003). Use certified mail or a Certificate of Mailing (OQ-0007, meanwhile).
+   PFA (TX-Q-0002, TX-Q-0003). First-class mail with a Certificate of Mailing (OQ-0007).
    Email copies are a courtesy only. A TMLIUA policy gets a third copy to TMLIUA.
 7. **Keep the evidence** in the loan's Dropbox folder: the notice as mailed, and for each recipient
    the vendor's proof of mailing (job number, tracking number, mailed-on date, proof PDF). Record the

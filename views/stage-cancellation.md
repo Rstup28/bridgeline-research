@@ -88,8 +88,8 @@
 - **Proof:** none (finding)
 
 **Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
-- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
-- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
+- Decision DEC-0001 The NOITC is sent as soon as the loan is past due, with no cut-off day: value **1**
+- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after the actual mailing date: value **11**
 - TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
   - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
   - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
@@ -177,7 +177,7 @@
 - **Built:** not_built (NLS (manual today); nothing in ipf-servicing writes a cancellation or acceleration to NLS)
 - **Proof:** none (finding)
 
-**Rule BR-0011 After acceleration for default, accrue no more than 6% a year until OQ-0012 is answered**
+**Rule BR-0011 After acceleration for default, interest accrues at the PFA's rate, never above 18% a year**
 - TX requirement TX-Q-0017 After acceleration for default we earn only the PFA's post-maturity rate, or 6%
   - TX-P-0027 (28 Tex. Admin. Code §25.54): "If an insurance premium finance agreement contains a provision whereby the insurance premium finance company may accelerate the maturity of the contract for reasonable cause, other than default of the insured in making payment, and the insurance premium finance company exercises this right, the insurance premium finance company shall credit the insured's account with the amount of unearned finance charge as of the date of acceleration. The insurance premium finance company shall be entitled to collect additional interest under the premium finance agreement, from the date of acceleration at the lawful rate of charge provided in the premium finance agreement for interest after maturity. Likewise, an insurance premium finance company is only entitled to earn and collect interest at the lawful rate stipulated in the premium finance agreement as interest after maturity (or 6.0% per annum as authorized by law) when the insurance premium finance company accelerates the maturity of a premium finance agreement because of the default in payment(s) by the insured."
   - TX-P-0015 (Tex. Ins. Code §651.164): "(a) A premium finance agreement may not contain any provision under which, absent default by the insured, the insurance premium finance company holding the agreement may arbitrarily or without reasonable cause accelerate the maturity of all or any part of the amount owing under the agreement."
@@ -292,14 +292,14 @@
 ## LA-0022 NOITC mailed to the insured, automatically **(provisional: rests on an open question)**
 - **What:** The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA, with no approval step. A failed or refused mailing alerts ops the same day.
 - **To whom:** insured
-- **When:** Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+- **When:** Requested the day the loan is past due, however it became past due (DEC-0001); no cut-off day.
 - **Applies to:** every Texas loan with an installment past due (down payment settled, not paid off)
-- **Built:** partial (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
+- **Built:** differs (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
-- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
-- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
+- Decision DEC-0001 The NOITC is sent as soon as the loan is past due, with no cut-off day: value **1**
+- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after the actual mailing date: value **11**
 - TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
   - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
   - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."
@@ -327,8 +327,8 @@
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**
-- Decision DEC-0001 The NOITC is mailed no later than 5 days past due: value **5**
-- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after actual mailing: value **11**
+- Decision DEC-0001 The NOITC is sent as soon as the loan is past due, with no cut-off day: value **1**
+- Decision DEC-0002 The printed NOITC cancellation date is at least 11 days after the actual mailing date: value **11**
 - TX requirement TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing
   - TX-P-0003 (Tex. Ins. Code §651.161): "(b) The insurance premium finance company must mail to the insured a written notice that the company will cancel the insurance contract because of the insured's default in payment unless the default is cured at or before the time stated in the notice. The stated time may not be earlier than the 10th day after the date the notice is mailed."
   - TX-P-0029 (28 Tex. Admin. Code §25.58): "(a) A notice of intent-to-cancel insurance because of default, as provided by the power of attorney agreement, shall be titled "Notice of Intent to Cancel" and shall be sent to the insured with a cancellation date not earlier than ten days after the mailing date of the notice of intent to cancel. The insurance premium finance company shall establish and maintain either a computer printout or a copy of the intent-to-cancel notice if the policy is subsequently cancelled. Such records shall provide evidence to an examiner that the notice was mailed. A copy of the notice of intent-to-cancel insurance because of default shall be sent to the insurance agent."

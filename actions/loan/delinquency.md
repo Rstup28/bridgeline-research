@@ -56,18 +56,18 @@ The NLS late-fee setup has not been read against this rule (deferred in the ledg
 
 ```yaml
 stage: delinquency
-what: A returned or failed payment never adds a fee to the loan, in NLS or anywhere else, until OQ-0005 is answered.
+what: A returned or failed payment never adds a fee to the loan, in NLS or anywhere else, ever (BR-0020).
 to_whom: ops
 when: On every returned or failed payment.
 applies_to: every Texas loan with a returned payment
-rules: [BR-0014]
+rules: [BR-0020]
 build: not_built
 where: "NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read"
 proof: none
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
-Not built means no control stops it; confirm in NLS that no NSF fee code is active.
+Not built means no control stops it; confirm in NLS that no NSF fee code is active (TD-0008).
 
 ## LA-0021 Every collection contact is logged
 

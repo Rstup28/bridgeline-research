@@ -304,6 +304,18 @@ If the legislature later enacts the authority, the record is marked `withdrawn`,
 - who can answer it (Tripp, counsel, a regulator);
 - when it was answered and by which record.
 
+### 4.10 Action items
+
+Work the corpus finds that someone has to do: a check in NLS, a question for counsel, a form update, a
+development request. One record each, `TD-NNNN`, in `todo/`:
+
+- `owner`: who does it (Tripp, ops, development, Claude);
+- `status`: `open` or `done`, with `done: <date>`;
+- `for`: the records it serves; `after`: action items that must finish first.
+
+A development request is written only from a decided record. `views/action-items.md` lists the open
+ones by owner. When one is done, the records it serves change in the same commit.
+
 ## 5. IDs and citations
 
 - Permanent IDs, by prefix:

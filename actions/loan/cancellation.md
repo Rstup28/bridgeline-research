@@ -282,19 +282,20 @@ effective: {from: 2026-06-30, applies_to_loans: all}
 stage: cancellation
 what: The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA, with no approval step. A failed or refused mailing alerts ops the same day.
 to_whom: insured
-when: Requested at T+1 on a missed installment; mailed no later than DEC-0001's last day.
+when: Requested the day the loan is past due, however it became past due (DEC-0001); no cut-off day.
 applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
 rules: [BR-0019, BR-0003]
-build: partial
+build: differs
 where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor"
 channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-12-12, applies_to_loans: all}
 ```
 
-Replaces LA-0002 (no approval). Already automatic in code, so the approval gap is gone. Still partial:
-the printed date is T+16 computed before mailing; the stale check uses days past due at request time,
-not the mailed date; a refused request is marked processed with no alert; and the current vendor
+Replaces LA-0002 (no approval). Already automatic in code, so the approval gap is gone. Differs: the
+code refuses after T+5 (`MAX_REQUEST_AGE_DAYS`), so a loan made past due by a late-returned payment
+gets no NOITC, and the printed date is fixed at the due date plus 16 rather than set from the mailing
+date (TD-0007); a refused request is marked processed with no alert; and the current vendor
 (LetterStream, being replaced) has refused every API request since 2026-11-02, so recent NOITCs were
 mailed by hand and are not in `mail_outbox`.
 

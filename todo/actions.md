@@ -1,0 +1,112 @@
+# Action items
+
+Work the corpus has found that someone has to do: checks in NLS, questions for counsel, form updates,
+development requests. Each names its owner and the records it serves (`for:`). When done, set
+`status: done` and `done: <date>`, and change the records it serves in the same commit.
+
+Development requests come only from decided records (SPEC.md).
+
+## TD-0001 Check how NLS applies a payment: installment first, then late charges and fees
+
+```yaml
+owner: ops
+status: open
+for: [BR-0003]
+```
+
+If NLS applies a payment to a late charge before the installment, an installment can look short only
+because of a fee, and the system would send a NOITC we must not send. Read the NLS payment application
+order for TC 200 and record what it is. Before the first cancellation.
+
+## TD-0002 Confirm with WBD that the live PFA wording lets us accrue up to 18% after acceleration
+
+```yaml
+owner: Tripp
+status: open
+for: [OQ-0012, BR-0011]
+```
+
+Pipkin (COUNSEL-TX-2026-01-13#2, #3) found the earlier wording, "maximum rate authorized by applicable
+state law", compliant up to 18%. The live PFA says "not to exceed the maximum rate permitted by
+applicable law". Ask WBD whether that is a rate stated in the agreement for 25.54.
+
+## TD-0003 Update the PFA if WBD says its wording does not state a post-maturity rate
+
+```yaml
+owner: Tripp
+status: open
+for: [OQ-0012, BR-0011]
+after: [TD-0002]
+```
+
+Pipkin's January redline suggested "not to exceed 18% per annum".
+
+## TD-0004 Set NLS to accrue interest at the PFA rate, capped at 18%, from the acceleration date
+
+```yaml
+owner: ops
+status: open
+for: [BR-0011]
+```
+
+Read what NLS does today when a loan is accelerated after cancellation, and record it.
+
+## TD-0005 Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it
+
+```yaml
+owner: Claude
+status: open
+for: [OQ-0007, OQ-0016, TX-I-0001]
+```
+
+Feeds the mail vendor choice (views/mail-requirements.md) and DEC-0002.
+
+First pass, 2026-12-13 (USPS sources: postalpro.usps.com/com, DMM revision in Postal Bulletin 22431):
+a Certificate of Mailing is a USPS receipt, postmarked by USPS when the mail is handed over. It proves
+the piece was presented for mailing on that date to that address; it does not prove delivery. USPS
+keeps no copy, so we must keep ours. Forms: PS 3817 for one or two pieces at a retail counter; PS 3665
+(a "firm sheet" listing each piece and address) for three or more, which can be submitted
+electronically through PostalOne! with an EPS account. PS 3606-D (bulk) only counts identical pieces
+and does not prove mailing to a particular address, so it is not enough for us. A mail vendor would
+have to present our pieces on a 3665 firm sheet and return the stamped sheet, or an electronic
+equivalent USPS issues, for each piece. Still to check: which vendors do this and in what form.
+
+## TD-0006 File Pipkin's written advice against the NSF fee in counsel/
+
+```yaml
+owner: Tripp
+status: open
+for: [OQ-0005, BR-0020]
+```
+
+The answer is recorded from Tripp's account (2026-12-13); the corpus has no copy of the advice itself.
+
+## TD-0007 Development: send the NOITC whenever a loan becomes past due, with no cut-off day
+
+```yaml
+owner: development
+status: open
+for: [DEC-0001, LA-0022, LA-0023]
+```
+
+ipf-servicing: remove the T+5 refusal (`MAX_REQUEST_AGE_DAYS` in `noitc.ts`) so a loan that becomes
+past due late, for example when a payment is returned days after the due date, gets its NOITC at once.
+That is only safe together with the printed-date rule in DEC-0002 (never fewer than 11 days after the
+actual mailing date), because the printed date is fixed today at the due date plus 16
+(`CANCELLATION_OFFSET_DAYS`). Ship the two together.
+
+## TD-0008 Confirm that no NSF fee code is active in NLS
+
+```yaml
+owner: ops
+status: open
+for: [LA-0020, BR-0020]
+```
+
+## TD-0009 Read the NLS late-fee setup against BR-0013: day 11, 5% of the scheduled installment, once
+
+```yaml
+owner: ops
+status: open
+for: [LA-0019, BR-0013]
+```

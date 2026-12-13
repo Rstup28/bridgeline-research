@@ -118,8 +118,8 @@ quote: 'Sec. 306.006. CERTAIN AUTHORIZED CHARGES ON COMMERCIAL LOANS. In additio
   fee in an amount that does not exceed the maximum fee authorized in Section 3.506, Business & Commerce
   Code, on any check, draft, order, or other instrument or form of remittance that is returned unpaid
   or dishonored for any reason.'
-disposition: unclear
-question: OQ-0003
+disposition: not_applicable
+reason: "Fin. Code 342.203 is the only late-charge authority for a PFA (OQ-0003, answered 2026-12-13); this section is not used."
 ```
 
 A general commercial-loan authority for a 5% delinquency charge and a returned-check fee. Whether a PFA may rely on it, given 651.108 and 651.159, is open.
@@ -132,8 +132,8 @@ quote: (b) On return of a payment device to the holder following dishonor of the
   the holder, the holder's assignee, agent, or representative, or any other person retained by the holder
   to seek collection of the face value of the dishonored payment device may charge the drawer or indorser
   a maximum processing fee of $30.
-disposition: unclear
-question: OQ-0005
+disposition: not_applicable
+reason: "We never charge a returned-payment fee (BR-0020, on counsel's advice; OQ-0005 answered 2026-12-13)."
 ```
 
 A holder of a dishonored payment may charge up to $30. Whether 651.108 lets us charge it on a PFA is OQ-0005.
@@ -147,8 +147,8 @@ quote: (d) Notwithstanding Subtitle B, Title 4, Finance Code, or any other law, 
   payment under the contract, the holder may charge the obligor under the contract the processing fee
   authorized by this section, and the fee may be added to the unpaid balance owed under the contract.
   Interest may not be charged on the fee during the term of the contract.
-disposition: unclear
-question: OQ-0005
+disposition: not_applicable
+reason: "We never charge a returned-payment fee (BR-0020, on counsel's advice; OQ-0005 answered 2026-12-13)."
 ```
 
 Allows a contract made under Finance Code Title 4, Subtitle B to add the fee to the balance, interest-free. A PFA is made under Insurance Code ch. 651; whether this reaches it is OQ-0005.
