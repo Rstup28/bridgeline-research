@@ -51,13 +51,14 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 
 ```yaml
 stage: funding
-what: The gross credit, or every split payout, is sent within five working days of the agency's countersignature, and the time taken is measured for each loan.
+what: The gross credit, or every split payout, is sent within five working days of the agency's countersignature,
+  and the time taken is measured for each loan.
 to_whom: agency, billing parties
 when: Within five working days after acceptance (Monday to Friday, not federal bank holidays).
 applies_to: every Texas loan
-rules: [BR-0025, BR-0023]
+rules: [BR-0025, BR-0057]
 build: partial
-where: "ipf-borrower: release gate, payouts sweeper, Modern Treasury approval; ipf-portal: payout-watch"
+where: 'ipf-borrower: release gate, payouts sweeper, Modern Treasury approval; ipf-portal: payout-watch'
 proof: {system: ipf-portal DB, table: disbursement_outbox, field: mt_credit_sent_at}
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
@@ -105,13 +106,16 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 
 ```yaml
 stage: funding
-what: Each premium payout to an agency or billing party is accompanied by the NOPFA or a like statement that the policy is financed and we hold a power of attorney.
-to_whom: agency, billing parties
+what: Each premium payout is accompanied by the NOPFA or a like statement that the policy is financed
+  and we hold a power of attorney. Required by 25.63(b) when the payee is an insurer; recommended by counsel
+  for every other payee.
+to_whom: agency, billing parties, insurers we pay
 when: With each payout.
 applies_to: every Texas loan
-rules: [BR-0024]
+rules: [BR-0024, BR-0057]
 build: not_built
-where: "not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it"
+where: not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill)
+  without it
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

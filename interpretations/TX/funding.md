@@ -11,3 +11,6 @@ counsel: COUNSEL-TX-2026-01-07#3
 privileged: true
 status: counsel-confirmed
 ```
+
+Counsel's "arguably not triggered" rested on our never paying insurers. Since 2026-12-13 we do pay an
+insurer that bills the premium, or when asked (BR-0057), and then 25.63(b) applies directly.

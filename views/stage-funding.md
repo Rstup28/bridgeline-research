@@ -47,7 +47,7 @@
 - TX requirement TX-Q-0028 Process within five working days of acceptance and pay promptly, or tell the insured and the agent of the delay
   - TX-P-0055 (28 Tex. Admin. Code §25.44): "An insurance premium finance company shall exercise reasonable care in the processing of insurance premium finance agreements and shall promptly pay amounts due under such agreements. Reasonable time for processing of insurance premium finance agreements shall be within five working days after acceptance. If this time limitation cannot be met, the insurance premium finance company shall give notice of the delay to both insured and agent before the expiration of the five day period."
 
-**Rule BR-0023 We pay premium to the agency or a billing party, never to the insurer**
+**Rule BR-0057 We pay premium to the billing party, which may be the insurer, or to another payee when asked**
 - TX requirement TX-Q-0027 A premium check delivered to an insurer carries the financing statement
   - TX-P-0054 (28 Tex. Admin. Code §25.63): "(b) Each premium financing check delivered to an insurance company shall contain with it a statement officially notifying the insurance company that the insurance policy has been financed and that the financier holds a power of attorney enabling it to recover monies in case of default by the insured. This document shall accompany the insurance application and premium finance company check as part of the total insurance application. These requirements shall also apply to the financing of insurance policies written through the Texas Workers' Compensation Insurance Fund and the Texas Medical Liability Insurance Underwriting Association."
 
@@ -78,13 +78,17 @@
   - TX-P-0055 (28 Tex. Admin. Code §25.44): "An insurance premium finance company shall exercise reasonable care in the processing of insurance premium finance agreements and shall promptly pay amounts due under such agreements. Reasonable time for processing of insurance premium finance agreements shall be within five working days after acceptance. If this time limitation cannot be met, the insurance premium finance company shall give notice of the delay to both insured and agent before the expiration of the five day period."
 
 ## LA-0029 Financing statement sent with each payout
-- **What:** Each premium payout to an agency or billing party is accompanied by the NOPFA or a like statement that the policy is financed and we hold a power of attorney.
-- **To whom:** agency, billing parties
+- **What:** Each premium payout is accompanied by the NOPFA or a like statement that the policy is financed and we hold a power of attorney. Required by 25.63(b) when the payee is an insurer; recommended by counsel for every other payee.
+- **To whom:** agency, billing parties, insurers we pay
 - **When:** With each payout.
 - **Applies to:** every Texas loan
 - **Built:** not_built (not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it)
 - **Proof:** none (finding)
 
 **Rule BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney**
+- TX requirement TX-Q-0027 A premium check delivered to an insurer carries the financing statement
+  - TX-P-0054 (28 Tex. Admin. Code §25.63): "(b) Each premium financing check delivered to an insurance company shall contain with it a statement officially notifying the insurance company that the insurance policy has been financed and that the financier holds a power of attorney enabling it to recover monies in case of default by the insured. This document shall accompany the insurance application and premium finance company check as part of the total insurance application. These requirements shall also apply to the financing of insurance policies written through the Texas Workers' Compensation Insurance Fund and the Texas Medical Liability Insurance Underwriting Association."
+
+**Rule BR-0057 We pay premium to the billing party, which may be the insurer, or to another payee when asked**
 - TX requirement TX-Q-0027 A premium check delivered to an insurer carries the financing statement
   - TX-P-0054 (28 Tex. Admin. Code §25.63): "(b) Each premium financing check delivered to an insurance company shall contain with it a statement officially notifying the insurance company that the insurance policy has been financed and that the financier holds a power of attorney enabling it to recover monies in case of default by the insured. This document shall accompany the insurance application and premium finance company check as part of the total insurance application. These requirements shall also apply to the financing of insurance policies written through the Texas Workers' Compensation Insurance Fund and the Texas Medical Liability Insurance Underwriting Association."

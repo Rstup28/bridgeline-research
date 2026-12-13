@@ -68,7 +68,8 @@ quote: (b) Each premium financing check delivered to an insurance company shall 
 disposition: loan_obligation
 ```
 
-Applies only when we deliver a check to the insurer. We never pay insurers directly (TX-I-0004).
+Applies when we deliver premium to the insurer, which we do when it is the billing party or when asked
+(BR-0057). We treat an ACH payment like a check.
 
 ## TX-P-0055 Process within five working days of acceptance and pay promptly, or give notice of the delay
 

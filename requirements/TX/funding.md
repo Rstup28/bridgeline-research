@@ -52,7 +52,9 @@ topic: funding.check_statement
 effective: {from: 1995-05-17, applies_to_loans: all}
 ```
 
-Only when we deliver a premium check to an insurer (TX-P-0054 (§25.63)). We never do (TX-I-0004).
+Only when we deliver a premium payment to an insurer (TX-P-0054 (§25.63)). Since 2026-12-13 we pay the
+insurer when it is the billing party or when asked (BR-0057); each such payment carries the statement.
+The rule says "check"; we treat an ACH payment the same way.
 
 ## TX-Q-0028 Process within five working days of acceptance and pay promptly, or tell the insured and the agent of the delay
 

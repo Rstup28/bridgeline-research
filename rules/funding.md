@@ -55,43 +55,70 @@ for that carrier without a written authorization on file, and the NOPFA goes to 
 ## BR-0023 We pay premium to the agency or a billing party, never to the insurer
 
 ```yaml
-requirements: {TX: [TX-Q-0027]}
+requirements:
+  TX: [TX-Q-0027]
 interpretations: [TX-I-0004]
 trigger: financial_exposure
-priorities:
-  legal: Keeps 25.63(b)'s check statement out of play (TX-I-0004).
-  financial: One payment path, run through the release gate and Modern Treasury approval.
-  agency: The agency or billing party remits to the insurer as it does today.
-  insured: Neutral.
+priorities: {legal: Keeps 25.63(b)'s check statement out of play (TX-I-0004)., financial: 'One payment
+    path, run through the release gate and Modern Treasury approval.', agency: The agency or billing party
+    remits to the insurer as it does today., insured: Neutral.}
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
-alternatives:
-  - Pay insurers directly. Never done.
+effective: {from: '2026-12-10', to: '2026-12-13', applies_to_loans: all}
+alternatives: [Pay insurers directly. Never done.]
+superseded_by: BR-0057
 ```
 
 Settled A6. A county mutual (BR-0022) is the exception the law forces.
 
-## BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney
+## BR-0057 We pay premium to the billing party, which may be the insurer, or to another payee when asked
 
 ```yaml
 requirements: {TX: [TX-Q-0027]}
 interpretations: [TX-I-0004]
-trigger: legal_deadline
+trigger: financial_exposure
 priorities:
-  legal: Counsel recommends it whenever premium is remitted, even where 25.63(b) is arguably not triggered.
-  financial: Another notice of our interest in the unearned premium, to the party that remits to the insurer.
-  agency: The agency sees the same statement the insurer gets.
+  legal: No provision bars paying an insurer. When we do, 25.63(b)'s financing statement goes with the payment (TX-Q-0027).
+  financial: Every payment still runs through the release gate and Modern Treasury approval, whoever the payee is.
+  agency: The premium goes where the policy is billed, or where the agency asks, with no detour through the agency.
   insured: Neutral.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Never pay the insurer (BR-0023). Rejected; there is no hard prohibition, and some policies are billed by the insurer.
+```
+
+Tripp, 2026-12-13: "we will pay the insurer if that is the billing party or it is otherwise requested.
+there's no hard prohibition on that". Replaces BR-0023. The payee is whoever bills the premium (agency,
+wholesaler, MGA or insurer), or another party when the agency or billing party asks. A county mutual is
+still notified and paid as BR-0022 requires.
+
+A payment to an insurer carries the statement that the policy is financed and that we hold a power of
+attorney (25.63(b)). The rule speaks of a check; we pay by ACH, so we send the statement with any
+payment to an insurer rather than argue the difference.
+
+## BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney
+
+```yaml
+requirements:
+  TX: [TX-Q-0027]
+interpretations: [TX-I-0004]
+trigger: legal_deadline
+priorities: {legal: Required by 25.63(b) when the payee is an insurer (BR-0057); counsel recommends it
+    for every other payee too., financial: 'Another notice of our interest in the unearned premium, to
+    the party that remits to the insurer.', agency: The agency sees the same statement the insurer gets.,
+  insured: Neutral.}
 constraints: []
 decider: Tripp
 status: proposed
 deferred_to: disbursement and NOPFA redesign workstream
 privileged: true
 effective: {from: 2026-12-13, applies_to_loans: all}
-alternatives:
-  - Rely on the NOPFA to the insurer alone. Counsel called 25.63(b) arguably inapplicable to us.
+alternatives: [Rely on the NOPFA to the insurer alone. Counsel called 25.63(b) arguably inapplicable to
+    us.]
 ```
 
 Drafted from counsel's recommendation (COUNSEL-TX-2026-01-07#3). Deferred by Tripp on 2026-12-13 to the

@@ -21,7 +21,8 @@ Treasury, create the payment orders. Two things make it hard: the pieces arrive 
 and what is needed depends on whether the agency is paid gross or split.
 
 **Law and rules that constrain it**
-- Payout: BR-0023 (pay the agency or a billing party, never the insurer), BR-0024 and LA-0029 (the
+- Payout: BR-0057 (pay the billing party, which may be the insurer, or another payee when asked; replaces
+  BR-0023), BR-0024 and LA-0029 (the
   financing statement with each payout), BR-0025, LA-0026 and LA-0027 (paid within five working days
   of acceptance; delay notice), DEC-0011, LA-0028 and TD-0015 (alert after one business day of
   waiting), OQ-0009 (what counts as "processing" under TAC 25.44).
