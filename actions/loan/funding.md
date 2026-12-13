@@ -135,7 +135,7 @@ when: The business day the gate opens; ops alerted after one business day waitin
 applies_to: every Texas loan
 rules: [BR-0062, BR-0064, BR-0065]
 build: partial
-where: 'ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (brief 2026-12-13, PRs 5, 5b)'
+where: 'ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p)'
 proof: {system: ipf-portal DB, table: disbursement_outbox, field: mt_credit_sent_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

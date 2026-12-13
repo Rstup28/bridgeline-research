@@ -49,7 +49,7 @@
 - **To whom:** agency, billing parties
 - **When:** The business day the gate opens; ops alerted after one business day waiting (LA-0028).
 - **Applies to:** every Texas loan
-- **Built:** partial (ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (brief 2026-12-13, PRs 5, 5b))
+- **Built:** partial (ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p))
 - **Proof:** ipf-portal DB / disbursement_outbox / mt_credit_sent_at
 
 **Rule BR-0062 Premium is paid the business day the release gate opens; ops is alerted after one business day of waiting; no delay notice**
