@@ -1,0 +1,132 @@
+URL: https://help.letterstream.com/article/465-what-is-job-status
+RETRIEVED: 2026-12-13
+
+Toggle Navigation
+
+Home
+
+LetterStream Mailing Status
+
+Getting Started
+
+This article explains the LetterStream mailing statuses, which reflect where your job is within our internal processing system. These statuses are not the same as USPS delivery statuses. For details about delivery tracking, click here.
+
+In This Article
+
+Where to Find Job Status
+
+Statuses Under “Action Required”
+
+Paid, but Your Job Still Says It Needs Approval or Payment?
+
+Statuses Under “In Production”
+
+Statuses Under “Mailed”
+
+Where to Find Job Status
+
+After logging into your LetterStream account, you’ll see a list of your mailings. The Job Status column shows the current status of each job.
+
+Statuses Under “Action Required”
+
+Jobs listed in this section have not yet entered production. Our Production Department does not begin work on these jobs until payment is completed.
+
+Please Review
+
+The job has been started but not finalized. Click on the job name or ID to complete the review process or delete the job if it’s no longer needed. Pending jobs under Action Required may be automatically deleted by our system after a set period of time.
+
+Payment Required
+
+The job has been `approved and added to your shopping cart. It is waiting for payment before entering production.
+
+Paid, but Your Job Still Says It Needs Approval or Payment?
+
+First, check the Job Status of that specific job number. If it shows In Production, Now Printing, Mail Prep, Ready to Mail or Mailed, your payment went through and the job is on its way. A pending job email, or a job listed under Action Required, is likely about a different job.
+
+If it shows Please Review or Payment Required, the job hasn't been paid yet. The most common reasons are:
+
+Two similar jobs: It's easy to create the same mailing twice. You may have paid for one and left the other in Action Required. Compare job numbers under My Account > Billing Information > Payment History. If you don't need the extra job, delete it.
+
+The payment didn't complete: If a payment attempt failed, your bank may show a pending charge that later disappears. If your LetterStream Payment History shows no payment for the job, you can pay for it from your shopping cart.
+
+The review wasn't finished: A job stays in Please Review until you review the proof and approve it, and then pay. See How to View a Proof.
+
+Statuses Under “In Production”
+
+Jobs in this section are actively being processed by LetterStream. Deleting jobs at this stage may result in fees.
+
+In Production
+
+The job has entered our production, but work has not started yet.
+
+Now Printing
+
+The job is currently being printed, fees will apply if canceled.
+
+Mail Prep
+
+The job is being prepared for mailing and is nearly complete, fees will apply if canceled.
+
+Ready to Mail
+
+Our production process is complete. Your mail pieces have been combined with the rest of our outgoing mail and are waiting for final handoff to the mailing service. They can no longer be canceled, stopped or changed.
+
+Statuses Under “Mailed”
+
+These statuses indicate that LetterStream processing has been completed.
+
+Mailed
+
+Our side of the process is fully complete and the job has been handed off for sorting and delivery. Job statuses update automatically. If your job shows "Mailed", it has been mailed
+
+Stopped
+
+The job was canceled and is being removed from production for secure shredding.
+
+Shredded
+
+The job has been securely destroyed as requested. It was not mailed.
+
+Last updated on December 10, 2026
+
+Toggle Search
+
+Categories
+
+Account Information and Management
+
+Errors & Troubleshooting
+
+Extra Products, Options and Features
+
+Important Updates
+
+Overview
+
+Payment & Pricing
+
+Product Information
+
+Tracking, Delivery and Signatures
+
+Address Management
+
+Changing a Job
+
+Creating a Job
+
+Job Status
+
+Mail Topics
+
+Tips and Tricks
+
+Videos
+
+No results found
+
+©
+
+LetterStream
+
+2026. Powered by Help Scout

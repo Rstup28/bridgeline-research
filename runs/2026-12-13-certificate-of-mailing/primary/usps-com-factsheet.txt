@@ -1,0 +1,79 @@
+URL: https://postalpro.usps.com/mnt/glusterfs/2024-08/COM%20Fact%20Sheet_FINAL_Aug2024.pdf
+RETRIEVED: 2026-12-13
+
+Certificate of Mailing - Automation
+Electronic submission of Certificate of Mailing which provides evidence that
+mailpieces have been presented to the USPS for mailing.
+
+
+
+WHAT IS CERTIFICATE OF MAILING (COM)?
+Certificates of Mailing provide evidence that individual mailpieces have been presented to the USPS for
+mailing and may be presented only at the time of mailing. Certificates of Mailing do not provide a record
+of delivery, and the Postal Service does not retain copies of either form.
+
+WHAT CAN MAILERS DO WITH COM AUTOMATION?
+• Download templates to upload COM jobs (for Postal Wizard)
+• Complete and submit COM jobs
+• Receive approval and digital round stamp for submitted jobs
+• Download approved COM PDF forms
+
+COM SUBMISSION METHODS
+• Postal Wizard (Web-based)
+• Mail.dat (Presort software required)
+
+
+
+
+WHICH FORMS CAN BE SUBMITTED ELECTRONICALLY?
+• Form 3665 (firm sheet) is available for three or more pieces.
+• Form 3606-D is used to specify only the number of identical-weight pieces mailed; it does not provide
+ evidence that a piece was mailed to a particular address. The Form 3606-D cannot be used as a
+ Certificate of Mailing of individual mailpieces or itemized lists.
+• Form 3877 is a multipage bound book that contains individual sheets with space to enter multiple
+ article numbers for accountable mail such as Certified Mail, COD, Priority Mail Express, and Insured
+ Mail pieces. NOTE: The use of the book eliminates the need to generate individual mailing receipts for
+ each article. For listing COM, please use the 3665 or 3606-D.
+
+COM VERIFICATION
+Mailings of fewer than 50 pieces and less than 50 pounds of corresponding articles presented at one
+time must be presented to a retail Post Office, station, or branch. Mailings of at least 50 pieces or 50
+pounds of corresponding articles presented at one time must be presented to a Post Office business-mail
+entry unit (BMEU) or authorized detached mail unit (DMU).
+
+COM PAYMENT
+Electronically submitted COM jobs must be paid through an EPS-linked permit; charges will be
+automatically deducted once the clerk approves the job. EPS payment is only for the COM; postage
+must be paid separately. Review Notice 123 for pricing details.
+ 1
+
+
+Product Solutions August 2024
+Certificate of Mailing - Automation
+Electronic submission of Certificate of Mailing which provides evidence that
+mailpieces have been presented to the USPS for mailing.
+
+
+
+COM ROUND-DATED RECEIPT
+Customers will be able to download their COM round-dated receipt through Business Customer Gateway
+under the Mailing Reports page. A sample round-dated PS 3606-D is shown below:
+
+
+
+
+ADDITIONAL RESOURCES
+• How to Register for the Business Customer Gateway
+• COM Automation User Guide
+• USPS Technical Specifications for Mail.dat
+• For additional questions, please reach out to the Mailing and Shipping Solutions Center (MSSC).
+ • Phone: 1-877-672-0007 | Email: mssc@usps.gov
+
+
+
+
+ 2
+
+
+Product Solutions August 2024
+

@@ -1,0 +1,128 @@
+URL: https://help.letterstream.com/article/1073-first-class-mail-supporting-evidence-of-mailing
+RETRIEVED: 2026-12-13
+
+Toggle Navigation
+
+Home
+
+First Class Mail - Supporting Evidence of Mailing
+
+Getting Started
+
+First-Class Mail is an affordable, non-trackable mailing option offered by the USPS. It’s ideal for sending documents that do not require delivery confirmation. This guide outlines what to expect when using First-Class Mail through LetterStream, as well as ways to document that your mailings were sent.
+
+In This Article
+
+Understanding First-Class Mail
+
+Available Supporting Evidence of Mailing
+
+LetterStream Job Information
+
+LetterStream Emails
+
+Certificate of Mailing
+
+Affidavit of Mailing
+
+Understanding First-Class Mail
+
+First-Class Mail is a standard mailing service provided by the USPS that:
+
+Can be used to send documents via Letter Stream’s website
+
+No tracking information is available once the letter has been mailed
+
+LetterStream cannot provide delivery status updates beyond the handoff to USPS
+
+If you need confirmed delivery or tracking, consider using Certified Mail or another service with tracking.
+
+Available Supporting Evidence of Mailing
+
+While First-Class Mail does not offer tracking, LetterStream provides several ways to confirm that your mailing was processed and sent:
+
+LetterStream Job Information
+
+Within your LetterStream account, each mailing job includes a timestamp that provides detailed information about each stage of the mailing process.
+
+Hover over the timestamp to see:
+
+When the job was uploaded to the LetterStream website
+
+When it was released to our production department
+
+When we handed it over for sorting and delivery
+
+Each invoice also shows the exact mail date. For information on how to access that, click here.
+
+LetterStream Emails
+
+After your job is approved, you’ll receive an Order Confirmation email.
+
+Once the mailing is processed and mailed, you’ll get a Job Complete email that same day.
+
+Searching your email inbox for the specific Job ID can help you find these records.
+
+Certificate of Mailing
+
+Optional feature that can be added to your account
+
+Must be included before the job is approved and paid
+
+Provides documented proof that mail was sent
+
+Affidavit of Mailing
+
+Formal statement verifying the mailing
+
+Available after the mailing is completed, for qualifying jobs
+
+Requires an additional fee and approval, click here for more.
+
+Last updated on November 12, 2026
+
+Related Articles
+
+Certificate of Mailing
+
+Toggle Search
+
+Categories
+
+Account Information and Management
+
+Errors & Troubleshooting
+
+Extra Products, Options and Features
+
+Important Updates
+
+Overview
+
+Payment & Pricing
+
+Product Information
+
+Tracking, Delivery and Signatures
+
+Address Management
+
+Changing a Job
+
+Creating a Job
+
+Job Status
+
+Mail Topics
+
+Tips and Tricks
+
+Videos
+
+No results found
+
+©
+
+LetterStream
+
+2026. Powered by Help Scout

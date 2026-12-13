@@ -75,6 +75,9 @@ and does not prove mailing to a particular address, so it is not enough for us. 
 have to present our pieces on a 3665 firm sheet and return the stamped sheet, or an electronic
 equivalent USPS issues, for each piece. Still to check: which vendors do this and in what form.
 
+Researched and reviewed 2026-12-13: findings and a recommendation under OQ-0016 in questions/TX.md; sources
+in runs/2026-12-13-certificate-of-mailing/. Left open for Tripp to close.
+
 ## TD-0006 File Pipkin's written advice against the NSF fee in counsel/
 
 ```yaml

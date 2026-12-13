@@ -1,0 +1,306 @@
+URL: https://www.postalocity.com/resources/faq/
+RETRIEVED: 2026-12-13
+
+Skip to content
+
+316.260.2220
+
+Login
+
+How We Help
+
+Who We Serve
+
+Resources
+
+Blog
+FAQ
+How To & New User Tutorial
+
+Contact
+
+X
+
+Sign Up
+
+FAQ
+
+Pre-Purchase Questions
+
+Support Questions
+
+Pre-purchase questions:
+
+Can I send international mail through Postalocity?
+
+Yes! Postalocity makes sending international mail simple. We calculate postage upfront, so you never have to worry about underpaying or overpaying for international delivery. But before you send international mail, here are a few important guidelines:
+
+Clearly Indicate the Country
+Always include the country name clearly at the bottom of your recipient’s address. On Postalocity's address quality page, be sure the address is categorized as "International" to ensure proper postage is applied.
+
+Check for Service Disruptions
+Occasionally, USPS experiences temporary disruptions with certain countries. Before mailing, you can check for the most current service disruptions here.
+
+Certified Mail Unavailable
+Certified Mail services are limited to US addresses only and cannot be used internationally.
+
+Limited Tracking Options
+Tracking for international mail is limited. Only Priority International Mail includes full tracking, and this requires upgrading to Priority Flat, which may increase costs.
+
+No Bi-fold or Tri-fold Self-Mailers
+Unfortunately, due to physical restrictions, we’re unable to mail bi-fold or tri-fold self-mailers internationally.
+
+Great news for international customers mailing to the US: If you're located outside the US and mailing to a US address, Postalocity prints and sends your mail domestically, ensuring lower postage costs and faster delivery times.
+
+What if I need to mail something that’s not listed in Postalocity?
+
+No problem! Postalocity is backed by a full-service mail house, so we can handle almost any mailing request - even if it's not currently listed. Just contact our team, and we'll quickly help you find the right solution.
+
+What is the physical quality of Postalocity mail pieces?
+
+We use 60 pound paper, compared to thinner 20 pound paper commonly used in the office. Our trifold and bifold self-mailers are on 110 pound index. The images are photo quality and striking as long as the images you use to design your mail piece are high resolution.
+
+How confidential and secure is Postalocity?
+
+The moment your document is uploaded, it is immediately encrypted. It is then moved into Postalocity behind the security walls of Amazon Web Services (AWS), which has far stronger security than most of us could ever achieve. It is unencrypted at the printer, and after being printed, the system automatically deletes the file. Every piece of paper is printed upside down and barcoded. The papers are accumulated by page numbers contained in the barcodes until a mail piece is complete. They are then inserted and sealed into your custom envelope. All of this is fully automated. With barcodes on every piece, no piece of paper can be missed, double-fed, or otherwise misappropriated without the system notifying us. After printed, the system then automatically deletes that print file. An unencrypted file of your document is never available to any human, unless of course it should become necessary for our I.T. or help staff to intervene on any problems. All of this is fully automated and video recorded. There is no human interaction except for moving paper from machine to machine, and operation of the machines. With every job mailed, you have options in the system to print affidavits of mailing along with reports that could be used in proof-of-mailing needs, including a full list of all recipients by name and address. We also support Electronic Certified mail, as might be required on some of your pieces.
+
+Can you provide proof my document was mailed?
+
+Yes! Just not the expected way, with a traditional postal service round stamp. Log in to your account and click “Search” at the top of the page, then click “Jobs”. Click on the desired job you would like an affidavit or receipt for. On the right side of the screen, under the header “Pricing and Counts”, there are three options: 1) Receipt for Paid Job (includes the job name, job ID, mail date, piece count, date approved, total price, and price per piece), 2) Download Mailing Affidavit (includes signed letter with job details), and 3) Download Mailing Affidavit Details (includes all certified addresses and batching information). If one of these 3 options doesn’t suffice please contact us.
+
+Is an estimate possible without configuring a job?
+
+Yes. If you have something unusual, please contact us and we will discuss in greater detail. However, by the time we discuss these details (while hoping we understood it correctly), and create an estimate, it would have been much faster and far more accurate to upload the job and let Postalocity tell you precisely what it will cost without having to commit to the job. Furthermore, if you intend to become a regular user, we will permit you to forecast what you think you might mail in your first year and we can set you up with earned price discounts even before you’ve earned them. No commitments, no penalty if you don’t hit your projection. After the first year, reality will take over and adjust your true volume discount. We will have a committed customer, so no harm if it was overstated. But within Postalocity, no, there is no mechanism for making estimates without knowing what the job entails (configured and submitted).
+
+Do we need to have our own postal permit to use the service?
+
+You never need your own permits. Your mail will use our permits.
+
+Can I upload and mail a PDF form that I filled in digitally?
+
+Yes. Some PDF files are layered, and some are flat. “Layered” means it is made up of layers of text and images, and “flat” means it is just one big picture of pixels. How to easily tell the difference: on a layered PDF you can highlight text for copy and paste, but on a flat PDF you can’t highlight and select any text because it’s just one big picture.
+
+The solution is easy. After you have filled out the form, flatten the PDF before uploading it to Postalocity. This can be done in various ways. If you have a program that has a “flatten image” option, you can try that, but we have seen remnant problems where these are not fully flattened, and problems remain. You can try it, then check it carefully in the Postalocity approval process to see that everything looks right.
+
+The surefire way to flatten the image is print it to a printer, then scan it back in as a PDF file. Black and white works nicely; color scanning can leave a grayish background, but it will be flat in any case.
+
+Now you can mail it easily through Postalocity, with one caveat: because it’s a flat image now, Postalocity cannot use a capture zone to read the address. All you have to do is manually enter the recipient address, and you’re good to go!
+
+Product Support Questions
+
+Can I upload and mail a PDF form that I filled in digitally?
+
+Yes. Some PDF files are layered, and some are flat. “Layered” means it is made up of layers of text and images, and “flat” means it is just one big picture of pixels. How to easily tell the difference: on a layered PDF you can highlight text for copy and paste, but on a flat PDF you can’t highlight and select any text because it’s just one big picture.
+
+The solution is easy. After you have filled out the form, flatten the PDF before uploading it to Postalocity. This can be done in various ways. If you have a program that has a “flatten image” option, you can try that, but we have seen remnant problems where these are not fully flattened, and problems remain. You can try it, then check it carefully in the Postalocity approval process to see that everything looks right.
+
+The surefire way to flatten the image is print it to a printer, then scan it back in as a PDF file. Black and white works nicely; color scanning can leave a grayish background, but it will be flat in any case.
+
+Now you can mail it easily through Postalocity, with one caveat: because it’s a flat image now, Postalocity cannot use a capture zone to read the address. All you have to do is manually enter the recipient address, and you’re good to go!
+
+How do I create a certified letter?
+
+We have created a full video tutorial on this subject, click HERE to watch it.
+
+How do I track my certified letter sent through Postalocity?
+
+If you select “Electronic Signature” in your settings, you will get an email from the USPS when your piece is delivered (costs extra). If no signature is requested, you can find tracking information once the mail piece has the job state of “Mailed.” If the job state is “Attached” you will not have access to a tracking number because the certified letter has not been scanned and processed into the postal system (processing occurs Mon – Fri, 8 am – 3 pm, CST).
+
+Once the certified mail piece has been processed on the next business day, the tracking information can be found within that approved and mailed job. In this video we show you how to find your tracking information. Click “Search” and then click “Jobs” at the top of the screen, find your certified mail job, select it, then select the green “Tracking Information” button. The next screen will pull up a box labeled “Certified Information” located in the bottom right side of the screen. The Certified Information will populate and you can copy and paste the tracking information into the USPS website https://tools.usps.com/go/TrackConfirmAction_input to see live updates. More great information can be found on the Post Office’s website at: https://faq.usps.com/s/article/What-is-Certified-Mail.
+
+Do I need to pay for certified postage to get tracking information for my letter?
+
+In most cases you do not, as long as the mail piece you are sending has a valid address that matches a standard address in the USPS system and it has 6 sheets or less to be mailed in a #10 (standard size) envelope. To know if your address matches a standard USPS address, after entering the address and processing the job, the address will be highlighted in green saying “Good Domestic Address.” If your mail piece meets these standards, our system will automatically print a special Intelligent Mail Barcode (IMB) below the address on the envelope. This IMB will be scanned by the USPS as it travels closer to its destination. Unfortunately the mail carrier doesn’t always scan those mail pieces correctly or for some other reason it is undeliverable, which occurs less than 5% of the time. The USPS sends Postalocity regular updates on scanned IMBs, and we automatically post these updates to the Mail Pieces page for each individual piece.
+
+To find the IMB tracking number after you have mailed your job you can click “Search” and then click “Jobs” at the top of the screen, find the mail job you want information about, select it, then select the green “Tracking Information” button. The next screen will pull up a box labeled “Tracking Information” located in the bottom right side of the screen, which will tell you the most recent phase of your mail piece. The phase correlates to the information below.
+
+Phase 1 – Origin Processing – Distribution of originating mail
+Phase 2a – Destination MMP Processing – Mail that is processed at a destinating facility that has arrived from another processing plant or ADC labeled presort trays
+Phase 2b – Destination SCF Processing – Primary distribution of one or more 3-digit ZIP Code separations for a destinating plant from an origin plant or SCF labeled presort tray
+Phase 2c – Destination Primary Processing – Primary 5-digit distribution of incoming mail for local zones, delivery units, firms, box sections, and other local destinations
+Phase 3a – Destination Secondary Processing – Distribution of carrier route mail for local delivery units, firms, box sections, and other local destinations
+Phase 3b – Destination Box Mail Processing – Distribution of mail to PO Box sections or firms
+Phase 3c – Destination Sequenced Carrier Sortation – Sequenced distribution of carrier route mail for local delivery units, firms, box sections, and other local destinations
+Phase 4c – DeliveryHandling unit distributed to a carrier for delivery
+
+Can I upload and mail a PDF form that I filled in digitally?
+
+Yes! You can upload digitally completed PDF forms, but first, make sure your PDF is "flattened." A flattened PDF is essentially one image, rather than separate layers of text and images. An easy way to test this: if you can highlight text in your PDF, it's layered; if not, it's flat.
+To ensure the best results, flatten your PDF before uploading it to Postalocity. While some software includes a “flatten” option, the most reliable method is to print the form and scan it back into your computer as a PDF.
+Once flattened, simply upload your PDF to Postalocity. Since the PDF is now an image, you'll need to manually enter the recipient's address, and then you're all set!
+
+What if I change my mind after paying and approving? Can I cancel or delete my job?
+
+Yes! However, you must contact us ASAP with your un-approval request! If we have already begun printing and inserting, it may be possible to pull your job from the outgoing mail, but this may incur a surcharge for labor and materials, which can add up to the total cost of your job, but no more. Example: If the job was approved on a Tuesday with a mailing date of Thursday, you can safely contact us on Tuesday or Wednesday before 6 p.m. CST to un-approve your job within minutes for a full refund to your meter. However, by 9 a.m. CST on Thursday, your job may have already been printed, and pulling it involves multiple steps that will take additional time.
+
+How do I delete a job that I didn’t send and do not need anymore?
+
+After you log-in and are on the main home screen, find the “Drafts” area. Select the small trash can icon next to the job number you wish to delete and confirm.
+
+I can’t review the digital proof of my mailing on the first step of the approval process.
+
+Ensure your browser setting allows popups from prod.postalocity.com. After you change your settings and refresh your screen, you should be allowed to proof your job.
+
+I see a typo in the digital proof of my mail piece. Do I need to start over with the process?
+
+You don’t need to start completely over. It’s really a simple matter of process and re-upload and process again. If the visual proof in Postalocity shows you are just a little off in alignment, or you need to make a text change, simply go back to your creation program and make the change there. Then save it again, delete the PDF that’s currently in the job, and re-upload the corrected one, then reprocess the job. With this approach, editing should be fast and easy until the proof looks right.
+
+My job status says “attached”. What does that mean?
+
+Great question! It is an operational status, meaning it will soon be in print production.
+
+Can I get a receipt for the funds we added to our meter?
+
+Yes! We email these to you automatically using the email address you use to log in to your account. If you did not receive it, please check your spam folder. If you do not find it, please contact us! Or you can login and click “Search” and then click “Jobs” at the top of the page and select the job you would like a receipt for. On the right side of the screen, under the header “Pricing and Counts”, select “Receipt for Paid Job.”
+
+Can I upload a test job to check current addresses with the USPS?
+
+Absolutely! You must first meet a few legal requirements before you can see those results. 1) Your test job has to include more than 100 addresses to qualify for NCOA (National Change of Address) processing. 2) You need to request and confirm a PAF. You can request a PAF within your account settings, underneath your default return address.
+
+Can there be multiple pages in a tri-fold brochure mailer?
+
+Postalocity handles only one page for bi-fold and tri-fold brochure mailers. There is no way to accumulate, fold, and tab them with automation for more than one page.
+
+What is a PAF?
+
+Processing Acknowledgement Form (PAF) is optional for Postalocity users, but it can be very beneficial. Filing a PAF allows us to show you the most current information for the customers/members in your large group mailings, enabling you to keep your records up-to-date so that no one misses out on your mailings. The PAF unlocks access to NCOALink®, a secure dataset of approximately 160 million permanent change-of-address (COA) records consisting of names and addresses of individuals, families, and businesses who submitted a change-of-address to the USPS within the last 48 months.
+
+The Privacy Act of 1974 requires companies like Postalocity, who wish to show COA records to their customers, to file a PAF for each customer prior to processing their mailings. A PAF that is signed and confirmed by both parties is valid for one calendar year and will be kept on file with the USPS, BCC Software, and Postalocity. Your Postalocity PAF can be renewed yearly, and is completely free of charge.
+
+Important Note: The USPS has additional requirements for checking your job against the NCOALink database. Your mailing must contain at least 100 pieces with unique addresses obtained legally (e.g. from current or prospective clients/members, or a registered list broker) for the purpose of mailing letters, invoices, news, forms or other mail without malicious intent. Finally, you may not try to create or maintain “new movers’ lists” with this NCOA Link information.
+
+What does the notification “NCOA PAF Expired” mean and how to resolve it?
+
+You can request to update your PAF form through your Postalocity.com account. Go to Account Settings under your Account on the left side of the home page. Scroll down to USPS Mailing Information and click on the Request/Renew NCOA PAF Form button at the top of the section. Within 24 hours of submitting your request, you will receive an email from dataservices@bccsoftware.com with a link enclosed. Please click on that link and follow steps 1-4 to verify your contact information, then select “Confirm.” If you don't receive an email from the email address above within 24 hours, please check your junk or spam folder.
+
+How does Postalocity update the recipient address on the envelope? Can I get that list?
+
+Postalocity uses a reputable, third-party address verification vendor that updates its database directly from the USPS every two weeks. Each time you click Start Processing, Postalocity connects with this service and compares your addresses with the database. It checks for proper formatting, address changes, misspellings, and missing information. If your mailing has less than 100 recipients, processing will not check for change-of-address, but it will generate a properly formatted address know as a “CASS Certified” address.
+
+If you send over 100 mail pieces then your mailing will be checked against the National Change of Address (NCOA) list as long as you have a PAF signed. Once you complete your job, you'll be able to view addresses on the NCOA lists under Moves in the settings for your job under Job History.
+
+You can choose not to update addresses in your mailing, but we do recommend using the Moves feature to request the list of address updates for your records.
+
+How do I download the list of updated address changes?
+
+Click on Job History from the navigation on the left side of your Postalocity home page. Once your jobs list loads, select the job with the mailing information you need. Then click on the Address Details button to show the options for addresses. To get the moves, click on the Moves link. This takes you to the mail pieces that have moves. Then click on the Address Data button in the top right. This will send a secure link to the email on file with your Postalocity.com account.
+
+For manual changes, click Report of All Manual Changes to this Job if you chose to correct the addresses in our system prior to mailing.
+
+Likewise, if you want to see all the pieces in the Low Chance of Delivery, Very Low Chance of Delivery, and Extremely Low Chance of Delivery categories, simply click the labeled boxes and the download option is located at the top of the page.
+
+How do I fund my Postalocity meter?
+
+You can fund your account via PayPal, Credit Card, ACH, Wire Transfers, Check, Money Order, or Cashiers Check.
+
+PayPal and Credit Card are pretty straight forward, just follow the instructions within Postalocity.
+
+ACH PAYMENTS:
+There are no transaction fees for ACH payments. ACH payments will be applied to your account in 3 to 5 business days if the transaction details from your bank include your Postalocity account number or the email address associated with your Postalocity account. If this information is not included, the payment can take up to 7 to 10 business days.
+
+Payable to: Postalocity by Broadstroke, Inc.
+Fidelity Bank
+100 E English
+Wichita, KS 67202
+Account Number: 1812984522
+Routing Number: 301171353
+
+DOMESTIC WIRE TRANSFERS:
+There will be a $15.00 fee removed from the total funds sent via wire transfer. Wire transfer payments will be applied to your account immediately upon receipt if the transaction details include your Postalocity account number and the name/business name associated with your Postalocity account.
+
+WIRE TO:
+Fidelity Bank
+100 E English
+Wichita, KS 67202
+Routing Number/SWIFT: 301171353/FDLTUS44
+
+FOR CREDIT TO:
+Broadstroke, Inc.
+820 W 2nd St N
+Wichita, KS 67203
+Account Number: 1812984522
+
+CHECKS, MONEY ORDERS, CASHIERS CHECKS:
+There are no transaction fees for checks, money orders, or cashier’s checks. Upon receipt of payment, it may take 3 to 5 business days to be deposited to your Postalocity account. Please note your Postalocity account number or the email address associated with your Postalocity account in the memo line. If this information is not included, the payment can take up to 7 to 10 business days. Payable to: Postalocity by Broadstroke, Inc.
+
+Mail to:
+Postalocity by Broadstroke, Inc.
+820 W 2nd St N
+Wichita, KS 67203
+
+CONTACT INFORMATION:
+Accounting Department
+Phone: 316-262-3333
+Email: aegis2021@broadstrokeinc.com
+
+Facebook
+
+X-twitter
+
+Youtube
+
+Instagram
+
+Linkedin
+
+Mail Made Simple
+
+About Us
+
+How We Help
+
+Resources
+
+FAQ
+
+API
+
+Contact
+
+Sign Up
+
+Support
+
+Login
+
+Who We Serve
+
+Financial Institutions
+
+Credit Repair Professionals
+
+Cities & Municipalities
+
+Collection Agencies
+
+Self-Storage
+
+Real Estate
+
+Healthcare Professionals
+
+Educational Institutions
+
+County Offices
+
+International Organizations
+
+Utilities
+
+Mailing Services
+
+Business Mail Services
+
+Certified Mail Services
+
+Certificate of Mail
+
+Business Invoice Mailing
+
+Priority Mail Services
+
+Business Tax Mailing
+
+Direct Mail Marketing
+
+© Postalocity | All Rights Reserved | Terms & Conditions | Privacy Policy

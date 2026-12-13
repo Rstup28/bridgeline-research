@@ -135,6 +135,7 @@ Needs Python 3 and PyYAML (`pip install pyyaml`).
 | 2026-12-10 | [agentic-servicing-ops-best-practices](runs/2026-12-10-agentic-servicing-ops-best-practices/report.md) | How to build supervised AI agents for servicing exceptions and graduate them to coded rules: approvals for money and notices, architecture, case records, escalation, failure modes, US regulatory view |
 | 2026-12-10 | [texas-premium-finance-obligations](runs/2026-12-10-texas-premium-finance-obligations/) | Every Texas statute (Ins. Code ch. 651; Fin. Code chs. 302, 303, 306, 342; Prop. Code chs. 72, 74) and 28 TAC ch. 25 rule behind a premium finance loan's obligations, verified against official text; federal Reg Z / Reg B reach; counsel's positions; LetterStream proof-of-mailing options |
 | 2026-12-12 | [regulatory-knowledge-corpus](runs/2026-12-12-regulatory-knowledge-corpus/report.md) | Best practice for a regulatory knowledge corpus: examiner expectations, legal-informatics standards (what to borrow, what to skip), obligation extraction and AI controls, traceability and decision records, multi-state rule modelling and choice of law |
+| 2026-12-13 | [certificate-of-mailing](runs/2026-12-13-certificate-of-mailing/README.md) | TD-0005: what a USPS Certificate of Mailing proves and who issues it (DMM 503), what Texas law requires and accepts as proof of mailing a NOITC (651.161, 25.58, 25.84-.85, BankDirect, Sudduth, Har-Con; Ins. Code ch. 35), which mail vendors provide one, and vendor mailing lag for OQ-0016 |
 
 ## Not legal advice
 

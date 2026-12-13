@@ -478,3 +478,42 @@ disposition: definition
 ```
 
 Notice to an agent or MGA is not notice to the insurer (county mutuals aside), and return through an agent's account current does not satisfy the insurer.
+
+## TX-P-0154 Ins. Code ch. 35: who is a "regulated entity" for electronic delivery
+
+```yaml
+source: TX-S-IN35.001
+quote: '(2) "Regulated entity" means each insurer, organization, person, or program regulated by the department'
+disposition: definition
+flagged: Added 2026-12-13 from the TD-0005 review. The list that follows does not name premium finance
+  companies; whether "person ... regulated by the department" reaches a licensed premium finance company
+  is unresolved (OQ-0016 research findings).
+```
+
+Defines who may use ch. 35's electronic-delivery route. Whether it covers us is open.
+
+## TX-P-0155 Ins. Code ch. 35: compliant electronic delivery equals a required mail method
+
+```yaml
+source: TX-S-IN35.004
+quote: '(b) Delivery of a written communication in compliance with this section is equivalent to any delivery method required by law, including delivery by first class mail, first class mail, postage prepaid, or certified mail.'
+disposition: unclear
+question: OQ-0016
+flagged: Added 2026-12-13 from the TD-0005 review. If ch. 35 reaches premium finance companies and the
+  NOITC, it bears on TX-I-0001 (email is a courtesy only). Not decided; for Tripp, then counsel.
+```
+
+Read with TX-P-0154 and TX-P-0156. Nothing in the corpus relies on it yet.
+
+## TX-P-0156 Ins. Code ch. 35: a cancellation notice still needs a paper copy
+
+```yaml
+source: TX-S-IN35.004
+quote: '(l) A notice of the cancellation or termination of a policy to which this section applies must be: (1) a written communication; and (2) delivered to a party: (A) by electronic means; and (B) in paper or another nonelectronic form.'
+disposition: unclear
+question: OQ-0016
+flagged: Added 2026-12-13 from the TD-0005 review. Whether a NOITC or a premium finance NOC is "a notice
+  of the cancellation or termination of a policy to which this section applies" is unresolved.
+```
+
+Even where ch. 35 applies, a cancellation notice goes on paper as well. It says nothing about proof of mailing.

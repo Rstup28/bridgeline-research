@@ -1,0 +1,345 @@
+URL: https://postgrid.readme.io/docs/postal-statements
+RETRIEVED: 2026-12-13
+
+For AI agents: the docs index is at https://postgrid.readme.io/llms.txt. Append .md to any documentation page URL to get its markdown version.
+
+Jump to Content
+
+Print and Mail FAQAddress Verification FAQ
+
+GuidesAPI ReferencePrint and Mail FAQAddress Verification FAQLog In
+
+Guides
+
+Search
+
+Log In
+
+GuidesAPI Reference
+
+Postal Statements
+
+address verification
+
+Getting Started
+
+Standard Address Verification and Autocomplete
+
+International Address Verification and Autocomplete
+
+China Premium Dataset
+
+Address Verification
+
+Address Autocomplete
+
+Bulk Address Verification Tool
+
+Change of Address (COA)
+
+Bulk Verification Embed Guide
+
+print and mail dashboard
+
+Getting Started
+
+Account Setup
+
+Audience Setup
+
+Design Guidelines
+
+Creating Templates with HTML
+
+Creating Templates using Template Editor
+
+QR Code & PURL Trackers
+
+Customizable Images and Backgrounds in Templates
+
+Carrier Tracking
+
+Virtual Mailboxes
+
+Postal Statements
+
+Okta SAML SSO Setup
+
+Okta Configuration
+
+Additional Configuration and MFA
+
+Migrate existing users to SAML SSO
+
+Postage Discount Authorizations
+
+List Builder
+
+US Consumers with ZIP and Radius
+
+US Businesses with ZIP and Radius
+
+sending mail using our dashboard
+
+Overview
+
+Sending bulk mailers using Campaigns
+
+Sending your first Letter
+
+🖇️Premium Paper
+
+Sending your first Postcards
+
+Premium Paper
+
+Sending your first Cheque
+
+Sending your first Self-Mailer
+
+Sending your first Snap Pack
+
+Creating a Snap Pack Order
+
+FAQs
+
+Creating letter orders using PDF Wizard
+
+Creating return envelope (BREs) orders
+
+tracking your mailings
+
+Mailing Class: From First Class to Express Shipping
+
+Tracking your Mailings
+
+Carrier Tracking
+
+Address Changes
+
+Manually Verifying Webhook Signatures
+
+Webhook IPs
+
+Partnership
+
+Sub-Organizations Setup
+
+Billing Setup for Sub-Organizations using the API
+
+Impersonating your Sub-Organizations
+
+White Label
+
+Print and mail api
+
+Getting Started
+
+Creating Contacts using the API
+
+Creating Templates using the API
+
+Sending Letters using the API
+
+Sending Postcards using the API
+
+Sending Cheques using the API
+
+Sending Digital Checks using the API
+
+Response Codes and Retry Logic
+
+Using our Python SDK
+
+Tracking
+
+Tracking Orders using the API
+
+Carrier Tracking
+
+QR Code & PURL Trackers
+
+Using Trackers in the API
+
+Errors
+
+Enhanced Reports API Integration
+
+PDF Quirks
+
+Template Editor Sessions
+
+Seed Mail
+
+Enhanced Reports
+
+integration guides
+
+Zapier
+
+Send PDFs With Zapier & PostGrid
+
+Make
+
+Send Letter
+
+Send Postcard
+
+Send Self-mailer
+
+Verify US and Canada Address
+
+Verify International Address
+
+ActiveCampaign
+
+HubSpot
+
+Salesforce Print and Mail
+
+Installation and Configuration
+
+Setting up the Collateral
+
+Audience Setup
+
+Creating a Bank Account
+
+Sending Individual Mailings
+
+Sending Bulk/Mass Mail Orders
+
+Sending triggered based mailings using Salesforce FLOWS
+
+Salesforce Address Verification
+
+Configuration
+
+Single Address Verification
+
+Multiple Address Verification
+
+Automate Address Verification using Salesforce FLOWS
+
+Salesforce Marketing Cloud Print and Mail
+
+Installation and Configuration
+
+Set up a Journey with PostGrid custom activity
+
+Send Letter
+
+Send Postcard
+
+Send Self-mailer
+
+Activating the Journey
+
+Tracking the mailings
+
+Using QR Codes and Tracking the interactions
+
+Braze
+
+Klaviyo
+
+Customer.io
+
+Shopify
+
+Enable PostGrid Address Verification in store checkout
+
+Test the integration in checkout
+
+Set additional preferences
+
+View your analytics
+
+Stripe
+
+Figma
+
+additional support
+
+Resizing PDF Files for Dashboard Use
+
+MCP Server
+
+MCP
+
+Powered by
+
+Postal Statements
+
+The Postal Statements feature provides concrete confirmation that your mail orders have been successfully printed, processed, and mailed.
+
+1. What is this feature?
+
+The Postal Statements feature provides concrete confirmation that your mail orders have been successfully printed, processed, and mailed. It generates an official postal statements that serve as a record of your mailings.
+
+This feature is helpful for users who need:
+
+Proof of Mailing: Confirm that mail was submitted to the postal service.
+
+Reconciliation: Verify the number of mail pieces processed against your records.
+
+Audit Trails: Maintain a clear record of when and how many items were mailed.
+
+To get access to this feature, fill out this form, or contact our Sales Team at [email protected].
+
+2. How can I use it?
+
+Once the Postal Statements feature is enabled for your account, you can access and view your statements from the Postal Statements page (accessible from the left-hand navigation menu, under the Resources section).
+
+Postal statements are typically generated and shared a few days after your mailing campaign is processed.
+
+To see the official postal statement document, click the "View statement" link under the "Actions" column for the desired statement. This will open a PDF document that contains detailed information, including:
+total pieces mailed, total weight, total number of containers, and the mail arrival date and time.
+
+You can also click on any row to see the postal statement details, which includes a list of all individual mail orders that are part of that specific postal statement.
+
+Each order entry includes:
+
+ID: A link to the individual order's details page.
+
+Recipient: The name of the recipient for that mail piece.
+
+Send Date: The date and time the order was sent.
+
+3. How do I get billed for it?
+
+For specific pricing details, please contact your account manager or customer success manager directly.
+
+4. FAQ
+
+Q: What exactly is a "Postal Statement"? A: A Postal Statement is an official PostalOne document confirming that your mail orders have been processed, printed, and submitted to the postal service. It serves as proof of mailing.
+
+Q: When are postal statements generated and available? A: Postal statements are typically shared and become visible in your PostGrid account a few days after your mailing campaign has been processed and physically mailed.
+
+Q: What information can I find in a postal statement? A: The postal statement PDF includes the mail arrival time, the total number of pieces mailed, total weight, total number of containers, and the mail arrival date and time. On the PostGrid "Postal Statement Details" page, you'll also see a list of all individual mail orders associated with that statement.
+
+Q: Can I view details of individual mail pieces from a statement? A: Yes. From the "Postal Statement Details" page, you can find an "Orders" section. Clicking on the ID link for any listed order will take you to the detailed view for that specific mail piece (e.g., "Order Details"), showing sender, recipient, and raw data.
+
+Q: How can I download a postal statement? A: When you click "View statement" from the Postal Statements list, the official document opens as a PDF in your browser. From there, you can use your browser's PDF viewer options to download or print the document.
+
+Updated about 1 year ago
+
+Virtual Mailboxes
+
+Okta SAML SSO Setup
+
+Did this page help you?
+
+Yes
+
+No
+
+Copy Page
+
+1. What is this feature?
+
+2. How can I use it?
+
+3. How do I get billed for it?
+
+4. FAQ

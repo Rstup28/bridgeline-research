@@ -1,0 +1,132 @@
+URL: https://help.letterstream.com/article/755-certificate-of-mailing
+RETRIEVED: 2026-12-13
+
+Toggle Navigation
+
+Home
+
+Certificate of Mailing
+
+Getting Started
+
+A Certificate of Mailing (COM), also known as USPS Form 3665 or firmbook mailing, provides confirmation that an item was mailed and provided to the USPS on a specific date. While it does not provide tracking or delivery confirmation, it serves as a receipt verifying that you sent something through the mail, which can be important in legal situations.
+
+In This Article
+
+What Is a Certificate of Mailing?
+
+COM Requirements at LetterStream
+
+How to Request a COM
+
+COM Pricing and Delivery
+
+COM Limitations
+
+What Is a Certificate of Mailing?
+
+A Certificate of Mailing is a document issued by the United States Postal Service (USPS) that serves as confirmation that you mailed an item on a specific date. Key points include:
+
+Confirmation of Sending: It confirms that you presented the mail to the USPS for mailing on a specific date, not that the recipient received it.
+
+No Delivery Details: It does not provide information about when or where the mail was delivered.
+
+Obtaining a Certificate: You can purchase a Certificate of Mailing at the post office when you send your mail.
+
+Legal Situations: A Certificate of Mailing can be important in legal situations where you need to demonstrate that you sent a document on a specific date.
+
+COM Requirements at LetterStream
+
+To use the COM option through LetterStream, your mailings must:
+
+Be sent as a first-class mailing.
+
+Include 5 or more recipients.
+
+Be mailed in a standard-sized envelope (up to 15 sheets of paper per recipient can be included).
+
+If you are sending less than 5 letters, certified mail may be a more cost-effective option, as it provides tracking and a signature upon successful delivery.
+
+How to Request a COM
+
+To request a Certificate of Mailing through LetterStream:
+
+Request Access: An Administrator can send an email to support requesting access to the Certificate of Mailing feature.
+
+Build Your Job: Once the feature has been added to your account, build your job(s).
+
+Select COM Option: Prior to placing your job in the shopping cart, select the option that says, "Add Certificate of Mailing."
+
+Note: COM's cannot be added to jobs that have already been mailed. This option needs to be enabled in your account first and then added to your jobs prior to payment.
+
+COM Pricing and Delivery
+
+Cost: An additional $24.95 per job, plus $2.45 per recipient.
+
+Delivery: Your COM will be accessible within your LetterStream account within 3 business days after your job is mailed.
+
+To access the COM, click "Postal Documents" under the Job Options section at the top of the Job Recipient List/Review page.
+
+COM Limitations
+
+The returned postal document will list names and addresses in an itemized format. However, it will only include the following fields: Name1, Address1, City, State, and Zip.
+
+If you have additional columns—such as Name2 or Address2—that information will not appear on the document.
+
+As a workaround, you can combine all name details into the Name1 field and all address details into the Address1 field.
+
+Please also note that there is a character limit for each line. If a line exceeds the limit, the text may extend too far and some information could be cut off.
+
+Note: Certificate of Mailing is not available through the API at this time. Certificate of Mailing must be enabled on the account and added to the mailing in the LetterStream portal before the job is paid for.
+
+Last updated on October 6, 2026
+
+Related Articles
+
+Certified Mail - Supporting Evidence of Mailing
+
+Affidavit of Mailing
+
+First Class Mail - Supporting Evidence of Mailing
+
+Toggle Search
+
+Categories
+
+Account Information and Management
+
+Errors & Troubleshooting
+
+Extra Products, Options and Features
+
+Important Updates
+
+Overview
+
+Payment & Pricing
+
+Product Information
+
+Tracking, Delivery and Signatures
+
+Address Management
+
+Changing a Job
+
+Creating a Job
+
+Job Status
+
+Mail Topics
+
+Tips and Tricks
+
+Videos
+
+No results found
+
+©
+
+LetterStream
+
+2026. Powered by Help Scout

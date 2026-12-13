@@ -1,0 +1,673 @@
+URL: https://postalpro.usps.com/mnt/glusterfs/2026-11/Certificate%20of%20Mailing%20Automation%20User%20Guide_Nov26_NEW.pdf
+RETRIEVED: 2026-12-13
+
+ Certificate of Mailing Automation
+ User Guide for Industry
+
+
+ November 2026
+
+
+
+
+ 1
+COM Automated User Guide November 2026
+Contents
+1 Certificate of Mailing Overview................................................................................................................... 3
+ Background ............................................................................................................................................... 3
+1.1 Benefits of Automation ............................................................................................................................ 3
+2 Prerequisites for Automation ...................................................................................................................... 3
+3 Automated Certificate of Mailing via excel upload ..................................................................................... 4
+ 3.1 Excel Upload Process for Forms 3606-D and 3665 ........................................................................ 4
+ 3.2 Excel Validations for Forms 3606-D and 3665 .................................................................................... 7
+ 3.3 Common Error Messages.................................................................................................................... 9
+4 Automated Certificate of Mailing via Mail.dat ........................................................................................... 10
+ 4.1 Setting up Mail.dat Client .................................................................................................................. 10
+ 4.2 Mail.dat Process for Forms 3606-D and 3665 .................................................................................. 12
+5 Sample Round Stamped PDFs for Forms 3606-D and 3665 .................................................................. 18
+6 Payment for the Automated Method ........................................................................................................ 19
+7 Resources and Contacts .......................................................................................................................... 19
+ 7.1 Resources ...................................................................................................................................... 19
+ 7.2 Contacts ............................................................................................................................................ 19
+8 Addendum ................................................................................................................................................ 21
+ 8.1 PS Form 3877 Uses .......................................................................................................................... 21
+ 8.2 Excel Upload Process for Form 3877 ................................................................................................ 21
+ 8.3 Mail.dat Upload Process for Form 3877 ............................................................................................ 23
+ 8.4 Round Stamped PDF for Form 3877 ................................................................................................. 23
+
+
+
+
+ 2
+COM Automated User Guide November 2026
+1 Certificate of Mailing Overview
+Background
+A Certificate of Mailing (COM) may be presented only at the time of mailing and provide
+evidence that individual mailpieces have been presented to the USPS® for mailing. Certificates
+of Mailing do not provide a record of delivery, and the Postal Service® does not retain copies of
+either form. Please reference DMM 503 for information on specific requirements.
+
+There are several variations of Certificate of Mailing:
+ • Form 3817 is available for fewer than three individual pieces, presented at one time at a
+ retail Post Office™, station or branch).
+ • Form 3665 (firm sheet) is available for three or more pieces. Each individual Form 3817
+ or each sheet of the Form 3665 (firm sheet) is postmarked (round-dated) at the time of
+ mailing; the form(s) are then returned to the mailer and become the mailer‘s receipt. PS
+ Form 3665 (firm sheet) may be submitted electronically to PostalOne! for 3 or more
+ pieces and processed at the BMEU/DMU.
+ • Form 3606-D, may be presented only at the time of mailing and is used to specify only
+ the number of identical-weight pieces mailed; it does not provide evidence that a piece
+ was mailed to a particular address. Each Form 3606-D is postmarked (round-dated) at
+ the time the mailing is presented and is returned to the mailer as their receipt. Certificate
+ of Bulk Mailing service does not provide a record of delivery and the Postal Service does
+ not retain any copies of Form 3606-D. The Form 3606-D cannot be used as a Certificate
+ of Mailing of individual mailpieces or itemized lists. Mailers must upload the electronic
+ PS Form 3606-D, Certificate of Bulk Mailing – Domestic, before presenting the mailing at
+ the BMEU/DMU for processing. Each electronic PS Form 3606-D will receive a
+ watermark date-stamped receipt after finalization of the mailing.
+
+1.1 Benefits of Automation
+The Certificate of Mailing automated process was developed due to industry’s request for
+USPS® to offer streamlined solutions for manual processes. The COM automated solution
+saves clerk and customer hours, while meeting current COM users’ compliance needs. This
+solution (also known as the COM electronic submission) provides several benefits including:
+ • Reducing the administrative time for handling Certificate of Mailing and the Firm Book for
+ Accountable Mail
+ • Enhancing security
+ • Increasing visibility
+ • Short setup time and ease of use
+
+PS Forms 3606-D, 3665, 3877 are available for upload with the automated process. However,
+customers who wish to continue using the manual process may do so as that process has not
+changed.
+
+2 Prerequisites for Automation
+Customers are required to have the following;
+ 1. A registered Business Customer Gateway Account BCG account
+ 2. An EPS account
+ 3. An active permit account (PI, MT, PE or PC).
+
+Refer to the Online Permit Creation Fact Sheet | PostalPro for more information on permits.
+
+
+ 3
+COM Automated User Guide November 2026
+3 Automated Certificate of Mailing via excel upload
+ 3.1 Excel Upload Process for Forms 3606-D and 3665
+Step 1. Go to the Business Customer Gateway > Postal Wizard > Certificate of Mailing.
+
+
+
+
+Step 2. Download the desired COM template (3606-D, 3665) or the Firm Book for Accountable
+Mail (3877). Views of each template are shown below. Notice, within each template, the
+asterisked fields are required and an instructions tab is included in each workbook.
+
+
+ Template for 3606-D
+
+
+
+
+ Template for 3665
+
+
+
+
+ Template for Form 3877
+
+Step 3. Fill out the Form with necessary information. See 3.2 Excel Validations for assistance
+with validation issues.
+
+
+Step 4. Select the ‘Upload Certificate of Mailing’ link and enter the Location, Permit Type and
+Permit Number:
+
+
+
+
+ 4
+COM Automated User Guide November 2026
+ Once this information has been input, the permit for upload should appear.
+
+
+
+
+Step 5. Click on the Permit/Pub link to upload the COM form.
+
+
+
+
+Step 6. Upload of the file will produce a receipt like below:
+
+
+
+
+NOTE: Please ensure a receipt has been generated as the Unique COM ID will be needed for
+verification at the BMEU/DMU.
+
+
+ 5
+COM Automated User Guide November 2026
+Step 7. Within Postal Wizard, go to the Mailing Reports > Certificate of Mailing > Certificate of
+Mailing Report to view COM forms uploaded.
+
+
+
+
+Step 8. Enter the date range and any of the Unique COM ID, Barcode or CRID. Select to
+‘Execute Search’ to view the list of COMs uploaded. Note that prior to BMEU/DMU approval, the
+‘Transaction Status’ is set to Pending.
+
+
+
+
+Once the BMEU/DMU clerk has approved the submission, ‘Transaction Status’ will change to
+Approved and a ‘Cross Reference’ and ‘Download PDF’ link will become available.
+
+
+
+
+ 6
+COM Automated User Guide November 2026
+ Step 9. Select to ‘Download PDF’ within the Certificate of Mailing Report page to see the round
+ stamp PDF. Store the PDF on an internal storage drive.
+ A digital signature is required for all approved Certificate Mailing PDF forms to prevent any
+ modifications after approval. PDFs are also encrypted for further security.
+
+ 3.2 Excel Validations for Forms 3606-D and 3665
+ When uploading a Postal Wizard job, the system will check that certain requirements have been
+ met. Please review the following validations for a smoother upload process. In addition:
+ • Ensure the sheet name within the workbook includes the form number (ex. Form 3665
+ will be uploaded in excel format with a sheet name that includes ‘3665’).
+ • Ensure all asterisked fields within the template are completed.
+
+ Form 3606-D Fields
+ Field Name Location Required Format Notes
+
+Sender Tracking ID Cell A4 N Text
+
+ Cell B4 Y Text This field is limited to 69 characters, please
+Mailed For
+ truncate as necessary.
+
+ Cell C4 Y Text This field is limited to 69 characters, please
+Mailed By
+ truncate as necessary.
+
+Number of Identical Cell D4 Y Number
+Weight Pieces
+
+ Cell E4 Y Text Must be two characters; possible values include:
+ FC, PM, GA, ML, BP, SM, PS.
+ First-Class® Mail - FC
+Class of Mail Priority Mail® - PM
+ USPS® Ground Advantage - GA
+ Media® Mail/Library Mail - ML
+ Bound Printed Matter - BP
+ Standard Mail (USPS® Marketing Mail) - SM
+
+
+ 7
+ COM Automated User Guide November 2026
+ Field Name Location Required Format Notes
+
+ Parcel Select - PS
+Postage for Each Cell F4 Y Currency
+Mailpiece Paid
+
+Verified Cell G4 N Text
+
+Number of Pieces to Cell H4 Y Number
+the Pound
+
+Total Number of Cell I4 Y Number
+Pounds
+
+Total Postage Paid for Cell J4 Y Currency
+Mailpieces
+
+Fee Paid Cell K4 N Currency
+
+Duplicate Copy Cell L4 N Text
+
+Mailing Date Cell M4 Y Date Ensure the date is in ‘date’ format.
+
+ Cell N4 Y General A valid Facility ZIP must be entered for successful
+Verif Fac ZIP Code
+ upload; ZIP is 5 digits.
+
+
+
+ Form 3665 Fields
+ Field Name Location Required Format Notes
+
+Sender Tracking ID Cell A4 N Text
+
+ Cell B4 Y Text Sender Name is limited to 60 characters, please
+Sender Name
+ truncate as necessary.
+
+Int'l Addr (Y/N) Cell C4 N Text
+
+Primary Addr Cell D4 Y Text
+
+Secondary Addr Cell E4 N Text
+
+City Cell F4 Y Text
+
+State/Province Cell G4 Y Text Ensure to use a two-character state abbreviation.
+
+ Cell H4 Y Text Either five-digit ZIP Code or ZIP+4 are allowed for
+ZIP+4/Postal Code
+ sender or pieces.
+
+Country Code Cell I4 N Text
+
+Mailing Date Cell J4 Y Date Ensure the date is in ‘date’ format.
+
+Pieces Listed by Cell K4 Y Number Ensure pieces is in ‘number’ format
+Sender
+
+
+
+
+ 8
+ COM Automated User Guide November 2026
+ Field Name Location Required Format Notes
+
+ Cell L4 Y General A valid Facility ZIP must be entered in order for
+Verif Fac ZIP Code
+ successful upload; ZIP is 5 digits.
+
+USPS® Tracking Cell A7 N Text
+Number
+
+ Cell B7 Y Text This number is for the sender’s use only, and the
+ Postal Service will not use it for identification. This
+ field is limited to 60 characters, please truncate as
+Firm Specific ID necessary.
+
+ Cell C7 Y Text Addressee Name is limited to 60 characters,
+Addressee Name please truncate as necessary.
+
+Primary Addr Cell D7 Y Text
+
+Secondary Addr Cell E7 N Text
+
+City Cell F7 Y Text
+
+State Cell G7 Y Text Ensure to use a two-character state abbreviation.
+
+ Cell H7 Y Text Either five-digit ZIP Code or ZIP+4 are allowed for
+ZIP+4 sender or pieces.
+
+Postage Cell I7 N Currency
+
+Fee Cell J7 N Currency
+
+Parcel Airlift Cell K7 N Currency
+
+
+
+ 3.3 Common Error Messages
+ Below are some common errors encountered by customers uploading into Postal Wizard.
+
+ Common Error Messages
+ Error Message Fix for Error Form
+
+Processing Error – [xxx] is required Missing a required field, please double check all All Forms
+ asterisked fields are complete.
+
+Processing Error - Cannot get a NUMERIC Ensure the field is in ‘date’ format within Excel. All Forms
+value from a STRING cell - Date Value Inputting a date in ‘text’ format may create
+ errors.
+
+Processing Error - Verification Facility ZIP Code Check that the ZIP code is valid and is either in All Forms
+not found - String Value a 5-digit or 9-digit format.
+
+Processing Error - Error saving upload - Ensure that the field does not exceed the All Forms
+Inserted value too large for column: "xxx" allowed number of characters.
+
+
+
+
+ 9
+ COM Automated User Guide November 2026
+ Error Message Fix for Error Form
+
+Processing Error - Cannot get a NUMERIC Ensure the field is in ‘currency’ format within All Forms
+value from a STRING cell - Dollar Value Excel. Inputting a value in ‘text’ format may
+ create errors.
+
+Processing Error - Invalid Class of Mail (see Update the Class of Mail field with the PS 3606-D
+instructions sheet) - String Value appropriate two letter abbreviation; see
+ instructions tab for more information.
+
+Processing Error - Pieces Listed by Sender Check that the count of the pieces listed on the PS 3665,
+does not match Mail Pieces uploaded form matches the number listed. PS 3877
+
+Processing Error - Addressee ZIP Code is Check that the ZIP code is valid and is either in PS 3665,
+invalid - String Value a 5-digit or 9-digit format. PS 3877
+
+Processing Error - State must be two character Truncate the state to two characters. PS 3665,
+code - String Value PS 3877
+
+Processing Error - A minimum of 3 Pieces The PS Form 3665 must have a minimum of 3 PS 3665
+Listed by Sender is required - Integer Value - pieces or more; jobs with 1 or 2 pieces will be
+Sheet PS Form 3665 - Cell K4 rejected.
+
+
+
+ 4 Automated Certificate of Mailing via Mail.dat
+ For preparing Mail.dat files for submission, reference the newest version of the Mail.dat
+ Technical Specifications.
+
+ 4.1 Setting up Mail.dat Client
+ Ensure that within the Mail.dat Client, the settings are configured as follows:
+
+ • Batch mode configured:
+
+
+
+
+ 10
+ COM Automated User Guide November 2026
+ • Receipt set to Enhanced-XML (this is the only one supported for COM):
+
+
+
+
+ • Set up a directory to put PDFs into:
+
+
+
+
+ 11
+COM Automated User Guide November 2026
+4.2 Mail.dat Process for Forms 3606-D and 3665
+Step 1. Within Job Validation/Upload, select ‘Add Job’
+
+
+
+
+Step 2. Choose file(s) to upload
+
+
+
+
+ 12
+COM Automated User Guide November 2026
+Step 3. Validate job only or Validate and Upload
+
+
+
+
+ 13
+COM Automated User Guide November 2026
+Step 4. Accept Agreement for Job Validation/Upload
+
+
+
+
+Step 5. Kick off Receipt Poller to view COM form submissions
+
+
+
+
+ 14
+COM Automated User Guide November 2026
+ • Sample receipt event below for COM loaded for 3606-D. The COM load was
+ successful and generated under the 00000187 receipt barcode. Note that the
+ COM has passed (<com-loaded-result>P</com-loaded-result>). The record will
+ also show a COM receipt barcode and readable code.
+
+
+
+
+ • Sample receipt event below for COM loaded for 3665. The COM load was
+ successful and generated under the 00000188 receipt barcode. Since this is the
+ 3665 form, some additional information is provided in the receipt event. Each
+ <com-record-page-info> represents a piece. Included are: barcode, fee, what
+ page number each piece can be found on the PDF.
+ o NOTE: For mail.dat jobs, when searching for a COM job, ensure to
+ include any leading zeros.
+ o NOTE: Although USPS® references a ‘barcode’ - this refers to the
+ system-generated ‘receipt barcode’ field in the mail.dat receipt which is a
+
+
+
+ 15
+COM Automated User Guide November 2026
+ string of text that can be brought into the BMEU/DMU for verification
+ purposes.
+
+
+
+
+Step 6. BMEU/DMU Clerk Verification
+The BMEU/DMU clerk will search the COM barcode provided and approve/reject the
+submission. Once the submission is approved, you may run the Receipt Poller again to see a
+notification that the COM was accepted and paid for. This next receipt should also show the
+latest status as Paid, Fee Amount, EPS account that was charged, info about the PDF name.
+
+
+
+
+ 16
+COM Automated User Guide November 2026
+Step 7. Download PDFs
+To download the PDF from the Mail.dat client, add the receipt barcode (for example, 00000187)
+as a parameter to the batch script in the Mail.dat client.
+
+
+
+
+ 17
+COM Automated User Guide November 2026
+When run, the PDF will download to the directory configured:
+
+
+
+
+5 Sample Round Stamped PDFs for Forms 3606-D and 3665
+
+
+
+
+ 18
+COM Automated User Guide November 2026
+ Sample PDF of 3606-D
+
+
+
+
+ Sample PDF of 3665
+
+While the USPS® provides the ability for mailers to download COM PDFs through PostalOne!,
+the Postal Service is not liable for storing any documents. It is recommended that mailers
+download all COM PDFs within a safe internal storage drive.
+
+6 Payment for the Automated Method
+The automated process requires an EPS-linked permit for payment. Please ensure that there
+are sufficient funds in the EPS account prior to attempting a COM or Firm Book for Accountable
+Mail job upload. Certificate of Mailing fees will be auto-charged to the linked EPS account.
+There are no Certificate of Mailing fees for the Firm Book for Accountable Mail (PS Form 3877).
+Any extra services fees must be paid outside of the automated process. (For example, Certified
+Mail fees must be paid through a postage statement or meter strip on the mailpiece.)
+
+7 Resources and Contacts
+7.1 Resources
+Certificate of Mailing PostalPro Page
+
+7.2 Contacts
+For additional assistance, contact your local Business Mail Entry Unit (BME). For technical issues,
+please contact the USPS® Mailing and Shipping Solution Center (MSSC) at MSSC@usps.gov
+or 1-877-672-0007 Monday through Friday CST, closed on holidays.
+
+
+ 19
+COM Automated User Guide November 2026
+ Addendum
+
+
+
+
+ 20
+COM Automated User Guide November 2026
+ 8 Addendum
+ 8.1 PS Form 3877 Uses
+ PS Form 3877 is a multipage bound book that contains individual sheets with space to enter
+ multiple article numbers for accountable mail such as Certified Mail, COD, Priority Mail®
+ Express, and Insured Mail pieces. NOTE: The use of the book eliminates the need to generate
+ individual mailing receipts for each article. For listing COM, please use the 3665 or 3606-D.
+
+ 8.2 Excel Upload Process for Form 3877
+ The Excel Upload Process for Form 3877 is the same process used for Forms 3606-D and
+ 3665. Reference 3.1 Excel Upload Process for further details.
+
+ When uploading a Postal Wizard job, the system will check that certain requirements have been
+ met. Please review the following validations for a smoother upload process. In addition:
+ • Ensure the sheet name within the workbook includes the form number (ex. Form 3877
+ will be uploaded in excel format with a sheet name that includes ‘3877’).
+ • Ensure all asterisked fields within the template are completed.
+ • Review Common Error Messages for further information.
+
+ Form 3877 Fields
+ Field Name Location Required Format Notes
+
+Sender Tracking ID Cell A4 N Text
+
+ Cell B4 Y Text Sender Name is limited to 60 characters, please
+Sender Name
+ truncate as necessary.
+
+Int'l Addr (Y/N) Cell C4 N Text
+
+Primary Addr Cell D4 Y Text
+
+Secondary Addr Cell E4 N Text
+
+City Cell F4 Y Text
+
+ Cell G4 Y Text Ensure to use a two-character state
+State/Province
+ abbreviation.
+
+ Cell H4 Y Text Either five-digit ZIP Code or ZIP+4 are allowed
+ZIP+4/Postal Code
+ for sender or pieces.
+
+Country Code Cell I4 N Text
+
+Mailing Date Cell J4 Y Date Ensure the date is in ‘date’ format.
+
+Pieces Listed by Sender Cell K4 Y Number
+
+ Cell L4 Y Text A valid Facility ZIP must be entered in order for
+Verif Fac ZIP Code
+ successful upload; ZIP is 5 digits.
+
+USPS® Tracking Number Cell A7 N Text
+
+Firm Specific ID Cell B7 Y Text
+
+
+
+
+ 21
+ COM Automated User Guide November 2026
+ Field Name Location Required Format Notes
+
+ Cell C7 Y Text Addressee Name is limited to 60 characters,
+Addressee Name please truncate as necessary.
+
+Primary Addr Cell D7 Y Text
+
+Secondary Addr Cell E7 N Text
+
+City Cell F7 Y Text
+
+ Cell G7 Y Text Ensure to use a two-character state
+State abbreviation.
+
+ Cell H7 Y Text Either five-digit ZIP Code or ZIP+4 are allowed
+ZIP+4 for sender or pieces.
+
+Postage Cell I7 N Currency
+
+Extra Service Cell J7 N Currency
+
+Handling Charge Cell K7 N Currency
+
+AVIR Cell L7 N Currency Actual Value if Registered
+
+IV Cell M7 N Currency Insured Value
+
+COD Cell N7 N Currency Due Sender if COD
+
+ASR Cell O7 N Currency ASR Fee
+
+ASRD Cell P7 N Currency ASRD Fee
+
+RD Cell Q7 N Currency RD Fee
+
+RR Cell R7 N Currency RR Fee
+
+SC Cell S7 N Currency SC Fee
+
+SCRD Cell T7 N Currency SCRD Fee
+
+SH Cell U7 N Currency SH Fee
+
+ For the following services, type of mail or service must be Y if checked
+ASR Cell M4 N Text Adult Signature Required
+
+ASRD Cell N4 N Text Adult Signature Restricted Delivery
+
+CM Cell O4 N Text Certified Mail®
+
+CMRD Cell P4 N Text Certified Mail Restricted Delivery
+
+COD Cell Q4 N Text Collect on Delivery (COD)
+
+IM Cell R4 N Text Insured Mail
+
+PM Cell S4 N Text Priority Mail®
+
+PME Cell T4 N Text Priority Mail Express®
+
+
+ 22
+ COM Automated User Guide November 2026
+ Field Name Location Required Format Notes
+
+RM Cell U4 N Text Registered Mail™
+
+RRFM Cell V4 N Text Return Receipt for Merchandise
+
+SC Cell W4 N Text Signature Confirmation™
+
+SCRD Cell X4 N Text Signature Confirmation Restricted Delivery
+
+
+
+ 8.3 Mail.dat Upload Process for Form 3877
+ The Mail.dat Upload Process for Form 3877 is the same process used for Forms 3606-D and
+ 3665. Reference 4 Automated Certificate of Mailing via Mail.dat for further details.
+
+ 8.4 Round Stamped PDF for Form 3877
+
+
+
+
+ Sample PDF for Form 3877
+
+ While the USPS® provides the ability for mailers to download COM PDFs through PostalOne!,
+ the Postal Service is not liable for storing any documents. It is recommended that mailers
+ download all COM PDFs within a safe internal storage drive.
+
+
+ 23
+ COM Automated User Guide November 2026
+

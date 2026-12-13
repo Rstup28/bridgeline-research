@@ -1,0 +1,382 @@
+URL: https://postalpro.usps.com/com
+RETRIEVED: 2026-12-13
+
+Site Index
+
+Main Menu
+
+Mailing and Shipping
+
+Mailing
+
+Intelligent Mail Barcodes (IMb and IMcb)
+
+Full-Service
+
+Service Type Identifiers (STIDs)
+
+eInduction
+
+Seamless Acceptance
+
+Secure Destruction
+
+Enterprise Payment System (EPS)
+
+Mailing and Shipping Solutions Center
+
+Mailpiece Design Support
+
+Shipping
+
+Business Portal (Formerly Customer Onboarding Portal)
+
+Hazardous, Restricted, and Perishable Mail Instructions
+
+Adult Birds
+
+Category B Infectious Substances
+
+Cigarettes, Smokeless Tobacco, and Electronic Nicotine Delivery Systems
+
+Drug Mailback Program
+
+Ethanol Based Flammable Liquids & Solids
+
+Lighters
+
+Publication 52 - Hazardous, Restricted, and Perishable Mail
+
+Safety Fuse
+
+Sharps and Regulated Medical Waste
+
+Toy Propellant Devices
+
+Intelligent Mail Matrix Barcode (IMmb)
+
+Intelligent Mail Package Barcode (IMpb)
+
+IMpb Specification
+
+Parcel Data Exchange (PDX) API Customer Guide
+
+Product Classification (Pub 52)
+
+Publication 199
+
+Publication 205
+
+Tech Sheets
+
+USPS Ship
+
+Publication 199
+
+USPS Ship Data Dictionary
+
+USPS Ship through IV-MTR® Data Delegation Request
+
+Address Quality Solutions
+
+Correct and Standardize Your Address List
+
+Verify Your Address List
+
+Enrich Your Data
+
+Stay Compliant with Move Update
+
+Undeliverable-as-Addressed (UAA) Mail Statistics
+
+Commerce Applications Release and Outage Calendar
+
+Election Mail and Ballot Mail STID Finder
+
+First-Class Mail and Marketing Mail Growth Incentives
+
+Informed Delivery®
+
+Informed Delivery® for Business Mailers
+
+Informed Delivery® API
+
+Informed Delivery® PostalOne! eDoc Technical Support for Mailers
+
+Mailer Scorecard
+
+Marriage Mail Incentive
+
+Major and Minor Releases
+
+Pricing and Classification Service Center (PCSC)
+
+Promotions and Incentives
+
+Special Services
+
+Business Reply Mail
+
+Certificate of Mailing
+
+Certified Mail®
+
+Enterprise Post Office Boxes Online (ePOBOL)
+
+Premium Forwarding Service Commercial®
+
+SPM Mail Exclusions
+
+Fact Sheet
+
+How to Access the Exclusions Application
+
+Visibility and Tracking
+
+Addressing Requirements
+
+Find Certified Vendors and Providers
+
+Find Your Local Business Mail Entry Unit
+
+Promotions & Incentives
+
+USPS Mailing Services team provides strategic incentives, offering various benefits and advantages to businesses and individuals.
+
+All Mail Incentives
+
+Mail Growth Incentive
+
+USPS Mailing Promotions seek to increase engagement and response rates for Mailers by leveraging high value mailpieces.
+
+2026 Promotions Calendar and Technical Guide
+
+2026 Promotions
+
+2027 Promotions Calendar and Technical Guide
+
+For ideas on new or existing Promotions, please fill out this form
+
+Looking to implement tech in your mail? Visit the Tech Directory
+
+Emerging and Advanced Technology
+
+Guidebook
+
+What’s New
+
+Webinar Slides
+
+Webinar Recording​
+
+Tech Directory
+
+Personalized Color Transpromo
+
+Guidebook
+
+Tactile, Sensory and Interactive
+
+Guidebook
+
+Webinar Recording
+
+Mobile Shopping
+
+Guidebook
+
+Earned Value
+
+Guidebook
+
+Webinar Slides
+
+Webinar Recording
+
+Informed Delivery
+
+Guidebook
+
+Industry Forum
+
+Mailers' Technical Advisory Committee (MTAC)
+
+MTAC Meeting Agendas, Presentations and Webinars
+
+Focus Group Presentations and Notes
+
+MTAC Agendas
+
+MTAC Meeting Presentations
+
+Pre MTAC Webinars
+
+MTAC Meeting Dates
+
+Meeting Dates
+
+User Group, Work Group, and Task Team Information
+
+Industry Alerts and Notices
+
+Industry Events
+
+Leaders Connect
+
+Marketing Research and Insights
+
+National Postal Forum (NPF)
+
+Registration
+
+Postal Customer Council® (PCC)
+
+Areas Inspiring Mail (AIM)
+
+Video Presentation
+
+Calendar of Events
+
+Slide Presentation
+
+USPS Informational Webinars
+
+Operations
+
+Mail Preparation
+
+Polywrap and Polywrap Manufacturers
+
+Order Mail Transport Equipment (MTEOR)
+
+Labeling Lists
+
+Facilities
+
+Drop Shipment Management
+
+Service Hubs and Facilities
+
+Important Resources
+
+Mail Move File
+
+Service Alerts
+
+Service Standards
+
+Zone Charts
+
+Find Your Local Business Mail Entry Unit
+
+Make a FAST (Facility Access and Shipment Tracking) Appointment
+
+Certifications
+
+Resources
+
+Contact
+
+Breadcrumb
+
+Home
+
+Certificate of Mailing
+
+Certificate of Mailing
+
+A Certificate of Mailing (COM) may be presented only at the time of mailing and provide evidence that individual mailpieces have been presented to the USPS for mailing. Each COM form is postmarked (round-dated) at the time the mailing is presented and is returned to the mailer as their receipt. Certificate of Mailing does not provide a record of delivery, and the Postal Service does not retain copies of either form.
+
+First Class Mail
+
+Quick Links
+
+Notice 123 Price List
+
+Domestic Mail Manual Certificate of Mailing
+
+Mailing and Shipping Solutions Center
+
+503 Quick Service Guide
+
+Certified Mail Guidebook
+
+Latest Updates
+
+11/20/2026
+Automated Certificate of Mailing User Guide
+
+09/24/2024
+COM Automated Process September 2024 Webinar
+
+Description
+
+Overview & Benefits
+
+Overview & Benefits
+
+There are several variations of Certificate of Mailing:
+
+Form 3817 is available for fewer than three individual pieces, presented at one time at a retail Post Office, station or branch).
+
+Form 3665 (firm sheet) is available for three or more pieces. Each individual Form 3817 or each sheet of the Form 3665 (firm sheet) is postmarked (round-dated) at the time of mailing; the form(s) are then returned to the mailer and become the mailer‘s receipt. PS Form 3665 (firm sheet) may be submitted electronically to PostalOne! and processed at the BMEU.
+
+Form 3606-D is used to specify only the number of identical-weight pieces mailed; it does not provide evidence that a piece was mailed to a particular address. Certificate of Bulk Mailing service does not provide a record of delivery and the Postal Service does not retain any copies of Form 3606-D. The Form 3606-D cannot be used as a Certificate of Mailing of individual mailpieces or itemized lists. Mailers may upload the electronic PS Form 3606-D, Certificate of Bulk Mailing – Domestic, before presenting the mailing at the BMEU for processing. Each electronic PS Form 3606-D will receive a watermark date-stamped receipt after finalization of the mailing.
+
+The Firm Mailing Book, PS Form 3877, is a multipage bound book that contains individual sheets with space to enter multiple article numbers for accountable mail such as Certified Mail, COD, Priority Mail Express® and insured mail pieces. Although not technically a Certificate of Mailing form, the PS Form 3877 is also available for upload via PostalWizard or Mail.dat.
+
+Note: The use of the book eliminates the need to generate individual mailing receipts for each article. For listing Certificate of Mailing, please use PS Form 3665 or PS Form 3606-D. For more information on PS Form 3877, please reference the USPS FAQ page: What is a Firm Mailing Book?
+
+For Certificate of Mailing, in addition to the correct postage, the applicable Certificate of Mailing fee must be paid for each article on Form 3817 or listed on Form 3665-Firm and for duplicate copies of either form. When postage evidencing indicia are used to pay the fee, they must bear the full numerical value of the amount paid in the imprint. When electronically submitted, postage for PS Form 3665, Certificate of Mailing – Firm (Domestic), must be paid with an EPS (Electronic Payment System) account.
+
+A Certificate of Mailing form must be completed by the mailer and all entries must be typed or printed in ink, by ballpoint pen, or computer-generated. Alterations must be initialed by the mailer and acceptance employee. Mailers must obliterate all unused portions of the addressee column with a diagonal line. The postmarked form or firm sheets becomes the mailer‘s receipt. Certificate of Mailing forms must show the names and addresses of the sender and addressee(s) and may show the amount of postage paid. The mailer may also place identifying invoice or order numbers on the certificate as a reference.
+
+Fees vary, depending on whether the Certificate of Mailing is purchased with an Individual Article or an Individual Article with Firm Mailing Book. Fees are in addition to regular postage. For detailed information on fees, go to https://www.usps.com/ship/insurance-extra-services.htm: (for International prices, go to https://www.usps.com/international/insurance-extra-services.htm).
+
+Featured Resources
+
+User Guides
+
+11/20/2026
+
+Automated Certificate of Mailing User Guide
+
+Fact Sheets
+
+08/27/2024
+
+Automated Certificate of Mailing Fact Sheet
+
+Presentations
+
+09/24/2024
+
+COM Automated Process September 2024 Webinar
+
+Expand Group (3 Resources)
+
+Contact
+
+For questions, please reach out to your assigned BME or the Mailing and Shipping Solution Center.
+
+Feedback
+
+Quick Links
+
+Contact
+
+Site Index
+
+Update Via RSS
+
+Helpful Links
+
+Accessibility Statement
+
+Business Customer Gateway
+
+Postal Bulletin
+
+Postal Explorer
+
+USPS.com

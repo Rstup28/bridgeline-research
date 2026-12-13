@@ -1,0 +1,39 @@
+URL: https://hallapproved.com/tx/cases/supreme/1994/1633795/
+RETRIEVED: 2026-12-13
+
+Thomas v. Ray, 889 S.W.2d 237 (Tex. 1994) | HallApproved.com Skip to the main content Hall Approved 
+ Free Access to American Case Law Statutes 
+ Free Legal Archive 
+ / Texas 
+ / Cases 
+ / Texas Supreme Court 
+ / 1994 
+ / Texas Supreme Court, 1994 
+ Copy citation Thomas v. Ray Thomas v. Ray Texas Supreme Court · Decided March 30, 1994 · No. D-4045 · Spector 889 S.W.2d 237; 37 Tex. Sup. Ct. J. 615; 1994 Tex. LEXIS 48; 1994 WL 102739
+ (South Western Reporter, Second Series) Thomas v. Ray Cases that cite this one 55 later published cases cite this decision. The 24 that cite it most often are listed here. Rita Lemons v. Optimum Bonus Texas, Inc (Tex. App. 2012) Kristin Carter Schor and William K. Schor v. U.S. Bank NA, Successor Trustee to Bank of America, NA, Successor in Interest to LaSalle Bank NA, as Trustee on Behalf of the Holders of the WaMu Mortgage Pass-Through Certificates, Series 2007-OA3 (Tex. App. 2018) Sandeep Patel v. Harbor Hospice of Beaumont, LP (Tex. App. 2015) Texas Tech University Health Science Center - El Paso v. Philip E. Mohrman Individually and as Representative of the Estate of Robert K. Borst (Tex. App. 2025) Breanna Marie Hartin v. Philadelphia Indemnity Insurance Company (Tex. App. 2024) Daryl Barnes v. Harris County (Tex. App. 2019) Michelle Perez and Enrique Marquez v. Federal Home Loan Mortgage Corporation (Tex. App. 2016) Marvin Brittingham, and All Other Occupants of 3402 Jaywood Court, Arlington, Texas 76017 v. Federal Home Loan Mortgage Corporation (Tex. App. 2013) Rosemond v. Al-Lahiq (Tex. App. 2009) Ulysses L. Rosemond v. Maha Khalifa Al-Lahiq, M.D. (Tex. App. 2009) Tanya E. Dowell v. Theken Spine, L.L.C (Tex. App. 2009) Larry Berger v. Howard R. King & Hill, Angel & King, L.L.P., and Sam Lee, II (Tex. App. 2007) James Griffith v. Johnny Kirk, BJ Services Co., USA, L.P., and BJ Unichem Chemical Services, a Division of BJ Services Co. (Tex. App. 2005) Meek v. Bishop Peterson & Sharp, P.C. (Tex. App. 1996) Mary Vela AKA Mary Nava v. Shafaii Investments Ltd. (Tex. App. 2024) Gary Shepherd, Linda Shepherd, and All Other Occupants v. MWS Acquisitions, LLC (Tex. App. 2023) Vrai Smith v. Deutsche Bank National Trust Company, as Indenture Trustee, for New Century Home Equity Loan Trust 2005-4 (Tex. App. 2019) Childress, Jason (Tex. App. 2015) Childress, Jason (Tex. App. 2015) Jennie Larry Johnson v. Freo Texas LLC (Tex. App. 2015) James Michael Stuart and or All Occupants v. U.S. Bank National Association (Tex. App. 2015) Adedayo J. Fashakin v. Federal Home Loan Mortgage Corporation (Tex. App. 2013) Rivas v. Rivas (Tex. App. 2010) Sylvia Rivas v. Juan Rivas (Tex. App. 2010) This list shows which later cases cite this one. It does not say how they treated it, and no review of that has been done. Not a substitute for Shepard’s or KeyCite — verify before relying. Opinion On Petition for WRIT of Mandamus Justice SPECTOR delivered the opinion of the Court, in which all Justices join. Johnny K. Thomas seeks mandamus relief from a trial court order excluding all of his expert witnesses. We conclude that the trial court abused its discretion in ordering the exclusion of the witnesses, and therefore grant the requested relief. The underlying action is a suit for legal malpractice. Thomas alleges that Swanson violated the Deceptive Trade Practices Act, was negligent and grossly negligent, and breached the implied duty of good faith and fair dealing while representing Thomas in a worker’s compensation case. On January 20, 1993, the parties entered into an “agreed docket control order,” which was signed by counsel and filed with the trial court.
+ See
+ Tex.R.Civ.P. 11. Under the agreement, Thomas was required to designate all of his experts by February 17, 1993, and Swanson was required to designate his experts by March 17, 1993. Trial was originally set for May 17, 1993. At a pretrial conference on May 7, 1993, Swanson filed a motion to exclude any experts called by Thomas on the basis that Thomas had failed to designate any experts by the February 17 cut-off date or any date thereafter. On May 13,1993, Thomas filed a counter-motion in which he asserted that a letter identifying the experts was sent via United States mail on February 3.
+ 1
+ The trial date was subsequently reset for August 2, 1993. At a July 19 hearing, the trial court granted Swanson’s motion to exclude experts on the grounds that Thomas failed to designate his expert witnesses by the February 17 deadline. Thomas’ principal complaint is that the trial court abused its discretion in ordering the exclusion of all of his expert witnesses because Swanson failed to introduce any evidence that Swanson did not receive the designation of expert witnesses and therefore failed to overcome the presumption of receipt. We agree. When a letter, properly addressed and postage prepaid, is mailed, there exists a presumption that the notice was duly received by the addressee.
+ See Cliff v. Huggins,
+ 724 S.W.2d 778, 780 (Tex. 1987) (construing Tex.R.Civ.P. 21a). This presumption may be rebutted by an offer of proof of nonreceipt.
+ Id. 
+ In the absence of any proof to the contrary, the presumption has the force of a rule of law.
+ Id. In Thomas’ counter-motion, Thomas stated that the designation of experts was placed in the United States mail on February 3, 1993. Thomas’ attorney swore to the truth of this statement in an affidavit attached to the motion. Thomas, therefore, presented verified proof that the letter had been mailed and thereby raised the presumption of receipt. At the July 19, 1993 hearing on Swanson’s motion, Swanson failed to bring forward any verified proof that he did not receive Thomas’ designation- of experts.
+ Cf. Cliff v. Huggins,
+ 724 S.W.2d at 779 (both the party and
+ *239
+ his attorney provided sworn testimony of the nonreceipt of notice of the trial setting). Swanson, therefore, failed to rebut the presumption that the document was received. We hold that the trial court abused its discretion by ordering the exclusion of all of Thomas’ expert witnesses, and that Thomas has no adequate remedy by appeal.
+ See Walker v. Packer,
+ 827 S.W.2d 883, 843 (Tex. 1992).
+ 2
+ Accordingly, we conditionally grant mandamus relief. The writ will issue only if the trial court fails to vacate its order excluding Thomas’ expert witnesses. 1 . In addition to attacking Swanson’s motion to exclude experts, Thomas moved to disqualify Swanson’s experts on the basis that Swanson indicated in his answers to interrogatories that he had no experts and later failed to timely supplement his answers once he knew who his experts would be. Thomas also requested that the motion be considered as a motion for continuance in the event that the trial court did not allow his experts to testify. 2 . We do not reach Thomas' alternative arguments that the trial court’s order violates
+ Trans-American Nat’l Gas Corp. v. Powell,
+ 811 S.W.2d 913 (Tex. 1991), and that the trial court abused its discretion in failing to state good cause for the sanctions. Case-law data current through September 30, 2026. Source: CourtListener bulk data . A public interest project of Aaron Hall, Attorney at Law © 2026 About 
+ Federal 
+ Minnesota 
+ California 
+ New York 
+ Texas 
+ Terms 
+ Privacy Data from CourtListener / Free Law Project ↑

@@ -1,0 +1,100 @@
+URL: https://help.letterstream.com/article/200-what-postmark-date-will-be-on-my-letter
+RETRIEVED: 2026-12-13
+
+Toggle Navigation
+
+Home
+
+Postmark Dates
+
+Getting Started
+
+This article explains why LetterStream mailings do not include traditional USPS postmarks (also known as time stamps), and how you can track mailing activity through your LetterStream account.
+
+In This Article
+
+Why Postmarks Are Not Included
+
+Tracking Mailing Events in Your Account
+
+Optional Supporting Evidence
+
+Why Postmarks Are Not Included
+
+LetterStream mail is processed using a postal permit, also known as a postal indicia or endicia.
+
+This method does not include a visible USPS postmark or date stamp on the envelope.
+
+Click here for more details on postal indicia.
+
+Tracking Mailing Events in Your Account
+
+While postmarks aren’t used, LetterStream provides clear time stamps throughout the mailing process:
+
+Job Created – When the job was uploaded
+
+Payment Received – When the job was paid for
+
+Job Mailed – When it was handed off to USPS
+
+To view this information:
+
+Log into your account.
+
+Navigate to the My Jobs page.
+
+Hover over the event times just to the left of each job.
+
+This data helps confirm the timeline of your mailing activity.
+
+Optional Supporting Evidence
+
+LetterStream also offers a few additional methods to provide supporting evidence if needed, such as a Certificate of Mailing. For more information on the various options, click here.
+
+Last updated on September 26, 2025
+
+Related Articles
+
+Mailing Permits and Indicias Explained
+
+Toggle Search
+
+Categories
+
+Account Information and Management
+
+Errors & Troubleshooting
+
+Extra Products, Options and Features
+
+Important Updates
+
+Overview
+
+Payment & Pricing
+
+Product Information
+
+Tracking, Delivery and Signatures
+
+Address Management
+
+Changing a Job
+
+Creating a Job
+
+Job Status
+
+Mail Topics
+
+Tips and Tricks
+
+Videos
+
+No results found
+
+©
+
+LetterStream
+
+2026. Powered by Help Scout

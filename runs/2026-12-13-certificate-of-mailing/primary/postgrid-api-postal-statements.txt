@@ -1,0 +1,13 @@
+URL: https://postgrid.readme.io/reference/postal-statements.md
+RETRIEVED: 2026-12-13
+
+---
+updatedAt: 2026-01-23T20:57:45.000Z
+agentTools:
+  projectIndex: https://postgrid.readme.io/llms.txt
+---
+
+# Postal Statements
+
+The Postal Statements API enables organizations to manage and access postal service documentation that verifies the mailing of physical items through the PostGrid platform. Postal statements are official documents provided by postal services like USPS that confirm the details of mailed packages, letters, postcards, or other collateral. 
+

@@ -1,0 +1,245 @@
+URL: https://www.lob.com/blog/proof-of-mailing-event-for-your-lob-letters
+RETRIEVED: 2026-12-13
+
+New: No-Code Design Suite
+
+Move from design to mailbox faster
+
+Product
+
+Build
+
+Create + personalize your mail
+
+Route
+
+Optimize efficiency with Postal IQ
+
+Fulfill
+
+Speed delivery and track the results
+
+Take a product tour
+Get a sneak peek of our
+
+intuitive platform
+
+API's & IntegrationsAddress VerificationNo-Code Design SuiteSecurity
+
+Solutions
+
+Financial Services
+
+Healthcare
+
+Insurance
+
+Retail + Ecommerce
+
+INDUSTRIES
+
+USE CASES
+
+Marketing
+
+In-House Marketing
+
+Agencies and Consultants
+
+Platforms
+
+Operations
+
+In-House Operations
+
+Operations Service Providers
+
+Resources
+
+State of Direct Mail
+
+Ebooks + Guides
+
+Case Studies
+
+Blog
+
+Direct Mail Template Gallery
+
+Newsroom
+
+All ResourcesHelp Center
+
+Postmark Awards 2026: For mail programs leaving their stamp on the industry
+
+We created the Postmark Awards to celebrate the best of the best: the truly innovative, impactful, and ROI-driving mail programs propelling this ever-changing industry forward.
+
+Read more
+
+PricingLogistics for Printers
+
+Support
+
+Login
+
+Get started for free
+
+Book a demo
+
+Book a demo
+
+November 26, 2018
+
+Product Update: Proof of Mailing Event for Your Lob Letters
+
+Let Lob streamline your mail, while you grow your business.
+
+For more information about how this data is handled, please view our Privacy Policy
+
+We've been working for the last couple of months to programmatically expose Proof of Mailing on a per letter basis via our API product. We’re pleased to announce that this feature is now live for all Enterprise edition customers of Lob Print & Mail!
+
+What is Proof of Mailing?
+
+For U.S. letters, we will now provide you with the confirmed date and time of handoff to USPS on a per letter basis. This can act as a proof of mailing for compliance use cases, or simply give your team additional insight into production and delivery timing. You can access this new “Mailed” event on a per letter basis in the letter API response and Dashboard, subscribe to this new event via Webhooks, as well as track this event in aggregate in our Mail Analytics Dashboard.
+
+How do I get started?
+
+This new feature comes with Enterprise editions of Lob Print & Mail. If that’s you, you are already able to see Mailed events for U.S. letters on your Dashboard, as well as via the API. Check out our documentation to learn more. If you’re not, check out our pricing by tier and contact our sales team if you’d like to upgrade to gain access to this feature!
+
+As always, please reach out to us with any comments, questions, or feedback you may have. We love hearing from you and are always improving our offerings based on your thoughts!
+
+‍
+
+FAQs
+
+Answered by:
+
+Sam Melero
+
+This blog provides general information and discussion about direct mail marketing and related subjects. The content provided in this blog ("Content”), should not be construed as and is not intended to constitute financial, legal or tax advice. You should seek the advice of professionals prior to acting upon any information contained in the Content. All Content is provided strictly “as is” and we make no warranty or representation of any kind regarding the Content.
+
+Continue Reading
+
+Why Lob is the best direct mail software for recurring operational mail workflows
+
+Automation / Workflows
+
+What to look for in a modern direct mail platform
+
+Direct mail strategy
+
+How platforms embed direct mail without managing logistics
+
+Automation / Workflows
+
+Why Lob is the best direct mail platform for multi-account programs
+
+Automation / Workflows
+
+No other blog posts found.
+
+Experience industry-leading print and delivery infrastructure
+
+Book a demoGet started for free
+
+Product
+
+Address Verification
+
+Product Tour
+
+Create + Personalize
+
+Postal IQ
+
+Production Tracking
+
+Sustainable Mail
+
+Product Updates
+
+Security
+
+Pricing
+
+Solutions
+
+Financial Services
+
+Healthcare
+
+Insurance
+
+Retail + Ecommerce
+
+In-House Operations
+
+Agencies and Consultants
+
+In-House Marketing
+
+Operations Service Providers
+
+Resources
+
+Guides + Ebooks
+
+Case Studies
+
+Blog
+
+Events & Webinars
+
+Template Gallery
+
+Direct Mail Fundamentals
+
+Newsroom
+
+State of Direct Mail
+
+Direct Mail FAQs
+
+Developers
+
+Quickstart Guides
+
+API Documentation
+
+SDK and Tools
+
+Support
+
+Help Center
+
+Contact Support
+
+API Status
+
+Privacy
+
+Terms of Service
+
+Company
+
+About Us
+
+Careers
+
+Partner With Us
+
+Become a Partner
+
+The Direct Mail Delivery Engine
+
+© 2026 Lob |
+
+Terms and Conditions |
+
+Request Metrics |
+
+Privacy Policy |
+
+Modern Slavery Act Statement |
+
+Do Not Sell or Share My Personal Information
