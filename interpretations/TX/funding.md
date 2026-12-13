@@ -14,3 +14,33 @@ status: counsel-confirmed
 
 Counsel's "arguably not triggered" rested on our never paying insurers. Since 2026-12-13 we do pay an
 insurer that bills the premium, or when asked (BR-0057), and then 25.63(b) applies directly.
+
+## TX-I-0011 The NOPFA's 30 days run from the agency's countersignature
+
+```yaml
+provisions: [TX-P-0053, TX-P-0052]
+reading: TAC 25.64(a) counts from the day the agreement "is received by the insurance premium finance company". We receive the agreement, as an agreement we can act on, when the agency countersigns it; so the 30 days, and 651.165(c)'s "before the 31st day after ... accepted", both run from countersignature.
+why: Tripp, 2026-12-13, definitive. The insured's signature alone gives us nothing to finance or notify on; the agreement reaches us complete only with the agency's countersignature, which is also acceptance. One clock for both provisions.
+decided_by: Tripp
+privileged: false
+status: working
+```
+
+Our reading, not counsel's. It replaces the reading in TX-Q-0025's prose and TX-P-0053's note (settled T1,
+"received is the insured's signature"). The lag between the two signatures has been 0 to 36 days, so the
+notice deadline moves by up to that much. Brief: `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`.
+
+## TX-I-0012 TAC 25.44's five working days cover processing, which ends at countersignature; paying amounts due is a separate duty
+
+```yaml
+provisions: [TX-P-0055]
+reading: 25.44's first sentence sets two duties, reasonable care in processing and prompt payment of amounts due. The five working days and the delay notice attach to processing only. Processing is complete when the agency countersigns, so no delay notice is owed when a payout waits; the payout is owed promptly.
+why: Tripp, 2026-12-13, treated as a business rule. The provision names processing and paying separately and attaches the time limit to processing alone.
+decided_by: Tripp
+privileged: false
+status: working
+questions: [OQ-0009]
+```
+
+Answers OQ-0009. Our reading, not counsel's. Prompt payment is BR-0062 (the business day the release gate
+opens). LA-0027 (the delay notice) is retired.

@@ -205,10 +205,15 @@ application with the ECOA notice, 1002.9(a)(3)(i)) also meets the larger-busines
 
 ## OQ-0009 TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step?
 
+Answered by Tripp, 2026-12-13 (TX-I-0012): processing is complete when the agency countersigns, and paying
+amounts due is a separate duty ("promptly"), so the five working days and the delay notice don't attach to
+the payout.
+
 ```yaml
 legacy_ids: [C18]
-status: open
-meanwhile: 'Send delay notices'
+status: answered
+answered_by: TX-I-0012
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-Q-0028, BR-0025]
 ```

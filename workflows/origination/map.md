@@ -4,6 +4,9 @@ Mapped 2026-12-13 from evidence dated 2026-06-01 to 2026-12-13. This is the fram
 post-signature origination workflow. It sits above the NOPFA map (`workflows/nopfa/map.md`), which stays the
 detailed map of the notice itself and is not repeated here.
 
+Specced 2026-12-13: `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md` (decisions recorded here as
+TX-I-0011, TX-I-0012, BR-0062 to BR-0066, DEC-0017 and LA-0047 to LA-0050).
+
 Sources searched: all Bridgeline Outlook mailboxes in both domains plus partners@, support@, processing@ and
 payables@; Dropbox (XT IPF); Granola (Tripp's account); Slack; Linear; Notion; production Supabase (read-only);
 Modern Treasury (a read-only pull of 89 credit orders, April to December, reused from the NOPFA audit); TDI's
