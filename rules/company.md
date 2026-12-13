@@ -143,9 +143,9 @@ alternatives:
   - Shrink every remaining payment and keep the end date (the other reading of 25.50(2)). Rejected; less protective, and payments change every time a credit lands.
 ```
 
-Superseded the same day by two rules: BR-0059 (return premium always goes to the final installments, with a
-finance charge credit) and BR-0060 (an insured's partial prepayment pays the next installment, then the final
-ones). Its financial note was also wrong: loans are precomputed by the Rule of 78s, so a principal credit
+Superseded the same day; what it covered is now split across three rules: BR-0059 (return premium always goes
+to the final installments, with a finance charge credit), BR-0060 (an insured's partial prepayment pays the next
+installment, then the final ones) and BR-0061 (an error in the insured's favour, proposed). Its financial note was also wrong: loans are precomputed by the Rule of 78s, so a principal credit
 does not cut interest by itself.
 
 Tripp, 2026-12-13: "If the overcharge is less than the next installment, we'll apply it against the next

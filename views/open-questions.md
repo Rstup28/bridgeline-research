@@ -14,4 +14,4 @@
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Meanwhile: Allow it under the agent attestation, with a placeholder that is never a blank (TX-I-0010).
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Meanwhile: A 30-day window from the day the PFA is sent (DEC-0013); ops watches by hand any deal whose policy is already in force.
 - **OQ-0022** How is the finance charge credit on return premium computed? Meanwhile: Credit the finance charge on the returned amount over the whole term (finance charge times return over amount financed), capped at the unearned interest still on the loan.
-- **OQ-0023** Does an overcharge we find (25.56) follow the return premium rule? Meanwhile: Hold each case (the $31.47 Blue Prairie posting is held).
+- **OQ-0023** Does an overcharge we find (25.56) follow the return premium rule? Meanwhile: Hold each case (the $31.47 Blue Prairie posting is held). BR-0061, proposed 2026-12-13, would answer this.

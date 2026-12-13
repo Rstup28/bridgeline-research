@@ -485,8 +485,8 @@ still to come. The first is larger, more so late in the loan.
 ```yaml
 status: open
 who_can_answer: Tripp
-depends: [BR-0059]
-meanwhile: Hold each case (the $31.47 Blue Prairie posting is held).
+depends: [BR-0059, BR-0061]
+meanwhile: Hold each case (the $31.47 Blue Prairie posting is held). BR-0061, proposed 2026-12-13, would answer this.
 ```
 
 25.56 allows a current payment or a credit to the final installments with a proportionate interest credit,
