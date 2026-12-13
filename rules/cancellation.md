@@ -168,7 +168,7 @@ decider: Tripp
 decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 alternatives:
-  - Demand at day 60, as the NOC's wording implies. Held until OQ-0006.
+  - Demand at day 60, as the NOC's wording implies. Rejected; the NOC keeps its 60-day wording (OQ-0006, answered 2026-12-13), but our demands follow the statute.
 ```
 
 ## BR-0008 Returned premium is posted the day it arrives, effective that day

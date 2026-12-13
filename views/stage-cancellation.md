@@ -222,7 +222,7 @@
 - TX requirement TX-Q-0013 A surplus lines agent returns gross unearned premium within 60 days of notice of cancellation
   - TX-P-0022 (28 Tex. Admin. Code §25.11): "If an insurance premium finance company funds surplus lines insurance policy premiums or notifies a surplus lines agent or agency that its insurance policy premiums are financed, the surplus lines agent or agency shall return all gross unearned premiums to the insurance premium finance company within 60 days of notice of cancellation."
 
-## LA-0012 Unearned commission chased **(provisional: rests on an open question)**
+## LA-0012 Unearned commission chased
 - **What:** Where the insurer held back unearned commission or paid the producing agent, the agent is reminded at day 80, sent a demand at DEC-0007's day, and the insurer at day 121.
 - **To whom:** agent, carrier
 - **When:** Days after the cancellation date, per DEC-0007.

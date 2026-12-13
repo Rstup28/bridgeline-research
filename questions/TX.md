@@ -74,13 +74,19 @@ Answered by Tripp, 2026-12-13: no. Pipkin advised against it (written advice to 
 
 ```yaml
 legacy_ids: [C10]
-status: open
-meanwhile: "Statute's schedule"
+status: answered
+answered_by: BR-0007
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-Q-0011, DEC-0007, BR-0007]
 ```
 
 Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link?
+
+Answered by Tripp, 2026-12-13: the NOC form is not changed. It keeps asking the insurer for all unearned
+premium, including unearned commission, within 60 days. Our own follow-up runs on the statute's
+schedule (BR-0007, DEC-0007: demand to the agent at day 91, to the insurer at day 121). No ACH payment
+link on the notice.
 
 ## OQ-0007 Is first-class mail with a Certificate of Mailing enough for 651.161?
 

@@ -5,7 +5,6 @@
 - **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Meanwhile: Fund and notify directly unless authorized in writing
 - **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Meanwhile: Ceilings, default charge, refund credit only
 - **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Meanwhile: Pending NLS accrual read
-- **OQ-0006** Unearned commission demand in the NOC: 60 days vs 651.162(c)'s day-90 (agent) / day-120 (insurer). Can the notice carry an ACH payment link? Meanwhile: Statute's schedule
 - **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Meanwhile: Send reasons for every decline within 30 days
 - **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Meanwhile: Send delay notices
 - **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: n/a
