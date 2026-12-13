@@ -464,3 +464,30 @@ answered: 2026-12-13
 651.103 and 25.2 allow business only under the name on the licence. Answered by Tripp 2026-12-13: the
 TDI licence carries "Bridgeline Premium Finance" as XT IPF's assumed name, so no name filing is needed.
 
+
+## OQ-0022 How is the finance charge credit on return premium computed?
+
+```yaml
+status: open
+who_can_answer: Tripp, with counsel if the reading is unclear
+depends: [BR-0059]
+meanwhile: Credit the finance charge on the returned amount over the whole term (finance charge times return over amount financed), capped at the unearned interest still on the loan.
+```
+
+25.50(2) credits the finance charge initially charged less the finance charge on the reduced amount financed
+at the same rate. Read literally over the whole term, that is the total finance charge times the return over
+the amount financed. Read with 25.52 (the change counts for finance charges from the day received), only the
+unearned part from that day is credited: under the Rule of 78s, the same figure times the share of digits
+still to come. The first is larger, more so late in the loan.
+
+## OQ-0023 Does an overcharge we find (25.56) follow the return premium rule?
+
+```yaml
+status: open
+who_can_answer: Tripp
+depends: [BR-0059]
+meanwhile: Hold each case (the $31.47 Blue Prairie posting is held).
+```
+
+25.56 allows a current payment or a credit to the final installments with a proportionate interest credit,
+the same two choices as 25.50. BR-0058 covered overcharges; BR-0059 covers return premium only.

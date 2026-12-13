@@ -99,9 +99,10 @@ not a cancellation). Simpler than it first looked: the method is decided.
 **Law and rules that constrain it**
 - TX-Q-0056 (credit the decrease when the return premium arrives, as a current payment or with a
   finance charge credit; the change counts for finance charges from that day).
-- BR-0058 (decided 2026-12-13, superseding BR-0053: a credit under one installment lowers the next
-  installment; one installment or more erases the final installments, same payment, earlier payoff),
-  LA-0035, BR-0029 (the insured is told the same day).
+- BR-0059 (decided 2026-12-13, superseding BR-0058 and BR-0053: return premium always erases the final
+  installments with a finance charge credit, TC 220 + TC 222; OQ-0022 is how the credit is computed, OQ-0023
+  whether overcharges follow it) and BR-0060 (an insured's partial prepayment pays the next installment, then
+  the final ones; a plain NLS PAYMENT), LA-0035, BR-0029 (the insured is told the same day).
 - TX-P-0137: an insurer that knows of our PFA must tell us of any return premium.
 - TD-0021 is the development item.
 - Not this flow: return premium after cancellation (DEC-0004, TX-Q-0010, TX-Q-0013) and refunds of a

@@ -136,11 +136,17 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-13
-effective: {from: 2026-12-13, applies_to_loans: all}
+effective: {from: 2026-12-13, to: 2026-12-13, applies_to_loans: all}
+superseded_by: BR-0059
 alternatives:
   - Always credit the next payments (BR-0053, 25.50(1)). Rejected; a large credit means several skipped months and then a tail of payments, often with no coverage behind them.
   - Shrink every remaining payment and keep the end date (the other reading of 25.50(2)). Rejected; less protective, and payments change every time a credit lands.
 ```
+
+Superseded the same day by two rules: BR-0059 (return premium always goes to the final installments, with a
+finance charge credit) and BR-0060 (an insured's partial prepayment pays the next installment, then the final
+ones). Its financial note was also wrong: loans are precomputed by the Rule of 78s, so a principal credit
+does not cut interest by itself.
 
 Tripp, 2026-12-13: "If the overcharge is less than the next installment, we'll apply it against the next
 installment (simplest approach). If the overcharge is greater than the next installment, we'll use method 2

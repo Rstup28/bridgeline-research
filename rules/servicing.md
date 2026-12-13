@@ -108,3 +108,51 @@ alternatives:
 ```
 
 Settled Q-T7: the P.O. box move was done this way, with insureds notified 15 days ahead.
+
+## BR-0059 Return premium on a live loan always erases the final installments, with a finance charge credit for the returned amount
+
+```yaml
+requirements:
+  TX: [TX-Q-0056, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: Method (2) of 25.50 (credit to the final maturing installments with a finance charge credit), the method 25.56(b) also names. Effective the day received (25.52). The insured is told the amount, the date and the method (25.50(3)).
+  financial: The insured keeps paying the same installment, so a return never turns into skipped months followed by a tail to collect. Interest is precomputed (Rule of 78s), so the finance charge credit is a separate posting, not a side effect of lowering principal.
+  agency: The client's monthly payment does not change; the loan ends sooner.
+  insured: Same payment, fewer of them, and the interest on the returned premium is taken off.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Under one installment, lower the next installment (BR-0058). Rejected; one method for every return is simpler to build and to explain.
+  - Credit the next payments as a current payment (25.50(1), BR-0053). Rejected; a large return means skipped months then a tail.
+```
+
+Tripp, 2026-12-13: "On return premium, we should always use method 2 and apply the return to the final
+installments."
+
+**What it covers.** Return premium an insurer sends on a loan that stays live: an audit, a coverage
+reduction, a policy cancelled while others stay in force. Not a return that covers the whole payoff (that is
+a payoff, and any surplus is refunded under BR-0009 and BR-0027), not money paid by mistake (BR-0054), and not
+the insured's own extra payment (BR-0060). Whether an overcharge we find (25.56) follows this rule is open
+(OQ-0023).
+
+**How it posts in NLS** (tested in NLS test 2026-12-13, loans RPTEST-20261213-1 to -6). One commit block,
+effective the day the return arrives:
+
+    <TRANSACTIONS>
+      <TRANSACTIONCODE TransactionCode="220" LoanNumber="{loan}" EffectiveDate="{MM/DD/YYYY}" Amount="{R}" PaymentMethodReference="{ref}-principal" />
+      <TRANSACTIONCODE TransactionCode="222" LoanNumber="{loan}" EffectiveDate="{MM/DD/YYYY}" Amount="{C}" PaymentMethodReference="{ref}-interest" />
+    </TRANSACTIONS>
+
+TC 220 (principal reduction) takes the return R off principal; the next due date and installment do not move,
+and the final installments drop off. TC 222 (interest reduction) takes off the finance charge credit C.
+PaymentMethodReference is stored and is the idempotency key, as for payments. Each posting is reversed with
+its own REVERSEPAYMENT. How C is computed is OQ-0022. The build must also:
+- send a return of R at or above the payoff amount to the payoff flow (NLS accepted a TC 220 above principal
+  and left principal negative);
+- cap C at the unearned interest still on the loan;
+- cap the next billing at the payoff (NLS kept billing the full installment when the payoff was lower);
+- update the projected maturity shown to the insured (NLS did not change Curr_Maturity_Date);
+- tell autopay nothing: the debit stays the full installment until the last, smaller one.

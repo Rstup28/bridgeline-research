@@ -45,7 +45,7 @@ what: When an insurer returns premium on a live loan (an audit, a coverage reduc
 to_whom: insured, agent
 when: The day the return premium arrives.
 applies_to: every Texas loan with return premium while the loan is live
-rules: [BR-0029, BR-0058]
+rules: [BR-0029, BR-0059]
 build: manual
 where: no flow; ops by hand in NLS
 proof: none

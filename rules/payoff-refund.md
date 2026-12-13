@@ -62,3 +62,34 @@ alternatives: [Keep it on the books indefinitely. Not lawful.]
 Settled C13. A refund is undeliverable when its ACH is returned and the insured cannot be reached for
 another account. Each March 1 we list what we hold; anything three years past the last contact is
 reported and delivered by July 1, with notice to the owner at least 60 days before if over $250.
+
+## BR-0060 An insured's partial prepayment pays the next installment first, then the final installments
+
+```yaml
+requirements:
+  TX: [TX-Q-0029, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: The statute sets no order for a partial prepayment, and no refund credit is due on one (342.353, through 651.158).
+  financial: The next installment is always covered, and the rest shortens the loan instead of leaving months unpaid ahead of a tail.
+  agency: The client's monthly payment stays the same.
+  insured: Their next payment is made, and the extra brings the payoff date in.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Pay installments ahead (the next several due dates are skipped). Rejected; months with nothing due, then a tail.
+  - Apply everything to the final installments. Rejected; the insured who pays more would still owe the next installment.
+```
+
+Tripp, 2026-12-13: "On partial prepayment by the borrower, we should first apply the payment to the next
+installment and then the remainder to the final installments."
+
+**How it posts in NLS** (tested in NLS test 2026-12-13, loans RPTEST-20261213-7 and -8). A plain PAYMENT
+already does this: a $2,500 payment on a $1,045.79 installment paid the next installment, put the rest on
+principal, moved the next due date forward one month and shortened the tail. Posting the installment and a
+TC 220 for the remainder gave the same figures, so no special XML is needed. Two things to confirm before
+relying on it: the tests left an interest-only last payment of $8.33, which must be checked against a
+production loan. Production agrees so far: BPF-3374955's two $1,000 payments on a $524 installment each paid
+one installment and put the rest on principal. No interest credit is owed (342.353).
