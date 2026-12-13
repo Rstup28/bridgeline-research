@@ -27,6 +27,101 @@ payouts. What matters most for automating it: how we learn of an endorsement at 
 increase should ever be financed or simply collected (the missing pay-in-full / one-time payment rail is
 what forced the one case off platform); and reconciling the v4 design with split payouts.
 
+## Settled by Tripp, 2026-12-13
+
+Tripp answered the map's first open questions the same day. These are inputs to `spec-workflow`, not
+yet corpus decisions.
+
+1. **One case only.** The flow to build is: an endorsement to an existing financed policy requires
+   additional premium, and the insured wants to finance it. One-time payments (paying an increase
+   outright) are out of scope; that rail is being built separately.
+2. **Notice comes through the portal.** The agency requests financing of the additional premium
+   self-serve in the portal. This replaces v4's ops-entered form (D17, D18) as the v1 entry point.
+3. **Any amount.** No minimum; the agency and insured decide whether a small increase is worth financing
+   (agrees with v4 D19).
+4. **The linked loan B design stands after split payouts.** Checked against the code below: nothing
+   blocks it; seven things need changing.
+5. **The form is `Memorandum_of_Agreement_vF.docx`** (sha256 `8f26844328da3f54…5e74b668`, last saved
+   2026-07-30). Checked below.
+6. **Can an agent's "add it to the next payment" be honored without a memorandum?** Answered below from
+   the statute's text.
+
+### The Memorandum of Agreement checked against 651.154(b)
+
+The vF form carries all eleven figures TX-P-0069 lists: (1) amount of premium increase (A), (2) down
+payment on increase (B), (3) principal amount of increase (C = A − B), (4) finance charge on increase
+(D), (5) additional balance due, (6) outstanding balance, (7) consolidated agreement balance, (8) APR on
+increase, (9) revised schedule (number, amount, due day and first date), and (10) the late charge and
+(11) the unearned finance charge method **by reference only** ("the same as set forth in the original
+Premium Finance Agreement"). Signed by the insured and the agent, as 651.154(b) and BR-0030 have it; the
+opening paragraph grants the authority PFA clause 4 describes. Findings:
+
+- Items 10 and 11 by reference are the gap TX-I-0006 already records; counsel accepted the form
+  (COUNSEL-TX-2026-08-04#1). Unchanged.
+- That note and the schedule of policies print in 8 pt. The 10-point rule (TX-P-0081, §651.153) governs
+  the PFA's 651.151-.152 disclosures, not the memorandum, so this is not a defect in law; but the note
+  carries two of the eleven items, and TD-0027 is moving every PFA figure to 10 pt. Worth matching.
+- The revised schedule has one "amount of each payment". Under loan B the consolidated payment is loan
+  A's installment plus loan B's, and v4's cent rounding (counsel Q11) can make a last payment differ. The
+  generated memorandum needs room for a different final payment, or a schedule table.
+- The letterhead reads "Bridgeline Premium Finance" with physical address, PO Box, phone and email.
+  §25.31(b) (TX-P-0099) wants the company's name preprinted; the form filed with the licence is headed
+  XT IPF, LLC. Whether the dba alone suffices is a question for Tripp or counsel, not settled here.
+- "Account Number" should be loan A's number (v4 D14); the schedule of policies should list the endorsed
+  policy with the endorsement's premium, fees and taxes.
+
+### "Add it to the next payment" without a memorandum
+
+No, on the statute's text. When we pay the insurer the additional premium and the insured repays us
+later, we are financing additional premium and amending the PFA. 25.49 (TX-P-0070) allows that only by
+memorandum of agreement, if the PFA provides for it, or by the insured's signature on the amendment;
+651.154(b) (TX-P-0069) makes the memorandum valid only if the eleven figures reach the insured in writing
+before the first amended payment. Nothing in either exempts a small amount or a zero finance charge (item
+4 is "the total amount of any finance charge", which can be zero). This is our reading of clear text, not
+counsel's. What the law does allow is the same economics through the memorandum: a revised schedule that
+puts the whole increase on one installment, provided the memorandum reaches the insured before that
+installment's due date. v4 instead spreads loan B over loan A's remaining term (D5); which to offer is a
+spec choice.
+
+### Loan B against today's split payouts
+
+Read 2026-12-13 against ipf-portal, ipf-borrower, ipf-servicing and bridgeline-close (scratch notes
+`loanb-split.md`). Every split-payout table, function and job is keyed by agreement, outbox record or
+application, and loan B has its own of each, so nothing blocks it. It must have its own application:
+`agreements.application_id` is unique (migration 0245), and the draw queue would wait forever on loan A's
+completed record if they shared one (`queue-disbursement.ts:80-106`). `write_disbursement_payouts`'s
+rules make D9 automatic (payouts must sum to the draw), and the upload and paid-out rules are per
+agreement, so loan A being paid out does not freeze loan B. What needs changing:
+
+1. **Its own extraction.** Invoice policy links must point at loan B's extraction; the trigger refuses
+   loan A's (BP009, migration 0284) and it would collide with loan A's live invoice. The spec should say
+   `endorsed_policy_extraction_id` is never used by the payout layer.
+2. **Commission and the payout confirmation.** Split pays commission from the extraction's
+   `agent_commission_pct` (`payout-confirmation.ts:496-533`); with `PAYOUT_CONFIRMATION_MODE=enforce`,
+   agreement creation refuses without a confirmation whose total and policies match the proposal, and
+   the only route that records one needs the application at `field_confirmation`. The agency's
+   self-serve request can collect the commission rate and confirmation in the same flow.
+3. **Where the money checks live.** v4 puts the loan A re-check (D22) and the payout deadline in
+   `queueDisbursementIfReady`, which since spec 2 only queues the warehouse draw. They belong in
+   ipf-borrower's release gate. The extra split steps (invoice, build, payee verification, approval) also
+   argue for re-checking v4's 14-day lead (D5).
+4. **The down payment row.** A down payment on loan B made under loan A's login must be recorded on loan
+   B's agreement and loan number; today `processOneTimePayment.ts:69` takes the agreement from the login
+   loan, so loan B's gate would never open.
+5. **Invoice numbers.** They are unique per billing company across all loans, and loan A's invoice stays
+   live. A wholesaler that reuses the policy's original invoice number is refused, and an invoice that
+   re-bills the whole policy is refused as higher than the agreement.
+6. **Which loan number agencies and payees see.** The payout documents request asks the agent for a
+   "binder" under loan B's number, and ACH addenda carry loan B's number, against v4 D10. v4's
+   communications audit also predates the countersign and down-payment reminder schedulers.
+7. **bridgeline-close and agency comp.** Spread amortization starts at the proposal's earliest policy
+   effective date, and the agency comp offset holds any loan whose first payment is not that date plus a
+   month (`offset.ts:181-195`). Loan B's proposal should carry F − 1 month as its effective date, with the
+   endorsement date kept in `applications.endorsement_effective_date`, or both consumers learn loan B.
+
+Stale in v4: migration 0254 (now 0317 or later), "outbox unique on agreement_id" (now the live-record
+index), and no closed-record reason exists for D23's expiry.
+
 ## Scope
 
 - **Starts:** an insurer issues a mid-term endorsement that increases premium (additional insured, added
@@ -36,7 +131,8 @@ what forced the one case off platform); and reconciling the v4 design with split
   before the first amended payment, NLS updated, billing party paid, insured told the same day; (b) the
   insured or agent pays the increase outside the loan; (c) the insured declines and the endorsement is not
   financed (the insurer then bills the insured).
-- **Left out:** decreases and mid-term return premium (TD-0021, LA-0035, workstream 4); return premium on
+- **Left out:** paying an increase outright (a one-time payment rail is being built separately; Tripp,
+  2026-12-13); decreases and mid-term return premium (TD-0021, LA-0035, workstream 4); return premium on
   cancellation (`views/stage-cancellation.md`; the Mac And Tac cancellation endorsement, BPF-7410346, is
   that flow); premium changes before the PFA is signed (BPF-5118578, below, and the Hobby 8620 thread of
   2026-11-20, which are origination); rewrites financed as a new loan (Maximus, 2026-12-09); adding a new
@@ -264,9 +360,8 @@ two real requests) and what the rules require (never done). Confidence is labell
   endorsement by hand; the one case was declined and collected off platform. "Manual" here means "not
   done".
 - **BRI-626 vs code.** Linear shows Done (2026-11-29); only the spec merged. Nothing is built.
-- **v4 spec vs split payouts.** v4 pays the billing party through the payout path for loan B; spec 2's
-  invoice rules (one live record per agreement, never a higher total) and the payee model postdate it.
-  Unreconciled.
+- **v4 spec vs split payouts.** v4 predates spec 2. Checked 2026-12-13: loan B fits, with the seven
+  changes listed under "Loan B against today's split payouts".
 - **Agency expectation vs Texas law.** Agencies ask to add the increase to the next installment. Under
   TX-Q-0034 a financed increase needs a Memorandum of Agreement with the eleven disclosures or the
   insured's signature; Tripp's instinct on 2026-10-27 (a new signed document) matches the rule.
@@ -281,30 +376,23 @@ two real requests) and what the rules require (never done). Confidence is labell
 
 ## Open questions for the spec
 
-1. **How do we learn of an endorsement?** Matters because every downstream step depends on it. Options
-   seen: rely on the agent (today); ask wholesalers and insurers to copy us (§25.8, needs the NOPFA
-   flowing); widen reconciliation to flag any premium increase; ask the agent at each binder upload.
-   Who: Tripp, ops.
-2. **Below what amount do we not finance, and how is the increase collected then?** Matters because the
-   one real case was $78.67. Options: no minimum (v4 D19); a floor with pay-outright; a one-time payment
-   in the borrower portal (blocked on money transmission). Who: Tripp, counsel on money transmission.
-3. **Is v4's linked loan B still the design after split payouts?** Matters for the payout path and
-   bridgeline-close. Options: loan B with its own payout record (v4); amend the live record; a manual
-   payout via `manual-disbursement` in v1. Who: Tripp, Adam (his 2026-11-29 question).
-4. **Which Memorandum of Agreement form goes out, and does it close TX-I-0006's gap** (late charge and
-   refund method by reference only)? Matters because the form is the legal instrument. Options: the filed
-   form; counsel's vF; vF with the two items spelled out. Who: Tripp, counsel. Bring it into the corpus
-   (TD-0029).
-5. **v1 entry: ops form, or agency upload?** v4 says ops; agencies want self-serve. Volume (about one a
-   quarter so far) argues for ops first. Who: Tripp.
-6. **When can an agent's "add to next payment" ever be honored?** A one-time charge on the next
-   installment with no finance charge: is it still financing that needs the memorandum? Who: counsel.
-7. **Who tells the insurer of the larger financed amount, and how?** v4 D16 is a manual task within 30
+Questions 1 to 6 of the first draft were answered by Tripp on 2026-12-13 (above). What remains:
+
+1. **What does the agency's self-serve request collect?** The endorsement document and invoice, the
+   policy it amends, the commission rate (split payouts need it), the payout confirmation, the insured's
+   choice to finance. And does it extract the endorsement (BRI-159) or take typed figures? Who: Tripp.
+2. **Spread over the remaining term, or on the next installment?** Both are lawful through the
+   memorandum; v4 spreads it (D5). Offer one, or let the agency choose? Who: Tripp.
+3. **Who tells the insurer of the larger financed amount, and how?** v4 D16 is a manual task within 30
    days; the NOPFA pipeline is off. Who: Tripp, ops.
-8. **What happens if the insured declines or never signs?** The insurer bills the insured; do we watch
+4. **What happens if the insured declines or never signs?** The insurer bills the insured; do we watch
    for a cancellation for non-payment of the endorsement that would hit our collateral? Who: Tripp.
-9. **Should the open v4 items (NLS reference field, counsel Q8/Q10/Q11, autopay scope) be settled before
-   any build?** Who: Tripp, ops for NLS, counsel.
+5. **Memorandum touch-ups:** 10-point type for the note, a final-payment line, and whether the letterhead
+   needs "XT IPF, LLC" (§25.31(b)). Who: Tripp, counsel on the name.
+6. **The seven loan B changes above,** chiefly the payout confirmation path for a self-serve request and
+   loan B's effective date for bridgeline-close. Who: Tripp, Adam.
+7. **The open v4 items:** an NLS reference field for loan A's number, counsel Q8, Q10, Q11, autopay scope
+   on a return. Who: Tripp, ops for NLS, counsel.
 
 ## Evidence log
 
