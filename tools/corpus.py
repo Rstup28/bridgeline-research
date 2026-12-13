@@ -493,9 +493,13 @@ def render_views(c):
     dn = [banner, "# Decisions needed\n\n",
           "Drafted records waiting for Tripp (`status: proposed`), then open questions. Each line names "
           "the loan stages whose actions depend on it.\n\n## Proposed\n\n"]
-    prop = [(rid, r) for rid, r in sorted(c.records.items()) if r.get("status") == "proposed" and live(r)]
+    prop = [(rid, r) for rid, r in sorted(c.records.items()) if r.get("status") == "proposed" and live(r) and not r.get("deferred_to")]
     dn += [f"- **{rid}** {r['_title']}" + (f" (value {r['value']})" if "value" in r else "")
            + f". Stages: {stages_of(rid)}. `{r['_file']}`\n" for rid, r in prop] or ["Nothing.\n"]
+    dfr = [(rid, r) for rid, r in sorted(c.records.items()) if r.get("deferred_to") and live(r)]
+    if dfr:
+        dn.append("\n## Deferred to other workstreams\n\n")
+        dn += [f"- **{rid}** {r['_title']}. To: {r['deferred_to']}. `{r['_file']}`\n" for rid, r in dfr]
     dn.append("\n## Open questions\n\n")
     dn += [f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
            f"Stages: {stages_of(oid)}.\n"

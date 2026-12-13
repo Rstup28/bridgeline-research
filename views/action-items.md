@@ -14,7 +14,6 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0002** Confirm with WBD that the live PFA wording lets us accrue up to 18% after acceleration. For: OQ-0012, BR-0011.
 - **TD-0003** Update the PFA if WBD says its wording does not state a post-maturity rate. For: OQ-0012, BR-0011. After TD-0002.
 - **TD-0006** File Pipkin's written advice against the NSF fee in counsel/. For: OQ-0005, BR-0020.
-- **TD-0012** Get the held NOPFAs mailed. For: BR-0021, LA-0024. After TD-0011.
 
 ## development
 

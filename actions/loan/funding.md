@@ -7,7 +7,7 @@ From the agreement's acceptance until the premium is paid out. As read on 2026-1
 
 ```yaml
 stage: funding
-what: The Notice of Premium Finance Agreement, naming every party paid premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
+what: The Notice of Premium Finance Agreement, naming the party that received the net premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
 to_whom: insurer
 when: At funding; never later than 30 days after the insured signs (DEC-0010), with or without policy numbers.
 applies_to: every Texas loan
@@ -24,12 +24,13 @@ Differs, on four counts:
   not funding and day 30, so a quote-based PFA can pass day 30 with no notice.
 - **Switched off.** `mail.nopfa` has been off since 2026-11-11; requests pile up and all mail the day it
   is turned on.
-- **Payee.** The notice prints one "Premium Payee", always the agency's name, so a wholesaler or a split
-  payout's billing parties are not named.
+- **Payee.** The notice prints one "Premium Payee", always the agency's name. On a split payout it must be
+  the billing company that received the net premium, not the retail agency.
 - **Vendor.** LetterStream refused or never finished every NOPFA sent to it (codes -105, HTTP 403).
 
 Production on 2026-12-13: of 35 live loans accepted since 2026-07-22, none has a NOPFA recorded as mailed.
-22 are past day 30. Some may have been mailed by hand; that evidence would be in Dropbox (TD-0011).
+22 are past day 30. Tripp mails NOPFAs by hand meanwhile; that evidence is in Dropbox, not the system
+(TD-0011). The workflow is being redesigned in a separate workstream.
 
 ## LA-0025 County mutual check before notice and payout
 

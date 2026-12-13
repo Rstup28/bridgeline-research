@@ -3,14 +3,14 @@
 # Loan stage: funding
 
 ## LA-0024 NOPFA mailed to each insurer
-- **What:** The Notice of Premium Finance Agreement, naming every party paid premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
+- **What:** The Notice of Premium Finance Agreement, naming the party that received the net premium, is mailed to each insurer on the loan at the insurer's own address (never an agent or MGA), with proof of mailing.
 - **To whom:** insurer
 - **When:** At funding; never later than 30 days after the insured signs (DEC-0010), with or without policy numbers.
 - **Applies to:** every Texas loan
 - **Built:** differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, NOPFA mail type, notices/nopfa-data.ts)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
-**Rule BR-0021 The NOPFA goes to every insurer at funding, names every payee, and never waits for a policy number**
+**Rule BR-0021 The NOPFA goes to every insurer at funding, names who received the net premium, and never waits for a policy number**
 - Decision DEC-0010 The NOPFA is mailed at funding, and never later than 30 days after the insured signs: value **30**
 - TX requirement TX-Q-0024 Every insurer is told of the PFA and of who was paid the premium, at its own address
   - TX-P-0050 (Tex. Ins. Code §651.165): "(a) An insurance premium finance company that enters into a premium finance agreement that includes an assignment or power of attorney shall notify the insurer or the Texas Windstorm Insurance Association, the Texas Automobile Insurance Plan Association, or the Texas Medical Liability Insurance Underwriting Association whose premiums are being financed: (1) of the existence of the agreement; and (2) to whom the premium payment has been made."

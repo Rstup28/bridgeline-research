@@ -6,8 +6,11 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0024** Every premium payout carries a statement that the policy is financed and that we hold a power of attorney. Stages: funding. `rules/funding.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
+
+## Deferred to other workstreams
+
+- **BR-0024** Every premium payout carries a statement that the policy is financed and that we hold a power of attorney. To: disbursement and NOPFA redesign workstream. `rules/funding.md`
 
 ## Open questions
 

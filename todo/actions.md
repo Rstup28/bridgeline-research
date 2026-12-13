@@ -140,14 +140,14 @@ carrier, proof) so the true-up can tell a late notice from a missing one (settle
 
 ```yaml
 owner: Tripp
-status: open
+status: done
+done: 2026-12-13
 for: [BR-0021, LA-0024]
 after: [TD-0011]
 ```
 
-22 loans are past day 30 with no system record of a NOPFA. A late notice is still worth mailing. Choose
-the route: by hand through the LetterStream web app now, or wait for the new vendor and turn
-`mail.nopfa` on.
+22 loans are past day 30 with no system record of a NOPFA. Done as standing practice: Tripp mails NOPFAs by hand
+until the redesigned workflow replaces it (2026-12-13).
 
 ## TD-0013 Development: request the NOPFA at funding, without waiting for policy numbers, naming every payee
 
@@ -159,8 +159,9 @@ for: [DEC-0010, BR-0021, LA-0024]
 
 ipf-portal `requestNopfaMail`: ready at funding (or by day 30 after the insured signs, whichever is first),
 not at confirmed policy numbers and activation. ipf-servicing NOPFA: print every payee (gross: the
-frozen recipient; split: each payout's payee) instead of the agency's name, and allow a policy without a
-confirmed number.
+paid party; split: the billing company that received the net premium, never the retail agency) instead
+of the agency's name, and allow a policy without a confirmed number. Input to the disbursement and NOPFA
+redesign workstream.
 
 ## TD-0014 Development: county-mutual flag on carriers and a release-gate check
 
@@ -172,6 +173,7 @@ for: [BR-0022, LA-0025]
 
 Settled A1. A flag on `carriers`, written authorizations on file per county mutual, the release gate
 refusing an agency or MGA payout without one, and the NOPFA addressed to the mutual.
+Input to the disbursement and NOPFA redesign workstream.
 
 ## TD-0015 Development: alerts after one business day of waiting, and a daily approval queue
 
@@ -184,3 +186,5 @@ for: [BR-0025, DEC-0011, LA-0028, LA-0026]
 ipf-borrower or ipf-portal payout-watch: alert when a payout has waited one business day for Modern
 Treasury approval or with no payee; a daily list of everything waiting; and the working days from
 acceptance to payout recorded per loan.
+Input to the disbursement and NOPFA redesign workstream.
+

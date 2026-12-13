@@ -1,6 +1,6 @@
 # Business rules: funding stage
 
-## BR-0021 The NOPFA goes to every insurer at funding, names every payee, and never waits for a policy number
+## BR-0021 The NOPFA goes to every insurer at funding, names who received the net premium, and never waits for a policy number
 
 ```yaml
 requirements: {TX: [TX-Q-0024, TX-Q-0025]}
@@ -10,7 +10,7 @@ trigger: legal_deadline
 priorities:
   legal: The 30-day limit runs from the insured's signature and is absolute; a late notice is still mailed, because not mailing guarantees the breach.
   financial: Without it, unearned premium can go to the agent instead of us, and the insurer gets 120 days instead of 60 (TX-Q-0012).
-  agency: The agency's name and, for a split payout, each billing party's name are on the notice, so the insurer can match it.
+  agency: The insurer sees the party it will hear from about the premium; on a split payout that is the billing company, not the retail agency.
   insured: Neutral.
 constraints: []
 decider: Tripp
@@ -21,9 +21,13 @@ alternatives:
   - Mail at activation (down payment settled). Rejected; activation can fall after day 30.
 ```
 
-Settled C1 and A3. One notice per insurer, to the insurer's own address, never an agent or MGA
-(TX-Q-0024). The notice names every party paid premium (the agency or wholesaler on a gross payout; each
-payee on a split payout). Evidence: proof of mailing for each piece, as for the NOITC.
+Settled C1 and A3, with the payee clarified by Tripp on 2026-12-13. One notice per insurer, to the
+insurer's own address, never an agent or MGA (TX-Q-0024). The payee named is the party that received
+the net premium: on a gross payout, the agency or wholesaler paid; on a split payout, the billing company
+for that insurer's policies. The retail agency, paid only its commission on a split payout, is not named.
+Evidence: proof of mailing for each piece, as for the NOITC.
+
+The disbursement and NOPFA workflow is being redesigned as a separate workstream, informed by this stage.
 
 ## BR-0022 A county mutual is notified and funded directly; the payout refuses an agent or MGA without written authorization
 
@@ -82,14 +86,16 @@ priorities:
 constraints: []
 decider: Tripp
 status: proposed
+deferred_to: disbursement and NOPFA redesign workstream
 privileged: true
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Rely on the NOPFA to the insurer alone. Counsel called 25.63(b) arguably inapplicable to us.
 ```
 
-Drafted from counsel's recommendation (COUNSEL-TX-2026-01-07#3), for Tripp to decide. The simplest form
-is the NOPFA itself, emailed with the payout's remittance advice.
+Drafted from counsel's recommendation (COUNSEL-TX-2026-01-07#3). Deferred by Tripp on 2026-12-13 to the
+disbursement and NOPFA redesign. The hard part there is human: some agencies send binders and invoices
+promptly and some do not, and the process has to work well for both.
 
 ## BR-0025 Premium is paid within five working days of acceptance; ops is alerted after one business day of waiting
 
