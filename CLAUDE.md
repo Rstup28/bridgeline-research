@@ -1,0 +1,97 @@
+# CLAUDE.md
+
+Bridgeline Premium Finance's servicing corpus. XT IPF, LLC (dba Bridgeline Premium Finance) lends to
+commercial insureds to finance insurance premiums. Texas is live, Florida is next, and about 14 states
+that don't regulate premium finance come later. The corpus traces each obligation from the words of the
+law to every action a loan or the company needs, with the reason for each step:
+
+```
+source → provision → requirement → (interpretation) → business rule / decision → loan or company action
+```
+
+Internal only. `counsel/` is privileged: never copy counsel text out of this repo, into another repo, a
+ticket, Slack or a public artifact. Refer to it by issue ID (`COUNSEL-TX-2026-07-20#2`).
+
+## Read first
+
+1. `views/README.md`: the index of the generated views. Start here for any question.
+2. `README.md`: the layout, the record fields, the servicing priorities and the scoping rules.
+3. `SPEC.md`: the design and why it is this way. Read only when changing how the corpus works.
+4. `LESSONS.md`: numbered rules (L1, L2, ...) from earlier research. Cite them when they apply.
+
+## Finding things
+
+| You want | Open |
+|---|---|
+| What happens on a loan at a stage, and why | `views/stage-<stage>.md` (origination, funding, delinquency, cancellation, servicing, payoff-refund) |
+| Company obligations (licence, filings, records, advertising) | `views/company.md` |
+| What is not built, or built differently from the rule | `views/not-built.md` |
+| Decisions waiting for Tripp | `views/decisions-needed.md` |
+| Open questions and the interim position on each | `views/open-questions.md` |
+| Action items by owner, and the research queue | `views/action-items.md` |
+| Forms and whether each meets the law | `views/forms.md` |
+| The four servicing workflows being designed | `todo/workstreams.md` |
+| A record by ID | `grep -rn "^## BR-0030" --include=*.md .` (any ID: `TX-P-`, `TX-Q-`, `TX-I-`, `BR-`, `DEC-`, `LA-`, `CA-`, `FORM-TX-`, `OQ-`, `TD-`, `COUNSEL-TX-`) |
+| Everything that cites a record | `grep -rn "BR-0030" --include=*.md . \| grep -v views/` |
+| A manual procedure ops follows until the system does it | `procedures/` (linked from the stage view) |
+| Which counsel file holds an issue | `counsel/README.md` (issue IDs only) |
+| The text of a statute or rule | `sources/TX/<chapter>/<section>.md` (e.g. `sources/TX/IN651/651.161.md`, `sources/TX/TAC25/25.58.md`) |
+
+To trace a question downward, start from the stage view's action, then follow its `rules:`, each rule's
+`requirements:`, `decisions:` and `interpretations:`, and each requirement's `provisions:` to the
+quoted words in `sources/`. To trace upward from a law, grep the section's source ID
+(`TX-S-IN651.161`) to find its provisions, then grep those.
+
+## Commands
+
+```bash
+python3 tools/corpus.py build   # regenerate views/ (commit them)
+python3 tools/corpus.py check   # must show 0 errors before every commit
+```
+
+`check` enforces links, field values, quotes appearing word for word in the cited source, set points
+within their legal bounds, coverage (every Texas and federal source is cited or under a chapter note),
+form file hashes, and views being current. Warnings are known gaps (actions with no proof, forms not
+yet checked); they don't block.
+
+## Rules for changing the corpus
+
+- **Quote the law by script, never retype it.** A provision's `quote` is copied from the source file.
+- **Authority order:** the statute's text, then counsel, then verified absences (`negative/`), then
+  our own readings. Counsel resolves ambiguity, never clear text.
+- **Over-restriction is as wrong as over-permission.** A provision prohibits only what its quoted words
+  prohibit. Silence is not prohibition (L6).
+- **Every loan is commercial.** A consumer-only rule doesn't apply, and the record says so.
+- **One state's analysis is never copied to another state** (L14). The insured's home state governs.
+- **Decided records are superseded, never edited.** Give the old one `effective.to` and
+  `superseded_by`, and write a new one. A record still `status: proposed` (not yet decided by Tripp)
+  may be revised in place. Fixing a typo or adding a cross-reference is not a change of substance.
+- **Tripp decides.** Draft new rules and decisions as `status: proposed` with a recommendation; only
+  his answer makes them `decided`. Record his words as the reason.
+- **Deferred work** carries `deferred_to: <workstream>` and drops out of `decisions-needed`.
+- Run `build` then `check`. Commit to `main` with the session's Co-Authored-By and Claude-Session
+  lines. If a push is blocked, stop and ask Tripp rather than working around it.
+
+## Designing a servicing workflow from this corpus
+
+The corpus says what must happen and why; the product repos (`ipf-portal`, `ipf-borrower`,
+`ipf-servicing`) decide how. When designing a flow:
+
+1. Start from its brief in `todo/workstreams.md` and read every record it lists.
+2. Treat `decided` rules and decisions as constraints, `proposed` ones as drafts to confirm, and open
+   questions' `meanwhile` as the interim position to build to.
+3. Each action's `build` and `where` say what exists today and where it lives in code; read the code
+   before trusting the record, which was true on its "as read" date.
+4. If the design changes an action, a rule or a set point, update the corpus in the same piece of work:
+   a superseding record, a new decision, or a new action, with the action's `where` pointing at the
+   new code.
+
+## Mistakes to avoid
+
+- **Don't edit `views/`.** It is generated; edit the record and run `build`.
+- **Don't add a heading of the form `## <ID>` outside a record.** The loader reads any heading that
+  matches an ID pattern as a record.
+- **Don't quote counsel in a commit message, PR or chat beyond what the person needs.** Refer to the
+  issue ID.
+- **A record's "as read" commit can be stale.** Production behaviour comes from the code and the
+  database, not the corpus.

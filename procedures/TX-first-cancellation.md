@@ -4,7 +4,7 @@ For the first cancellations, while the approval queue, the notice gating and the
 built. It follows the cancellation stage of the corpus (`views/stage-cancellation.md`); each step names
 the action it carries out. Where the corpus says "proposed", the step uses the cautious value.
 
-Written 2026-12-12. Two loans are delinquent today (BPF-7664806, BPF-4232738).
+Written 2026-12-12; brought up to date 2026-12-13 (BR-0011). Two loans are delinquent today (BPF-7664806, BPF-4232738).
 
 ## Before the notice of intent to cancel
 
@@ -59,7 +59,7 @@ Written 2026-12-12. Two loans are delinquent today (BPF-7664806, BPF-4232738).
 ## After cancellation
 
 15. **NLS** (LA-0009): mark the loan cancelled and accelerated from the cancellation date. Interest
-    after acceleration no higher than 6% a year (BR-0011, until OQ-0012 is settled).
+    after acceleration at the PFA rate, never above 18% a year (BR-0011).
 16. **Unearned premium** (LA-0011): a tracker per policy with the insurer's receipt date, the
     cancellation date and, for surplus lines, the surplus lines agent's notice. Remind at day 45;
     written demand citing 651.162(b) at day 60 on the earlier clock (DEC-0004). Payment through an
@@ -72,4 +72,5 @@ Written 2026-12-12. Two loans are delinquent today (BPF-7664806, BPF-4232738).
     more (LA-0014, DEC-0005). **Shortfall:** close out in NLS and send the insured a written demand,
     copy to the agent, within 30 days of the last expected returned premium (LA-0015, DEC-0006).
 20. **Log every collection contact** throughout: date, method, who, who started it, what was said
-    (28 TAC 25.61). An emailed reminder counts.
+    (28 TAC 25.61). An emailed reminder counts. Keep it in a sheet for now; it will live on the loan in
+    the admin portal (BR-0016, TD-0010).

@@ -112,7 +112,8 @@ requirements:
   TX-Q-0018: not_checked
 ```
 
-There is no template in code; a request would be made by hand. TD-0029.
+There is no template in code. Ops uses a Word form by hand (Reinstatement Request Form 2026-01-19,
+LA-0016); bringing it into `forms/files/` and checking it is TD-0029.
 
 ## FORM-TX-MOA Memorandum of Agreement
 

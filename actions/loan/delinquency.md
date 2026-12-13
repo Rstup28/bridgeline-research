@@ -67,6 +67,7 @@ proof: none
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
+The action has run since 2026-12-10 (first under BR-0014's hold); from 2026-12-13 it rests on BR-0020.
 Not built means no control stops it; confirm in NLS that no NSF fee code is active (TD-0008).
 
 ## LA-0021 Every collection contact is logged

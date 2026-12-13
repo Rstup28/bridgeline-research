@@ -8,7 +8,7 @@ record points to the counsel issue and does not copy counsel's words.
 ```yaml
 provisions: [TX-P-0003, TX-P-0004, TX-P-0006, TX-P-0029]
 reading: The NOITC and NOC are posted by mail to each recipient, with evidence of the mailing date per recipient. An email copy never counts as the notice.
-why: 651.161 says "must mail" four times and 25.58(a) asks for evidence the notice was mailed. The cure clock in 651.161(b) runs from the date mailed, so we need that date per piece. Which mail class is enough (Certificate of Mailing, certified) is OQ-0007.
+why: 651.161 says "must mail" four times and 25.58(a) asks for evidence the notice was mailed. The cure clock in 651.161(b) runs from the date mailed, so we need that date per piece. First-class mail with a Certificate of Mailing is enough (OQ-0007, Tripp 2026-12-13).
 decided_by: Tripp
 questions: [OQ-0007]
 status: working

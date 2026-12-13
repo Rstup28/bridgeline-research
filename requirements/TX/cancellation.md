@@ -145,8 +145,8 @@ effective: {from: 2005-04-01, applies_to_loans: all}
 If the insurer holds back unearned commission and tells the agent to pay us, the agent has until the
 90th day after the cancellation date; failing that, the insurer pays before the 121st day (TX-P-0010
 (§651.162)). For TWIA, TAIPA and TMLIUA policies the agent alone owes it, within 60 days of being told
-of the cancellation (TX-P-0011 (§651.162), TX-P-0021 (§25.10)). Whether our NOC's own 60-day demand
-stands against this schedule is OQ-0006.
+of the cancellation (TX-P-0011 (§651.162), TX-P-0021 (§25.10)). Our NOC keeps its own 60-day ask, but
+our demands follow this schedule (OQ-0006, answered 2026-12-13).
 
 ## TX-Q-0012 If the insurer pays the producing agent, the insurer stays liable only if we gave the NOPFA
 

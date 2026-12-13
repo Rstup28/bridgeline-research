@@ -3,9 +3,7 @@
 What we do when a loan goes to cancellation, within Texas law. Each rule names the requirements it
 satisfies, by state; numbers come from decision records (`decisions/cancellation.md`).
 
-Rules marked `decided` come from Tripp's decisions in the 2026-12-10/11 obligations interview (the
-settled ledger) or the Cancellation SOP of 2026-06-30. Rules marked `status: proposed` are drafted here
-and wait for Tripp.
+Each decided rule records who decided it and when; `status: proposed` waits for Tripp, and `deferred_to` names the workstream that will settle it.
 
 ## BR-0001 Tripp approves every NOITC and every cancellation before anything is mailed
 
@@ -159,7 +157,7 @@ decisions: [DEC-0007]
 questions: [OQ-0006]
 trigger: financial_exposure
 priorities:
-  legal: Interim position is the statute's own schedule (OQ-0006).
+  legal: The statute's own schedule, confirmed by Tripp 2026-12-13 (OQ-0006).
   financial: Commission is part of the unearned premium we are owed.
   agency: The agent gets until day 90 before a demand.
   insured: Neutral.

@@ -1,7 +1,8 @@
 # Decisions: origination stage
 
-Set points for the origination stage. The unsigned-PFA and down-payment points were settled on
-2026-12-10 (T10) and reopened on 2026-12-12, so they are `status: proposed` again until Tripp confirms.
+Set points for the origination stage. DEC-0013 (void and reprice at day 30) and DEC-0016 are decided.
+The warnings for an unsigned PFA or an uncleared down payment (DEC-0012, DEC-0014, DEC-0015) are deferred
+to the PFA eligibility workstream, which ties them to the policy start date (OQ-0020, TD-0025).
 
 ## DEC-0012 Ops is warned when a PFA sent for signature is still unsigned after 7 days
 

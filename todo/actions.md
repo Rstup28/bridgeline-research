@@ -6,6 +6,9 @@ development requests. Each names its owner and the records it serves (`for:`). W
 
 Development requests come only from decided records (SPEC.md).
 
+TD-0022 (a JUA check item) was removed on 2026-12-13 when JUA policies were blocked outright (BR-0041,
+TD-0026); its number is not reused.
+
 ## TD-0001 Check how NLS applies a payment: installment first, then late charges and fees
 
 ```yaml

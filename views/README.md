@@ -2,7 +2,9 @@
 
 # Corpus summaries
 
-Loan stages:
+New here? Read [CLAUDE.md](../CLAUDE.md) for how the corpus fits together.
+
+Loan stages (each action with its rule, decision, requirement and the law's words):
 
 - [origination](stage-origination.md)
 - [funding](stage-funding.md)
@@ -11,6 +13,19 @@ Loan stages:
 - [cancellation](stage-cancellation.md)
 - [payoff-refund](stage-payoff-refund.md)
 
-Also: [company actions](company.md), [forms](forms.md), [not built](not-built.md), [no proof](no-proof.md), [open questions](open-questions.md), [decisions needed](decisions-needed.md), [action items](action-items.md), [mail requirements](mail-requirements.md), [needs review](needs-review.md), [coverage](coverage.md).
+Other views:
+
+- [company actions](company.md): what XT IPF does as a licensee
+- [forms](forms.md): each form and whether it meets the law
+- [not built](not-built.md): actions not built, partly built or built differently
+- [no proof](no-proof.md): actions that leave no evidence they happened
+- [open questions](open-questions.md): open questions and the position we follow meanwhile
+- [decisions needed](decisions-needed.md): proposed rules and decisions waiting for Tripp, and deferred ones
+- [action items](action-items.md): work by owner, and the research queue
+- [mail requirements](mail-requirements.md): every mailed item and its proof
+- [needs review](needs-review.md): records whose source text changed
+- [coverage](coverage.md): sources not yet read
+
+Manual procedures: [TX-first-cancellation](../procedures/TX-first-cancellation.md). Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). Counsel issues by file: [counsel/README.md](../counsel/README.md).
 
 Records: company_action 12, counsel 30, decision 16, form 7, interpretation 10, loan_action 45, negative 1, provision 157, question 21, requirement 60, rule 55, source 427, todo 28

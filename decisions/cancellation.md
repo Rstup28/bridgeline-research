@@ -63,7 +63,7 @@ unit: days after the NOC's mailing date
 questions: [OQ-0010]
 options:
   - {value: 0, note: "Print the mailing date (what the code does today when the NOC goes at T+16). Under 25.59(a) cover then ends the day after the insurer receives it, so the printed date is never operative."}
-  - {value: 5, note: "Interim position from the legal sweep list (C21). Close to typical mail transit, so the printed date usually is the operative one."}
+  - {value: 5, note: "The position from the legal sweep list (C21). Close to typical mail transit, so the printed date usually is the operative one."}
   - {value: 10, note: "Certain to be later than receipt. Keeps cover, and our exposure, running longer."}
 recommendation: 5
 choice: 5
@@ -74,7 +74,8 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 
 Under 25.59(a) cover ends on the later of the day after the insurer receives the NOC and the date printed
 on it (TX-Q-0009). A printed date a few days out makes the cancellation date predictable for the insured,
-the agent and the unearned premium clocks. Interim until OQ-0010 is answered.
+the agent and the unearned premium clocks. OQ-0010 (answered 2026-12-13) confirmed we need not predict
+receipt: the later of the two dates governs, and an insurer-confirmed later date drives the clocks (LA-0008).
 
 ## DEC-0004 We chase unearned premium at day 45 and treat day 60 as the insurer's breach
 
@@ -145,7 +146,7 @@ unit: days after the cancellation date (agent demand)
 bound: {TX: {requirement: TX-Q-0011, direction: min}}
 questions: [OQ-0006]
 options:
-  - {value: 60, note: "Demand on the NOC's own 60-day wording. Earlier than the statute gives the agent; OQ-0006 asks whether that stands."}
+  - {value: 60, note: "Demand on the NOC's own 60-day wording. Earlier than the statute gives the agent. Rejected: the NOC keeps its 60-day ask, our demands follow the statute (OQ-0006)."}
   - {value: 91, note: "The statute's schedule: agent by day 90, then the insurer by day 120."}
 recommendation: 91
 choice: 91
@@ -154,6 +155,6 @@ decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
-Interim position until OQ-0006 is answered (meanwhile: the statute's schedule). Ops is warned at day 80.
+The statute's schedule, confirmed by Tripp 2026-12-13 (OQ-0006). Ops is warned at day 80.
 The demand to the insurer follows at day 121. For TWIA, TAIPA and TMLIUA policies the agent has 60 days
 from notice instead (TX-Q-0011).

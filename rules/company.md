@@ -1,7 +1,6 @@
 # Business rules: company obligations
 
-What XT IPF does as a licensee. Rules marked `decided` come from the settled ledger; `status: proposed`
-waits for Tripp.
+What XT IPF does as a licensee. Each decided rule records who decided it and when; `status: proposed` waits for Tripp, and `deferred_to` names the workstream that will settle it.
 
 ## BR-0048 Tripp files the annual report and pays the assessment by April 1
 
@@ -60,8 +59,8 @@ alternatives: []
 ```
 
 A change of owner (25.28) belongs to the entity structure workstream (BR-0031), whose memo of
-2026-07-13 already lists the filings. Whether the licence carries "Bridgeline Premium Finance" as an
-assumed name is OQ-0021.
+2026-07-13 already lists the filings. The licence already carries "Bridgeline Premium Finance" as an
+assumed name (OQ-0021, Tripp 2026-12-13), so a name filing arises only if the name changes.
 
 ## BR-0051 Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do
 

@@ -8,7 +8,7 @@ decisions: [DEC-0008, DEC-0009]
 questions: [OQ-0003, OQ-0004]
 trigger: financial_exposure
 priorities:
-  legal: Within 342.203 on the cautious reading (OQ-0003); never before day 11, never twice.
+  legal: Within 342.203, the only late-charge authority for a PFA (OQ-0003, Tripp 2026-12-13); never before day 11, never twice.
   financial: The charge compensates late payment and encourages paying before cancellation.
   agency: The agent is copied on the T+11 email.
   insured: Told the amount the day it is charged.
@@ -17,7 +17,7 @@ decider: Tripp
 decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 alternatives:
-  - Use 306.006 as the authority. Held until OQ-0003.
+  - Use 306.006 as the authority. Rejected; 342.203 is the only authority (OQ-0003, answered 2026-12-13).
 ```
 
 NLS assesses it (late-loan event at 11 days past due). The check that matters is NLS's charge against

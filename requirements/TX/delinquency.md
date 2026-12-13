@@ -16,8 +16,8 @@ effective: {from: 2005-04-01, applies_to_loans: all}
 Only because the PFA provides for it (TX-P-0037 (§651.159)) and states the amount or method (TX-P-0038
 (§651.152)). At most five cents per $1 of the scheduled installment, not of the amount unpaid (TX-P-0042
 (§342.203)), and only once on the same installment (TX-P-0043 (§342.203)). It may be collected when it
-accrues or later (TX-P-0044 (§342.205)). Whether 342.203 is the only authority, or the commercial-loan
-charge in 306.006 is also available, is OQ-0003; until then 342.203 alone.
+accrues or later (TX-P-0044 (§342.205)). 342.203 is the only authority; the commercial-loan charge in
+306.006 is not used (OQ-0003, Tripp 2026-12-13).
 
 ## TX-Q-0020 The default charge only on day 11 or later, counting Sundays and holidays
 
@@ -44,9 +44,10 @@ effective: {from: 2005-04-01, applies_to_loans: all}
 
 651.108 bars any charge or fee on a PFA that chapter 651 does not authorize (TX-P-0036 (§651.108)). The
 $30 processing fee for a dishonored payment exists in general law (TX-P-0046 (§3.506), TX-P-0045
-(§306.006)), but whether it reaches a PFA is OQ-0005. An unauthorized charge can forfeit every charge on the loan and cost twice the charge
+(§306.006)), and whether it reaches a PFA was OQ-0005. An unauthorized charge can forfeit every charge on the loan and cost twice the charge
 (TX-P-0076 (§651.166)). Over-restriction is as wrong as over-permission:
-this is an open question, not a prohibition we have found in the text.
+the text does not clearly bar it. We do not charge it, on Pipkin's advice (OQ-0005, Tripp
+2026-12-13; BR-0020).
 
 ## TX-Q-0022 We collect only by lawful means, without unfair debt collection practices
 

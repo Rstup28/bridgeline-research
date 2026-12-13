@@ -1,7 +1,6 @@
 # Business rules: origination stage
 
-From the agent's submission to a signed, accepted PFA. Rules marked `decided` come from the settled
-ledger (2026-12-10/11) and counsel's PFA review; `status: proposed` waits for Tripp.
+From the agent's submission to a signed, accepted PFA. Each decided rule records who decided it and when; `status: proposed` waits for Tripp, and `deferred_to` names the workstream that will settle it.
 
 ## BR-0034 Every Texas loan is written on the one counsel-confirmed Texas PFA template; only the deal's own fields change
 
@@ -80,15 +79,16 @@ requirements:
 interpretations: [TX-I-0010]
 trigger: legal_deadline
 priorities: {legal: 651.156 forbids taking an incomplete PFA; the policy number is not one of its required
-    contents., financial: Holding every deal for a policy number delays funding; payouts still wait for
-    binders (BR-0024)., agency: Agencies often bind after the insured signs., insured: Coverage is financed
-    on time.}
+    contents., financial: 'Holding every deal for a policy number delays funding; binders and invoices
+    are collected after signing, in the origination and disbursement workstream.', agency: Agencies often
+    bind after the insured signs., insured: Coverage is financed on time.}
 constraints: []
 decider: Tripp
 effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives: [Hold the PFA until every policy number is known. Safest reading; slower for every agency
     that binds late.]
 decided: 2026-12-13
+questions: [OQ-0018]
 ```
 
 How the portal works today. Pending OQ-0018.

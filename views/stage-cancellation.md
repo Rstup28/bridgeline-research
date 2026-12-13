@@ -2,6 +2,8 @@
 
 # Loan stage: cancellation
 
+Manual procedure: [TX-first-cancellation](../procedures/TX-first-cancellation.md)
+
 ## LA-0004 Tripp approves the cancellation
 - **What:** After the NOITC's printed date passes with the installment still unpaid, the loan appears on the approval queue; Tripp approves the NOC or records why not.
 - **To whom:** ops (Tripp)
@@ -83,7 +85,7 @@
 - **What:** Copies of the NOITC and of the cancellation request mailed to the Texas Medical Liability Insurance Underwriting Association.
 - **To whom:** TMLIUA
 - **When:** With each NOITC and NOC on the loan.
-- **Applies to:** Texas loans financing a TMLIUA policy (none today)
+- **Applies to:** Texas loans financing a TMLIUA policy (none; JUA policies are blocked at pricing, BR-0041)
 - **Built:** not_built (manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA)
 - **Proof:** none (finding)
 
@@ -323,7 +325,7 @@
 - **To whom:** agent
 - **When:** Same day as LA-0022.
 - **Applies to:** every Texas loan with an installment past due (down payment settled, not paid off)
-- **Built:** partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
+- **Built:** differs (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0019 The NOITC is mailed automatically to the insured and the agent, with a cure date at least 11 days after mailing**

@@ -16,16 +16,18 @@ PFA.
 
 ```yaml
 stage: cancellation
-what: The loan appears on the daily approval queue with the missed installment, days past due and the cure date the notice would print; Tripp approves or records why not.
+what: The loan appears on the daily approval queue with the missed installment, days past due and the
+  cure date the notice would print; Tripp approves or records why not.
 to_whom: ops (Tripp)
 when: From T+1 on a missed installment, until DEC-0001's last day.
 applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
 rules: [BR-0001, BR-0003]
 build: not_built
-where: "ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no approval step"
+where: 'ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no
+  approval step'
 proof: none
 effective: {from: 2026-12-10, to: 2026-12-12, applies_to_loans: all}
-superseded_by: BR-0018
+superseded_by: LA-0022
 ```
 
 ## LA-0002 NOITC mailed to the insured
@@ -85,6 +87,9 @@ proof: none
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
+The action has run since 2026-12-10; from 2026-12-12 it rests on BR-0018, which kept the NOC approval
+when it dropped the NOITC approval.
+
 ## LA-0005 NOC mailed to the insurer
 
 ```yaml
@@ -128,7 +133,7 @@ stage: cancellation
 what: Copies of the NOITC and of the cancellation request mailed to the Texas Medical Liability Insurance Underwriting Association.
 to_whom: TMLIUA
 when: With each NOITC and NOC on the loan.
-applies_to: Texas loans financing a TMLIUA policy (none today)
+applies_to: Texas loans financing a TMLIUA policy (none; JUA policies are blocked at pricing, BR-0041)
 rules: [BR-0019, BR-0004]
 build: not_built
 where: "manual, if one arises; nothing in ipf-servicing knows a policy is TMLIUA"
@@ -308,8 +313,8 @@ to_whom: agent
 when: Same day as LA-0022.
 applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
 rules: [BR-0019]
-build: partial
-where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor"
+build: differs
+where: 'ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor'
 channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-12-12, applies_to_loans: all}

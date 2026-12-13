@@ -33,7 +33,7 @@
 - LA-0020 No NSF fee is charged: not_built (NLS fee setup unread; ipf-borrower posts NSF reversals to NLS without a fee as far as read)
 - LA-0021 Every collection contact is logged: partial (ipf-portal admin application page: contact log (not built, TD-0010); emails today only in communication_outbox)
 - LA-0022 NOITC mailed to the insured, automatically: differs (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
-- LA-0023 NOITC copy mailed to the agent, automatically: partial (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
+- LA-0023 NOITC copy mailed to the agent, automatically: differs (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
 - LA-0024 NOPFA mailed to each insurer: differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, NOPFA mail type, notices/nopfa-data.ts)
 - LA-0025 County mutual check before notice and payout: not_built (no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred)
 - LA-0026 Premium paid out within five working days of acceptance: partial (ipf-borrower: release gate, payouts sweeper, Modern Treasury approval; ipf-portal: payout-watch)

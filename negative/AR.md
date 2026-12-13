@@ -25,4 +25,8 @@ Considered and excluded:
 Limits: this establishes only that no premium finance **statute** exists. Arkansas Insurance
 Department bulletins and Arkansas caselaw (where the usury questions live) were not enumerated.
 
+Counsel reads Ark. Code 23-66-319 as requiring ten days' notice of intent to cancel from anyone holding
+the right to request cancellation (COUNSEL-AR-2026-10-01#1). That outranks the "contractual only" line
+in `governs_instead` until OQ-0015 reconciles the two.
+
 None of this text is loaded into `sources/` yet: Arkansas is not a served state.

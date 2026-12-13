@@ -1,10 +1,14 @@
-# One entry per state. coverage_enforced turns the coverage warning into an error (SPEC.md 4.2):
-# set it once a state's step-1 coverage is done.
+# One entry per state (SPEC.md 4.5).
+# licensed: yes | applying | no.  serving: yes | no.
+# research: not_started | in_progress | coverage_complete (every source cited or under a chapter note)
+#           | negative_only (a verified absence, no sources loaded).
+# coverage_enforced turns the coverage warning into an error (SPEC.md 4.2): set it once coverage is done.
 # tier applies to states with no premium finance act: license_required | conduct_rules_elsewhere | silent
+# note: free text.
 TX:
   licensed: yes
   serving: yes
-  research: in_progress
+  research: coverage_complete   # 2026-12-13; forms checked in forms/TX.md
   tier: null
   coverage_enforced: true
 FL:
@@ -19,6 +23,6 @@ US:
 AR:
   licensed: no
   serving: no
-  research: negative_only   # AR-N-0001; the 17% constitutional cap and usury law are not yet researched
+  research: negative_only   # AR-N-0001; the 17% constitutional cap and usury law are not yet researched; cancellation notice: OQ-0015
   tier: silent
   coverage_enforced: false

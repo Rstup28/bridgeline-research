@@ -437,6 +437,9 @@ def render_views(c):
     for stage in STAGES:
         rows = [(aid, a) for aid, a in sorted(actions.items()) if a.get("stage") == stage]
         out = [banner, f"# Loan stage: {stage}\n"]
+        procs = sorted((ROOT / "procedures").glob(f"*-{stage}.md"))
+        if procs:
+            out.append("\nManual procedure: " + ", ".join(f"[{q.stem}](../procedures/{q.name})" for q in procs) + "\n")
         if not rows:
             out.append("\nNo actions written for this stage yet.\n")
         for aid, a in rows:
@@ -555,12 +558,24 @@ def render_views(c):
         cov.append(f"\n## {st}\n\n" + "".join(f"- {ch}: {n} sections\n" for ch, n in sorted(by_ch.items())))
     pages["coverage.md"] = "".join(cov)
 
-    index = [banner, "# Corpus summaries\n\n", "Loan stages:\n\n"]
+    index = [banner, "# Corpus summaries\n\n",
+             "New here? Read [CLAUDE.md](../CLAUDE.md) for how the corpus fits together.\n\n",
+             "Loan stages (each action with its rule, decision, requirement and the law's words):\n\n"]
     index += [f"- [{s}](stage-{s}.md)\n" for s in STAGES]
-    index += ["\nAlso: [company actions](company.md), [forms](forms.md), [not built](not-built.md), "
-              "[no proof](no-proof.md), [open questions](open-questions.md), "
-              "[decisions needed](decisions-needed.md), [action items](action-items.md), [mail requirements](mail-requirements.md), "
-              "[needs review](needs-review.md), [coverage](coverage.md).\n\n",
+    index += ["\nOther views:\n\n"
+              "- [company actions](company.md): what XT IPF does as a licensee\n"
+              "- [forms](forms.md): each form and whether it meets the law\n"
+              "- [not built](not-built.md): actions not built, partly built or built differently\n"
+              "- [no proof](no-proof.md): actions that leave no evidence they happened\n"
+              "- [open questions](open-questions.md): open questions and the position we follow meanwhile\n"
+              "- [decisions needed](decisions-needed.md): proposed rules and decisions waiting for Tripp, and deferred ones\n"
+              "- [action items](action-items.md): work by owner, and the research queue\n"
+              "- [mail requirements](mail-requirements.md): every mailed item and its proof\n"
+              "- [needs review](needs-review.md): records whose source text changed\n"
+              "- [coverage](coverage.md): sources not yet read\n\n"
+              "Manual procedures: " + (", ".join(f"[{q.stem}](../procedures/{q.name})" for q in sorted((ROOT / "procedures").glob("*.md"))) or "none") + ". "
+              "Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). "
+              "Counsel issues by file: [counsel/README.md](../counsel/README.md).\n\n",
               f"Records: " + ", ".join(f"{k} {n}" for k, n in sorted(
                   ((k, sum(1 for r in c.records.values() if r['_type'] == k))
                    for k in {r['_type'] for r in c.records.values()}))) + "\n"]

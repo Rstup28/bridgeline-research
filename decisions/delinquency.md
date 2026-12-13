@@ -16,7 +16,7 @@ decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
-Settled C4 (interim). Priorities: the law allows day 11; financial protection favours charging then; the
+Settled C4; 342.203 confirmed as the only authority (OQ-0003, Tripp 2026-12-13). Priorities: the law allows day 11; financial protection favours charging then; the
 T+11 email tells the insured the same day.
 
 ## DEC-0009 The default charge is 5% of the scheduled installment
@@ -35,4 +35,4 @@ decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
-Settled C4 (interim: 342.203 only, OQ-0003).
+Settled C4: 342.203 is the only authority (OQ-0003, answered 2026-12-13).

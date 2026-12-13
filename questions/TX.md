@@ -152,12 +152,16 @@ Answered 2026-12-13 by the rule's own text (TX-P-0031 (§25.59(a))): we print a 
 ```yaml
 legacy_ids: [T7]
 status: open
-meanwhile: 'n/a'
+meanwhile: Surplus lines and TWIA policies get the general notices (LA-0022, LA-0005); a surplus lines
+  agent's return of unearned premium follows TX-Q-0013. TAIPA and TMLIUA policies are not financed (BR-0056,
+  BR-0041).
 who_can_answer: underwriting research
 depends: [TX-Q-0013, BR-0006]
 ```
 
 Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent.
+Since 2026-12-13 TAIPA and TMLIUA policies are blocked at pricing (BR-0056, BR-0041), so only surplus lines and
+TWIA remain open here.
 
 ## OQ-0012 Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation?
 
@@ -252,7 +256,7 @@ who_can_answer: counsel
 depends: [TX-I-0010, BR-0037]
 ```
 
-Common in practice: agencies send binders late (see BR-0024). A one-line confirmation from counsel would
+Common in practice: agencies send binders late (collecting them is part of the origination and disbursement workstream). A one-line confirmation from counsel would
 close it.
 
 ## OQ-0019 Does the wholesaler need to be named by entity in the PFA's compensation disclosure?

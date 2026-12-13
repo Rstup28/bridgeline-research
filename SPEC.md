@@ -1,7 +1,8 @@
 # Servicing knowledge corpus: specification
 
-**Status:** draft v2, 2026-12-12. Decided by Tripp in the design interview of 2026-12-12 and revised
-after a two-reviewer spec review the same day. Section 14 is the decision log and section 15 the
+**Status:** v3, 2026-12-13. Decided by Tripp in the design interview of 2026-12-12, revised after a
+two-reviewer spec review the same day, and brought in line with practice on 2026-12-13 (Texas steps 1-5
+done; changes go straight to `main`, the record carrying Tripp's decision). Section 14 is the decision log and section 15 the
 alternatives considered.
 
 ## 1. What this is and why
@@ -58,7 +59,7 @@ trigger is one of three kinds:
 **In:**
 - Plain Markdown files with YAML headers, in git.
 - One small Python script that checks the corpus and builds a few summaries (section 10).
-- Claude drafts; Tripp approves by merging the PR.
+- Claude drafts; Tripp decides, and his decision is recorded in the record itself.
 - Three sections of output:
   - **A. Loan actions**, the main deliverable;
   - **B. Company obligations** (licensing, reporting, records, complaints);
@@ -87,7 +88,7 @@ The readers over the next six months are Adam and other developers, a product ma
 None of them has the context of the conversations that produced this. So:
 
 - every record says what it means in plain English;
-- every citation prints the human-readable section beside the ID (`TX-P-0412 (§651.161(b))`);
+- every citation prints the human-readable section beside the ID (`TX-P-0001 (§651.161(b))`);
 - the pages are organised by **stage of the loan**, not by statute.
 
 Counsel isn't a reader. When counsel is needed, the `counsel-memo` workflow carried over from legal-os
@@ -136,7 +137,7 @@ A provision is a subsection, or a whole section or subchapter where it plainly d
    that the provisions of each source together quote all of it.
 
 Each provision has:
-- **A permanent ID** (`TX-P-0412`), never reused. If the legislature renumbers a section, the ID stays
+- **A permanent ID** (`TX-P-0001`), never reused. If the legislature renumbers a section, the ID stays
   the same and only the printed citation changes.
 - The **citation**, and the **quoted text** it covers.
 - A **disposition**, exactly one of:
@@ -152,8 +153,8 @@ Each provision has:
   | `not_applicable` | doesn't apply to us; the reason is required (e.g. personal lines only, §651.151(b)) |
   | `unclear` | can't tell without a judgment call; it links an open question |
 
-- `flagged:` the second reader's disagreement, if any, until Tripp resolves it. There is no
-  `approved` status: merging is approval.
+- There is no `approved` status. A provision the second reader disputes is corrected, or made `unclear`
+  with an open question; no flag is left standing.
 
 **Scoping rules, inherited from legal-os:**
 - Every loan is commercial. A consumer-only provision is `not_applicable` and says so.
@@ -166,7 +167,7 @@ Each provision has:
 
 ### 4.3 Requirements: what the law asks of us, in plain English
 
-A requirement (`TX-Q-0031`) states, in plain English, one thing the law asks of us. It holds:
+A requirement (`TX-Q-0000`) states, in plain English, one thing the law asks of us. It holds:
 - the provisions it rests on;
 - any interpretations it uses;
 - a **topic** key (`cancellation.noitc.min_days`, `nopfa.deadline_days`);
@@ -207,7 +208,7 @@ built on it.
 
 ### 4.5 Business rules and set points
 
-A business rule (`BR-0031`) is behaviour, not wording. It says what we do, within the law. It holds:
+A business rule (`BR-0000`) is behaviour, not wording. It says what we do, within the law. It holds:
 - the states it covers, and for each, the requirements it satisfies;
 - its trigger kind (legal deadline / financial exposure / experience reminder);
 - how it serves each of the four priorities (required for set points; brief elsewhere);
@@ -217,7 +218,7 @@ A business rule (`BR-0031`) is behaviour, not wording. It says what we do, withi
 - the alternatives rejected, and why.
 
 **Set points** (the 7/30-day unsigned-PFA window, the 5/10-day down payment, the countersignature
-wait, the NOITC approval step) each get a **decision record** (`DEC-0004`). It holds:
+wait, the number of days in a notice) each get a **decision record** (`DEC-0004`). It holds:
 - **the value** (machine-readable);
 - **the bound:** the requirement it must stay within, per state;
 - the options, each scored against the four priorities;
@@ -231,7 +232,9 @@ The number lives in the decision record and nowhere else. Rules and actions refe
 **States.** `states.yaml` lists every state with:
 - licensed (yes / no / applying);
 - serving (yes / no);
-- research status;
+- research status (not_started, in_progress, coverage_complete, negative_only);
+- `coverage_enforced`, which turns the coverage warning into an error once the state's coverage is done;
+- an optional free-text `note`;
 - tier, for states with no premium finance act:
   - **license required:** e.g. DC, NM;
   - **conduct rules elsewhere:** e.g. Nebraska §44-522 in its general insurance code;
@@ -311,7 +314,8 @@ development request. One record each, `TD-NNNN`, in `todo/`:
 
 - `owner`: who does it (Tripp, ops, development, Claude);
 - `status`: `open` or `done`, with `done: <date>`;
-- `for`: the records it serves; `after`: action items that must finish first.
+- `for`: the records it serves; `after`: action items that must finish first;
+- `kind: research` for a research item, which `views/action-items.md` lists as the research queue.
 
 A development request is written only from a decided record. `views/action-items.md` lists the open
 ones by owner. When one is done, the records it serves change in the same commit.
@@ -334,12 +338,13 @@ ones by owner. When one is done, the records it serves change in the same commit
   | `CA-` | company action |
   | `FORM-<ST>-` | form |
   | `OQ-` | open question |
+  | `TD-` | action item |
 
   `<ST>` is the two-letter state, or `US` for federal.
 - An ID is never reused, renumbered or deleted. A withdrawn record stays, marked `withdrawn`.
 - Records imported from the earlier work carry `legacy_ids`. For example, catalogue v1's `T6` and
   `C12`, and the settled ledger's entries, so the old numbering still finds them.
-- In prose, a reference is the ID plus the current citation: `TX-P-0412 (§651.161(b))`, written by
+- In prose, a reference is the ID plus the current citation: `TX-P-0001 (§651.161(b))`, written by
   hand. `check` warns if the printed citation no longer matches the source. Quoted text and source
   bodies are never rewritten.
 
@@ -361,21 +366,22 @@ ones by owner. When one is done, the records it serves change in the same commit
   - each provision has a fingerprint of its own quoted passage;
   - when a re-fetch changes a source, `check` lists the provisions whose quoted passage changed, and
     every record that cites them, through to the actions. Nothing else is flagged;
-  - re-reading those records in a PR clears the flag;
-  - the PR that follows a text-changing re-fetch includes a transition note: which loans follow the
-    new text, and from when.
+  - re-reading those records clears the flag;
+  - the commit that follows a text-changing re-fetch includes a transition note: which loans follow
+    the new text, and from when.
 
-## 7. Before a change is merged
+## 7. Making a change
 
-1. **Claude drafts** in a branch. A claim about the law quotes the exact words it rests on.
+1. **Claude drafts.** A claim about the law quotes the exact words it rests on, copied by script.
 2. **The quote check:** `check` confirms that every quoted passage appears word for word in the cited
    source version.
-3. **The second reader:** a separate Claude pass, given only the source text and the draft, rereads
-   each disposition and requirement. Its disagreements go into the records' `flagged:` fields and the
-   PR description.
-4. **Tripp reviews** the flagged records closely, skims the rest, resolves each flag, and merges.
-   Merging is approval.
-5. `check` passes, and the summaries are rebuilt.
+3. **The second reader**, for a large batch of new dispositions: a separate Claude pass, given only the
+   source text and the draft, rereads each disposition and requirement. A disagreement is resolved in
+   the record (corrected, or made `unclear` with an open question).
+4. **Tripp decides** each new rule and set point, drafted as `status: proposed`. His answer and its date
+   go into the record.
+5. `build` regenerates the summaries, `check` passes with 0 errors, and the change is committed straight
+   to `main`.
 
 **What triggers a change:**
 - a new state;
@@ -385,7 +391,7 @@ ones by owner. When one is done, the records it serves change in the same commit
 - a change to how we service loans.
 
 A developer changing servicing behaviour reads the stage page for the stage they're touching first.
-If the change moves an action, the corpus PR goes with it.
+If the change moves an action, the corpus change goes with it.
 
 ## 8. Counsel and extracts
 
@@ -405,24 +411,29 @@ If the change moves an action, the corpus PR goes with it.
 ## 9. Layout
 
 ```
+CLAUDE.md               how a Claude session navigates and changes the repo; read first
 SPEC.md                 this file
-README.md               the entry point: how to find an answer, how to make a change
+README.md               the entry point for people: how to find an answer, how to make a change
 LESSONS.md              numbered rules carried over from legal-os (L1–L14), extended
 states.yaml             licence, serving and research status, tier
 sources/<ST>/           verbatim law, one file per section, versions kept
-provisions/<ST>/        one file per chapter: the provisions, with dispositions
-requirements/<ST>/      one file per loan stage (cancellation.md, refund.md …)
+provisions/<ST>/        one file per topic or loan stage: the provisions, with dispositions,
+                        plus chapter-notes.md
+requirements/<ST>/      one file per loan stage (cancellation.md, payoff-refund.md …) and company.md
 interpretations/<ST>/
 rules/                  business rules
 decisions/              decision records (set points and other choices)
 actions/loan/           one file per loan stage
 actions/company/
 forms/                  form records; files/ holds the current versions, hashed
-questions/              open questions
+questions/              open and answered questions, one file per state
 negative/               verified absences
+procedures/             step-by-step manual procedures for work not yet built
+todo/                   action items (actions.md) and workstream briefs (workstreams.md)
 counsel/                privileged; full text
-views/                  generated, committed: one page per loan stage, the not-built list,
-                        the no-proof list, open questions, needs-review
+views/                  generated, committed: one page per loan stage, company, forms, not built,
+                        no proof, open questions, decisions needed, action items, mail
+                        requirements, coverage, needs review; views/README.md indexes them
 tools/corpus.py
 runs/                   dated research runs, as today
 ```
@@ -431,10 +442,10 @@ runs/                   dated research runs, as today
 other record lives in a Markdown file that holds several records, each written as:
 
 ````
-## TX-Q-0031 NOITC gives at least 10 days
+## TX-Q-0000 NOITC gives at least 10 days
 
 ```yaml
-provisions: [TX-P-0120, TX-P-0201]
+provisions: [TX-P-0000, TX-P-0001]
 topic: cancellation.noitc.min_days
 value: 10
 effective: {from: 2005-04-01, applies_to_loans: new}
@@ -458,7 +469,7 @@ One Python file, `tools/corpus.py`, standard library plus PyYAML. Two commands:
 | `check` | IDs unique and well-formed; every link resolves; every quote appears in its cited source version; disposition coverage per section 4.2 (step 1 rules until step 2 is done); set-point values within their bounds; form links both ways; provisional status consistent with open questions; printed citations match sources (warning); verified absences past `recheck_by` (warning); needs-review list after a source change; views current. Exits non-zero on any failure. |
 | `build` | Regenerates `views/`: one page per loan stage (law → requirement → rule → action), company actions, forms status, not built, no proof, open questions, needs review. |
 
-The views are **committed**, so they can be read on GitHub with nothing to run, and a PR shows how a
+The views are **committed**, so they can be read on GitHub with nothing to run, and a commit diff shows how a
 rule change moves the action list. `check` fails if they're stale.
 
 The legal-os export is a one-off script kept in `runs/`, not part of `corpus.py`.
@@ -469,7 +480,7 @@ The legal-os export is a one-off script kept in `runs/`, not part of `corpus.py`
   1. Open `views/stage-cancellation.md` and find the NOITC action.
   2. Follow it to its rule and decision record, which holds the current value and the legal bound
      (10 days minimum under §651.161(b) and 28 TAC §25.58).
-  3. If the code change moves the action, open a corpus PR with a superseding decision.
+  3. If the code change moves the action, add a superseding decision to the corpus with the code change.
 - **Ops checking whether something is required:** search the stage page, or ask Claude, which answers
   from the files and cites IDs.
 - **The true-up:** for each action, take the loans it `applies_to` that were in force on their dates,
@@ -482,7 +493,7 @@ uncommitted work first):
 
 | Carry over | To | When |
 |---|---|---|
-| `counsel_guidance/TX.md` (Pipkin, 2026-01-13, eight issues) | `counsel/`, split into issues; one interpretation per servicing issue | First |
+| `counsel_guidance/TX.md` (Pipkin, 2025-12-29 to 2026-01-13, twelve issues) | `counsel/`, split into issues; one interpretation per servicing issue | First |
 | `negative_findings/` (Arkansas) | `negative/` | First |
 | `LESSONS.md` L1–L14 (keep the numbers) | `LESSONS.md` | First |
 | `business_profile.md` scoping (commercial only) | `README.md` and the provision rules | First |
@@ -526,6 +537,9 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
    states, then the state matrix.
 7. The non-licensing states, one at a time, each researched first and tiered in `states.yaml`.
 
+**Progress (2026-12-13):** steps 1-5 are done for Texas (coverage enforced, forms checked). Florida
+(step 6) is next, after the four servicing workstreams in `todo/workstreams.md`.
+
 ## 14. Decisions made (2026-12-12)
 
 | Topic | Decision |
@@ -538,7 +552,7 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 | No-statute states | Each researched and tiered first; the computed house default fills only verified-empty slots |
 | Governing state | The insured's home state (settled) |
 | IDs | Permanent ID plus the printed current citation |
-| Upkeep | Claude drafts, Tripp approves by merging |
+| Upkeep | Claude drafts, Tripp approves by merging (amended 2026-12-13: Tripp decides in the record; commits go straight to `main`) |
 | Rule scope | Behaviour, not wording |
 | Migration | Fresh read of Texas; import earlier decisions with provenance; bring legal-os in |
 | Interpretations | Separate records |
@@ -579,6 +593,6 @@ questions. Catalogue v1 is a draft to check against the new records, not a sourc
 ## 16. Open items
 
 1. **Private rule sets (NACHA and similar):** a constraint inside a business rule with
-   `last_verified`. Proposed; confirm.
+   `last_verified`. The field exists but no rule uses one yet; revisit when an ACH rule needs it.
 2. **The repo's home:** Tripp's personal GitHub for now. Move it to the Crosstimbers-Capital org
    later, together with the pointers from the product repos' CLAUDE.md files.

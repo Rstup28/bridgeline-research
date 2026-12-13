@@ -15,9 +15,9 @@ company as it stands (SPEC.md section 8).
 1. Open [views/](views/README.md) and the page for the loan stage you're touching (e.g.
    `views/stage-cancellation.md`). Each action shows what happens, when, to whom, which job does it,
    what proof it leaves, and the rule, decision and law behind it.
-2. If your change moves an action (its timing, recipient, content or the job that does it), it needs
-   a corpus PR alongside the code PR: a new decision or rule that supersedes the old one. Ask Claude
-   to draft it.
+2. If your change moves an action (its timing, recipient, content or the job that does it), update
+   the corpus alongside the code change: a new decision or rule that supersedes the old one, or a new
+   action. Ask Claude to draft it (see "Making a change").
 3. If you're unsure whether something is required, ask Claude. It answers from these files and cites
    record IDs.
 
@@ -36,6 +36,7 @@ departs from the order says why.
 ## How the corpus fits together
 
 ```
+CLAUDE.md      how a Claude session navigates and changes this repo; read it first
 sources/       the law, word for word (one file per section)
 provisions/    each piece of the law and whether it applies to us (a disposition)
 requirements/  what the law asks of us, in plain English
@@ -44,12 +45,12 @@ rules/         what we do, and why, within the law
 decisions/     set points (e.g. how many days) with the options we weighed
 actions/       what happens on a loan (loan/) or for the company (company/)
 forms/         what each form must meet, and whether it does
-questions/     open questions, with the cautious reading we follow meanwhile
+questions/     open questions, with the position we follow meanwhile, and answered ones
 negative/      laws verified not to exist
 counsel/       privileged advice, in full
 views/         generated summaries; never edit by hand
 procedures/    step-by-step manual procedures, drawn from the actions, for work not yet built
-todo/          action items: checks, counsel questions, form updates, development requests, by owner
+todo/          action items by owner (actions.md) and briefs for the servicing workstreams (workstreams.md)
 ```
 
 **Scoping rules** (from legal-os; numbered rules in [LESSONS.md](LESSONS.md)):
@@ -67,10 +68,10 @@ A source is a file with a YAML header and the verbatim law as its body. Every ot
 heading, a YAML block, then plain-English prose:
 
 ````
-## TX-Q-0031 NOITC gives at least 10 days
+## TX-Q-0000 NOITC gives at least 10 days
 
 ```yaml
-provisions: [TX-P-0120, TX-P-0201]
+provisions: [TX-P-0000, TX-P-0001]
 topic: cancellation.noitc.min_days
 value: 10
 effective: {from: 2005-04-01, applies_to_loans: new}
@@ -83,29 +84,34 @@ Fields by record type (`tools/corpus.py check` enforces them):
 
 | Record | Fields |
 |---|---|
-| Provision `TX-P-` | `source`, `quote`, `disposition` (loan_obligation, company_obligation, form_requirement, pricing_constraint, third_party_duty, definition, not_applicable, unclear), `reason` (if not_applicable), `question` (if unclear), `flagged`. A chapter note uses `scope: rest_of_chapter`, `chapter`, `reason`, `read_on` instead of `source`/`quote` |
-| Requirement `TX-Q-` | `provisions`, `interpretations`, `topic`, `value`, `effective`, `legacy_ids` |
-| Interpretation `TX-I-` | `provisions`, `reading`, `why`, `decided_by`, `counsel` (issue ID), `privileged`, `status` (working, counsel-confirmed, superseded), `superseded_by`, `contradicts_text` |
-| Business rule `BR-` | `requirements` (by state), `decisions`, `trigger` (legal_deadline, financial_exposure, experience_reminder), `priorities`, `constraints`, `decider`, `decided`, `effective`, `alternatives`, `supersedes`, `privileged` |
-| Decision `DEC-` | `value`, `bound` ({TX: {requirement, direction: min or max}}), `options`, `recommendation`, `choice`, `decider`, `decided`, `effective`, `supersedes` |
-| Loan action `LA-` / company action `CA-` | `stage` (loan actions), `what`, `to_whom`, `when`, `applies_to`, `rules`, `build` (built, partial, differs, not_built, manual), `where`, `proof` ({system, table, field} or none), `effective`, `supersedes` |
+| Provision `TX-P-` (federal `US-P-`) | `source`, `quote`, `disposition` (loan_obligation, company_obligation, form_requirement, pricing_constraint, third_party_duty, definition, not_applicable, unclear), `reason` (if not_applicable), `question` (if unclear). A chapter note uses `scope: rest_of_chapter`, `chapter`, `reason`, `read_on` instead of `source`/`quote` |
+| Requirement `TX-Q-` | `provisions`, `interpretations`, `questions`, `topic`, `value`, `effective`, `legacy_ids` |
+| Interpretation `TX-I-` | `provisions`, `reading`, `why`, `decided_by`, `counsel` (issue ID), `privileged`, `status` (working, counsel-confirmed, superseded), `superseded_by`, `contradicts_text`, `questions` |
+| Business rule `BR-` | `requirements` (by state), `decisions`, `interpretations`, `questions`, `trigger` (legal_deadline, financial_exposure, experience_reminder), `priorities`, `constraints`, `decider`, `decided` or `status: proposed`, `deferred_to` (a workstream), `effective`, `alternatives`, `superseded_by`, `privileged` |
+| Decision `DEC-` | `value`, `unit`, `bound` ({TX: {requirement, direction: min or max}}; the requirement must carry `value`), `questions`, `options`, `recommendation`, `choice`, `decider`, `decided` or `status: proposed`, `deferred_to`, `effective`, `superseded_by` |
+| Loan action `LA-` / company action `CA-` | `stage` (loan actions), `what`, `to_whom`, `when`, `applies_to`, `rules`, `build` (built, partial, differs, not_built, manual), `where`, `channel` (mail, mail_tracking, email, ...), `proof` ({system, table, field} or none), `effective`, `superseded_by` |
 | Form `FORM-TX-` | `file`, `sha256`, `requirements` ({TX-Q-…: meets, does_not_meet, not_checked}) |
-| Open question `OQ-` | `status` (open, answered), `depends`, `meanwhile`, `who_can_answer`, `answered_by` |
-| Verified absence `TX-N-` | `finding`, `method`, `scope`, `verified`, `provenance`, `governs_instead`, `recheck_by`, `status` |
-| Counsel issue `COUNSEL-TX-<date>#<n>` | headings in `counsel/` files; the text stays there |
+| Open question `OQ-` | `status` (open, answered), `depends`, `meanwhile` (if open), `who_can_answer`, `answered_by` and `answered` (if answered), `legacy_ids` |
+| Action item `TD-` | `owner`, `status` (open, done), `done` (date, if done), `for` (records it serves), `after` (items it waits on), `kind: research` (if it is research, listed in the research queue) |
+| Verified absence `AR-N-` (any state) | `finding`, `method`, `scope`, `verified`, `provenance`, `governs_instead`, `recheck_by`, `status` |
+| Counsel issue `COUNSEL-<ST>-<date>#<n>` | headings in `counsel/` files; the text stays there |
 
-`effective` is `{from: <date>, to: <date once superseded>, applies_to_loans: new|all}`. Changing
-what we do means a new record that supersedes the old one, never an edit.
+`effective` is `{from: <date>, to: <date once superseded>, applies_to_loans: new|all}`. Changing a
+decided record means a new record and `superseded_by` on the old one, never an edit. A record still
+`status: proposed` may be revised in place until Tripp decides it. Adding a cross-reference or fixing a
+typo is not a change of substance.
 
 ## Making a change
 
-1. Claude drafts in a branch. Every claim about the law quotes the exact words.
-2. `python3 tools/corpus.py check`: links resolve, quotes appear word for word in the source,
-   set points stay within their legal bounds, views are current.
-3. A second Claude pass, given only the source text, rereads each disposition and requirement. Its
-   disagreements go in the records' `flagged:` fields and the PR description.
-4. Tripp resolves the flags and merges. Merging is approval.
-5. `python3 tools/corpus.py build` regenerates `views/`, which are committed.
+1. Claude drafts the records. Every claim about the law quotes the exact words, copied by script.
+2. New rules and decisions go in as `status: proposed` with a recommendation. Tripp decides; his answer
+   and its date go into the record (`decided`, and his words in the prose or the decision's reason).
+3. `python3 tools/corpus.py build` regenerates `views/`, then `python3 tools/corpus.py check`: links
+   resolve, quotes appear word for word in the source, set points stay within their legal bounds,
+   every Texas and federal source is covered, form hashes match, views are current. 0 errors.
+4. Commit straight to `main`, views included. The record carries the approval; git carries the history.
+5. For a large batch of new dispositions, a second Claude pass given only the source text rereads them;
+   it changes the record or raises an open question rather than leaving a flag.
 
 Needs Python 3 and PyYAML (`pip install pyyaml`).
 
