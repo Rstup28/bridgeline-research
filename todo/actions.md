@@ -232,6 +232,9 @@ for: [OQ-0001, BR-0022]
 
 Tripp is researching this himself; it goes to counsel only if the research leaves it open.
 
+Researched and reviewed 2026-12-13: findings and a recommendation under OQ-0001 in questions/TX.md; sources
+in runs/2026-12-13-county-mutual-authorization/. Left open for Tripp to close.
+
 ## TD-0019 File counsel's written confirmation of the Rule of 78s refund path in counsel/
 
 ```yaml

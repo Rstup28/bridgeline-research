@@ -1,0 +1,100 @@
+URL: https://lrl.texas.gov/scanned/srcBillAnalyses/71-0/SB1302.pdf
+RETRIEVED: 2026-12-13
+
+Senate Research Center enrolled bill analysis, S.B. 1302, 71st R.S. Scanned PDF; OCR (tesseract) in this session.
+
+##### PAGE p-1.txt
+S.B. 1302 By: Henderson
+Enrolled
+
+BILL ANALYSIS
+
+Background
+
+This bill is designed to implement current State Board of Insur-
+ance rules relative to the return of insurance premiums cancelled
+by premium finance companies for non-payment of note payments
+due. When insurance, financed by a premium finance company, is
+cancelled for non-payment, the premium finance company under its
+Power of Attorney is to receive the returned premium in settle-
+ment of the financed obligation. Any excess is returned to the
+insured. The purpose of this bill is to insure that all insurers
+are governed by the same statutory requirements for the return of
+premiums to the premium finance company and to the insured, as
+contemplated by the State Board of Insurance regulations.
+
+Purpose
+
+As proposed, S.B. 1302 amends the Insurance Code relating to re-
+fund of unearned premiums and commissions with respect to the fi-
+nancing of insurance premiums.
+
+Rulemaking Authority
+
+It is the committee's opinion that S.B. 1302 does not grant any
+additional rulemaking authority to a state officer, institution,
+or agency.
+
+Analysis
+
+SECTION 1. Amends Article 24.01, Insurance Code, by adding Sec-
+tion (8) to define "insurer".
+
+SECTION 2. Amends Article 24.17(f), Insurance Code, as follows:
+
+Art. 24.17. (f£) Provides specific methods by which the premium
+finance company is required to notify the insurer when a finance
+insurance contract is cancelled for non-payment of the premium
+note. The section also provides that the insurer shall return
+unearned premiums due under the contract directly to the premium
+finance company within 60 days of the policy cancellation date.
+The insurer may, however, deduct from the unearned premium the
+amount of unearned commission due from the agent or agents if the
+insurer notifies such agent or agency.
+
+Provides that such return shall be made by the insurer within 120
+days of the policy cancellation date if the agent has not re-
+turned the returned premium to the finance company with 90 days
+after the policy cancellation date. Provides that agencies or
+agents writing policies through the Texas Catastrophe Property
+Insurance Association, the Texas Automobile Insurance Plan, and
+the Texas Medical Liability Insurance Under writing Association
+shall return the unearned commissions to the premium finance com-
+pany within 60 days after being notified of the policy cancella-
+tion for non-payment. Provides that the insurer may return the
+unearned premium to the producing agent or agency, but shall re-
+main liable to the premium finance company for such return premi-~
+ums. In such case the company shall remit such premiums within
+120 days of the policy cancellation date, if the agent or agency
+
+##### PAGE p-2.txt
+S.B. 1302 By: Henderson
+Enrolled
+
+has not returned the premium to the premium finance company
+within 90 days after the policy cancellation date. This shall be
+required only if the premium finance company has complied with
+the notice provisions of Art. 24.22 of the Insurance Code.
+
+SECTION 3. Amends Article 24.22, Insurance Code, to provide for
+specific notification by premium finance companies to the insurer
+or specific insurance "plans".
+
+Requires that premium finance companies financing premiums with a
+written agreement containing power of attorney to act on behalf
+of the insured to notify either the insurer of the specific
+"plan" whose premiums are being financed of the existence of the
+agreement and to whom the payment has been made.
+
+Provides that in the case of county mutual insurance companies
+the insurance premium finance company shall notify and fund all
+premiums to the county mutual insurance company unless authorized
+in writing by the county mutual to notify or fund agents or man-
+aging general agents appointed by the county mutual insurance
+company. Such notification shall be made within 30 days of the
+date the agreement is accepted by the premium finance company.
+
+SECTION 4. Effective date: September 1, 1989.
+
+SECTION 5. Emergency clause.
+
