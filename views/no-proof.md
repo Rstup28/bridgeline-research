@@ -3,6 +3,8 @@
 # Actions that leave no proof
 
 - CA-0001 Each year, list undeliverable refunds and report and deliver the abandoned ones to the Comptroller
+- CA-0002 Records are kept, and nothing about a live loan is deleted
+- CA-0003 A mailing address change is noticed to TDI and every insured 15 days ahead
 - LA-0004 Tripp approves the cancellation
 - LA-0007 TMLIUA copies of the NOITC and the cancellation request
 - LA-0008 The insurer's receipt of the NOC is recorded
@@ -20,3 +22,4 @@
 - LA-0029 Financing statement sent with each payout
 - LA-0031 A payoff requested by phone or email is quoted the same day
 - LA-0032 An overpayment is refunded by ACH within 20 days
+- LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment

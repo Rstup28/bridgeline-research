@@ -199,13 +199,16 @@ The written confirmation is to be filed in counsel/ (TD-0019).
 
 ```yaml
 legacy_ids: [ADDR]
-status: open
-meanwhile: 'Follow 25.27'
+status: answered
+answered_by: BR-0033
+answered: 2026-12-11
 who_can_answer: counsel
 depends: []
 ```
 
 Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter.
+
+Answered: 25.27 is followed as written, notice to TDI and every insured 15 days ahead (settled Q-T7).
 
 ## OQ-0016 How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added?
 

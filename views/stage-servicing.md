@@ -2,4 +2,28 @@
 
 # Loan stage: servicing
 
-No actions written for this stage yet.
+## LA-0033 The insured is emailed when the balance or the schedule changes
+- **What:** An email to the insured the day a late charge is assessed, a payment is returned or reversed, a refund is credited, or the schedule changes.
+- **To whom:** insured
+- **When:** The same day as the change.
+- **Applies to:** every Texas loan
+- **Built:** partial (ipf-servicing: late_fee_assessed email (T+11); ipf-borrower: failed-payment email, payment confirmations; nothing for a schedule change or a change made by hand in NLS)
+- **Proof:** ipf-portal DB / communication_outbox / sent_at
+
+**Rule BR-0029 Every change to what the insured owes or when is told to the insured by email the same day**
+- TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
+  - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
+
+## LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment
+- **What:** The agent and insured sign the Memorandum of Agreement; the insured receives the eleven 651.154(b) figures in writing before the first payment of the amended schedule; NLS is updated and the insured is told (LA-0033).
+- **To whom:** insured, agent
+- **When:** Before the first scheduled payment of the amended loan.
+- **Applies to:** every Texas loan with an endorsement financed
+- **Built:** manual (no system support (settled T11); ops by hand)
+- **Proof:** none (finding)
+
+**Rule BR-0030 An endorsement is financed by Memorandum of Agreement, with the eleven disclosures sent before the first amended payment**
+- TX requirement TX-Q-0034 Additional premium is financed only by memorandum of agreement with the eleven disclosures, or by the insured's signature
+  - TX-P-0068 (Tex. Ins. Code §651.154): "(a) If, in a premium finance agreement, a change in an insured's policy that is caused by an amendment of the rate classification by endorsement or otherwise results in an increased principal balance and the amount under the previous contract has not been fully paid, the subsequent increase, at the insured's option, may be consolidated with the previous contract if the agreement provides for consolidation."
+  - TX-P-0069 (Tex. Ins. Code §651.154): "(b) A consolidation under this section may be accomplished by a memorandum of agreement between the agent and the insured if, before the first scheduled payment date of the amended transaction, the insurance premium finance company provides to the insured the following information in writing: (1) the amount of the premium increase; (2) the down payment on the increase; (3) the principal amount of the increase; (4) the total amount of any finance charge on the increase; (5) the total of the additional balance due; (6) the outstanding balance due under the original agreement; (7) the balance due under the consolidated agreement; (8) the annual percentage rate of any finance charge on the additional balance due; (9) the revised schedule of payments; (10) the amount or method of computing the amount of any default, deferment, or similar charge authorized by Chapter 342, Finance Code, that is payable in the event of late payment; and (11) the method of computing any unearned portion of the finance charge in the event of prepayment of the obligation."
+  - TX-P-0070 (28 Tex. Admin. Code §25.49): "The insurance premium finance agreement may contain a provision for amendment if increased or additional premiums are financed through use of a memorandum of agreement. Otherwise, any amendment financing increased or additional premiums shall be authorized by the signature of the insured at the time the insurance premium finance agreement is amended."

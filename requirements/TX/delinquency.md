@@ -36,7 +36,7 @@ installment is due, including Sundays and holidays" (TX-P-0039 (§342.203)). So 
 ## TX-Q-0021 No other charge or fee unless chapter 651 authorizes it
 
 ```yaml
-provisions: [TX-P-0036, TX-P-0045, TX-P-0046, TX-P-0047]
+provisions: [TX-P-0036, TX-P-0045, TX-P-0046, TX-P-0047, TX-P-0076]
 questions: [OQ-0005]
 topic: delinquency.other_charges
 effective: {from: 2005-04-01, applies_to_loans: all}
@@ -44,7 +44,8 @@ effective: {from: 2005-04-01, applies_to_loans: all}
 
 651.108 bars any charge or fee on a PFA that chapter 651 does not authorize (TX-P-0036 (§651.108)). The
 $30 processing fee for a dishonored payment exists in general law (TX-P-0046 (§3.506), TX-P-0045
-(§306.006)), but whether it reaches a PFA is OQ-0005. Over-restriction is as wrong as over-permission:
+(§306.006)), but whether it reaches a PFA is OQ-0005. An unauthorized charge can forfeit every charge on the loan and cost twice the charge
+(TX-P-0076 (§651.166)). Over-restriction is as wrong as over-permission:
 this is an open question, not a prohibition we have found in the text.
 
 ## TX-Q-0022 We collect only by lawful means, without unfair debt collection practices

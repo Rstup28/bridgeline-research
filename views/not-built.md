@@ -3,6 +3,8 @@
 # Not built or not fully built
 
 - CA-0001 Each year, list undeliverable refunds and report and deliver the abandoned ones to the Comptroller: manual (Tripp, by hand; nothing in the system tracks undeliverable refunds)
+- CA-0002 Records are kept, and nothing about a live loan is deleted: partial (no retention policy written; ipf-portal purge_test_data deletes test rows only)
+- CA-0003 A mailing address change is noticed to TDI and every insured 15 days ahead: manual (Tripp, by hand (done for the P.O. box move))
 - LA-0004 Tripp approves the cancellation: not_built (ipf-portal: approval queue (not built))
 - LA-0005 NOC mailed to the insurer: differs (ipf-servicing: mail-requests pass (NOC type, gated on NOITC mailed_at + 10), mail-dispatch to the mail vendor)
 - LA-0006 NOC copies mailed to the insured and the agent, and filed: differs (ipf-servicing: same NOC mail request, one piece per recipient)
@@ -32,3 +34,5 @@
 - LA-0030 The borrower portal shows a live payoff figure and takes payment of it: partial (ipf-borrower: calculatePayoffBalance (src/lib/nls/fetchLoanDetails.ts), payment/create, paid-in-full email)
 - LA-0031 A payoff requested by phone or email is quoted the same day: manual (ops, from the borrower portal figure or NLS)
 - LA-0032 An overpayment is refunded by ACH within 20 days: manual (no refund flow in ipf-borrower; ops by hand)
+- LA-0033 The insured is emailed when the balance or the schedule changes: partial (ipf-servicing: late_fee_assessed email (T+11); ipf-borrower: failed-payment email, payment confirmations; nothing for a schedule change or a change made by hand in NLS)
+- LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment: manual (no system support (settled T11); ops by hand)

@@ -6,6 +6,9 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
+- **BR-0029** Every change to what the insured owes or when is told to the insured by email the same day. Stages: servicing. `rules/servicing.md`
+- **BR-0031** Origination and credit decisions stay at XT IPF; billing and collecting may be done by an affiliate under XT IPF's responsibility. Stages: no action yet. `rules/servicing.md`
+- **BR-0032** Nothing about a live loan is deleted; records are kept at least four years after its final entry. Stages: company. `rules/servicing.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams
@@ -21,6 +24,5 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0009** TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step? Stages: funding.
 - **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Stages: cancellation.
 - **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Stages: cancellation.
-- **OQ-0014** Office address change: 25.27 notice to insureds 15 days ahead, beyond the TDI letter. Stages: no action yet.
 - **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Stages: no action yet.
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Stages: cancellation.

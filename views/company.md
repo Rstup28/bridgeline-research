@@ -3,3 +3,7 @@
 # Company actions
 
 - **CA-0001** Each year, list undeliverable refunds and report and deliver the abandoned ones to the Comptroller: List on March 1; owner notices by early May; report and delivery by July 1.; built: manual
+
+- **CA-0002** Records are kept, and nothing about a live loan is deleted: Always.; built: partial
+
+- **CA-0003** A mailing address change is noticed to TDI and every insured 15 days ahead: At least 15 days before the change.; built: manual
