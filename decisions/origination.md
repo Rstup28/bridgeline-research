@@ -9,36 +9,41 @@ Set points for the origination stage. The unsigned-PFA and down-payment points w
 value: 7
 unit: days after the PFA is sent for signature
 options:
-  - {value: 5, note: "Earlier nudge; more warnings for deals that would have signed anyway."}
-  - {value: 7, note: "Settled T10. The insured already gets reminder emails from the signing scheduler before this."}
-  - {value: 10, note: "Fewer warnings; less time before the day-30 void."}
+- {value: 5, note: Earlier nudge; more warnings for deals that would have signed anyway.}
+- {value: 7, note: Settled T10. The insured already gets reminder emails from the signing scheduler before
+    this.}
+- {value: 10, note: Fewer warnings; less time before the day-30 void.}
 recommendation: 7
 choice: 7
 decider: Tripp
 status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
+deferred_to: PFA eligibility and policy start date workstream
 ```
 
 No law sets this; it is an experience point. The insured's own reminders already run in ipf-servicing
 (`pfa-signing-reminder-scheduler`, cadence by the agent's chosen urgency).
 
-## DEC-0013 A PFA still unsigned 30 days after it was sent goes to an approval queue to be voided
+## DEC-0013 A PFA not both signed and down-paid within 30 days of being sent is voided and repriced
 
 ```yaml
 value: 30
 unit: days after the PFA is sent for signature
-options:
-  - {value: 14, note: "Clears stale deals faster; agencies whose insureds are slow to sign get cut off."}
-  - {value: 30, note: "Settled T10; matches the API's 30-day price guarantee, after which the price is no longer good anyway."}
 recommendation: 30
 choice: 30
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-13
 ```
 
-Settled T10 (void at 30) and Q-T12 (an approval queue first, not an automatic void). Voiding uses the
-existing void path (`void_agreement_to_ready`), which returns the application to pricing.
+Decided by Tripp 2026-12-13. The reason is pricing alone: no law limits how long a PFA may wait for a
+signature, and the agreement itself does not change (an installment already due at signing simply shows
+in the payment portal with the down payment). After 30 days the price is no longer good (the API's price
+check also stops at day 30), so the deal is voided and priced again.
+
+The harder question is the policy, not the price: a policy already in force can be cancelled by the
+carrier for non-payment while we wait. Tying both the signature and the down payment to the policy start
+date is OQ-0020, for the PFA eligibility workstream (TD-0025).
 
 ## DEC-0014 Ops is warned when a down payment has not cleared 5 days after the insured signs
 
@@ -46,13 +51,14 @@ existing void path (`void_agreement_to_ready`), which returns the application to
 value: 5
 unit: days after the insured signs
 options:
-  - {value: 3, note: "Inside the three working days of 25.43; tight for an ACH down payment."}
-  - {value: 5, note: "Settled T10. One ACH settlement cycle plus margin."}
+- {value: 3, note: Inside the three working days of 25.43; tight for an ACH down payment.}
+- {value: 5, note: Settled T10. One ACH settlement cycle plus margin.}
 recommendation: 5
 choice: 5
 decider: Tripp
 status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
+deferred_to: PFA eligibility and policy start date workstream
 ```
 
 ## DEC-0015 A person decides on a PFA whose down payment has not cleared 10 days after the insured signs
@@ -61,13 +67,14 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 value: 10
 unit: days after the insured signs
 options:
-  - {value: 10, note: "Settled T10."}
-  - {value: 30, note: "Aligns with the unsigned-PFA void (DEC-0013)."}
+- {value: 10, note: Settled T10.}
+- {value: 30, note: Aligns with the unsigned-PFA void (DEC-0013).}
 recommendation: 10
 choice: 10
 decider: Tripp
 status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
+deferred_to: PFA eligibility and policy start date workstream
 ```
 
 The decision is chase or void; see BR-0047 for why voiding for a missing down payment is limited.
@@ -77,15 +84,19 @@ The decision is chase or void; see BR-0047 for why voiding for a missing down pa
 ```yaml
 value: 3
 unit: working days after the insured signs (Monday to Friday, not federal bank holidays)
-bound: {TX: {requirement: TX-Q-0044, direction: max}}
+bound:
+  TX: {requirement: TX-Q-0044, direction: max}
 options:
-  - {value: 1, note: "Same next-day review as payouts (DEC-0011); more margin."}
-  - {value: 3, note: "The rule's limit."}
+- {value: 1, note: Same next-day review as payouts (DEC-0011); more margin.}
+- {value: 3, note: The rule's limit.}
 recommendation: 1
-choice: 1
+choice: 3
 decider: Tripp
-status: proposed
 effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-13
 ```
 
-"Received" is the insured's signature (settled T1). Recommending 1 so a missed day still lands inside 3.
+Decided by Tripp 2026-12-13 at the rule's own limit, with no build. Everything that could make a PFA
+unacceptable is checked before it is sent, so in practice a signed PFA is never returned. If one ever is,
+it goes back to the agent with the reason within 3 working days of the insured's signature.
+

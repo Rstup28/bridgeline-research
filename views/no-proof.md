@@ -29,7 +29,6 @@
 - LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment
 - LA-0035 Mid-term return premium is credited the day it arrives and the insured is told
 - LA-0037 An agent signs for the insured only above $1,000 of base premium
-- LA-0040 A declined deal: the insured gets the reasons, the agent gets the decline
-- LA-0041 A signed PFA is checked for acceptability, and returned to the agent with the reason when it is not acceptable
+- LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
 - LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
 - LA-0044 Texas Medical Liability JUA coverage goes on its own PFA

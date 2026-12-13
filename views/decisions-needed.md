@@ -6,26 +6,18 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0037** A PFA goes out for signature only with every required content filled in; a policy number may follow under the agent's attestation. Stages: origination. `rules/origination.md`
-- **BR-0039** A declined PFA: the insured gets the reasons in writing; the agent is told of the decline without reasons. Stages: origination. `rules/origination.md`
-- **BR-0040** We never change a PFA after it is sent; a change means void and re-send, and an unacceptable PFA goes back to the agent with the reason. Stages: origination. `rules/origination.md`
 - **BR-0041** Texas Medical Liability JUA coverage is financed only on its own PFA. Stages: origination. `rules/origination.md`
 - **BR-0042** The pricing grid and the Rule of 78s table are our rate and refund chart, printable on request. Stages: company. `rules/origination.md`
-- **BR-0043** Any move of the place of business is noticed to TDI in writing before it happens. Stages: company. `rules/origination.md`
-- **BR-0045** Nothing about an insured's concurrent policies is split across PFAs to raise the charge. Stages: origination. `rules/origination.md`
-- **BR-0046** An unsigned PFA is chased, then voided through an approval queue. Stages: origination. `rules/origination.md`
-- **BR-0047** A down payment that has not cleared is chased with the agent, and a person decides at day 10. Stages: origination. `rules/origination.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
-- **DEC-0012** Ops is warned when a PFA sent for signature is still unsigned after 7 days (value 7). Stages: origination. `decisions/origination.md`
-- **DEC-0013** A PFA still unsigned 30 days after it was sent goes to an approval queue to be voided (value 30). Stages: origination. `decisions/origination.md`
-- **DEC-0014** Ops is warned when a down payment has not cleared 5 days after the insured signs (value 5). Stages: origination. `decisions/origination.md`
-- **DEC-0015** A person decides on a PFA whose down payment has not cleared 10 days after the insured signs (value 10). Stages: origination. `decisions/origination.md`
-- **DEC-0016** We decide whether a signed PFA is acceptable within 3 working days of receiving it (value 3). Stages: origination. `decisions/origination.md`
 
 ## Deferred to other workstreams
 
 - **BR-0024** Every premium payout carries a statement that the policy is financed and that we hold a power of attorney. To: disbursement and NOPFA redesign workstream. `rules/funding.md`
 - **BR-0031** Origination and credit decisions stay at XT IPF; billing and collecting may be done by an affiliate under XT IPF's responsibility. To: entity structure workstream. `rules/servicing.md`
+- **BR-0047** Warnings for an unsigned PFA or an uncleared down payment, tied to the policy start date. To: PFA eligibility and policy start date workstream. `rules/origination.md`
+- **DEC-0012** Ops is warned when a PFA sent for signature is still unsigned after 7 days. To: PFA eligibility and policy start date workstream. `decisions/origination.md`
+- **DEC-0014** Ops is warned when a down payment has not cleared 5 days after the insured signs. To: PFA eligibility and policy start date workstream. `decisions/origination.md`
+- **DEC-0015** A person decides on a PFA whose down payment has not cleared 10 days after the insured signs. To: PFA eligibility and policy start date workstream. `decisions/origination.md`
 
 ## Open questions
 
@@ -39,4 +31,4 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Stages: no action yet.
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Stages: cancellation.
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Stages: origination.
-- **OQ-0019** Does the wholesaler need to be named by entity in the PFA's compensation disclosure? Stages: no action yet.
+- **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.

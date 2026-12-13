@@ -22,6 +22,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0006** File Pipkin's written advice against the NSF fee in counsel/. For: OQ-0005, BR-0020.
 - **TD-0017** Send WBD one memo with the open counsel questions. For: TD-0002, OQ-0009.
 - **TD-0019** File counsel's written confirmation of the Rule of 78s refund path in counsel/. For: OQ-0013, TX-I-0005.
+- **TD-0025** Tripp: the PFA eligibility workstream (signature and down-payment deadlines tied to the policy start date). For: OQ-0020, BR-0047.
 
 ## development
 
@@ -32,8 +33,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0015** Development: alerts after one business day of waiting, and a daily approval queue. For: BR-0025, DEC-0011, LA-0028, LA-0026.
 - **TD-0020** Development: an endorsement flow (Memorandum of Agreement). For: BR-0030, BR-0029, LA-0034.
 - **TD-0021** Development: a mid-term return premium flow. For: BR-0029, LA-0035.
-- **TD-0022** Development: a decline flow with an adverse action notice. For: BR-0039, LA-0040. After OQ-0008.
-- **TD-0023** Development: the acceptability review and the unsigned-PFA and down-payment queues. For: BR-0040, BR-0046, BR-0047, LA-0041, LA-0042, LA-0043.
+- **TD-0023** Development: the day-30 void-and-reprice queue. For: BR-0046, LA-0042.
 
 ## ops
 

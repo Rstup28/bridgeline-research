@@ -71,47 +71,34 @@
   - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
   - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
 
-## LA-0040 A declined deal: the insured gets the reasons, the agent gets the decline
-- **What:** A written adverse action notice with the reasons to the insured, and a notice of the decline without reasons to the agent.
-- **To whom:** insured, agent
-- **When:** Within 30 days of the decision (OQ-0008's meanwhile).
-- **Applies to:** every Texas deal we decline
-- **Built:** not_built (nothing: applications.status 'rejected' is written by nothing)
-- **Proof:** none (finding)
-
-**Rule BR-0039 A declined PFA: the insured gets the reasons in writing; the agent is told of the decline without reasons**
-- TX requirement TX-Q-0043 A declined PFA: reasons go to the insured as Reg B requires; the agent is told of the denial without reasons
-  - TX-P-0101 (28 Tex. Admin. Code §25.41): "Notice of adverse action shall be sent to the insured, giving reasons for denial of any insurance premium finance agreement, as required by Regulation B of the Equal Credit Opportunity Act, 15 United States Code §§1691 et seq. Notice that the loan was denied shall be sent to the agent, but shall not include the reasons for denial."
-
-## LA-0041 A signed PFA is checked for acceptability, and returned to the agent with the reason when it is not acceptable
-- **What:** Within DEC-0016 of the insured's signature, a person or a check confirms the PFA is complete and acceptable (credit, OFAC, payee); if not, it is voided and the agent is told why.
+## LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
+- **What:** If a signed PFA is ever found unacceptable, it is voided and returned to the agent with the reason.
 - **To whom:** agent
-- **When:** Within 1 working day of the insured's signature (DEC-0016).
+- **When:** Within 3 working days of the insured's signature (DEC-0016).
 - **Applies to:** every Texas loan
-- **Built:** not_built (void path exists (void_agreement_to_ready); no acceptability review or return notice)
+- **Built:** manual (by hand if it ever happens; void path exists (void_agreement_to_ready))
 - **Proof:** none (finding)
 
-**Rule BR-0040 We never change a PFA after it is sent; a change means void and re-send, and an unacceptable PFA goes back to the agent with the reason**
+**Rule BR-0040 We never change a PFA after it is sent; a change means void and re-send; a signed PFA found unacceptable goes back to the agent within 3 working days**
 - Decision DEC-0016 We decide whether a signed PFA is acceptable within 3 working days of receiving it: value **3**
 - TX requirement TX-Q-0044 We never alter a PFA without the insured's agreement, and return an unacceptable PFA to the agent within three working days
   - TX-P-0103 (28 Tex. Admin. Code §25.43): "An insurance premium finance company may not alter any insurance premium finance agreement unless agreed to by the insured. The insurance premium finance company shall return any unacceptable agreement to the agent from whom it was received within three working days of the date of receipt."
 
-## LA-0042 An unsigned PFA is chased, flagged to ops at day 7 and queued for void at day 30 **(provisional: rests on an open question)**
-- **What:** The insured receives signing reminders; ops is warned at DEC-0012; at DEC-0013 the agreement goes to an approval queue to be voided.
+## LA-0042 A PFA not both signed and down-paid by day 30 is queued for void and repricing **(provisional: rests on an open question)**
+- **What:** The insured receives signing reminders; at day 30 a PFA not both signed and down-paid goes to an approval queue to be voided, and the deal is priced again.
 - **To whom:** insured, agent, ops
-- **When:** From the day the PFA is sent until it is signed or voided.
+- **When:** Day 30 after the PFA is sent (DEC-0013).
 - **Applies to:** every Texas PFA sent for signature
-- **Built:** partial (ipf-servicing: pfa-signing-reminder-scheduler (insured reminders, weekdays); no ops warning, no void queue)
+- **Built:** partial (ipf-servicing: pfa-signing-reminder-scheduler (insured reminders); no day-30 queue)
 - **Proof:** ipf-portal DB / communication_outbox / sent_at
 
-**Rule BR-0046 An unsigned PFA is chased, then voided through an approval queue**
-- Decision DEC-0012 Ops is warned when a PFA sent for signature is still unsigned after 7 days: value **7**
-- Decision DEC-0013 A PFA still unsigned 30 days after it was sent goes to an approval queue to be voided: value **30**
+**Rule BR-0046 A PFA not both signed and down-paid within 30 days is voided and repriced**
+- Decision DEC-0013 A PFA not both signed and down-paid within 30 days of being sent is voided and repriced: value **30**
 - TX requirement TX-Q-0040 We never take a PFA that is not fully completed and executed, or any waiver, wage assignment, real property lien or confession of judgment
   - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
   - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
 
-## LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
+## LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10 **(provisional: rests on an open question)**
 - **What:** Ops is warned at DEC-0014 and asked to decide at DEC-0015 whether to keep chasing the agent or void the unfunded agreement.
 - **To whom:** ops, agent
 - **When:** Days 5 and 10 after the insured signs.
@@ -119,11 +106,13 @@
 - **Built:** not_built (nothing; the release gate holds the payout until the down payment clears (ipf-borrower release-gate.ts))
 - **Proof:** none (finding)
 
-**Rule BR-0047 A down payment that has not cleared is chased with the agent, and a person decides at day 10**
+**Rule BR-0047 Warnings for an unsigned PFA or an uncleared down payment, tied to the policy start date**
+- Decision DEC-0012 Ops is warned when a PFA sent for signature is still unsigned after 7 days: value **7**
 - Decision DEC-0014 Ops is warned when a down payment has not cleared 5 days after the insured signs: value **5**
 - Decision DEC-0015 A person decides on a PFA whose down payment has not cleared 10 days after the insured signs: value **10**
-- TX requirement TX-Q-0044 We never alter a PFA without the insured's agreement, and return an unacceptable PFA to the agent within three working days
-  - TX-P-0103 (28 Tex. Admin. Code §25.43): "An insurance premium finance company may not alter any insurance premium finance agreement unless agreed to by the insured. The insurance premium finance company shall return any unacceptable agreement to the agent from whom it was received within three working days of the date of receipt."
+- TX requirement TX-Q-0040 We never take a PFA that is not fully completed and executed, or any waiver, wage assignment, real property lien or confession of judgment
+  - TX-P-0083 (Tex. Ins. Code §651.156): "Sec. 651.156. TAKING OF INCOMPLETE PREMIUM FINANCE AGREEMENT PROHIBITED. A license holder may not take a premium finance agreement that has not been fully completed and executed at the time the agreement is executed."
+  - TX-P-0084 (Tex. Ins. Code §651.164): "(c) A license holder may not take: (1) an instrument in which the insured waives any right accruing to the insured under this chapter; (2) an instrument that has not been fully completed and executed by the insured; (3) an assignment of wages as security for an insurance premium finance agreement entered into under this chapter; (4) a lien on real property as security for a premium finance agreement entered into under this chapter, except any lien created by law on the recording of an abstract of judgment; or (5) a confession of judgment or a power of attorney in favor of the license holder or a third person to confess judgment or to appear for an insured in a judicial proceeding."
 
 ## LA-0044 Texas Medical Liability JUA coverage goes on its own PFA
 - **What:** A policy from the Texas Medical Liability Insurance Underwriting Association is financed only on its own agreement.

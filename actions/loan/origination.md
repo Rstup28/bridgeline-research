@@ -70,50 +70,38 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 
 Partial: in `observe` mode a missing attestation is logged, not refused. Production mode not read.
 
-## LA-0040 A declined deal: the insured gets the reasons, the agent gets the decline
+## LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
 
 ```yaml
 stage: origination
-what: A written adverse action notice with the reasons to the insured, and a notice of the decline without reasons to the agent.
-to_whom: insured, agent
-when: Within 30 days of the decision (OQ-0008's meanwhile).
-applies_to: every Texas deal we decline
-rules: [BR-0039]
-build: not_built
-where: "nothing: applications.status 'rejected' is written by nothing"
-proof: none
-effective: {from: 2026-12-13, applies_to_loans: all}
-```
-
-## LA-0041 A signed PFA is checked for acceptability, and returned to the agent with the reason when it is not acceptable
-
-```yaml
-stage: origination
-what: Within DEC-0016 of the insured's signature, a person or a check confirms the PFA is complete and acceptable (credit, OFAC, payee); if not, it is voided and the agent is told why.
+what: If a signed PFA is ever found unacceptable, it is voided and returned to the agent with the reason.
 to_whom: agent
-when: Within 1 working day of the insured's signature (DEC-0016).
+when: Within 3 working days of the insured's signature (DEC-0016).
 applies_to: every Texas loan
 rules: [BR-0040]
-build: not_built
-where: "void path exists (void_agreement_to_ready); no acceptability review or return notice"
+build: manual
+where: by hand if it ever happens; void path exists (void_agreement_to_ready)
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
-## LA-0042 An unsigned PFA is chased, flagged to ops at day 7 and queued for void at day 30
+## LA-0042 A PFA not both signed and down-paid by day 30 is queued for void and repricing
 
 ```yaml
 stage: origination
-what: The insured receives signing reminders; ops is warned at DEC-0012; at DEC-0013 the agreement goes to an approval queue to be voided.
+what: The insured receives signing reminders; at day 30 a PFA not both signed and down-paid goes to an
+  approval queue to be voided, and the deal is priced again.
 to_whom: insured, agent, ops
-when: From the day the PFA is sent until it is signed or voided.
+when: Day 30 after the PFA is sent (DEC-0013).
 applies_to: every Texas PFA sent for signature
 rules: [BR-0046]
 build: partial
-where: "ipf-servicing: pfa-signing-reminder-scheduler (insured reminders, weekdays); no ops warning, no void queue"
+where: 'ipf-servicing: pfa-signing-reminder-scheduler (insured reminders); no day-30 queue'
 proof: {system: ipf-portal DB, table: communication_outbox, field: sent_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
+
+
 
 ## LA-0043 A down payment not cleared is flagged at day 5 and decided by a person at day 10
 

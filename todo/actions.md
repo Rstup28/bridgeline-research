@@ -259,27 +259,17 @@ for: [BR-0029, LA-0035]
 The opposite of an endorsement: premium returned on a live loan. Record it the day it arrives, post it in
 NLS, re-figure the balance or schedule, and email the insured and the agent the new figures.
 
-## TD-0022 Development: a decline flow with an adverse action notice
+## TD-0023 Development: the day-30 void-and-reprice queue
 
 ```yaml
 owner: development
 status: open
-for: [BR-0039, LA-0040]
-after: [OQ-0008]
+for: [BR-0046, LA-0042]
 ```
 
-Today nothing writes `rejected`. Build after OQ-0008 says what the notice must contain for business credit.
-
-## TD-0023 Development: the acceptability review and the unsigned-PFA and down-payment queues
-
-```yaml
-owner: development
-status: open
-for: [BR-0040, BR-0046, BR-0047, LA-0041, LA-0042, LA-0043]
-```
-
-One review queue: signed PFAs waiting for the acceptability check (DEC-0016), unsigned PFAs past day 7
-and day 30, down payments past day 5 and day 10. Void through the existing path; tell the agent why.
+PFAs not both signed and down-paid 30 days after being sent go to an approval queue; approving voids
+through the existing path and sends the deal back to pricing. The warning points wait for the PFA
+eligibility workstream (TD-0025).
 
 ## TD-0024 Claude: check the agency and partner agreements for counsel's adoption language
 
@@ -291,3 +281,13 @@ for: [CA-0007]
 
 Find the signed agency and distribution partner agreements (Dropbox) and confirm each carries the
 651.110 adoption sentence from COUNSEL-TX-2026-07-20#1 item 4.
+
+## TD-0025 Tripp: the PFA eligibility workstream (signature and down-payment deadlines tied to the policy start date)
+
+```yaml
+owner: Tripp
+status: open
+for: [OQ-0020, BR-0047]
+```
+
+Separate workstream. Answers OQ-0020 and sets DEC-0012, DEC-0014 and DEC-0015.

@@ -108,9 +108,9 @@ Answered by Tripp, 2026-12-13: yes, a Certificate of Mailing is enough. What it 
 ```yaml
 legacy_ids: [C15]
 status: open
-meanwhile: 'Send reasons for every decline within 30 days'
+meanwhile: 'No notice: we never formally decline; the portal blocks the application (BR-0039, Tripp 2026-12-13).'
 who_can_answer: counsel
-depends: []
+depends: [BR-0039]
 ```
 
 Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Does TAC 25.41's "reasons in every case" add to it?
@@ -253,12 +253,30 @@ close it.
 ## OQ-0019 Does the wholesaler need to be named by entity in the PFA's compensation disclosure?
 
 ```yaml
-status: open
-meanwhile: 'Print counsel''s 2026-07-28 PFA wording ("the wholesale broker through which your coverage was placed"), as built.'
+status: answered
 who_can_answer: counsel
 depends: [TX-I-0008, BR-0036]
+answered_by: BR-0036
+answered: 2026-12-13
 ```
 
-Counsel's 2026-07-20 memo says a non-retail party's disclosure "should include an entity name"; counsel's
-2026-07-28 PFA, which we print, names no entity. Ask which governs. Naming the entity is cheap: the
-portal knows the partner on every application (`applications.wholesaler_id`).
+Counsel's 2026-07-20 memo says a non-retail party's disclosure "should include an entity name"
+(COUNSEL-TX-2026-07-20#2 item 3); counsel's own PFA of 2026-07-28, the later document and the one we
+print, names no entity ("the wholesale broker through which your coverage was placed"). Answered by Tripp
+2026-12-13: follow the later document and do not name the wholesaler. The corpus holds nothing after
+2026-07-28 that reconciles the two.
+
+
+## OQ-0020 How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date?
+
+```yaml
+status: open
+meanwhile: 'A 30-day window from the day the PFA is sent (DEC-0013); ops watches by hand any deal whose policy is already in force.'
+who_can_answer: Tripp (PFA eligibility workstream)
+depends: [BR-0047, DEC-0012, DEC-0014, DEC-0015]
+```
+
+Most PFAs are signed before coverage is bound, so the clock rarely matters. When the policy is already
+in force, the carrier can cancel for non-payment while we wait for a signature or a down payment, and a
+30-day window counted from sending is too long. Decide the deadlines and warnings measured from the
+policy start date, and how to handle a deal gracefully when the date has already passed.
