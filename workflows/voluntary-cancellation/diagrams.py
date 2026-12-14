@@ -27,10 +27,10 @@ tree = dict(q="Offer paid by its date?", branches=[
         ("As expected", dict(text="Close the loan", sub="Write off finance charge since the payment", kind="required"), dict(money=True)),
         ("More", dict(text="Close; refund the excess", sub="$1 or more, 20 days (BR-0063)", kind="required"), dict(money=True)),
         ("Less", dict(text="Insured owes the difference", sub="Billed by email", kind="required")),
-        ("Not by day 60", dict(text="Chase the payer; schedule continues", sub="Q2", kind="open")),
+        ("Not by day 60", dict(text="Chase the payer; schedule continues", sub="Notices on a missed installment (Q2)", kind="required")),
     ])),
     ("No", dict(q="Installments paid?", branches=[
-        ("Yes", dict(text="Refund credited when it lands", sub="BR-0062; new offer figure sent", kind="required"), dict(money=True)),
+        ("Yes", dict(text="Refund credited when it lands", sub="BR-0062; exact balance sent", kind="required"), dict(money=True)),
         ("No", dict(text="Standard notices: NOITC, NOC, acceleration", sub="Counsel; shortfall demanded (BR-0010)", kind="required")),
     ])),
 ])

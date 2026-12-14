@@ -1,6 +1,6 @@
 ---
 title: "Voluntary cancellation: the proposed process, with an early payoff offer, to run by hand on BPF-7410346"
-subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 1)"
+subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 2)"
 ---
 
 This memo maps a proposed workflow, not one as practiced. It covers what XT IPF does when an insured cancels every policy on a loan of their own accord, and we learn of it from the agency or the wholesaler. Tripp designed it on 2026-12-14. It runs by hand on BPF-7410346 (Mac and Tac) first; whoever specs the automation works from what that case shows.
@@ -40,12 +40,12 @@ This memo maps a proposed workflow, not one as practiced. It covers what XT IPF 
 
 If the insured takes the offer, the only money left to come is the refund, which the law makes the insurer owe us. If they don't, nothing changes: the schedule runs, a missed payment goes through the standard notices (counsel's advice, even after a third party has told us of a cancellation [E10]), and the refund is credited when it lands.
 
-**Why the offer.** The part of the debt the refund doesn't cover is unsecured once the policy is gone. The offer collects exactly that part first, and prices waiting: the figure rises every installment date and with any late charge. It gives up only the finance charge between the insured's payment and the refund's arrival, which the Rule of 78s puts at $33 to $42 a month on this loan [E11].
+**Why the offer.** The part of the debt the refund doesn't cover is unsecured once the policy is gone. The offer collects exactly that part first, and prices waiting: the figure rises every installment date and with any late charge. It gives up only the finance charge between the insured's payment and the refund's arrival, which the Rule of 78s puts at $33 to $42 a month on this loan [E11]. No published lender practice offers a figure net of an expected refund: the norm is to keep billing, apply the refund when it lands, then collect the shortfall or refund the surplus [E16]. The offer is our addition, made because the shortfall is hardest to collect once the insured stops paying attention.
 
 **What it depends on, and what is open.**
 
 - **The keystone (K1):** we cannot accelerate the loan because the policy is cancelled. The schedule stays live until the money is in, so a missed payment can still lead to our own notice of cancellation, which settles the policy's status whatever has happened behind the scenes.
-- **The most important open question (Q2):** what happens if the insured pays the offer and the refund is late. The next installment is already on the schedule.
+- **Answered (Q2):** if the insured pays the offer and the refund is late, the schedule continues and a missed installment goes through the standard notices (Tripp, 2026-12-14).
 - **Before the offer goes out on Mac and Tac:** fix TD-0037, the autopay fault that would post a portal payment to NLS twice; work the offer figure from the statute, not NLS's daily balance; and test the write-off posting in NLS test.
 
 # 2. The workflow
@@ -86,7 +86,9 @@ If the insured takes the offer, the only money left to come is the refund, which
 
 If the insured does not take the offer, steps 5 to 7 are replaced by the existing rules: installments continue; a missed one starts the reminders and the notice of intent to cancel (LA-0022), then the notice of cancellation (LA-0004, LA-0005) and acceleration at the PFA rate (BR-0011); the refund is credited when it lands (BR-0062 on a live loan, against the accelerated balance otherwise); and a shortfall is closed out and demanded (BR-0010, LA-0015).
 
-**What to do once the offer date passes.** The tree applies the rules to each outcome. The warm box depends on Q2.
+**What to do once the offer date passes.** The tree applies the rules to each outcome.
+
+**The fallback is the industry norm.** Whether or not the offer is taken, the day the refund is credited we send the insured the exact remaining balance. It will be higher than the offer by the finance charge and any late charges accrued since, so the offer email says so without a number [E16].
 
 ![What happens after the offer.](tree.png){width=100%}
 
@@ -133,7 +135,7 @@ If the insured does not take the offer, steps 5 to 7 are replaced by the existin
 
 **K8. Reminders and notices follow what NLS says is due; they do not read the loan's status.**\
 *Source.* ipf-servicing reads the NLS status code only in nls-sync and agency comp [E13].\
-*What it forces.* Setting a status cannot hold the reminders. If the next installment is billed before the refund is posted, the reminders run (Q2).
+*What it forces.* Setting a status cannot hold the reminders. If the next installment is billed before the refund is posted, the reminders run, and that is intended (Q2).
 
 **K9. The close refuses a loan that ends early.**\
 *Source.* bridgeline-close refuses Generate when a loan ends before maturity (D127) [E15].\
@@ -180,7 +182,7 @@ One commercial general liability policy with LIO Specialty, placed through Quote
 | The refund covers the payoff | 0 | No offer: the refund pays the loan off and any surplus is refunded (BR-0026, BR-0063). |
 | The refund comes in less than the credit shows | 0 | The insured owes the difference (Tripp, 2026-12-14). |
 | The agency keeps the netted commission | 0 | Q4. |
-| The refund is late after the offer is paid | 0 | Q2. |
+| The refund is late after the offer is paid | 0 | The schedule continues; a missed installment goes through the standard notices (Q2, answered). |
 | The insured pays the offer and autopay also debits | 0 | Ops cancels the debit the day before; if it ran, it is refunded. |
 | The insured reinstates the policy without telling us | 0 | No refund comes; the schedule is live, so the standard process applies (K1, K2). |
 | One policy of several is cancelled | 0 | Not this workflow: an endorsement, credited under BR-0062. |
@@ -198,8 +200,8 @@ One commercial general liability policy with LIO Specialty, placed through Quote
 *Who answers.* Tripp, by hand for Mac and Tac; development for the spec.
 
 **Q2. What happens if the insured pays the offer and the refund has not been posted by the next installment date?**\
-*Why it matters.* After the payment NLS still bills the next installment, and the reminders follow NLS (K8). The options: let them run, since the email says the schedule continues if the refund is late; hold them by hand while the payer is chased; or set the offer's condition to the insurer's day 60.\
-*Who answers.* Tripp.
+*Why it matters.* After the payment NLS still bills the next installment, and the reminders follow NLS (K8).\
+*Answer.* Let them run. Non-payment proceeds as normal even after the offer is paid (Tripp, 2026-12-14): the reminders, the notice of intent to cancel and the notice of cancellation follow, as for any missed installment. The payer is chased in parallel.
 
 **Q3. Which NLS posting writes off the finance charge accrued between the offer payment and the refund?**\
 *Why it matters.* It is earned finance charge, not unearned, so the TC 308 used for BR-0062 may not apply. It must be tested in NLS test before the refund arrives.\
@@ -210,16 +212,17 @@ One commercial general liability policy with LIO Specialty, placed through Quote
 *Who answers.* Tripp.
 
 **Q5. Does counsel need to see the offer's wording?**\
-*Why it matters.* It is a new offer to insureds. Taking less finance charge than the PFA allows is lawful, and the offer asks the insured to give up no right (§651.164(c)(1)), so the risk is low.\
-*Who answers.* Tripp; counsel if he wants it read.
+*Why it matters.* It is a new offer to insureds. Taking less finance charge than the PFA allows is lawful, and the offer asks the insured to give up no right (§651.164(c)(1)), so the risk is low. No other lender publishes such an offer [E16], so there is no precedent to lean on, which is the reason to have counsel read it.\
+*Who answers.* Tripp; recommended for counsel before the Mac and Tac email goes out.
 
 **Needs action now.**
 
 1. **TD-0037.** Fix before the offer goes out (Tripp).
-2. **The figure.** Confirm $587.19 against NLS and send the email with a pay-by date of 12/22.
-3. **Q3.** Test the write-off posting in NLS test before the refund arrives (QuoteWell owes it by 1/23).
-4. **IPG.** Confirm in writing that the $375 commission comes to us, by 2/22.
-5. **The close.** A rule for an early termination before the loan closes (K9).
+2. **The figure.** $587.19 confirmed against the 12/13 sync (principal $4,478.74, period finance charge $41.83, no late charges); recheck the morning it is sent, pay-by date 12/22.
+3. **Counsel.** Have the offer email read before it goes out (Q5).
+4. **Q3.** Test the write-off posting in NLS test before the refund arrives (QuoteWell owes it by 1/23).
+5. **IPG.** Confirm in writing that the $375 commission comes to us, by 2/22.
+6. **The close.** A rule for an early termination before the loan closes (K9).
 
 # 9. Conclusion
 
@@ -244,6 +247,7 @@ A voluntary cancellation leaves a live loan with most of its balance coming back
 | E13 | ipf-servicing reads the NLS status code only in nls-sync and agency comp | Code | grep of `supabase/functions`, 12/14 | VERIFIED |
 | E14 | The autopay credit path skips the debit and posts an installment to NLS again | Code | TD-0037 | VERIFIED |
 | E15 | The close refuses a loan that ends early | Code | bridgeline-close D127 (`workflows/return-premium/map.md` E23) | VERIFIED |
+| E16 | No published premium finance practice of a payoff net of an expected refund; the documented norm is to keep billing until the refund is applied, then collect the shortfall or refund the surplus | Web research: Ascend help center (cancellations, return premium), Cover Whale help, Fla. Admin. Code 69O-196.010, N.C.G.S. 58-35-85 | 12/14; large lenders' procedures sit behind logins | INFERRED |
 
 # Appendix B — Method
 
