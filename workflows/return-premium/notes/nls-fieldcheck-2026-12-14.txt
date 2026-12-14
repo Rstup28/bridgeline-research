@@ -1,0 +1,36 @@
+== loan details: fields that differ, return-premium loan 27 vs control loan 28
+  Addonint_Remaining: control 345.6448387096  ->  27 241.6748387096
+  Concurrency_Control: control 0x000000000000E69C  ->  27 0x000000000000E657
+  Current_Payoff_Balance: control 9066.4651612904  ->  27 6566.4651612904
+  Current_Principal_Balance: control 9037.46  ->  27 6537.46
+== payment-info differences
+  Acctrefno: control 484  ->  27 483
+  Amortized_Payment_Amount: control 1045.79  ->  27 756.46
+  Last_Payment_Amount: control 1045.79  ->  27 2500.0
+  Last_Payment_Date: control 2026-12-01T00:00:00  ->  27 2026-12-13T00:00:00
+  Next_Payment_Total_Amount: control 1045.79  ->  27 756.46
+  Next_Principal_Due_Amount: control 970.86  ->  27 681.53
+== loan 27 transactions (raw, non-empty fields)
+{'Transrefno': 4681, 'Transaction_Reference_No': 2604, 'Transaction_Code': 220, 'Loan_Group_No': 2, 'Transaction_Date': '2026-12-13T20:10:44', 'Effective_Date': '2026-12-13T00:00:00', 'Transaction_Amount': 2500.0, 'Enteredby_Uid': 4, 'Transaction_Type': 'P  CN  DPP DNA DNA DNA DX', 'Gl_Date': '2026-12-13T00:00:00', 'Transaction_Description': 'Principal Reduction', 'Payment_Method_Reference': 'RPTEST27-principal', 'Acctrefno': 483, 'Modified_Date_Utc': '2026-12-14T02:10:44.92', 'Loan_Group_Code': 'IPF LOAN', 'Gl_Debit01': '1015', 'Gl_Credit01': '1200'}
+{'Transrefno': 4682, 'Transaction_Reference_No': 2605, 'Transaction_Code': 308, 'Loan_Group_No': 2, 'Transaction_Date': '2026-12-13T20:10:45', 'Effective_Date': '2026-12-13T00:00:00', 'Transaction_Amount': 103.97, 'Enteredby_Uid': 4, 'Transaction_Type': 'AR CN  DNA DNA DNA DNA DX', 'Gl_Date': '2026-12-13T00:00:00', 'Transaction_Description': 'Unearned Addon Interest Reduction', 'Payment_Method_Reference': 'RPTEST27-interest', 'Acctrefno': 483, 'Modified_Date_Utc': '2026-12-14T02:10:45.497', 'Loan_Group_Code': 'IPF LOAN', 'Gl_Debit01': '2120', 'Gl_Credit01': '1250'}
+== loan 27 payment history
+{'Acctrefno': 483, 'Payment_Method_Reference': 'rptest-27-inst', 'Payment_Description': 'PAYMENT', 'Payment_Amount': 1045.79, 'Payment_Type': 'ZZ', 'Gl_Date': '2026-12-13T00:00:00', 'Date_Paid': '2026-12-01T00:00:00', 'Transaction_Reference_No': 2601, 'Payment_Reference_No': 2600, 'Row_Id': 1368, 'Paid_By_Cifno': 135, 'Loan_Number': 'RPTEST-20261213-27'}
+{'Acctrefno': 483, 'Late_Fee_Code': 1, 'Payment_Method_Reference': 'rptest-27-inst', 'Transaction_Code': 202, 'Payment_Description': 'Interest Payment', 'Payment_Amount': 83.25, 'Payment_Type': 'I', 'Gl_Date': '2026-12-13T00:00:00', 'Payment_Number': 1, 'Date_Paid': '2026-12-01T00:00:00', 'Date_Due': '2026-12-01T00:00:00', 'Transaction_Reference_No': 2601, 'Payment_Reference_No': 2600, 'Row_Id': 1369, 'Paid_By_Cifno': 135, 'Loan_Number': 'RPTEST-20261213-27'}
+{'Acctrefno': 483, 'Late_Fee_Code': 1, 'Payment_Method_Reference': 'rptest-27-inst', 'Transaction_Code': 200, 'Payment_Description': 'Principal Payment', 'Payment_Amount': 962.54, 'Payment_Type': 'P', 'Gl_Date': '2026-12-13T00:00:00', 'Payment_Number': 1, 'Date_Paid': '2026-12-01T00:00:00', 'Date_Due': '2026-12-01T00:00:00', 'Transaction_Reference_No': 2601, 'Payment_Reference_No': 2600, 'Row_Id': 1370, 'Paid_By_Cifno': 135, 'Loan_Number': 'RPTEST-20261213-27'}
+{'Acctrefno': 483, 'Payment_Method_Reference': 'RPTEST27-principal', 'Payment_Description': 'PAYMENT', 'Payment_Amount': 2500.0, 'Payment_Type': 'ZZ', 'Gl_Date': '2026-12-13T00:00:00', 'Date_Paid': '2026-12-13T00:00:00', 'Transaction_Reference_No': 2604, 'Row_Id': 1373, 'Paid_By_Cifno': 135, 'Loan_Number': 'RPTEST-20261213-27'}
+{'Acctrefno': 483, 'Payment_Method_Reference': 'RPTEST27-principal', 'Transaction_Code': 220, 'Payment_Description': 'Principal Reduction', 'Payment_Amount': 2500.0, 'Payment_Type': 'P', 'Gl_Date': '2026-12-13T00:00:00', 'Date_Paid': '2026-12-13T00:00:00', 'Transaction_Reference_No': 2604, 'Row_Id': 1374, 'Paid_By_Cifno': 135, 'Loan_Number': 'RPTEST-20261213-27'}
+== atomicity: valid TC 220 + valid TC 308 + LOAN with PaymentAmount='abc', committed
+before (9037.46, 345.64, 1045.79, 10)
+{'code': 200, 'message': 'Success', 'executionTime': 553}
+after  (6537.46, 241.67, 0.0, 12)
+== atomicity 2: TC 308 larger than the unearned interest, committed
+{'code': 200, 'message': 'Success', 'executionTime': 600}
+after  (4037.46, -757.33, 756.46, 14)
+== duplicate reference: loan 27's exact block again, dry run
+{'code': 200, 'message': 'Success', 'executionTime': 745}
+== atomicity 3: valid TC 220 first, then a TC 308 NLS rejects (future date), committed
+before (4037.46, -757.33, 756.46, 14)
+ERR API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 756}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=RPTEST-20261213-28): GL Date should be > Loan Origination Date and <= Today
+after  (4037.46, -757.33, 756.46, 14)
+== unknown attribute with EnforceTagExistence=1
+ERR API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 53}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'MISSPELLED ATTRIBUTE: LOAN:PaymentAmmount', 'data': None}], 'payload': {'data': '<IMPORTERROR>\r\n<Error

@@ -48,12 +48,27 @@ It prints k, the new installment, the finance charge credit, the expected schedu
 
 ## 4. Post it
 
-1. The effective date may not be after NLS's own today (NLS refuses it: "GL Date should be ... <= Todays Date").
-2. Post the block as a dry run (test mode) first. It must answer Success.
-3. Post it for real. There is no clean undo: REVERSEPAYMENT does not find a TC 308, and TC 310 restores the
+NLS checks very little in this block (tested 2026-12-14 on RPTEST-20261213-28): it accepted
+`PaymentAmount="abc"` and set the installment to 0.00, accepted a TC 308 larger than the unearned interest
+(the unearned balance went negative), and accepted the same references twice. It does refuse a misspelled
+attribute and a date after its today, and a refused block posts nothing. So:
+
+1. Use the script's figures only; never type an amount into the XML by hand.
+2. Search the loan's transactions for the two references. If either is there, stop: it is already posted.
+3. Re-read `Addonint_Remaining` the day you post; if it changed, rerun the script.
+4. The effective date may not be after NLS's own today ("GL Date should be ... <= Todays Date").
+5. Post the block as a dry run (test mode). It must answer Success; it catches dates and attribute names,
+   not wrong amounts.
+6. Post it for real. There is no clean undo: REVERSEPAYMENT does not find a TC 308, and TC 310 restores the
    unearned balance but not the schedule. A wrong posting needs Nortridge.
 
 ## 5. Check it
+
+Compared with an identical loan given no return (RPTEST-20261213-28 before the atomicity tests), the block
+changed only: principal (-R), `Addonint_Remaining` (-C), the payoff (-R) and `Amortized_Payment_Amount` /
+the next bill (the new installment). Rate, term, maturity and due dates did not change. It also records the
+TC 220 in NLS payment history as a PAYMENT of R, and makes R the loan's last payment amount and the day
+received its last payment date (see TD-0033: the borrower portal would show it as a payment).
 
 - Next bill = the new installment, or the old amount if that bill was already generated.
 - Sum of the future scheduled payments = the script's "still owed", plus anything past due.

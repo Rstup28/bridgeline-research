@@ -55,6 +55,21 @@ def compute(*, R, installment, apr, first_due, term, received, unearned, payoff,
     R, P = cents(R), cents(installment)
     k = remaining_installments(first_due, term, received)
     stop = []
+    # NLS validates almost nothing in this block (tested 2026-12-13, RPTEST-20261213-28): it accepted
+    # PaymentAmount="abc" (installment set to 0.00), a TC 308 above the unearned interest (unearned went
+    # negative) and a repeat of the same references. Every guard lives here.
+    if R <= 0:
+        stop.append(f"return premium must be positive, got {R}")
+    if P <= 0:
+        stop.append(f"installment must be positive, got {P}")
+    if not (Decimal("0") < Decimal(str(apr)) <= Decimal("18")):
+        stop.append(f"APR {apr} is outside 0-18%: check the PFA (the grid caps APR at 17.9%)")
+    if cents(unearned) < 0:
+        stop.append(f"unearned interest is negative ({cents(unearned)}): the loan needs fixing first")
+    if received > date.today():
+        stop.append("the day received is in the future")
+    if stop:
+        return {"k": k, "stop": stop}
     if k == 0:
         stop.append("no installment is due after the day received: this is a payoff, not BR-0062")
     if R >= cents(payoff):
@@ -122,7 +137,12 @@ def report(args):
     print()
     print(xml(args.loan, received, r, args.ref or f"RP-{received:%Y%m%d}"))
     print()
-    print("Before: the effective date may not be after NLS's own today; post a dry run first.")
+    print("Before posting:")
+    print(f"  1. Search the loan's NLS transactions for PaymentMethodReference {args.ref or f'RP-{received:%Y%m%d}'}-principal")
+    print("     or -interest. If either is there, STOP: it was already posted, and NLS does not refuse a repeat.")
+    print("  2. Re-read Addonint_Remaining on the day you post; if it differs from --unearned, rerun this.")
+    print("  3. The effective date may not be after NLS's own today. Post a dry run (test mode); it catches")
+    print("     dates and misspelled attributes only, not wrong amounts.")
     print("After, check in NLS: next bill = new installment (or the old amount if it was already billed);")
     print(f"the sum of future scheduled payments = {r['still_owed_after']} plus any past-due amount;")
     print(f"unearned interest fell by exactly {r['C']}; principal fell by exactly {r['principal_credit']}.")
@@ -156,6 +176,19 @@ def selftest():
         good = got == want
         ok &= good
         print("ok  " if good else "FAIL", got)
+    # bad inputs stop before any XML is built
+    for bad in (dict(R="-1"), dict(installment="0"), dict(apr="98.7"), dict(unearned="-5")):
+        a = dict(base, first_due=date(2026, 12, 1), received=date(2026, 12, 13), unearned="345.64",
+                 payoff="9066.47"); a.update(bad)
+        r = compute(**a)
+        ok &= bool(r["stop"])
+        print("ok  " if r["stop"] else "FAIL", "stops on", bad)
+    # the credit is capped at the unearned interest
+    r = compute(**dict(base, first_due=date(2026, 12, 1), received=date(2026, 12, 13), unearned="50.00",
+                       payoff="9066.47"))
+    good = r["C"] == Decimal("50.00") and r["principal_credit"] == Decimal("2553.97")
+    ok &= good
+    print("ok  " if good else "FAIL", "caps C at the unearned interest", r["C"], r["principal_credit"])
     # a return that covers the payoff stops
     r = compute(**dict(base, R="9100.00", first_due=date(2026, 12, 1), received=date(2026, 12, 13),
                        unearned="345.64", payoff="9066.47"))

@@ -408,6 +408,10 @@ When a return premium is posted (BR-0062, `procedures/nls-return-premium.md`): s
 schedule from NLS in the borrower portal and send the 25.50(3) notice (the amount of the decrease, its effective
 date and the method) the same day; set the autopay subscription's monthly amount (ipf-borrower `subscriptions`)
 to the new installment. Today none of the three happens: autopay would keep debiting the old installment.
+Also: NLS records the TC 220 in payment history as a PAYMENT of the return premium (a ZZ summary row), and
+ipf-borrower's payment history (`fetchPaymentsFromNLS`) shows every such group as a succeeded payment, so the
+insured would see a payment they never made. Show a group whose rows include TC 220 as a return premium
+credit, not a payment.
 
 ## TD-0034 Refund of unearned interest after a return premium: NLS's figure is too low
 
