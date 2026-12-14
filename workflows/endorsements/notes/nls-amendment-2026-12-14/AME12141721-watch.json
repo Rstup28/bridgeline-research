@@ -1,0 +1,80 @@
+[
+ {
+  "loan": "NL-AME12141721-CUT",
+  "twin": "NL-AME12141721-CUC",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-BIT",
+  "twin": "NL-AME12141721-BIC",
+  "next_billing": "2027-01-10",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-DQT",
+  "twin": "NL-AME12141721-DQC",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 1240.95
+ },
+ {
+  "loan": "NL-AME12141721-LAT",
+  "twin": "NL-AME12141721-LAC",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 6575.01
+ },
+ {
+  "loan": "NL-AME12141721-PPT",
+  "twin": "NL-AME12141721-PPC",
+  "next_billing": "2027-01-22",
+  "expected_next_bill": 1240.95
+ },
+ {
+  "loan": "NL-AME12141721-FIT",
+  "twin": "NL-AME12141721-FIC",
+  "next_billing": "2027-01-04",
+  "expected_next_bill": 1203.31
+ },
+ {
+  "loan": "NL-AME12141721-CUTD1",
+  "twin": "NL-AME12141721-CUCD1",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-BITD1",
+  "twin": "NL-AME12141721-BICD1",
+  "next_billing": "2027-01-10",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-DQTD1",
+  "twin": "NL-AME12141721-DQCD1",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 1240.95
+ },
+ {
+  "loan": "NL-AME12141721-BITD2",
+  "twin": "NL-AME12141721-BICD2",
+  "next_billing": "2027-01-10",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-CUTD3",
+  "twin": "NL-AME12141721-CUCD3",
+  "next_billing": "2026-12-22",
+  "expected_next_bill": 1220.04
+ },
+ {
+  "loan": "NL-AME12141721-PPTD3",
+  "twin": "NL-AME12141721-PPCD3",
+  "next_billing": "2027-01-22",
+  "expected_next_bill": 1240.95
+ },
+ {
+  "loan": "NL-AME12141721-BITD4",
+  "twin": "NL-AME12141721-BICD4",
+  "next_billing": "2027-01-10",
+  "expected_next_bill": 1220.04
+ }
+]

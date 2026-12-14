@@ -1,0 +1,1475 @@
+
+##### amendment / current: one installment paid, next bill not yet generated
+  [dry] NL-AME12141721-CUT book: OK
+  [COMMIT] NL-AME12141721-CUT book: OK
+  [dry] NL-AME12141721-CUT pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUT pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUT bring current: OK
+  [COMMIT] NL-AME12141721-CUT bring current: OK
+  [dry] NL-AME12141721-CUC book: OK
+  [COMMIT] NL-AME12141721-CUC book: OK
+  [dry] NL-AME12141721-CUC pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUC pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUC bring current: OK
+  [COMMIT] NL-AME12141721-CUC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-CUT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-CUT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-CUT" EffectiveDate="12/14/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-CUT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-CUT" PaymentAmount="1220.04" />
+</NLS>
+  [dry] current proposed block: OK
+  [COMMIT] current proposed block: OK
+   CHECK [current] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-CUC bring current: OK
+  [COMMIT] NL-AME12141721-CUC bring current: OK
+-- current treated after [NL-AME12141721-CUT] princ 10537.93 addon_tot 526.72 addon_rem 410.6177419344 payoff 10569.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1220.04 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     0 12/14/2026 pay       0.0 int     0.0 princ       0.0 bal   10537.93 H
+     2 01/01/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/01/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/01/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/01/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/01/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/01/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/01/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/01/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/01/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- current twin [NL-AME12141721-CUC] princ 9037.93 addon_tot 463.6 addon_rem 347.4977419344 payoff 9069.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1046.36 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 01/01/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 9037.93 -> 10537.93
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 347.4977419344 -> 410.6177419344
+   ~ Current_Payoff_Balance: 9069.7422580656 -> 10569.7422580656
+   ~ Current_Note_Amount: 10000.0 -> 10537.93
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUT-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUT-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-CUT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-CUT-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUT-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUT-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUT-i1'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [current] only ALLOWED fields differ from the twin: PASS []
+   CHECK [current] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [current] Total_Payments_Made same as the twin: PASS twin 1, treated 1
+   CHECK [current] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [current] Curr_Maturity_Date same as the twin: PASS twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00
+   CHECK [current] principal +X: PASS 
+   CHECK [current] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [current] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [current] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [current] same number of installments, same dates: PASS 
+   CHECK [current] reference findable on the loan: PASS 
+   CHECK [current] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [current] every new transaction carries a GL entry: PASS []
+   CHECK [current] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-CUU book: OK
+  [COMMIT] NL-AME12141721-CUU book: OK
+  [dry] NL-AME12141721-CUU pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUU pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUU bring current: OK
+  [COMMIT] NL-AME12141721-CUU bring current: OK
+  [dry] NL-AME12141721-CUUC book: OK
+  [COMMIT] NL-AME12141721-CUUC book: OK
+  [dry] NL-AME12141721-CUUC pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUUC pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUUC bring current: OK
+  [COMMIT] NL-AME12141721-CUUC bring current: OK
+  [dry] current block on undo loan: OK
+  [COMMIT] current block on undo loan: OK
+  [dry] current undo: OK
+  [COMMIT] current undo: OK
+  [dry] NL-AME12141721-CUUC bring current: OK
+  [COMMIT] NL-AME12141721-CUUC bring current: OK
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Current_Note_Amount: 10000.0 -> 10537.93
+   ~ Last_Payment_Amount: 1046.36 -> 1500.0
+   ~ Last_Payment_Date: 2026-12-01T00:00:00 -> 2026-12-14T00:00:00
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUU-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUU-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-CUU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-CUU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-CUU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-CUU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUU-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUU-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUU-i1'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUUC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUUC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [current] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']
+   CHECK [current] undo returns the loan to its twin (schedule): PASS 
+   CHECK [current] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}]
+  [dry] NL-AME12141721-CUT pay 10569.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUT pay 10569.74 12/14/2026: OK
+   payoff treated: paid 10569.74, principal left 54.38, payoff left 0.0022580656
+  [dry] NL-AME12141721-CUC pay 9069.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUC pay 9069.74 12/14/2026: OK
+   payoff twin: paid 9069.74, principal left 44.05, payoff left 0.0022580656
+   CHECK [current] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 54.38, twin 44.05
+   CHECK [current] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / billed: next installment already billed (due within 10 days), nothing past due
+  [dry] NL-AME12141721-BIT book: OK
+  [COMMIT] NL-AME12141721-BIT book: OK
+  [dry] NL-AME12141721-BIT bring current: OK
+  [COMMIT] NL-AME12141721-BIT bring current: OK
+  [dry] NL-AME12141721-BIC book: OK
+  [COMMIT] NL-AME12141721-BIC book: OK
+  [dry] NL-AME12141721-BIC bring current: OK
+  [COMMIT] NL-AME12141721-BIC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-BIT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-BIT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-BIT" EffectiveDate="12/14/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-BIT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-BIT" PaymentAmount="1220.04" />
+</NLS>
+  [dry] billed proposed block: OK
+  [COMMIT] billed proposed block: OK
+   CHECK [billed] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-BIC bring current: OK
+  [COMMIT] NL-AME12141721-BIC bring current: OK
+-- billed treated after [NL-AME12141721-BIT] princ 11500.0 addon_tot 526.72 addon_rem 459.2879999992 payoff 11567.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1220.04 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/14/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal   10537.93 
+     2 01/20/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/20/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/20/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/20/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/20/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/20/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/20/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/20/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/20/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- billed twin [NL-AME12141721-BIC] princ 10000.0 addon_tot 463.6 addon_rem 396.1679999992 payoff 10067.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1046.36 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 
+     2 01/20/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/20/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/20/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/20/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/20/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/20/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/20/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/20/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/20/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 396.1679999992 -> 459.2879999992
+   ~ Current_Payoff_Balance: 10067.4320000008 -> 11567.4320000008
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-BIT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-BIT-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [billed] only ALLOWED fields differ from the twin: PASS []
+   CHECK [billed] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [billed] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [billed] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [billed] Curr_Maturity_Date same as the twin: PASS twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00
+   CHECK [billed] principal +X: PASS 
+   CHECK [billed] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [billed] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [billed] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [billed] same number of installments, same dates: PASS 
+   CHECK [billed] reference findable on the loan: PASS 
+   CHECK [billed] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [billed] every new transaction carries a GL entry: PASS []
+   CHECK [billed] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-BIU book: OK
+  [COMMIT] NL-AME12141721-BIU book: OK
+  [dry] NL-AME12141721-BIU bring current: OK
+  [COMMIT] NL-AME12141721-BIU bring current: OK
+  [dry] NL-AME12141721-BIUC book: OK
+  [COMMIT] NL-AME12141721-BIUC book: OK
+  [dry] NL-AME12141721-BIUC bring current: OK
+  [COMMIT] NL-AME12141721-BIUC bring current: OK
+  [dry] billed block on undo loan: OK
+  [COMMIT] billed block on undo loan: OK
+  [dry] billed undo: OK
+  [COMMIT] billed undo: OK
+  [dry] NL-AME12141721-BIUC bring current: OK
+  [COMMIT] NL-AME12141721-BIUC bring current: OK
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Last_Payment_Amount: 0.0 -> 1500.0
+   ~ Last_Payment_Date: None -> 2026-12-14T00:00:00
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-BIU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-BIU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-BIU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 63.12, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-BIU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}
+   CHECK [billed] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']
+   CHECK [billed] undo returns the loan to its twin (schedule): PASS 
+   CHECK [billed] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}]
+  [dry] NL-AME12141721-BIT pay 11567.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BIT pay 11567.43 12/14/2026: OK
+   payoff treated: paid 11567.43, principal left 0.0, payoff left 0.0
+  [dry] NL-AME12141721-BIC pay 10067.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BIC pay 10067.43 12/14/2026: OK
+   payoff twin: paid 10067.43, principal left 0.0, payoff left 0.0
+   CHECK [billed] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 0.0, twin 0.0
+   CHECK [billed] quoted payoff closes the loan (NLS, both twins): PASS the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / delinquent: two installments past due with a late fee
+  [dry] NL-AME12141721-DQT book: OK
+  [COMMIT] NL-AME12141721-DQT book: OK
+  [dry] NL-AME12141721-DQT bring current: OK
+  [COMMIT] NL-AME12141721-DQT bring current: OK
+  [dry] NL-AME12141721-DQC book: OK
+  [COMMIT] NL-AME12141721-DQC book: OK
+  [dry] NL-AME12141721-DQC bring current: OK
+  [COMMIT] NL-AME12141721-DQC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-DQT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-DQT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-DQT" EffectiveDate="12/14/2026" Amount="56.72" PaymentMethodReference="NL-AME12141721-DQT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-DQT" PaymentAmount="1240.95" />
+</NLS>
+  [dry] delinquent proposed block: OK
+  [COMMIT] delinquent proposed block: OK
+   CHECK [delinquent] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-DQC bring current: OK
+  [COMMIT] NL-AME12141721-DQC bring current: OK
+-- delinquent treated after [NL-AME12141721-DQT] princ 11500.0 addon_tot 520.32 addon_rem 331.892903224 payoff 11740.747096776 due 2145.04 past_due 2145.04 late 52.32 susp 0.0 mat 2027-08-01 next 2027-01-01 amort 1240.95 made 0/10
+     0 10/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/14/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     2 12/14/2026 pay   2145.04 int  160.15 princ   1932.57 bal    9567.43 
+     3 01/01/2027 pay   1240.95 int   75.68 princ   1165.27 bal    8402.16 
+     4 02/01/2027 pay   1240.95 int   66.22 princ   1174.73 bal    7227.43 
+     5 03/01/2027 pay   1240.95 int   56.76 princ   1184.19 bal    6043.24 
+     6 04/01/2027 pay   1240.95 int    47.3 princ   1193.65 bal    4849.59 
+     7 05/01/2027 pay   1240.95 int   37.84 princ   1203.11 bal    3646.48 
+     8 06/01/2027 pay   1240.95 int   28.38 princ   1212.57 bal    2433.91 
+     9 07/01/2027 pay   1240.95 int   18.92 princ   1222.03 bal    1211.88 
+    10 08/01/2027 pay   1240.95 int   29.07 princ   1211.88 bal        0.0 
+-- delinquent twin [NL-AME12141721-DQC] princ 10000.0 addon_tot 463.6 addon_rem 275.172903224 payoff 10240.747096776 due 2145.04 past_due 2145.04 late 52.32 susp 0.0 mat 2027-08-01 next 2027-01-01 amort 1046.36 made 0/10
+     0 10/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     2 12/14/2026 pay   2145.04 int  160.15 princ   1932.57 bal    8067.43 
+     3 01/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 02/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 03/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 04/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 05/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 06/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 07/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 08/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Addonint_Remaining: 275.172903224 -> 331.892903224
+   ~ Current_Payoff_Balance: 10240.747096776 -> 11740.747096776
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1240.95
+   ~ Amortized_Payment_Amount: 1046.36 -> 1240.95
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-DQT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-DQT-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [delinquent] only ALLOWED fields differ from the twin: PASS []
+   CHECK [delinquent] Total_Past_Due_Balance same as the twin: PASS twin 2145.04, treated 2145.04
+   CHECK [delinquent] Current_Late_Charge_Balance same as the twin: PASS twin 52.32, treated 52.32
+   CHECK [delinquent] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [delinquent] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [delinquent] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [delinquent] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [delinquent] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [delinquent] Curr_Maturity_Date same as the twin: PASS twin 2027-08-01T00:00:00, treated 2027-08-01T00:00:00
+   CHECK [delinquent] principal +X: PASS 
+   CHECK [delinquent] Addonint_Total +C and Addonint_Remaining +C: PASS C=56.72
+   CHECK [delinquent] unbilled installments collect old + X + C: PASS 9927.6 vs 9927.6
+   CHECK [delinquent] every unbilled installment is the new amount, the last within k cents: PASS [1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]
+   CHECK [delinquent] same number of installments, same dates: PASS 
+   CHECK [delinquent] reference findable on the loan: PASS 
+   CHECK [delinquent] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 56.72, '1250', '2120')]
+   CHECK [delinquent] every new transaction carries a GL entry: PASS []
+   CHECK [delinquent] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-DQU book: OK
+  [COMMIT] NL-AME12141721-DQU book: OK
+  [dry] NL-AME12141721-DQU bring current: OK
+  [COMMIT] NL-AME12141721-DQU bring current: OK
+  [dry] NL-AME12141721-DQUC book: OK
+  [COMMIT] NL-AME12141721-DQUC book: OK
+  [dry] NL-AME12141721-DQUC bring current: OK
+  [COMMIT] NL-AME12141721-DQUC bring current: OK
+  [dry] delinquent block on undo loan: OK
+  [COMMIT] delinquent block on undo loan: OK
+  [dry] delinquent undo: OK
+  [COMMIT] delinquent undo: OK
+  [dry] NL-AME12141721-DQUC bring current: OK
+  [COMMIT] NL-AME12141721-DQUC bring current: OK
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Last_Payment_Amount: 0.0 -> 1500.0
+   ~ Last_Payment_Date: None -> 2026-12-14T00:00:00
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-DQU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-DQU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-DQU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-DQU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}
+   CHECK [delinquent] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']
+   CHECK [delinquent] undo returns the loan to its twin (schedule): PASS 
+   CHECK [delinquent] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}]
+  [dry] NL-AME12141721-DQT pay 11740.75 12/14/2026: OK
+  [COMMIT] NL-AME12141721-DQT pay 11740.75 12/14/2026: OK
+   payoff treated: paid 11740.75, principal left 47.4, payoff left -0.002903224
+  [dry] NL-AME12141721-DQC pay 10240.75 12/14/2026: OK
+  [COMMIT] NL-AME12141721-DQC pay 10240.75 12/14/2026: OK
+   payoff twin: paid 10240.75, principal left 39.15, payoff left -0.002903224
+   CHECK [delinquent] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 47.4, twin 39.15
+   CHECK [delinquent] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / last: one installment left
+  [dry] NL-AME12141721-LAT book: OK
+  [COMMIT] NL-AME12141721-LAT book: OK
+  [dry] NL-AME12141721-LAT pay 5062.52 12/01/2026: OK
+  [COMMIT] NL-AME12141721-LAT pay 5062.52 12/01/2026: OK
+  [dry] NL-AME12141721-LAT bring current: OK
+  [COMMIT] NL-AME12141721-LAT bring current: OK
+  [dry] NL-AME12141721-LAC book: OK
+  [COMMIT] NL-AME12141721-LAC book: OK
+  [dry] NL-AME12141721-LAC pay 5062.52 12/01/2026: OK
+  [COMMIT] NL-AME12141721-LAC pay 5062.52 12/01/2026: OK
+  [dry] NL-AME12141721-LAC bring current: OK
+  [COMMIT] NL-AME12141721-LAC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-LAT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-LAT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-LAT" EffectiveDate="12/14/2026" Amount="12.49" PaymentMethodReference="NL-AME12141721-LAT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-LAT" PaymentAmount="6575.01" />
+</NLS>
+  [dry] last proposed block: OK
+  [COMMIT] last proposed block: OK
+   CHECK [last] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-LAC bring current: OK
+  [COMMIT] NL-AME12141721-LAC bring current: OK
+-- last treated after [NL-AME12141721-LAT] princ 6520.84 addon_tot 137.53 addon_rem 36.691290322 payoff 6538.318709678 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-01-01 next 2027-01-01 amort 6575.01 made 1/2
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   5062.52 int   83.36 princ   4979.16 bal    5020.84 H
+     0 12/14/2026 pay       0.0 int     0.0 princ       0.0 bal    6520.84 H
+     2 01/01/2027 pay   6575.01 int   54.17 princ   6520.84 bal        0.0 
+-- last twin [NL-AME12141721-LAC] princ 5020.84 addon_tot 125.04 addon_rem 24.201290322 payoff 5038.318709678 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-01-01 next 2027-01-01 amort 5062.52 made 1/2
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   5062.52 int   83.36 princ   4979.16 bal    5020.84 H
+     2 01/01/2027 pay   5062.52 int   41.68 princ   5020.84 bal        0.0 
+   ~ Current_Principal_Balance: 5020.84 -> 6520.84
+   ~ Addonint_Total: 125.04 -> 137.53
+   ~ Addonint_Remaining: 24.201290322 -> 36.691290322
+   ~ Current_Payoff_Balance: 5038.318709678 -> 6538.318709678
+   ~ Next_Payment_Total_Amount: 5062.52 -> 6575.01
+   ~ Amortized_Payment_Amount: 5062.52 -> 6575.01
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 83.36, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-LAT-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-LAT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 4979.16, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-LAT-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 5062.52, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-LAT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-LAT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 12.49, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-LAT-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 5062.52, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAT-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 83.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAT-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 4979.16, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAT-i1'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 83.36, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-LAC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-LAC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 4979.16, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-LAC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 5062.52, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-LAC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [last] only ALLOWED fields differ from the twin: PASS []
+   CHECK [last] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [last] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [last] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [last] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [last] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [last] Total_Payments_Made same as the twin: PASS twin 1, treated 1
+   CHECK [last] Total_Payments same as the twin: PASS twin 2, treated 2
+   CHECK [last] Curr_Maturity_Date same as the twin: PASS twin 2027-01-01T00:00:00, treated 2027-01-01T00:00:00
+   CHECK [last] principal +X: PASS 
+   CHECK [last] Addonint_Total +C and Addonint_Remaining +C: PASS C=12.49
+   CHECK [last] unbilled installments collect old + X + C: PASS 6575.01 vs 6575.01
+   CHECK [last] every unbilled installment is the new amount, the last within k cents: PASS [6575.01]
+   CHECK [last] same number of installments, same dates: PASS 
+   CHECK [last] reference findable on the loan: PASS 
+   CHECK [last] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 12.49, '1250', '2120')]
+   CHECK [last] every new transaction carries a GL entry: PASS []
+   CHECK [last] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-LAU book: OK
+  [COMMIT] NL-AME12141721-LAU book: OK
+  [dry] NL-AME12141721-LAU pay 5062.52 12/01/2026: OK
+  [COMMIT] NL-AME12141721-LAU pay 5062.52 12/01/2026: OK
+  [dry] NL-AME12141721-LAU bring current: OK
+  [COMMIT] NL-AME12141721-LAU bring current: OK
+  [dry] NL-AME12141721-LAUC book: OK
+  [COMMIT] NL-AME12141721-LAUC book: OK
+  [dry] NL-AME12141721-LAUC pay 5062.52 12/01/2026: OK
+  [COMMIT] NL-AME12141721-LAUC pay 5062.52 12/01/2026: OK
+  [dry] NL-AME12141721-LAUC bring current: OK
+  [COMMIT] NL-AME12141721-LAUC bring current: OK
+  [dry] last block on undo loan: OK
+  [COMMIT] last block on undo loan: OK
+  [dry] last undo: OK
+  [COMMIT] last undo: OK
+  [dry] NL-AME12141721-LAUC bring current: OK
+  [COMMIT] NL-AME12141721-LAUC bring current: OK
+   ~ Addonint_Total: 125.04 -> 137.53
+   ~ Last_Payment_Amount: 5062.52 -> 1500.0
+   ~ Last_Payment_Date: 2026-12-01T00:00:00 -> 2026-12-14T00:00:00
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 83.36, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-LAU-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-LAU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 4979.16, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-LAU-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 5062.52, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-LAU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-LAU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 12.49, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-LAU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-LAU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 12.49, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-LAU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 5062.52, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAU-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 83.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAU-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 4979.16, 'date': '2026-12-01', 'ref': 'NL-AME12141721-LAU-i1'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 83.36, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-LAUC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-LAUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 4979.16, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-LAUC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 5062.52, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-LAUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [last] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']
+   CHECK [last] undo returns the loan to its twin (schedule): PASS 
+   CHECK [last] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}]
+  [dry] NL-AME12141721-LAT pay 6538.32 12/14/2026: OK
+  [COMMIT] NL-AME12141721-LAT pay 6538.32 12/14/2026: OK
+   payoff treated: paid 6538.32, principal left 36.69, payoff left -0.001290322
+  [dry] NL-AME12141721-LAC pay 5038.32 12/14/2026: OK
+  [COMMIT] NL-AME12141721-LAC pay 5038.32 12/14/2026: OK
+   payoff twin: paid 5038.32, principal left 24.2, payoff left -0.001290322
+   CHECK [last] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 36.69, twin 24.2
+   CHECK [last] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / prepaid: one installment paid and the next paid early
+  [dry] NL-AME12141721-PPT book: OK
+  [COMMIT] NL-AME12141721-PPT book: OK
+  [dry] NL-AME12141721-PPT pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPT pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPT pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPT pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPT bring current: OK
+  [COMMIT] NL-AME12141721-PPT bring current: OK
+  [dry] NL-AME12141721-PPC book: OK
+  [COMMIT] NL-AME12141721-PPC book: OK
+  [dry] NL-AME12141721-PPC pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPC pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPC pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPC pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPC bring current: OK
+  [COMMIT] NL-AME12141721-PPC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-PPT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-PPT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-PPT" EffectiveDate="12/14/2026" Amount="56.72" PaymentMethodReference="NL-AME12141721-PPT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-PPT" PaymentAmount="1240.95" />
+</NLS>
+  [dry] prepaid proposed block: OK
+  [COMMIT] prepaid proposed block: OK
+   CHECK [prepaid] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-PPC bring current: OK
+  [COMMIT] NL-AME12141721-PPC bring current: OK
+-- prepaid treated after [NL-AME12141721-PPT] princ 9567.43 addon_tot 520.32 addon_rem 404.2177419344 payoff 9523.3822580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-02-01 amort 1240.95 made 2/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 12/14/2026 pay   1046.36 int   75.86 princ     970.5 bal    9567.43 H
+     3 02/01/2027 pay   1240.95 int   75.68 princ   1165.27 bal    8402.16 
+     4 03/01/2027 pay   1240.95 int   66.22 princ   1174.73 bal    7227.43 
+     5 04/01/2027 pay   1240.95 int   56.76 princ   1184.19 bal    6043.24 
+     6 05/01/2027 pay   1240.95 int    47.3 princ   1193.65 bal    4849.59 
+     7 06/01/2027 pay   1240.95 int   37.84 princ   1203.11 bal    3646.48 
+     8 07/01/2027 pay   1240.95 int   28.38 princ   1212.57 bal    2433.91 
+     9 08/01/2027 pay   1240.95 int   18.92 princ   1222.03 bal    1211.88 
+    10 09/01/2027 pay   1240.95 int   29.07 princ   1211.88 bal        0.0 
+-- prepaid twin [NL-AME12141721-PPC] princ 8067.43 addon_tot 463.6 addon_rem 347.4977419344 payoff 8023.3822580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-02-01 amort 1046.36 made 2/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 12/14/2026 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 H
+     3 02/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 8067.43 -> 9567.43
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Addonint_Remaining: 347.4977419344 -> 404.2177419344
+   ~ Current_Payoff_Balance: 8023.3822580656 -> 9523.3822580656
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1240.95
+   ~ Amortized_Payment_Amount: 1046.36 -> 1240.95
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPT-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPT-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPT-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPT-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPT-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPT-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPT-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-PPT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-PPT-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPT-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPT-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPT-i1'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPT-i2-early'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 75.86, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPT-i2-early'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 970.5, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPT-i2-early'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPC-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPC-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPC-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPC-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [prepaid] only ALLOWED fields differ from the twin: PASS []
+   CHECK [prepaid] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [prepaid] Total_Payments_Made same as the twin: PASS twin 2, treated 2
+   CHECK [prepaid] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [prepaid] Curr_Maturity_Date same as the twin: PASS twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00
+   CHECK [prepaid] principal +X: PASS 
+   CHECK [prepaid] Addonint_Total +C and Addonint_Remaining +C: PASS C=56.72
+   CHECK [prepaid] unbilled installments collect old + X + C: PASS 9927.6 vs 9927.6
+   CHECK [prepaid] every unbilled installment is the new amount, the last within k cents: PASS [1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]
+   CHECK [prepaid] same number of installments, same dates: PASS 
+   CHECK [prepaid] reference findable on the loan: PASS 
+   CHECK [prepaid] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 56.72, '1250', '2120')]
+   CHECK [prepaid] every new transaction carries a GL entry: PASS []
+   CHECK [prepaid] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-PPU book: OK
+  [COMMIT] NL-AME12141721-PPU book: OK
+  [dry] NL-AME12141721-PPU pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPU pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPU pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPU pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPU bring current: OK
+  [COMMIT] NL-AME12141721-PPU bring current: OK
+  [dry] NL-AME12141721-PPUC book: OK
+  [COMMIT] NL-AME12141721-PPUC book: OK
+  [dry] NL-AME12141721-PPUC pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPUC pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPUC pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPUC pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPUC bring current: OK
+  [COMMIT] NL-AME12141721-PPUC bring current: OK
+  [dry] prepaid block on undo loan: OK
+  [COMMIT] prepaid block on undo loan: OK
+  [dry] prepaid undo: OK
+  [COMMIT] prepaid undo: OK
+  [dry] NL-AME12141721-PPUC bring current: OK
+  [COMMIT] NL-AME12141721-PPUC bring current: OK
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Last_Payment_Amount: 1046.36 -> 1500.0
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPU-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPU-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPU-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPU-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPU-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPU-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPU-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-PPU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-PPU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-PPU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 56.72, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-PPU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPU-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPU-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPU-i1'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-i2-early'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 75.86, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-i2-early'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 970.5, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-i2-early'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPUC-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPUC-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPUC-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPUC-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPUC-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPUC-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPUC-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [prepaid] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount']
+   CHECK [prepaid] undo returns the loan to its twin (schedule): PASS 
+   CHECK [prepaid] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}]
+  [dry] NL-AME12141721-PPT pay 9523.38 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPT pay 9523.38 12/14/2026: OK
+   payoff treated: paid 9523.38, principal left 44.05, payoff left 0.0022580656
+  [dry] NL-AME12141721-PPC pay 8023.38 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPC pay 8023.38 12/14/2026: OK
+   payoff twin: paid 8023.38, principal left 44.05, payoff left 0.0022580656
+   CHECK [prepaid] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 44.05, twin 44.05
+   CHECK [prepaid] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / first: booked, no installment due yet
+  [dry] NL-AME12141721-FIT book: OK
+  [COMMIT] NL-AME12141721-FIT book: OK
+  [dry] NL-AME12141721-FIT bring current: OK
+  [COMMIT] NL-AME12141721-FIT bring current: OK
+  [dry] NL-AME12141721-FIC book: OK
+  [COMMIT] NL-AME12141721-FIC book: OK
+  [dry] NL-AME12141721-FIC bring current: OK
+  [COMMIT] NL-AME12141721-FIC bring current: OK
+   effective date 12/14/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-FIT" EffectiveDate="12/14/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-FIT-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-FIT" EffectiveDate="12/14/2026" Amount="69.50" PaymentMethodReference="NL-AME12141721-FIT-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-FIT" PaymentAmount="1203.31" />
+</NLS>
+  [dry] first proposed block: OK
+  [COMMIT] first proposed block: OK
+   CHECK [first] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-FIC bring current: OK
+  [COMMIT] NL-AME12141721-FIC bring current: OK
+-- first treated after [NL-AME12141721-FIT] princ 11500.0 addon_tot 533.1 addon_rem 525.6626470587 payoff 11507.4373529413 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-10-14 next 2027-01-14 amort 1203.31 made 0/10
+     0 12/11/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/14/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     1 01/14/2027 pay   1203.31 int   96.93 princ   1106.38 bal   10393.62 
+     2 02/14/2027 pay   1203.31 int   87.23 princ   1116.08 bal    9277.54 
+     3 03/14/2027 pay   1203.31 int   77.54 princ   1125.77 bal    8151.77 
+     4 04/14/2027 pay   1203.31 int   67.85 princ   1135.46 bal    7016.31 
+     5 05/14/2027 pay   1203.31 int   58.16 princ   1145.15 bal    5871.16 
+     6 06/14/2027 pay   1203.31 int   48.46 princ   1154.85 bal    4716.31 
+     7 07/14/2027 pay   1203.31 int   38.77 princ   1164.54 bal    3551.77 
+     8 08/14/2027 pay   1203.31 int   29.08 princ   1174.23 bal    2377.54 
+     9 09/14/2027 pay   1203.31 int   19.39 princ   1183.92 bal    1193.62 
+    10 10/14/2027 pay   1203.31 int    9.69 princ   1193.62 bal        0.0 
+-- first twin [NL-AME12141721-FIC] princ 10000.0 addon_tot 463.6 addon_rem 456.1626470587 payoff 10007.4373529413 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-10-14 next 2027-01-14 amort 1046.36 made 0/10
+     0 12/11/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 01/14/2027 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 
+     2 02/14/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 03/14/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 04/14/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 05/14/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 06/14/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 07/14/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 08/14/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 09/14/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 10/14/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 533.1
+   ~ Addonint_Remaining: 456.1626470587 -> 525.6626470587
+   ~ Current_Payoff_Balance: 10007.4373529413 -> 11507.4373529413
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1203.31
+   ~ Amortized_Payment_Amount: 1046.36 -> 1203.31
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-FIT-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 69.5, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-FIT-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [first] only ALLOWED fields differ from the twin: PASS []
+   CHECK [first] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [first] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [first] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [first] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [first] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [first] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [first] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [first] Curr_Maturity_Date same as the twin: PASS twin 2027-10-14T00:00:00, treated 2027-10-14T00:00:00
+   CHECK [first] principal +X: PASS 
+   CHECK [first] Addonint_Total +C and Addonint_Remaining +C: PASS C=69.5
+   CHECK [first] unbilled installments collect old + X + C: PASS 12033.1 vs 12033.1
+   CHECK [first] every unbilled installment is the new amount, the last within k cents: PASS [1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31]
+   CHECK [first] same number of installments, same dates: PASS 
+   CHECK [first] reference findable on the loan: PASS 
+   CHECK [first] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 69.5, '1250', '2120')]
+   CHECK [first] every new transaction carries a GL entry: PASS []
+   CHECK [first] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-FIU book: OK
+  [COMMIT] NL-AME12141721-FIU book: OK
+  [dry] NL-AME12141721-FIU bring current: OK
+  [COMMIT] NL-AME12141721-FIU bring current: OK
+  [dry] NL-AME12141721-FIUC book: OK
+  [COMMIT] NL-AME12141721-FIUC book: OK
+  [dry] NL-AME12141721-FIUC bring current: OK
+  [COMMIT] NL-AME12141721-FIUC bring current: OK
+  [dry] first block on undo loan: OK
+  [COMMIT] first block on undo loan: OK
+  [dry] first undo: OK
+  [COMMIT] first undo: OK
+  [dry] NL-AME12141721-FIUC bring current: OK
+  [COMMIT] NL-AME12141721-FIUC bring current: OK
+   ~ Addonint_Total: 463.6 -> 533.1
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Last_Payment_Amount: 0.0 -> 1500.0
+   ~ Last_Payment_Date: None -> 2026-12-14T00:00:00
+   ~ +tx {'code': 100, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-FIU-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-14', 'amt': 69.5, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-FIU-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 220, 'eff': '2026-12-14', 'amt': 1500.0, 'desc': 'Principal Reduction', 'ref': 'NL-AME12141721-FIU-amd-undo-p', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 308, 'eff': '2026-12-14', 'amt': 69.5, 'desc': 'Unearned Addon Interest Reduction', 'ref': 'NL-AME12141721-FIU-amd-undo-i', 'dr': '2120', 'cr': '1250'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}
+   ~ +ph {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}
+   CHECK [first] undo returns the loan to its twin (balances): NOTE ['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']
+   CHECK [first] undo returns the loan to its twin (schedule): PASS 
+   CHECK [first] undo adds no payment-history rows: NOTE [{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}]
+  [dry] NL-AME12141721-FIT pay 11507.44 12/14/2026: OK
+  [COMMIT] NL-AME12141721-FIT pay 11507.44 12/14/2026: OK
+   payoff treated: paid 11507.44, principal left 0.0, payoff left 0.0
+  [dry] NL-AME12141721-FIC pay 10007.44 12/14/2026: OK
+  [COMMIT] NL-AME12141721-FIC pay 10007.44 12/14/2026: OK
+   payoff twin: paid 10007.44, principal left 0.0, payoff left 0.0
+   CHECK [first] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 0.0, twin 0.0
+   CHECK [first] quoted payoff closes the loan (NLS, both twins): PASS the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / current/yesterday: one installment paid, next bill not yet generated; effective yesterday, posted today (the usual production case: paid one day, posted the next)
+  [dry] NL-AME12141721-CUTD1 book: OK
+  [COMMIT] NL-AME12141721-CUTD1 book: OK
+  [dry] NL-AME12141721-CUTD1 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUTD1 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUTD1 bring current: OK
+  [COMMIT] NL-AME12141721-CUTD1 bring current: OK
+  [dry] NL-AME12141721-CUCD1 book: OK
+  [COMMIT] NL-AME12141721-CUCD1 book: OK
+  [dry] NL-AME12141721-CUCD1 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUCD1 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUCD1 bring current: OK
+  [COMMIT] NL-AME12141721-CUCD1 bring current: OK
+   effective date 12/13/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-CUTD1" EffectiveDate="12/13/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-CUTD1-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-CUTD1" EffectiveDate="12/13/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-CUTD1-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-CUTD1" PaymentAmount="1220.04" />
+</NLS>
+  [dry] current/yesterday proposed block: OK
+  [COMMIT] current/yesterday proposed block: OK
+   CHECK [current/yesterday] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-CUCD1 bring current: OK
+  [COMMIT] NL-AME12141721-CUCD1 bring current: OK
+-- current/yesterday treated after [NL-AME12141721-CUTD1] princ 10537.93 addon_tot 526.72 addon_rem 410.6177419344 payoff 10569.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1220.04 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     0 12/13/2026 pay       0.0 int     0.0 princ       0.0 bal   10537.93 H
+     2 01/01/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/01/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/01/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/01/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/01/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/01/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/01/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/01/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/01/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- current/yesterday twin [NL-AME12141721-CUCD1] princ 9037.93 addon_tot 463.6 addon_rem 347.4977419344 payoff 9069.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1046.36 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 01/01/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 9037.93 -> 10537.93
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 347.4977419344 -> 410.6177419344
+   ~ Current_Payoff_Balance: 9069.7422580656 -> 10569.7422580656
+   ~ Current_Note_Amount: 10000.0 -> 10537.93
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUTD1-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUTD1-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUTD1-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUTD1-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-13', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-CUTD1-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-13', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-CUTD1-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD1-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD1-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD1-i1'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUCD1-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUCD1-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUCD1-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUCD1-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [current/yesterday] only ALLOWED fields differ from the twin: PASS []
+   CHECK [current/yesterday] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/yesterday] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/yesterday] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/yesterday] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/yesterday] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [current/yesterday] Total_Payments_Made same as the twin: PASS twin 1, treated 1
+   CHECK [current/yesterday] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [current/yesterday] Curr_Maturity_Date same as the twin: PASS twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00
+   CHECK [current/yesterday] principal +X: PASS 
+   CHECK [current/yesterday] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [current/yesterday] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [current/yesterday] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [current/yesterday] same number of installments, same dates: PASS 
+   CHECK [current/yesterday] reference findable on the loan: PASS 
+   CHECK [current/yesterday] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [current/yesterday] every new transaction carries a GL entry: PASS []
+   CHECK [current/yesterday] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-CUTD1 pay 10569.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUTD1 pay 10569.74 12/14/2026: OK
+   payoff treated: paid 10569.74, principal left 54.38, payoff left 0.0022580656
+  [dry] NL-AME12141721-CUCD1 pay 9069.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUCD1 pay 9069.74 12/14/2026: OK
+   payoff twin: paid 9069.74, principal left 44.05, payoff left 0.0022580656
+   CHECK [current/yesterday] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 54.38, twin 44.05
+   CHECK [current/yesterday] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / billed/yesterday: next installment already billed (due within 10 days), nothing past due; effective yesterday, posted today (the usual production case: paid one day, posted the next)
+  [dry] NL-AME12141721-BITD1 book: OK
+  [COMMIT] NL-AME12141721-BITD1 book: OK
+  [dry] NL-AME12141721-BITD1 bring current: OK
+  [COMMIT] NL-AME12141721-BITD1 bring current: OK
+  [dry] NL-AME12141721-BICD1 book: OK
+  [COMMIT] NL-AME12141721-BICD1 book: OK
+  [dry] NL-AME12141721-BICD1 bring current: OK
+  [COMMIT] NL-AME12141721-BICD1 bring current: OK
+   effective date 12/13/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-BITD1" EffectiveDate="12/13/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-BITD1-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-BITD1" EffectiveDate="12/13/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-BITD1-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-BITD1" PaymentAmount="1220.04" />
+</NLS>
+  [dry] billed/yesterday proposed block: OK
+  [COMMIT] billed/yesterday proposed block: OK
+   CHECK [billed/yesterday] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-BICD1 bring current: OK
+  [COMMIT] NL-AME12141721-BICD1 bring current: OK
+-- billed/yesterday treated after [NL-AME12141721-BITD1] princ 11500.0 addon_tot 526.72 addon_rem 459.2879999992 payoff 11567.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1220.04 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/13/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal   10537.93 
+     2 01/20/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/20/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/20/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/20/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/20/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/20/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/20/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/20/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/20/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- billed/yesterday twin [NL-AME12141721-BICD1] princ 10000.0 addon_tot 463.6 addon_rem 396.1679999992 payoff 10067.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1046.36 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 
+     2 01/20/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/20/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/20/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/20/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/20/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/20/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/20/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/20/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/20/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 396.1679999992 -> 459.2879999992
+   ~ Current_Payoff_Balance: 10067.4320000008 -> 11567.4320000008
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 100, 'eff': '2026-12-13', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-BITD1-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-13', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-BITD1-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [billed/yesterday] only ALLOWED fields differ from the twin: PASS []
+   CHECK [billed/yesterday] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/yesterday] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/yesterday] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/yesterday] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/yesterday] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [billed/yesterday] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [billed/yesterday] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [billed/yesterday] Curr_Maturity_Date same as the twin: PASS twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00
+   CHECK [billed/yesterday] principal +X: PASS 
+   CHECK [billed/yesterday] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [billed/yesterday] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [billed/yesterday] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [billed/yesterday] same number of installments, same dates: PASS 
+   CHECK [billed/yesterday] reference findable on the loan: PASS 
+   CHECK [billed/yesterday] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [billed/yesterday] every new transaction carries a GL entry: PASS []
+   CHECK [billed/yesterday] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-BITD1 pay 11567.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BITD1 pay 11567.43 12/14/2026: OK
+   payoff treated: paid 11567.43, principal left 0.0, payoff left 0.0
+  [dry] NL-AME12141721-BICD1 pay 10067.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BICD1 pay 10067.43 12/14/2026: OK
+   payoff twin: paid 10067.43, principal left 0.0, payoff left 0.0
+   CHECK [billed/yesterday] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 0.0, twin 0.0
+   CHECK [billed/yesterday] quoted payoff closes the loan (NLS, both twins): PASS the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / delinquent/yesterday: two installments past due with a late fee; effective yesterday, posted today (the usual production case: paid one day, posted the next)
+  [dry] NL-AME12141721-DQTD1 book: OK
+  [COMMIT] NL-AME12141721-DQTD1 book: OK
+  [dry] NL-AME12141721-DQTD1 bring current: OK
+  [COMMIT] NL-AME12141721-DQTD1 bring current: OK
+  [dry] NL-AME12141721-DQCD1 book: OK
+  [COMMIT] NL-AME12141721-DQCD1 book: OK
+  [dry] NL-AME12141721-DQCD1 bring current: OK
+  [COMMIT] NL-AME12141721-DQCD1 bring current: OK
+   effective date 12/13/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-DQTD1" EffectiveDate="12/13/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-DQTD1-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-DQTD1" EffectiveDate="12/13/2026" Amount="56.72" PaymentMethodReference="NL-AME12141721-DQTD1-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-DQTD1" PaymentAmount="1240.95" />
+</NLS>
+  [dry] delinquent/yesterday proposed block: OK
+  [COMMIT] delinquent/yesterday proposed block: OK
+   CHECK [delinquent/yesterday] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-DQCD1 bring current: OK
+  [COMMIT] NL-AME12141721-DQCD1 bring current: OK
+-- delinquent/yesterday treated after [NL-AME12141721-DQTD1] princ 11500.0 addon_tot 520.32 addon_rem 331.892903224 payoff 11740.747096776 due 2145.04 past_due 2145.04 late 52.32 susp 0.0 mat 2027-08-01 next 2027-01-01 amort 1240.95 made 0/10
+     0 10/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/13/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     2 12/14/2026 pay   2145.04 int  160.15 princ   1932.57 bal    9567.43 
+     3 01/01/2027 pay   1240.95 int   75.68 princ   1165.27 bal    8402.16 
+     4 02/01/2027 pay   1240.95 int   66.22 princ   1174.73 bal    7227.43 
+     5 03/01/2027 pay   1240.95 int   56.76 princ   1184.19 bal    6043.24 
+     6 04/01/2027 pay   1240.95 int    47.3 princ   1193.65 bal    4849.59 
+     7 05/01/2027 pay   1240.95 int   37.84 princ   1203.11 bal    3646.48 
+     8 06/01/2027 pay   1240.95 int   28.38 princ   1212.57 bal    2433.91 
+     9 07/01/2027 pay   1240.95 int   18.92 princ   1222.03 bal    1211.88 
+    10 08/01/2027 pay   1240.95 int   29.07 princ   1211.88 bal        0.0 
+-- delinquent/yesterday twin [NL-AME12141721-DQCD1] princ 10000.0 addon_tot 463.6 addon_rem 275.172903224 payoff 10240.747096776 due 2145.04 past_due 2145.04 late 52.32 susp 0.0 mat 2027-08-01 next 2027-01-01 amort 1046.36 made 0/10
+     0 10/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     2 12/14/2026 pay   2145.04 int  160.15 princ   1932.57 bal    8067.43 
+     3 01/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 02/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 03/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 04/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 05/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 06/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 07/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 08/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Addonint_Remaining: 275.172903224 -> 331.892903224
+   ~ Current_Payoff_Balance: 10240.747096776 -> 11740.747096776
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1240.95
+   ~ Amortized_Payment_Amount: 1046.36 -> 1240.95
+   ~ +tx {'code': 100, 'eff': '2026-12-13', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-DQTD1-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-13', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-DQTD1-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [delinquent/yesterday] only ALLOWED fields differ from the twin: PASS []
+   CHECK [delinquent/yesterday] Total_Past_Due_Balance same as the twin: PASS twin 2145.04, treated 2145.04
+   CHECK [delinquent/yesterday] Current_Late_Charge_Balance same as the twin: PASS twin 52.32, treated 52.32
+   CHECK [delinquent/yesterday] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [delinquent/yesterday] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [delinquent/yesterday] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [delinquent/yesterday] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [delinquent/yesterday] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [delinquent/yesterday] Curr_Maturity_Date same as the twin: PASS twin 2027-08-01T00:00:00, treated 2027-08-01T00:00:00
+   CHECK [delinquent/yesterday] principal +X: PASS 
+   CHECK [delinquent/yesterday] Addonint_Total +C and Addonint_Remaining +C: PASS C=56.72
+   CHECK [delinquent/yesterday] unbilled installments collect old + X + C: PASS 9927.6 vs 9927.6
+   CHECK [delinquent/yesterday] every unbilled installment is the new amount, the last within k cents: PASS [1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]
+   CHECK [delinquent/yesterday] same number of installments, same dates: PASS 
+   CHECK [delinquent/yesterday] reference findable on the loan: PASS 
+   CHECK [delinquent/yesterday] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 56.72, '1250', '2120')]
+   CHECK [delinquent/yesterday] every new transaction carries a GL entry: PASS []
+   CHECK [delinquent/yesterday] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-DQTD1 pay 11740.75 12/14/2026: OK
+  [COMMIT] NL-AME12141721-DQTD1 pay 11740.75 12/14/2026: OK
+   payoff treated: paid 11740.75, principal left 47.4, payoff left -0.002903224
+  [dry] NL-AME12141721-DQCD1 pay 10240.75 12/14/2026: OK
+  [COMMIT] NL-AME12141721-DQCD1 pay 10240.75 12/14/2026: OK
+   payoff twin: paid 10240.75, principal left 39.15, payoff left -0.002903224
+   CHECK [delinquent/yesterday] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 47.4, twin 39.15
+   CHECK [delinquent/yesterday] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / billed/before-bill: next installment already billed (due within 10 days), nothing past due; effective before NLS generated the bill now outstanding
+  [dry] NL-AME12141721-BITD2 book: OK
+  [COMMIT] NL-AME12141721-BITD2 book: OK
+  [dry] NL-AME12141721-BITD2 bring current: OK
+  [COMMIT] NL-AME12141721-BITD2 bring current: OK
+  [dry] NL-AME12141721-BICD2 book: OK
+  [COMMIT] NL-AME12141721-BICD2 book: OK
+  [dry] NL-AME12141721-BICD2 bring current: OK
+  [COMMIT] NL-AME12141721-BICD2 bring current: OK
+   effective date 12/08/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-BITD2" EffectiveDate="12/08/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-BITD2-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-BITD2" EffectiveDate="12/08/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-BITD2-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-BITD2" PaymentAmount="1220.04" />
+</NLS>
+  [dry] billed/before-bill proposed block: OK
+  [COMMIT] billed/before-bill proposed block: OK
+   CHECK [billed/before-bill] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-BICD2 bring current: OK
+  [COMMIT] NL-AME12141721-BICD2 bring current: OK
+-- billed/before-bill treated after [NL-AME12141721-BITD2] princ 11500.0 addon_tot 526.72 addon_rem 459.2879999992 payoff 11567.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1220.04 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 12/08/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal   10537.93 
+     2 01/20/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/20/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/20/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/20/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/20/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/20/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/20/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/20/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/20/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- billed/before-bill twin [NL-AME12141721-BICD2] princ 10000.0 addon_tot 463.6 addon_rem 396.1679999992 payoff 10067.4320000008 due 1046.36 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1046.36 made 0/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/20/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 
+     2 01/20/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/20/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/20/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/20/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/20/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/20/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/20/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/20/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/20/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 10000.0 -> 11500.0
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 396.1679999992 -> 459.2879999992
+   ~ Current_Payoff_Balance: 10067.4320000008 -> 11567.4320000008
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 100, 'eff': '2026-12-08', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-BITD2-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-08', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-BITD2-amd-i', 'dr': '1250', 'cr': '2120'}
+   CHECK [billed/before-bill] only ALLOWED fields differ from the twin: PASS []
+   CHECK [billed/before-bill] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/before-bill] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/before-bill] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/before-bill] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/before-bill] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [billed/before-bill] Total_Payments_Made same as the twin: PASS twin 0, treated 0
+   CHECK [billed/before-bill] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [billed/before-bill] Curr_Maturity_Date same as the twin: PASS twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00
+   CHECK [billed/before-bill] principal +X: PASS 
+   CHECK [billed/before-bill] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [billed/before-bill] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [billed/before-bill] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [billed/before-bill] same number of installments, same dates: PASS 
+   CHECK [billed/before-bill] reference findable on the loan: PASS 
+   CHECK [billed/before-bill] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [billed/before-bill] every new transaction carries a GL entry: PASS []
+   CHECK [billed/before-bill] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-BITD2 pay 11567.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BITD2 pay 11567.43 12/14/2026: OK
+   payoff treated: paid 11567.43, principal left 0.0, payoff left 0.0
+  [dry] NL-AME12141721-BICD2 pay 10067.43 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BICD2 pay 10067.43 12/14/2026: OK
+   payoff twin: paid 10067.43, principal left 0.0, payoff left 0.0
+   CHECK [billed/before-bill] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 0.0, twin 0.0
+   CHECK [billed/before-bill] quoted payoff closes the loan (NLS, both twins): PASS the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / current/before-payment: one installment paid, next bill not yet generated; effective before a payment NLS already applied
+  [dry] NL-AME12141721-CUTD3 book: OK
+  [COMMIT] NL-AME12141721-CUTD3 book: OK
+  [dry] NL-AME12141721-CUTD3 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUTD3 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUTD3 bring current: OK
+  [COMMIT] NL-AME12141721-CUTD3 bring current: OK
+  [dry] NL-AME12141721-CUCD3 book: OK
+  [COMMIT] NL-AME12141721-CUCD3 book: OK
+  [dry] NL-AME12141721-CUCD3 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUCD3 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUCD3 bring current: OK
+  [COMMIT] NL-AME12141721-CUCD3 bring current: OK
+   effective date 11/30/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-CUTD3" EffectiveDate="11/30/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-CUTD3-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-CUTD3" EffectiveDate="11/30/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-CUTD3-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-CUTD3" PaymentAmount="1220.04" />
+</NLS>
+  [dry] current/before-payment proposed block: OK
+  [COMMIT] current/before-payment proposed block: OK
+   CHECK [current/before-payment] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-CUCD3 bring current: OK
+  [COMMIT] NL-AME12141721-CUCD3 bring current: OK
+-- current/before-payment treated after [NL-AME12141721-CUTD3] princ 10537.93 addon_tot 526.72 addon_rem 410.6177419344 payoff 10569.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1220.04 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     0 11/30/2026 pay       0.0 int     0.0 princ       0.0 bal    11500.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal   10537.93 H
+     2 01/01/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/01/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/01/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/01/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/01/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/01/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/01/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/01/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/01/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- current/before-payment twin [NL-AME12141721-CUCD3] princ 9037.93 addon_tot 463.6 addon_rem 347.4977419344 payoff 9069.7422580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-01-01 amort 1046.36 made 1/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 01/01/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 9037.93 -> 10537.93
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 347.4977419344 -> 410.6177419344
+   ~ Current_Payoff_Balance: 9069.7422580656 -> 10569.7422580656
+   ~ Current_Note_Amount: 10000.0 -> 10537.93
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUTD3-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUTD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUTD3-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUTD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-11-30', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-CUTD3-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-11-30', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-CUTD3-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD3-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD3-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-CUTD3-i1'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-CUCD3-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-CUCD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-CUCD3-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-CUCD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [current/before-payment] only ALLOWED fields differ from the twin: PASS []
+   CHECK [current/before-payment] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/before-payment] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/before-payment] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/before-payment] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [current/before-payment] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [current/before-payment] Total_Payments_Made same as the twin: PASS twin 1, treated 1
+   CHECK [current/before-payment] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [current/before-payment] Curr_Maturity_Date same as the twin: PASS twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00
+   CHECK [current/before-payment] principal +X: PASS 
+   CHECK [current/before-payment] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [current/before-payment] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [current/before-payment] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [current/before-payment] same number of installments, same dates: PASS 
+   CHECK [current/before-payment] reference findable on the loan: PASS 
+   CHECK [current/before-payment] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [current/before-payment] every new transaction carries a GL entry: PASS []
+   CHECK [current/before-payment] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-CUTD3 pay 10569.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUTD3 pay 10569.74 12/14/2026: OK
+   payoff treated: paid 10569.74, principal left 54.38, payoff left 0.0022580656
+  [dry] NL-AME12141721-CUCD3 pay 9069.74 12/14/2026: OK
+  [COMMIT] NL-AME12141721-CUCD3 pay 9069.74 12/14/2026: OK
+   payoff twin: paid 9069.74, principal left 44.05, payoff left 0.0022580656
+   CHECK [current/before-payment] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 54.38, twin 44.05
+   CHECK [current/before-payment] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / prepaid/before-payment: one installment paid and the next paid early; effective before a payment NLS already applied
+  [dry] NL-AME12141721-PPTD3 book: OK
+  [COMMIT] NL-AME12141721-PPTD3 book: OK
+  [dry] NL-AME12141721-PPTD3 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPTD3 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPTD3 pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPTD3 pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPTD3 bring current: OK
+  [COMMIT] NL-AME12141721-PPTD3 bring current: OK
+  [dry] NL-AME12141721-PPCD3 book: OK
+  [COMMIT] NL-AME12141721-PPCD3 book: OK
+  [dry] NL-AME12141721-PPCD3 pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-PPCD3 pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-PPCD3 pay 1046.36 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPCD3 pay 1046.36 12/14/2026: OK
+  [dry] NL-AME12141721-PPCD3 bring current: OK
+  [COMMIT] NL-AME12141721-PPCD3 bring current: OK
+   effective date 12/13/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-PPTD3" EffectiveDate="12/13/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-PPTD3-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-PPTD3" EffectiveDate="12/13/2026" Amount="56.72" PaymentMethodReference="NL-AME12141721-PPTD3-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-PPTD3" PaymentAmount="1240.95" />
+</NLS>
+  [dry] prepaid/before-payment proposed block: OK
+  [COMMIT] prepaid/before-payment proposed block: OK
+   CHECK [prepaid/before-payment] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-PPCD3 bring current: OK
+  [COMMIT] NL-AME12141721-PPCD3 bring current: OK
+-- prepaid/before-payment treated after [NL-AME12141721-PPTD3] princ 9567.43 addon_tot 520.32 addon_rem 404.2177419344 payoff 9523.3822580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-02-01 amort 1240.95 made 2/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     0 12/13/2026 pay       0.0 int     0.0 princ       0.0 bal   10537.93 H
+     2 12/14/2026 pay   1046.36 int   75.86 princ     970.5 bal    9567.43 H
+     3 02/01/2027 pay   1240.95 int   75.68 princ   1165.27 bal    8402.16 
+     4 03/01/2027 pay   1240.95 int   66.22 princ   1174.73 bal    7227.43 
+     5 04/01/2027 pay   1240.95 int   56.76 princ   1184.19 bal    6043.24 
+     6 05/01/2027 pay   1240.95 int    47.3 princ   1193.65 bal    4849.59 
+     7 06/01/2027 pay   1240.95 int   37.84 princ   1203.11 bal    3646.48 
+     8 07/01/2027 pay   1240.95 int   28.38 princ   1212.57 bal    2433.91 
+     9 08/01/2027 pay   1240.95 int   18.92 princ   1222.03 bal    1211.88 
+    10 09/01/2027 pay   1240.95 int   29.07 princ   1211.88 bal        0.0 
+-- prepaid/before-payment twin [NL-AME12141721-PPCD3] princ 8067.43 addon_tot 463.6 addon_rem 347.4977419344 payoff 8023.3822580656 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-01 next 2027-02-01 amort 1046.36 made 2/10
+     0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/01/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 12/14/2026 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 H
+     3 02/01/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/01/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/01/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/01/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/01/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/01/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/01/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/01/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 8067.43 -> 9567.43
+   ~ Addonint_Total: 463.6 -> 520.32
+   ~ Addonint_Remaining: 347.4977419344 -> 404.2177419344
+   ~ Current_Payoff_Balance: 8023.3822580656 -> 9523.3822580656
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1240.95
+   ~ Amortized_Payment_Amount: 1046.36 -> 1240.95
+   ~ +tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPTD3-i1', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPTD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPTD3-i1', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPTD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPTD3-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPTD3-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPTD3-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPTD3-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 100, 'eff': '2026-12-13', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-PPTD3-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-13', 'amt': 56.72, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-PPTD3-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPTD3-i1'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPTD3-i1'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-01', 'ref': 'NL-AME12141721-PPTD3-i1'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPTD3-i2-early'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 75.86, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPTD3-i2-early'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 970.5, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPTD3-i2-early'}
+   ~ -tx {'code': 202, 'eff': '2026-12-01', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPCD3-i1', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-01', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPCD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-01', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPCD3-i1', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPCD3-i1', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 202, 'eff': '2026-12-14', 'amt': 75.86, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-PPCD3-i2-early', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-14', 'amt': 75.23, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-PPCD3-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-14', 'amt': 970.5, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-PPCD3-i2-early', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-PPCD3-i2-early', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [prepaid/before-payment] only ALLOWED fields differ from the twin: PASS []
+   CHECK [prepaid/before-payment] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid/before-payment] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid/before-payment] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid/before-payment] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [prepaid/before-payment] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [prepaid/before-payment] Total_Payments_Made same as the twin: PASS twin 2, treated 2
+   CHECK [prepaid/before-payment] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [prepaid/before-payment] Curr_Maturity_Date same as the twin: PASS twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00
+   CHECK [prepaid/before-payment] principal +X: PASS 
+   CHECK [prepaid/before-payment] Addonint_Total +C and Addonint_Remaining +C: PASS C=56.72
+   CHECK [prepaid/before-payment] unbilled installments collect old + X + C: PASS 9927.6 vs 9927.6
+   CHECK [prepaid/before-payment] every unbilled installment is the new amount, the last within k cents: PASS [1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]
+   CHECK [prepaid/before-payment] same number of installments, same dates: PASS 
+   CHECK [prepaid/before-payment] reference findable on the loan: PASS 
+   CHECK [prepaid/before-payment] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 56.72, '1250', '2120')]
+   CHECK [prepaid/before-payment] every new transaction carries a GL entry: PASS []
+   CHECK [prepaid/before-payment] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-PPTD3 pay 9523.38 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPTD3 pay 9523.38 12/14/2026: OK
+   payoff treated: paid 9523.38, principal left 44.05, payoff left 0.0022580656
+  [dry] NL-AME12141721-PPCD3 pay 8023.38 12/14/2026: OK
+  [COMMIT] NL-AME12141721-PPCD3 pay 8023.38 12/14/2026: OK
+   payoff twin: paid 8023.38, principal left 44.05, payoff left 0.0022580656
+   CHECK [prepaid/before-payment] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 44.05, twin 44.05
+   CHECK [prepaid/before-payment] quoted payoff closes the loan (NLS, both twins): NOTE the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+
+##### amendment / billed/late-payment: next installment already billed (due within 10 days), nothing past due; a payment dated before the block posts after it
+  [dry] NL-AME12141721-BITD4 book: OK
+  [COMMIT] NL-AME12141721-BITD4 book: OK
+  [dry] NL-AME12141721-BITD4 bring current: OK
+  [COMMIT] NL-AME12141721-BITD4 bring current: OK
+  [dry] NL-AME12141721-BICD4 book: OK
+  [COMMIT] NL-AME12141721-BICD4 book: OK
+  [dry] NL-AME12141721-BICD4 bring current: OK
+  [COMMIT] NL-AME12141721-BICD4 bring current: OK
+   effective date 12/13/2026, posted 12/14/2026
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <ADVANCEPRINCIPAL LoanNumber="NL-AME12141721-BITD4" EffectiveDate="12/13/2026" Amount="1500.00" PaymentMethodReference="NL-AME12141721-BITD4-amd-p" />
+    <TRANSACTIONCODE TransactionCode="110" LoanNumber="NL-AME12141721-BITD4" EffectiveDate="12/13/2026" Amount="63.12" PaymentMethodReference="NL-AME12141721-BITD4-amd-i" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="NL-AME12141721-BITD4" PaymentAmount="1220.04" />
+</NLS>
+  [dry] billed/late-payment proposed block: OK
+  [COMMIT] billed/late-payment proposed block: OK
+   CHECK [billed/late-payment] NLS accepts the block: PASS 
+  [dry] NL-AME12141721-BITD4 pay 1046.36 12/13/2026: OK
+  [COMMIT] NL-AME12141721-BITD4 pay 1046.36 12/13/2026: OK
+  [dry] NL-AME12141721-BICD4 pay 1046.36 12/13/2026: OK
+  [COMMIT] NL-AME12141721-BICD4 pay 1046.36 12/13/2026: OK
+  [dry] NL-AME12141721-BICD4 bring current: OK
+  [COMMIT] NL-AME12141721-BICD4 bring current: OK
+-- billed/late-payment treated after [NL-AME12141721-BITD4] princ 10537.93 addon_tot 526.72 addon_rem 459.2879999992 payoff 10521.0720000008 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1220.04 made 1/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/13/2026 pay   1046.36 int   84.29 princ    962.07 bal   10537.93 H
+     2 01/20/2027 pay   1220.04 int   86.19 princ   1133.85 bal    9404.08 
+     3 02/20/2027 pay   1220.04 int   76.61 princ   1143.43 bal    8260.65 
+     4 03/20/2027 pay   1220.04 int   67.04 princ    1153.0 bal    7107.65 
+     5 04/20/2027 pay   1220.04 int   57.46 princ   1162.58 bal    5945.07 
+     6 05/20/2027 pay   1220.04 int   47.88 princ   1172.16 bal    4772.91 
+     7 06/20/2027 pay   1220.04 int   38.31 princ   1181.73 bal    3591.18 
+     8 07/20/2027 pay   1220.04 int   28.73 princ   1191.31 bal    2399.87 
+     9 08/20/2027 pay   1220.04 int   19.15 princ   1200.89 bal    1198.98 
+    10 09/20/2027 pay   1220.04 int   21.06 princ   1198.98 bal        0.0 
+-- billed/late-payment twin [NL-AME12141721-BICD4] princ 9037.93 addon_tot 463.6 addon_rem 396.1679999992 payoff 9021.0720000008 due 0.0 past_due 0.0 late 0.0 susp 0.0 mat 2027-09-20 next 2027-01-20 amort 1046.36 made 1/10
+     0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal    10000.0 H
+     1 12/13/2026 pay   1046.36 int   84.29 princ    962.07 bal    9037.93 H
+     2 01/20/2027 pay   1046.36 int   75.86 princ     970.5 bal    8067.43 
+     3 02/20/2027 pay   1046.36 int   67.43 princ    978.93 bal     7088.5 
+     4 03/20/2027 pay   1046.36 int    59.0 princ    987.36 bal    6101.14 
+     5 04/20/2027 pay   1046.36 int   50.57 princ    995.79 bal    5105.35 
+     6 05/20/2027 pay   1046.36 int   42.15 princ   1004.21 bal    4101.14 
+     7 06/20/2027 pay   1046.36 int   33.72 princ   1012.64 bal     3088.5 
+     8 07/20/2027 pay   1046.36 int   25.29 princ   1021.07 bal    2067.43 
+     9 08/20/2027 pay   1046.36 int   16.86 princ    1029.5 bal    1037.93 
+    10 09/20/2027 pay   1046.36 int    8.43 princ   1037.93 bal        0.0 
+   ~ Current_Principal_Balance: 9037.93 -> 10537.93
+   ~ Addonint_Total: 463.6 -> 526.72
+   ~ Addonint_Remaining: 396.1679999992 -> 459.2879999992
+   ~ Current_Payoff_Balance: 9021.0720000008 -> 10521.0720000008
+   ~ Current_Note_Amount: 10000.0 -> 11500.0
+   ~ Next_Payment_Total_Amount: 1046.36 -> 1220.04
+   ~ Amortized_Payment_Amount: 1046.36 -> 1220.04
+   ~ +tx {'code': 100, 'eff': '2026-12-13', 'amt': 1500.0, 'desc': 'Principal Advance', 'ref': 'NL-AME12141721-BITD4-amd-p', 'dr': '1200', 'cr': '1022'}
+   ~ +tx {'code': 110, 'eff': '2026-12-13', 'amt': 63.12, 'desc': 'Precomputed Interest', 'ref': 'NL-AME12141721-BITD4-amd-i', 'dr': '1250', 'cr': '2120'}
+   ~ +tx {'code': 202, 'eff': '2026-12-13', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-BITD4-late', 'dr': '1015', 'cr': '1250'}
+   ~ +tx {'code': 214, 'eff': '2026-12-13', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-BITD4-late', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +tx {'code': 200, 'eff': '2026-12-13', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-BITD4-late', 'dr': '1015', 'cr': '1200'}
+   ~ +tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-BITD4-late', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ +ph {'code': 0, 'desc': 'PAYMENT', 'amt': 1046.36, 'date': '2026-12-13', 'ref': 'NL-AME12141721-BITD4-late'}
+   ~ +ph {'code': 202, 'desc': 'Interest Payment', 'amt': 84.29, 'date': '2026-12-13', 'ref': 'NL-AME12141721-BITD4-late'}
+   ~ +ph {'code': 200, 'desc': 'Principal Payment', 'amt': 962.07, 'date': '2026-12-13', 'ref': 'NL-AME12141721-BITD4-late'}
+   ~ -tx {'code': 202, 'eff': '2026-12-13', 'amt': 84.29, 'desc': 'Interest Payment', 'ref': 'NL-AME12141721-BICD4-late', 'dr': '1015', 'cr': '1250'}
+   ~ -tx {'code': 214, 'eff': '2026-12-13', 'amt': 83.25, 'desc': 'Rule of 78s Actuarial Payment', 'ref': 'NL-AME12141721-BICD4-late', 'dr': 'NONE', 'cr': 'NONE'}
+   ~ -tx {'code': 200, 'eff': '2026-12-13', 'amt': 962.07, 'desc': 'Principal Payment', 'ref': 'NL-AME12141721-BICD4-late', 'dr': '1015', 'cr': '1200'}
+   ~ -tx {'code': 10, 'eff': '2026-12-14', 'amt': 1046.36, 'desc': 'Trust Deposit', 'ref': 'NL-AME12141721-BICD4-late', 'dr': 'NONE', 'cr': 'NONE'}
+   CHECK [billed/late-payment] only ALLOWED fields differ from the twin: PASS []
+   CHECK [billed/late-payment] Total_Past_Due_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/late-payment] Current_Late_Charge_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/late-payment] Current_Suspense same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/late-payment] Current_Fees_Balance same as the twin: PASS twin 0.0, treated 0.0
+   CHECK [billed/late-payment] Current_Interest_Rate same as the twin: PASS twin 9.99, treated 9.99
+   CHECK [billed/late-payment] Total_Payments_Made same as the twin: PASS twin 1, treated 1
+   CHECK [billed/late-payment] Total_Payments same as the twin: PASS twin 10, treated 10
+   CHECK [billed/late-payment] Curr_Maturity_Date same as the twin: PASS twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00
+   CHECK [billed/late-payment] principal +X: PASS 
+   CHECK [billed/late-payment] Addonint_Total +C and Addonint_Remaining +C: PASS C=63.12
+   CHECK [billed/late-payment] unbilled installments collect old + X + C: PASS 10980.36 vs 10980.36
+   CHECK [billed/late-payment] every unbilled installment is the new amount, the last within k cents: PASS [1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]
+   CHECK [billed/late-payment] same number of installments, same dates: PASS 
+   CHECK [billed/late-payment] reference findable on the loan: PASS 
+   CHECK [billed/late-payment] TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120: PASS 
+   GL of the new transactions: [(100, 1500.0, '1200', '1022'), (110, 63.12, '1250', '2120')]
+   CHECK [billed/late-payment] every new transaction carries a GL entry: PASS []
+   CHECK [billed/late-payment] no new rows in payment history (the borrower portal reads it): PASS []
+  [dry] NL-AME12141721-BITD4 pay 10521.07 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BITD4 pay 10521.07 12/14/2026: OK
+   payoff treated: paid 10521.07, principal left 0.0, payoff left 0.0
+  [dry] NL-AME12141721-BICD4 pay 9021.07 12/14/2026: OK
+  [COMMIT] NL-AME12141721-BICD4 pay 9021.07 12/14/2026: OK
+   payoff twin: paid 9021.07, principal left 0.0, payoff left 0.0
+   CHECK [billed/late-payment] quoted payoff ends the treated loan the way it ends the twin: PASS principal left: treated 0.0, twin 0.0
+   CHECK [billed/late-payment] quoted payoff closes the loan (NLS, both twins): PASS the twin stays open too: NLS payoff behaviour (TD-0032), not the block
+  [dry] NL-AME12141721-CUA book: OK
+  [COMMIT] NL-AME12141721-CUA book: OK
+  [dry] NL-AME12141721-CUA pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUA pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUA bring current: OK
+  [COMMIT] NL-AME12141721-CUA bring current: OK
+  [COMMIT] atomic: misspelled attribute: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 289}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'MISSPELLED ATTRIBUTE: ADVANCEPRINCIPAL:Amnt', 'data': None}], 'payload': {'data': '<IMPORTERROR>\r\n<Error>MISSPELLED ATTRIBUTE: ADVANCEPRINCIPAL:Amnt</E
+   CHECK [all] a block with one bad attribute is refused and posts nothing: PASS []
+  [dry] NL-AME12141721-CUD book: OK
+  [COMMIT] NL-AME12141721-CUD book: OK
+  [dry] NL-AME12141721-CUD pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUD pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUD bring current: OK
+  [COMMIT] NL-AME12141721-CUD bring current: OK
+  [dry] dup: first: OK
+  [COMMIT] dup: first: OK
+  [dry] dup: second, same references: OK
+  [COMMIT] dup: second, same references: OK
+   CHECK [all] NLS refuses the same block twice: NOTE NLS accepted it twice: the code must look for its references before posting
+  [dry] NL-AME12141721-CUP book: OK
+  [COMMIT] NL-AME12141721-CUP book: OK
+  [dry] NL-AME12141721-CUP pay 1046.36 12/01/2026: OK
+  [COMMIT] NL-AME12141721-CUP pay 1046.36 12/01/2026: OK
+  [dry] NL-AME12141721-CUP bring current: OK
+  [COMMIT] NL-AME12141721-CUP bring current: OK
+  [dry] probe: zero principal: OK
+   CHECK [all] NLS refuses: zero principal: NOTE accepted: the code must refuse it (listed as a guard)
+  [dry] probe: negative principal: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 614}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCIPAL (LoanNumber=NL-AME12141721-CUP): Invalid Amount.', 'data': None}], 'payload': {'data': '<IMPORTERROR>\r\n<TRANSACTIONS>\r\n<Error>ADVANC
+   CHECK [all] NLS refuses: negative principal: PASS API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 614}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI
+  [dry] probe: negative interest: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 680}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=NL-AME12141721-CUP): Invalid Amount.', 'data': None}], 'payload': {'data': '<IMPORTERROR>\r\n<TRANSACTIONS>\r\n<Error>TRANSAC
+   CHECK [all] NLS refuses: negative interest: PASS API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 680}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCO
+  [dry] probe: installment "abc": OK
+   CHECK [all] NLS refuses: installment "abc": NOTE accepted: the code must refuse it (listed as a guard)
+  [dry] probe: installment 0: OK
+   CHECK [all] NLS refuses: installment 0: NOTE accepted: the code must refuse it (listed as a guard)
+  [dry] probe: effective date in the future: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 68}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=NL-AME12141721-CUP): GL Date should be > Loan Origination Date and <= Todays Date;763', 'data': None}], 'payload': {'data': '<
+   CHECK [all] NLS refuses: effective date in the future: PASS API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 68}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCOD
+  [dry] probe: effective date before origination: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 227}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCIPAL (LoanNumber=NL-AME12141721-CUP): Effective Date should be > Loan Origination Date;763', 'data': None}, {'path': 'Body', 'code': 100, 'me
+   CHECK [all] NLS refuses: effective date before origination: PASS API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 227}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI
+  [dry] probe: unknown loan number: REFUSED API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 961}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCIPAL (LoanNumber=NLSLAB-NOPE) Invalid loan_number', 'data': None}, {'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=NLSL
+   CHECK [all] NLS refuses: unknown loan number: PASS API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 961}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI

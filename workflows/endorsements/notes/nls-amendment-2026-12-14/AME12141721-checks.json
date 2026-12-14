@@ -1,0 +1,2109 @@
+[
+ {
+  "state": "current",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "current",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 1, treated 1"
+ },
+ {
+  "state": "current",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "current",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00"
+ },
+ {
+  "state": "current",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "current",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "current",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "current",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']"
+ },
+ {
+  "state": "current",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "current",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-CUU-amd-undo-p'}]"
+ },
+ {
+  "state": "current",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 54.38, twin 44.05"
+ },
+ {
+  "state": "current",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "billed",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "billed",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "billed",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "billed",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00"
+ },
+ {
+  "state": "billed",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "billed",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "billed",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "billed",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']"
+ },
+ {
+  "state": "billed",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "billed",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-BIU-amd-undo-p'}]"
+ },
+ {
+  "state": "billed",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 0.0, twin 0.0"
+ },
+ {
+  "state": "billed",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": true,
+  "gate": true,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "delinquent",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2145.04, treated 2145.04"
+ },
+ {
+  "state": "delinquent",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 52.32, treated 52.32"
+ },
+ {
+  "state": "delinquent",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "delinquent",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "delinquent",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "delinquent",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "delinquent",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "delinquent",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-08-01T00:00:00, treated 2027-08-01T00:00:00"
+ },
+ {
+  "state": "delinquent",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=56.72"
+ },
+ {
+  "state": "delinquent",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "9927.6 vs 9927.6"
+ },
+ {
+  "state": "delinquent",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]"
+ },
+ {
+  "state": "delinquent",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']"
+ },
+ {
+  "state": "delinquent",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "delinquent",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-DQU-amd-undo-p'}]"
+ },
+ {
+  "state": "delinquent",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 47.4, twin 39.15"
+ },
+ {
+  "state": "delinquent",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "last",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "last",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "last",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "last",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "last",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "last",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "last",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 1, treated 1"
+ },
+ {
+  "state": "last",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2, treated 2"
+ },
+ {
+  "state": "last",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-01-01T00:00:00, treated 2027-01-01T00:00:00"
+ },
+ {
+  "state": "last",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=12.49"
+ },
+ {
+  "state": "last",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "6575.01 vs 6575.01"
+ },
+ {
+  "state": "last",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[6575.01]"
+ },
+ {
+  "state": "last",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "last",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "last",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']"
+ },
+ {
+  "state": "last",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "last",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-LAU-amd-undo-p'}]"
+ },
+ {
+  "state": "last",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 36.69, twin 24.2"
+ },
+ {
+  "state": "last",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "prepaid",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "prepaid",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2, treated 2"
+ },
+ {
+  "state": "prepaid",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "prepaid",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00"
+ },
+ {
+  "state": "prepaid",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=56.72"
+ },
+ {
+  "state": "prepaid",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "9927.6 vs 9927.6"
+ },
+ {
+  "state": "prepaid",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]"
+ },
+ {
+  "state": "prepaid",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount']"
+ },
+ {
+  "state": "prepaid",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "prepaid",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-PPU-amd-undo-p'}]"
+ },
+ {
+  "state": "prepaid",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 44.05, twin 44.05"
+ },
+ {
+  "state": "prepaid",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "first",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "first",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "first",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "first",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "first",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "first",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "first",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "first",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "first",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-10-14T00:00:00, treated 2027-10-14T00:00:00"
+ },
+ {
+  "state": "first",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=69.5"
+ },
+ {
+  "state": "first",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "12033.1 vs 12033.1"
+ },
+ {
+  "state": "first",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31, 1203.31]"
+ },
+ {
+  "state": "first",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "first",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "first",
+  "check": "undo returns the loan to its twin (balances)",
+  "ok": false,
+  "gate": false,
+  "note": "['Addonint_Total', 'Last_Payment_Amount', 'Last_Payment_Date']"
+ },
+ {
+  "state": "first",
+  "check": "undo returns the loan to its twin (schedule)",
+  "ok": true,
+  "gate": false,
+  "note": ""
+ },
+ {
+  "state": "first",
+  "check": "undo adds no payment-history rows",
+  "ok": false,
+  "gate": false,
+  "note": "[{'code': 0, 'desc': 'PAYMENT', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}, {'code': 220, 'desc': 'Principal Reduction', 'amt': 1500.0, 'date': '2026-12-14', 'ref': 'NL-AME12141721-FIU-amd-undo-p'}]"
+ },
+ {
+  "state": "first",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 0.0, twin 0.0"
+ },
+ {
+  "state": "first",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": true,
+  "gate": true,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/yesterday",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 1, treated 1"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/yesterday",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/yesterday",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/yesterday",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/yesterday",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 54.38, twin 44.05"
+ },
+ {
+  "state": "current/yesterday",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 0.0, twin 0.0"
+ },
+ {
+  "state": "billed/yesterday",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": true,
+  "gate": true,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2145.04, treated 2145.04"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 52.32, treated 52.32"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-08-01T00:00:00, treated 2027-08-01T00:00:00"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=56.72"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "9927.6 vs 9927.6"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 47.4, twin 39.15"
+ },
+ {
+  "state": "delinquent/yesterday",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0, treated 0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 0.0, twin 0.0"
+ },
+ {
+  "state": "billed/before-bill",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": true,
+  "gate": true,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/before-payment",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 1, treated 1"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/before-payment",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/before-payment",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/before-payment",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "current/before-payment",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 54.38, twin 44.05"
+ },
+ {
+  "state": "current/before-payment",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2, treated 2"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-01T00:00:00, treated 2027-09-01T00:00:00"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=56.72"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "9927.6 vs 9927.6"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95, 1240.95]"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 44.05, twin 44.05"
+ },
+ {
+  "state": "prepaid/before-payment",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": false,
+  "gate": false,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "NLS accepts the block",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "only ALLOWED fields differ from the twin",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Total_Past_Due_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Current_Late_Charge_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Current_Suspense same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Current_Fees_Balance same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 0.0, treated 0.0"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Current_Interest_Rate same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 9.99, treated 9.99"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Total_Payments_Made same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 1, treated 1"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Total_Payments same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 10, treated 10"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Curr_Maturity_Date same as the twin",
+  "ok": true,
+  "gate": true,
+  "note": "twin 2027-09-20T00:00:00, treated 2027-09-20T00:00:00"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "principal +X",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "Addonint_Total +C and Addonint_Remaining +C",
+  "ok": true,
+  "gate": true,
+  "note": "C=63.12"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "unbilled installments collect old + X + C",
+  "ok": true,
+  "gate": true,
+  "note": "10980.36 vs 10980.36"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "every unbilled installment is the new amount, the last within k cents",
+  "ok": true,
+  "gate": true,
+  "note": "[1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04, 1220.04]"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "same number of installments, same dates",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "reference findable on the loan",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "TC 100 books DR 1200 / CR 1022 and TC 110 DR 1250 / CR 2120",
+  "ok": true,
+  "gate": true,
+  "note": ""
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "every new transaction carries a GL entry",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "no new rows in payment history (the borrower portal reads it)",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "quoted payoff ends the treated loan the way it ends the twin",
+  "ok": true,
+  "gate": true,
+  "note": "principal left: treated 0.0, twin 0.0"
+ },
+ {
+  "state": "billed/late-payment",
+  "check": "quoted payoff closes the loan (NLS, both twins)",
+  "ok": true,
+  "gate": true,
+  "note": "the twin stays open too: NLS payoff behaviour (TD-0032), not the block"
+ },
+ {
+  "state": "all",
+  "check": "a block with one bad attribute is refused and posts nothing",
+  "ok": true,
+  "gate": true,
+  "note": "[]"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses the same block twice",
+  "ok": false,
+  "gate": false,
+  "note": "NLS accepted it twice: the code must look for its references before posting"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: zero principal",
+  "ok": false,
+  "gate": false,
+  "note": "accepted: the code must refuse it (listed as a guard)"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: negative principal",
+  "ok": true,
+  "gate": false,
+  "note": "API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 614}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: negative interest",
+  "ok": true,
+  "gate": false,
+  "note": "API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 680}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCO"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: installment \"abc\"",
+  "ok": false,
+  "gate": false,
+  "note": "accepted: the code must refuse it (listed as a guard)"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: installment 0",
+  "ok": false,
+  "gate": false,
+  "note": "accepted: the code must refuse it (listed as a guard)"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: effective date in the future",
+  "ok": true,
+  "gate": false,
+  "note": "API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 68}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCOD"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: effective date before origination",
+  "ok": true,
+  "gate": false,
+  "note": "API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 227}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI"
+ },
+ {
+  "state": "all",
+  "check": "NLS refuses: unknown loan number",
+  "ok": true,
+  "gate": false,
+  "note": "API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 961}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'ADVANCEPRINCI"
+ }
+]

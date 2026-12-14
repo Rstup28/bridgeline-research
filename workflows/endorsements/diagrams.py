@@ -9,30 +9,29 @@ steps = {
     "mail": dict(lane="Agency", col=0, title="Emails Tripp", sub="Asks to finance it", kind="manual"),
     "ask":  dict(lane="Bridgeline ops", col=1, title="Asks for the papers", sub="Tripp, by email", kind="manual"),
     "out":  dict(lane="Bridgeline ops", col=2, title="Declines to finance", sub="No MOA, no rail", kind="manual"),
-    "paid": dict(lane="Insured", col=3, title="Told to pay via Ascend", sub="Paid? UNKNOWN", kind="open"),
-    "req":  dict(lane="Agency", col=2, title="Requests in portal", sub="Decided 12-13; not built", kind="required"),
-    "moa":  dict(lane="Insured", col=4, title="Chooses, signs MOA", sub="Agent signs too", kind="required"),
-    "disc": dict(lane="Bridgeline ops", col=4, title="Prices, sends 11 figures", sub="Before first new payment", kind="required"),
-    "book": dict(lane="MT and NLS", col=5, title="Book loan B", sub="TC 500 at signing (v4 D1)", kind="required"),
-    "dp":   dict(lane="Insured", col=6, title="Pays down payment", sub="On loan B (change 4)", kind="required"),
-    "pay":  dict(lane="MT and NLS", col=7, title="Pays the increase only", sub="Release gate (spec 2)", kind="required"),
-    "tell": dict(lane="Insured", col=8, title="Told the new schedule", sub="Same day (BR-0029)", kind="required"),
+    "paid": dict(lane="Insured", col=2, title="Told to pay via Ascend", sub="Paid? UNKNOWN", kind="open"),
+    "req":  dict(lane="Agency", col=3, title="Requests in portal", sub="Decided 12-13; not built", kind="required"),
+    "price": dict(lane="Bridgeline ops", col=3, title="Prices it", sub="Unbilled payments", kind="required"),
+    "moa":  dict(lane="Insured", col=4, title="Signs the MOA", sub="With the agent", kind="required"),
+    "amend": dict(lane="MT and NLS", col=5, title="Amends loan A", sub="One NLS block", kind="required"),
+    "pay":  dict(lane="MT and NLS", col=6, title="Pays the increase only", sub="Release gate (spec 2)", kind="required"),
+    "tell": dict(lane="Insured", col=7, title="Told the new schedule", sub="Same day (BR-0029)", kind="required"),
 }
 edges = [("endt", "mail"), ("mail", "ask"), ("ask", "out"), ("out", "paid", dict(money=True, dashed=True)),
-         ("req", "disc", dict(dashed=True)), ("disc", "moa", dict(dashed=True)),
-         ("moa", "book", dict(dashed=True)), ("book", "dp", dict(dashed=True)),
-         ("dp", "pay", dict(dashed=True, money=True)), ("pay", "tell", dict(dashed=True))]
+         ("req", "price", dict(dashed=True)), ("price", "moa", dict(dashed=True)),
+         ("moa", "amend", dict(dashed=True)), ("amend", "pay", dict(dashed=True, money=True)),
+         ("pay", "tell", dict(dashed=True))]
 process_flow(lanes, steps, edges, os.path.join(here, "flow.png"), col_w=12.6, lane_h=22, fs=6.8)
 
-tree = dict(q="Premium up or down?", branches=[
-    ("Lowers it", dict(text="Return premium flow: credit loan A", sub="BR-0062 (branch); TD-0021", kind="outcome")),
-    ("Raises it", dict(q="Does the insured want to finance it?", branches=[
-        ("No", dict(text="Paid outright, or the insurer bills", sub="Out of scope (pay-in-full rail)", kind="outcome")),
-        ("Yes", dict(q="Is loan A current and live? (Q4)", kind="open", branches=[
-            ("No", dict(text="Refuse, or finance anyway?", sub="v4 D22 refuses (Q4)", kind="open")),
-            ("Yes", dict(q="Spread or next payment? (Q2)", kind="open", branches=[
-                ("Spread", dict(text="Loan B over loan A's remaining term", sub="MOA; v4 D5", kind="open"), dict(money=True)),
-                ("Next payment", dict(text="Loan B with one installment", sub="MOA; form needs a schedule line", kind="open"), dict(money=True)),
+tree = dict(q="Does the insured want to finance it?", branches=[
+    ("No", dict(text="Paid outright, or the insurer bills", sub="Out of scope (pay-in-full rail)", kind="outcome")),
+    ("Yes", dict(q="Is loan A current and live? (Q4)", kind="open", branches=[
+        ("No", dict(text="Refuse, or finance anyway?", sub="v4 D22 refuses (Q4)", kind="open")),
+        ("Yes", dict(q="MOA signed before the next bill? (K1)", branches=[
+            ("No", dict(text="Re-price over one fewer installment", sub="New MOA (Q7)", kind="open")),
+            ("Yes", dict(q="Spread or next payment? (Q1)", kind="open", branches=[
+                ("Spread", dict(text="Amend loan A in NLS", sub="TC 100, TC 110, new payment; tested", kind="required"), dict(money=True)),
+                ("Next payment", dict(text="No NLS way found", sub="Form needs a schedule line", kind="open")),
             ])),
         ])),
     ])),
