@@ -8,7 +8,6 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 - **BR-0051** Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do. Stages: company. `rules/company.md`
 - **BR-0054** We never offset money paid to an insured by mistake without telling them first in writing. Stages: servicing. `rules/company.md`
-- **BR-0055** Only insurance premiums, with their taxes and fees, are financed. Stages: no action yet. `rules/company.md`
 
 ## Deferred to other workstreams
 

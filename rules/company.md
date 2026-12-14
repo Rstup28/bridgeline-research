@@ -143,7 +143,7 @@ An overpayment we owe an insured is refunded in full (BR-0027) rather than credi
 25.56 credit route is not used. Mid-term return premium is different: it is our collateral and reduces the
 balance (BR-0053).
 
-## BR-0055 Only insurance premiums, with their taxes and fees, are financed
+## BR-0055 We never finance motor club dues
 
 ```yaml
 requirements: {TX: [TX-Q-0059]}
@@ -155,12 +155,12 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives: []
 ```
 
-Motor club dues never reach a commercial PFA in practice; recorded so the extraction rules keep it so.
+Tripp, 2026-12-14. 25.6 bars motor club dues and nothing else; this rule says nothing about agency fees. Motor club dues never reach a commercial PFA in practice; recorded so the extraction rules keep it so.
 
 ## BR-0056 We do not finance Texas Automobile Insurance Plan policies; the portal blocks them
 
