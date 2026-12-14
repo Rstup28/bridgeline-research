@@ -70,6 +70,22 @@ yet checked); they don't block.
 - **Tripp decides.** Draft new rules and decisions as `status: proposed` with a recommendation; only
   his answer makes them `decided`. Record his words as the reason.
 - **Deferred work** carries `deferred_to: <workstream>` and drops out of `decisions-needed`.
+- **Audit for consistency every time a rule or decision is added, changed or superseded**, before it is
+  committed, and put what you find in front of Tripp to resolve. Business logic drift here becomes drift in the
+  product code. The audit:
+  1. **The corpus.** Grep every record, procedure, script, workflow map and to-do that cites the new record,
+     the record it replaces, and each requirement it cites. Read every other rule and decision on the same
+     requirements or topic. Look for contradictions, method descriptions that no longer hold, and links to
+     replaced records (`check` warns on a live record whose YAML still links a superseded one).
+  2. **The code and the data.** Search `ipf-portal`, `ipf-borrower`, `ipf-servicing` (and `bridgeline-close`
+     for anything that books) for where today's behaviour is implemented, and compare it with the rule. Where
+     they disagree, read production data (read-only) to see whether the conflicting path has run and how many
+     loans it can reach.
+  3. **Surface each finding** with: what conflicts (record IDs, files, code paths); the practical impact, that
+     is, where the existing logic is already built in (code, procedures, scripts, emails, docs) and which live
+     loans it affects or could; and a recommended resolution. Fix only mechanical things yourself (a stale
+     cross-reference, a broken link). Anything of substance waits for Tripp.
+  4. **Record what stays open** as a TD or an OQ, so it shows in the views until it is resolved.
 - Run `build` then `check`. Commit to `main` with the session's Co-Authored-By and Claude-Session
   lines. If a push is blocked, stop and ask Tripp rather than working around it.
 

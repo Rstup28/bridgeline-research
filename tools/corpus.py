@@ -198,6 +198,7 @@ class Corpus:
         self._check_negatives()
         self._check_questions()
         self._check_todos()
+        self._check_superseded_links()
         self._check_printed_citations()
         self._check_coverage()
 
@@ -235,6 +236,16 @@ class Corpus:
             if not q.get("topic"):
                 self.err(f"{qid}: needs a topic")
             self._check_effective(qid, q)
+
+    def _check_superseded_links(self):
+        """A live record must not still build on a replaced one (consistency audit, CLAUDE.md)."""
+        for rid, r in self.records.items():
+            if r.get("superseded_by") or r.get("status") in ("answered", "done", "superseded"):
+                continue
+            for t in self.links(rid):
+                tr = self.records.get(t)
+                if t != r.get("superseded_by") and tr and tr.get("superseded_by"):
+                    self.warn(f"{rid}: still links {t}, which {tr['superseded_by']} superseded")
 
     def _check_interpretations(self, dep):
         for iid, i in self.of_type("interpretation").items():

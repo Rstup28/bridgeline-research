@@ -263,11 +263,12 @@ form's late-charge and refund-method items given only by reference (TX-I-0006).
 ```yaml
 owner: development
 status: open
-for: [BR-0029, LA-0035]
+for: [BR-0029, LA-0035, BR-0062]
 ```
 
 The opposite of an endorsement: premium returned on a live loan. Record it the day it arrives, post it in
-NLS, re-figure the balance or schedule, and email the insured and the agent the new figures.
+NLS, re-figure the balance or schedule, and email the insured and the agent the new figures. The posting and
+its figures are BR-0062 (`procedures/nls-return-premium.md`, `procedures/scripts/return_premium.py`).
 
 ## TD-0023 Development: the day-30 void-and-reprice queue
 
