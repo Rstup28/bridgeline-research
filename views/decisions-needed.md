@@ -34,3 +34,4 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Stages: cancellation.
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Stages: origination.
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
+- **OQ-0022** Florida: may an agent charge a fee on an admitted commercial policy, and may a PFA finance one? Stages: no action yet.

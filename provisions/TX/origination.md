@@ -387,3 +387,73 @@ quote: Insurance coverage provided by authority of the Insurance Code, Article 2
 disposition: loan_obligation
 ```
 
+## TX-P-0157 An agent's fee for a motor vehicle record or property photograph is capped at the agent's cost
+
+```yaml
+source: TX-S-IN4005.003
+quote: (a) A general property and casualty agent or personal lines property and casualty agent may charge a
+  client a fee to reimburse the agent for costs the agent incurred in obtaining a motor vehicle record or photograph
+  of property described under Section 4005.002. The fee may not exceed the actual costs to the agent.
+disposition: third_party_duty
+```
+
+The only numeric limit Texas puts on an agent's fee: actual cost, for these two items only.
+
+
+## TX-P-0158 An agent may charge a reasonable service fee
+
+```yaml
+source: TX-S-IN4005.003
+quote: '(b) For services provided to a client, a property and casualty agent described by Subsection (a) may
+  charge a reasonable fee, including a fee for: (1) special delivery or postal charges; (2) printing or reproduction
+  costs; (3) electronic mail costs; (4) telephone transmission costs; and (5) similar costs that the agent
+  incurs on behalf of the client.'
+disposition: third_party_duty
+```
+
+No dollar or percentage cap; the standard is "reasonable". The list is examples, not a limit.
+
+
+## TX-P-0159 An agent's fee needs the client's notice and written consent before the expense
+
+```yaml
+source: TX-S-IN4005.003
+quote: '(c) A property and casualty agent described by Subsection (a) may charge a client a fee under this
+  section only if, before the agent incurs an expense for the client, the agent: (1) notifies the client of
+  the agent''s fee; and (2) obtains the client''s written consent for each fee to be charged.'
+disposition: third_party_duty
+```
+
+Written consent for each fee, obtained before the agent incurs the expense. Binds the agent, not us.
+If an agent fee is ever carried in the amount we finance, this is the consent the agent must hold.
+
+
+## TX-P-0160 An agent paid commission may not take an extra fee for the same services, except listed, disclosed fees
+
+```yaml
+source: TX-S-IN4005.054
+quote: 'Sec. 4005.054. RECEIVING ADDITIONAL FEE PROHIBITED. A person who holds a license under this code and
+  receives a commission or other consideration for services as an agent may not receive an additional fee for
+  those services provided to the same client except for a fee: (1) described by Section 550.001 or 4005.003;
+  and (2) for which disclosure is made as required under Section 4005.003 or Section 4005.004.'
+disposition: third_party_duty
+```
+
+An agent fee on top of commission is lawful only if it is a fee 550.001 or 4005.003 describes and it was
+disclosed under 4005.003 (TX-P-0159) or 4005.004.
+
+
+## TX-P-0161 What an insurer or agent may collect with an application or policy
+
+```yaml
+source: TX-S-IN550.001
+quote: '(a) An insurer or an insurer''s agent or sponsoring organization may not solicit or collect, in connection
+  with an application for insurance or the issuance of a policy, a payment other than: (1) a premium; (2) a
+  tax; (3) a finance charge; (4) a policy fee; (5) an agent fee; (6) a service fee, including a charge for
+  costs described by Section 4005.003; (7) an inspection fee; or (8) membership dues in a sponsoring organization.'
+disposition: third_party_duty
+```
+
+The closed list of charges an agent may collect with a policy. "An agent fee" and "a service fee" are on
+it; neither is capped here. A finance charge is listed too, but ours is governed by ch. 651, not this
+section. Subsections (b)-(d) (sponsoring organizations, criminal penalties) do not bear on a loan action.

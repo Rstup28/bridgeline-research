@@ -14,7 +14,7 @@ TX:
 FL:
   licensed: applying
   serving: no
-  research: not_started
+  research: not_started   # 2026-12-14: only the agent fee sections loaded (FL-P-0001 to 0003, OQ-0022)
   tier: null
   coverage_enforced: false
 US:

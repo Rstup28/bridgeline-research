@@ -370,3 +370,19 @@ scripts are not installed there, so nothing can read NLS production. Install the
 equivalent read-only client) in the environment, confirm the credentials are production's, and keep the
 production client free of any write command. Production has limited seats: the client must release its
 token when done. Until then, the daily NLS snapshots in Supabase (`nls_loan_history`) stand in.
+
+## TD-0032 Claude: check each new state's limits on agent fees before it opens
+
+```yaml
+owner: Claude
+kind: research
+status: open
+for: [OQ-0022, TX-P-0161]
+```
+
+An agency partner said states limit the fees agents may charge. Texas sets no numeric cap (TX-P-0157 to
+TX-P-0161); Florida appears to bar agent fees on admitted policies (FL-P-0001, OQ-0022). A first survey of
+about twenty states is in `runs/2026-12-14-agency-fee-limits/survey.md`: numeric caps exist in Maryland,
+Nevada, Connecticut, Arkansas and New Jersey, mostly on surplus lines fees. Rows marked unverified rest on
+secondary sources. When a state is taken on, load its fee sections into `sources/<ST>/` from the official
+text and disposition them, and check whether the amounts we finance carry agent fees in that state.

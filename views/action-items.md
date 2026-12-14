@@ -8,6 +8,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 
 - **TD-0005** Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it (Claude). For: OQ-0007, OQ-0016, TX-I-0001.
 - **TD-0018** Research: is one written authorization per county mutual enough under 651.165(b)? (Tripp). For: OQ-0001, BR-0022.
+- **TD-0032** Claude: check each new state's limits on agent fees before it opens (Claude). For: OQ-0022, TX-P-0161.
 
 ## Claude
 
