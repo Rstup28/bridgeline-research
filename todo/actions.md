@@ -395,6 +395,14 @@ full current period's interest less what has been paid toward it. Do not switch 
 `Current_Payoff_Balance` either: after early payments it leaves principal outstanding and the loan does
 not close (test loans 8 and 14). The pre-first-payment branch (policy start date, prorated by
 days ÷ 30) is untested. No production loan has been paid off yet, so no insured has been overcharged.
+
+The same formula is in ipf-servicing (`supabase/functions/nls-sync/utils.ts`, `calculatePayoffBalance`), which
+writes `nls_loan_sync.current_payoff_balance` (found 2026-12-14). That figure is printed as the payoff on the
+NOITC (`_shared/notices/noitc-data.ts`), as the balance to clear on the NOC (`noc-data.ts`), as the
+outstanding balance in the billing and reminder emails (`communications-scheduler/envelope.ts`,
+`passes/standard-comms.ts`), and read by ipf-portal's loan pages and the public API's loans. On BPF-7410346
+on 12/13 it read $4,548.46 against a correct $4,520.57 (principal $4,478.74 plus the period's $41.83): $27.89
+too high, the interest earned so far in the period counted twice. Fix both copies together.
 Close this item (`status: done`, `done: <date>`) when the fix ships, and update LA-0030's `build`.
 
 ## TD-0033 Return premium: revised schedule and notice to the insured, and the autopay amount
