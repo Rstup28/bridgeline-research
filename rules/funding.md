@@ -288,7 +288,7 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
   bounce closes takes its waivers with it):** the down payment clearing, the draw settling (only once the draw is initiated in Modern Treasury; the payout goes
   from the operating account while the draw is in flight, and a draw that fails afterwards is recorded on the record
   and stays in the ops queue until ops resolves it), the
-  binder check (open: whether it covers held policies or only those still waiting for a binder). A gross lower total can be neither waived nor
+  binder check (over any unverified policy, a held one included; Tripp, 2026-12-14, for flexibility). A gross lower total can be neither waived nor
   accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
   accounts. A payout or notice done outside the system is recorded as done. Every payout records why it left:
   `verified`, `gate_override`, `agency_gate_off` or `manual`.
