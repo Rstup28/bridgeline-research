@@ -192,8 +192,8 @@ alternatives: []
 ```
 
 An overpayment we owe an insured is refunded (BR-0064) rather than credited to later payments, so the
-25.56 credit route is not used. Mid-term return premium is different: it is our collateral and reduces the
-balance (BR-0053).
+25.56 credit route is not used. Mid-term return premium is different: it is our collateral and lowers the
+remaining installments (BR-0062).
 Approved by Tripp 2026-12-14.
 
 ## BR-0055 We never finance motor club dues
