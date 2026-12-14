@@ -15,7 +15,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0063
 alternatives:
   - Wait until policy numbers are confirmed. Rejected; a quote-based PFA can wait past day 30.
   - Mail at activation (down payment settled). Rejected; activation can fall after day 30.
@@ -29,7 +30,7 @@ Notice is by mail; email to a carrier or a surplus lines agent is not notice, an
 the insurer's (OQ-0017, answered 2026-12-13). Evidence: proof of mailing for each piece, as for the NOITC.
 
 The disbursement and NOPFA workflow is being redesigned as a separate workstream, informed by this stage.
-BR-0063, still proposed, will replace this rule once Tripp decides it.
+Replaced by BR-0063 on 2026-12-14.
 
 ## BR-0022 A county mutual is notified and funded directly; the payout refuses an agent or MGA without written authorization
 
@@ -188,8 +189,8 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
   - Mail at funding, never waiting (BR-0021). Rejected; the payee isn't known until the payout, and a notice naming the wrong payee can't be corrected in v1.
   - The AM Best address. Rejected; it is often the registered agent's.
@@ -198,7 +199,7 @@ alternatives:
   - A per-loan waiver for the notice. Rejected; day 25 is its backstop.
 ```
 
-Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. Once decided, replaces BR-0021.
+Tripp, 2026-12-14: "dec-0017 is correct". Replaces BR-0021. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs.
 - **One per insurer.** For each insurer on the loan, when every policy with it is verified (BR-0065) and its
   payout is approved in Modern Treasury, the notice is mailed. If that hasn't happened by calendar day 25 after
   countersignature (DEC-0017), it is mailed anyway, printing "TBD" for a missing policy number and the payee
