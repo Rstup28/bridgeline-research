@@ -25,8 +25,6 @@
 - LA-0016 Reinstatement request sent on the prescribed form
 - LA-0018 Ops is told the day a loan becomes delinquent
 - LA-0020 No NSF fee is charged
-- LA-0025 County mutual check before notice and payout
-- LA-0027 Delay notice to the insured and the agent
 - LA-0028 Ops alerted after one business day waiting for approval or for a payee
 - LA-0029 Financing statement sent with each payout
 - LA-0031 A payoff requested by phone or email is quoted the same day
@@ -40,3 +38,4 @@
 - LA-0045 Texas Automobile Insurance Plan policies are blocked
 - LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured
 - LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told
+- LA-0051 County mutual policies are blocked

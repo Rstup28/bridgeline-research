@@ -147,7 +147,7 @@ to reasons can be disclosed at application (1002.9(a)(3)(i)).
 ```yaml
 requirements:
   TX: [TX-Q-0044]
-decisions: [DEC-0016]
+decisions: [DEC-0018]
 trigger: legal_deadline
 priorities: {legal: 25.43 forbids altering without the insured's agreement and sets three working days
     to return., financial: No dispute over which version was signed., agency: Knows within a day whether
@@ -161,7 +161,7 @@ decided: 2026-12-13
 ```
 
 Decided by Tripp 2026-12-13. Everything is checked before the PFA is sent, so a return should never
-happen in practice; the rule is here so that, if one ever does, it is handled by hand within DEC-0016.
+happen in practice; the rule is here so that, if one ever does, it is handled by hand within DEC-0018.
 The void-and-re-send path exists (`void_agreement_to_ready`).
 
 ## BR-0041 We do not finance Texas Medical Liability JUA coverage; the portal blocks it
@@ -212,7 +212,8 @@ trigger: legal_deadline
 priorities: {legal: 651.104 and 651.105., financial: Neutral., agency: Neutral., insured: Neutral.}
 constraints: []
 decider: Tripp
-effective: {from: 2026-12-13, applies_to_loans: all}
+effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0050
 alternatives: []
 decided: 2026-12-13
 ```
@@ -285,8 +286,8 @@ interpretations: [TX-I-0003]
 decisions: [DEC-0012, DEC-0014, DEC-0015]
 trigger: financial_exposure
 priorities: {legal: 'The PFA cannot be cancelled for a missing down payment (TX-I-0003); nothing has been
-    paid out, since the release gate waits for it.', financial: No premium leaves before the down payment
-    clears., agency: 'The agent represented it collected the down payment, so the chase is with the agent.',
+    paid out, since the release gate waits for it unless a super admin waives it (BR-0065).', financial: No premium leaves before the down payment
+    clears, unless waived (BR-0065)., agency: 'The agent represented it collected the down payment, so the chase is with the agent.',
   insured: Not cut off for an agency's delay.}
 constraints: []
 decider: Tripp
@@ -303,4 +304,26 @@ need deadlines measured from the policy start date (OQ-0020). The 7-day and 5/10
 DEC-0014, DEC-0015) wait with it. Counsel knows of no reputable lender that voids a PFA for a missing
 down payment (COUNSEL-TX-2026-07-28#1 item 8), and a missing down payment is not a ground to cancel
 (TX-I-0003).
+
+## BR-0071 We do not finance county mutual policies; the portal blocks them
+
+```yaml
+requirements: {TX: [TX-Q-0026]}
+questions: [OQ-0001]
+trigger: legal_deadline
+priorities:
+  legal: 651.165(b) makes a county mutual a special case for notice and payment; not financing them removes the case.
+  financial: No payout can go to an agent or MGA for a county mutual without its written authorization, because none is made.
+  agency: Rare; none seen on a Bridgeline loan.
+  insured: Finances the policy elsewhere or pays the mutual directly.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Finance them, with a county-mutual check before the payout and the notice to the mutual (BR-0022). Rejected; none seen, and the check would be built for a case we have never had.
+```
+
+Tripp, 2026-12-14: "let's block county-mutual policies right now". Replaces BR-0022. The same treatment as
+the JUA (BR-0041) and TAIPA (BR-0056).
 

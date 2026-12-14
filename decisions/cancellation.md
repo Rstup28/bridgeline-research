@@ -41,15 +41,15 @@ options:
 recommendation: 11
 choice: 11
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 ```
 
 The law counts the 10 days from the date the notice is mailed, not the date it is received
 (TX-P-0003 (§651.161(b)), TX-P-0029 (§25.58(a))). So what the printed date has to absorb is (a) the
 10 days and (b) the time between printing the date and the vendor actually mailing the piece. Postal
 delivery time is not a legal requirement; adding it gives the insured more real time to cure. Tripp
-will set the number once the new mail vendor's timing is known (OQ-0016).
+decided 11 on 2026-12-14; the new mail vendor's timing (OQ-0016) affects only the margin.
 
 Meanwhile: print the later of the due date plus 16 (today's cushion) and the expected mailing date plus
 11. For a loan past due at T+1 that is the due date plus 16, as now; for a loan that becomes past due

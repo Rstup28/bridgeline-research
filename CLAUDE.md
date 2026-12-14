@@ -69,6 +69,11 @@ yet checked); they don't block.
   may be revised in place. Fixing a typo or adding a cross-reference is not a change of substance.
 - **Tripp decides.** Draft new rules and decisions as `status: proposed` with a recommendation; only
   his answer makes them `decided`. Record his words as the reason.
+- **Working rules stay proposed until the design settles.** While a workflow is still being designed, its
+  rules stay `status: proposed` and are revised in place, round after round, so there is only ever one
+  version of each. Tripp marks them `decided` once the final design is agreed. Supersede only a decided rule
+  that has been in force; never write a record that is superseded the same day. A proposed rule that will
+  replace a decided one says so in its text, and the decided rule stays in force until then.
 - **Deferred work** carries `deferred_to: <workstream>` and drops out of `decisions-needed`.
 - **Audit for consistency every time a rule or decision is added, changed or superseded**, before it is
   committed, and put what you find in front of Tripp to resolve. Business logic drift here becomes drift in the

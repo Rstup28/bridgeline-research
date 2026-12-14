@@ -76,7 +76,7 @@ Partial: in `observe` mode a missing attestation is logged, not refused. Product
 stage: origination
 what: If a signed PFA is ever found unacceptable, it is voided and returned to the agent with the reason.
 to_whom: agent
-when: Within 3 working days of the insured's signature (DEC-0016).
+when: Within 3 working days of the agency's countersignature (DEC-0018).
 applies_to: every Texas loan
 rules: [BR-0040]
 build: manual
@@ -90,7 +90,8 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 ```yaml
 stage: origination
 what: The insured receives signing reminders; at day 30 a PFA not both signed and down-paid goes to an
-  approval queue to be voided, and the deal is priced again.
+  approval queue, where ops either voids it and the deal is priced again, or leaves it outstanding with a
+  reason; one left outstanding stays on the queue until it is signed and paid, or voided.
 to_whom: insured, agent, ops
 when: Day 30 after the PFA is sent (DEC-0013).
 applies_to: every Texas PFA sent for signature
@@ -148,3 +149,19 @@ where: "nothing; carrier matching does not flag TAIPA"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
+
+## LA-0051 County mutual policies are blocked
+
+```yaml
+stage: origination
+what: A policy written by a Texas county mutual is blocked at pricing; we do not finance it.
+to_whom: agent
+when: At extraction or pricing, when the carrier is matched.
+applies_to: every Texas deal with a county mutual policy
+rules: [BR-0071]
+build: not_built
+where: "nothing; carriers carry no county-mutual flag"
+proof: none
+effective: {from: 2026-12-14, applies_to_loans: all}
+```
+

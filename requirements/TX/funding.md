@@ -22,6 +22,7 @@ right to unearned premium (TX-I-0002).
 
 ```yaml
 provisions: [TX-P-0053, TX-P-0052]
+interpretations: [TX-I-0011]
 topic: funding.nopfa.deadline_days
 value: 30
 effective: {from: 2005-04-01, applies_to_loans: all}
@@ -60,6 +61,7 @@ The rule says "check"; we treat an ACH payment the same way.
 
 ```yaml
 provisions: [TX-P-0055]
+interpretations: [TX-I-0012]
 questions: [OQ-0009]
 topic: funding.processing_days
 value: 5

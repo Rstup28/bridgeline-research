@@ -52,10 +52,10 @@ Every action delivered by mail (`channel: mail` or `mail_tracking`), whatever ve
 - **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
 - **Requirements:** TX-Q-0002 NOITC mailed to the insured, with a cure date at least 10 days after mailing; TX-Q-0003 A copy of the NOITC is mailed to the agent; TX-Q-0004 The NOITC is titled and contains what 25.31(f) lists, and we keep evidence it was mailed; TX-Q-0008 TMLIUA policies: copies of the NOITC and the cancellation request go to TMLIUA
 
-## LA-0024 NOPFA mailed to each insurer
+## LA-0053 NOPFA mailed to each insurer at its TDI address
 
 - **Channel:** mail
 - **To:** insurer
-- **When:** At funding; never later than 30 days after the insured signs (DEC-0010), with or without policy numbers.
+- **When:** Once every policy with that insurer is verified and its payout approved; never later than day 25 after countersignature (DEC-0019).
 - **Proof recorded:** ipf-portal DB/mail_outbox/mailed_at
 - **Requirements:** TX-Q-0024 Every insurer is told of the PFA and of who was paid the premium, at its own address; TX-Q-0025 The notice goes within 30 days after the insured signs

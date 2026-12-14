@@ -15,7 +15,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0073
 alternatives:
   - Wait until policy numbers are confirmed. Rejected; a quote-based PFA can wait past day 30.
   - Mail at activation (down payment settled). Rejected; activation can fall after day 30.
@@ -29,6 +30,7 @@ Notice is by mail; email to a carrier or a surplus lines agent is not notice, an
 the insurer's (OQ-0017, answered 2026-12-13). Evidence: proof of mailing for each piece, as for the NOITC.
 
 The disbursement and NOPFA workflow is being redesigned as a separate workstream, informed by this stage.
+Replaced by BR-0073 on 2026-12-14.
 
 ## BR-0022 A county mutual is notified and funded directly; the payout refuses an agent or MGA without written authorization
 
@@ -44,7 +46,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0071
 alternatives:
   - Rely on knowing we finance no county mutuals. Rejected; the system checks every carrier.
 ```
@@ -98,7 +101,9 @@ still notified and paid as BR-0022 requires.
 
 A payment to an insurer carries the statement that the policy is financed and that we hold a power of
 attorney (25.63(b)). The rule speaks of a check; we pay by ACH, so we send the statement with any
-payment to an insurer rather than argue the difference.
+payment to an insurer rather than argue the difference. The NOPFA is that statement: it says the policy is financed
+and that we hold a power of attorney, and it goes to the insurer as BR-0073 sets out; the payee also gets its
+remittance advice. No payout is held for it (Tripp, 2026-12-14; the two stay separate actions).
 
 ## BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney
 
@@ -140,11 +145,216 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-13, applies_to_loans: all}
 alternatives:
   - Measure by hand when asked. Rejected; measure from production (A2).
+superseded_by: BR-0072
 ```
 
 Settled A2, A4, A5 and C23. The release gate decides when money may go; this rule is about how long it
 takes. Whether a delay notice must go to the insured and the agent when the gate holds for the agency's
 own missing step is OQ-0009 (meanwhile: send it).
+
+## BR-0072 Premium is paid the business day the release gate opens; ops is alerted after one business day of waiting; no delay notice
+
+```yaml
+requirements: {TX: [TX-Q-0028]}
+interpretations: [TX-I-0012]
+decisions: [DEC-0011]
+trigger: financial_exposure
+priorities:
+  legal: 25.44's five working days cover processing, which is complete at countersignature (TX-I-0012); paying is owed promptly.
+  financial: The warehouse draw is already out; a held payout costs interest and holds the agency's money.
+  agency: Paid fast; that is the product.
+  insured: Their cover is paid for.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - Pay within five working days or send a delay notice (BR-0025). Rejected; the time limit attaches to processing, not paying.
+```
+
+Tripp, 2026-12-13. Replaces BR-0025. The release gate decides when money may go (including BR-0065's
+binder check); this rule says it goes the same business day. DEC-0011's one-business-day alert stands.
+
+## BR-0073 Each insurer gets its NOPFA by mail at its TDI address of record, once its policies are verified and paid, or by day 25, unless its carrier is in doubt
+
+```yaml
+requirements: {TX: [TX-Q-0024, TX-Q-0025]}
+interpretations: [TX-I-0002, TX-I-0011]
+decisions: [DEC-0019]
+trigger: legal_deadline
+priorities:
+  legal: The 30 days run from countersignature (TX-I-0011) and are absolute; day 25 leaves margin, and a late notice is still mailed.
+  financial: Without it, unearned premium can go to the agent instead of us, and the insurer gets 120 days instead of 60 (TX-Q-0012).
+  agency: The insurer sees the party actually paid; on a split payout that is the billing company, not the retail agency.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Mail at funding, never waiting (BR-0021). Rejected; the payee isn't known until the payout, and a notice naming the wrong payee can't be corrected in v1.
+  - The AM Best address. Rejected; it is often the registered agent's.
+  - Email to the insurer. Rejected; notice to the insurer is by mail (OQ-0017).
+  - On day 25, mail to the insurer as signed even while a carrier-change hold is open. Rejected; the insurer itself is in doubt.
+  - A per-loan waiver for the notice. Rejected; day 25 is its backstop.
+```
+
+Tripp, 2026-12-14: "dec-0017 is correct". Replaces BR-0021. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs.
+- **One per insurer.** For each insurer on the loan, when every policy with it is verified (BR-0065) and its
+  payout is approved in Modern Treasury, the notice is mailed. If that hasn't happened by calendar day 25 after
+  countersignature (DEC-0019), it is mailed anyway, printing "TBD" for a missing policy number and the payee
+  BR-0074 gives for an unpaid payee; except that an insurer with a carrier-change hold still open is blocked for
+  ops instead. Ops is alerted daily from day 23 until the piece reaches the mail transport, escalating on day 27.
+- **Payee.** The party actually paid, from the payout record (BR-0074).
+- **Address.** The insurer's mailing address of record with TDI (reports 228 and 235), never AM Best's or the
+  attorney for service. An insurer not found at TDI, or a "C/O" address, goes to ops. Lloyd's: ops enters the
+  service-of-suit agent.
+- **Channel.** Insurers by mail, always. Every other party in the chain (wholesaler, MGA or coverholder, the
+  25.11 filer, the billing party) gets one email listing every role it plays, with the notice attached; the
+  agency is not copied; our W-9 and ACH instructions go only on request through a known contact. A party with
+  no email goes to ops, who enters one (saved) or skips it with a reason.
+- **Dead loans.** When the payout record is closed with no premium sent (a down payment that bounced before any
+  payout, a voided PFA, an ended application), no notice goes and a queued one is cancelled; if a new down
+  payment opens a new record, that record carries the notice (BR-0070). A down payment that bounces after
+  premium was paid still gets its notice. Anything else that looks dead goes to ops. No new loan status is needed.
+- **Not built in v1:** corrected notices; a change after mailing, including a returned payout, goes to ops.
+
+## BR-0074 Gross payouts go to the retail agency; split payouts go to the billing party, found in a fixed order
+
+```yaml
+requirements: {TX: [TX-Q-0027]}
+interpretations: [TX-I-0004]
+trigger: financial_exposure
+priorities:
+  legal: The NOPFA names who was paid (TX-Q-0024), so the payee must be right before the notice.
+  financial: The system's payee was wrong on 10 of 16 payouts Modern Treasury refused; 13 gross records froze a wholesaler and 12 of those credits failed.
+  agency: Gross means direct to retail; a deal a wholesaler bills is split, and its invoice is requested.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+decided: 2026-12-13
+effective: {from: 2026-12-13, applies_to_loans: all}
+alternatives:
+  - The flow-of-funds resolver's "wholesaler first" payee step on gross loans. Rejected; dropped (its down payment collector step stays).
+```
+
+Tripp, 2026-12-13. Refines BR-0057 (pay the billing party). Gross: the retail agency, always, to its verified
+payee account. Split: (1) the payout record; (2) the billing party on the invoice; (3) the billing party or
+wholesaler named on the binder; (4) ops.
+
+## BR-0065 Each loan's payout waits on one list of requirements; the binder check is on it unless the agency's setting is off, and three can be waived per loan
+
+```yaml
+requirements: {TX: [TX-Q-0024]}
+trigger: financial_exposure
+priorities:
+  legal: The notice names the insurer and payee the binder shows, so the binder must agree with what we financed.
+  financial: Paying before the binder overpaid one loan by $31, paid one whose insurer had changed, and paid seven before a binder existed.
+  agency: Three facts about the agency shape the list (payee mode, who collects the down payment, whether the binder check holds the payout), so an agency that won't send binders before payment is still paid on time.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Verify after paying (today). Rejected; the errors above.
+  - Compare total premium within 5% or $500, TBD policies only (today). Rejected; it passed three real errors and raised two false alarms.
+  - A per-agency upload switch that also carried the gate. Rejected; an agency that isn't gated should still be asked for binders, so we learn how often they differ.
+  - One global gate setting. Rejected; Tripp set it per agency.
+  - A waiver for every requirement. Rejected; countersignature, the payees' confirmation and verified accounts protect against paying without a contract, to nobody, or to the wrong account.
+```
+
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. Rules 5, 7, 14 and 15 of the brief.
+- **The list.** Every live payout record has: the record is live, countersigned, down payment cleared, draw settled, and a verified payee account
+  (the agency's on gross, each payee's on split). A split loan adds payees confirmed (invoice confirmed and the
+  plan released). Each policy financed off a quote adds "policy verified", which holds up that insurer's notice
+  always and the payout when the agency's reconciliation setting is on. Payee mode and quote-or-binder are read only to build the list; the gate is every requirement that holds up the payout,
+  done or waived.
+- **Three agency settings.** Payee mode (split, the default, or gross). Who collects the down payment (Bridgeline,
+  the default, or the agency or its distribution partner; `payment_profiles.collects_down_payment`, unchanged):
+  it decides which proof ops records and whether the payout is the whole premium (Bridgeline collects) or the amount
+  financed; "down payment cleared" stays today's rule: a succeeded down payment or ops' recorded receipt. The reconciliation setting (on by default for agencies added from now; existing agencies start
+  off, except the two already uploading).
+- **What is verified.** Every policy financed off a quote, when its binder arrives: base premium within $1,
+  each tax and fee exact, MEP, dates, carrier and the parties named, read with the invoice, agency fee
+  excluded. A policy financed off a binder is verified at signing. A later issued policy that differs goes to
+  ops and doesn't undo verification. With the agency's setting off, binders are still compared and holds still
+  go to ops; only the payout stops waiting.
+- **What holds.** A carrier change, a missing policy, a higher total, a higher MEP, a lower total, and dates
+  that leave the policy expiring before the final installment or starting so early an installment was already
+  due. A lower MEP or other date shift is logged.
+- **How a hold ends.** Ops records an outcome with its amount. A lower total on a gross loan waits for the
+  lower-total rule from Tripp's return-premium work, incorporated by reference once it is decided.
+- **Waivers, by a Bridgeline super admin only, never an agency, with a reason, on one payout record (a record a
+  bounce closes takes its waivers with it):** the down payment clearing, the draw settling (only once the draw is initiated in Modern Treasury; the payout goes
+  from the operating account while the draw is in flight, and a draw that fails afterwards is recorded on the record
+  and stays in the ops queue until ops resolves it), the
+  binder check (over any unverified policy, a held one included; Tripp, 2026-12-14, for flexibility). A gross lower total can be neither waived nor
+  accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
+  accounts. A payout or notice done outside the system is recorded as done. A request to pay someone other than BR-0074's
+  payee is handled one-off by ops as a payout outside the system (`manual`); the list is not rebuilt for it (Tripp,
+  2026-12-14: handle these by hand until one is seen). Every payout records why it left:
+  `verified`, `gate_override`, `agency_gate_off` or `manual`.
+
+## BR-0066 Every agency is asked for its documents from countersignature, in one daily email per loan, worded by what they hold up
+
+```yaml
+requirements: {TX: [TX-Q-0028]}
+trigger: experience_reminder
+priorities:
+  legal: Neutral.
+  financial: Every late payout in the map waited on our request, not the agency's answer.
+  agency: One email, one panel, one action; it says whether the payment or only the notice waits on it.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - A separate "ready to disburse" email. Rejected; a second stream for the same action.
+  - Ask only agencies whose payment waits on the binder. Rejected; binders from every agency show how often they differ.
+  - One wording for every loan. Rejected; an agency whose payment doesn't wait shouldn't be told it does.
+  - Keep the missing-policy reminder running as its own job for agencies whose payment doesn't wait. Rejected; two jobs would each have to know the other's rule, which is the coupling this design removes. Its wording is reused instead.
+```
+
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. From the first weekday run at least 12 hours after countersignature, the agent of record (collaborators
+copied) at every agency gets one email each weekday listing the binder for each quote-financed policy and, on a
+split loan, each policy's invoice, until everything is in. It says "confirm your payout" when any listed document
+holds up the payment (BR-0065). When only the notice waits, it says "confirm policy numbers", new wording in the missing-policy
+reminder's style, without that reminder's claim that the NOPFA can't go until numbers arrive, and pointing at the
+same upload panel. Once the down payment has cleared, the draw has settled and only documents hold up the payment,
+it also copies the agency's finance contact. One job sends both wordings; the missing-policy reminder job and the
+per-agency upload switch are retired.
+
+## BR-0070 NLS status follows the loan's progress; a down payment that bounces before payout sends the loan back to down payment pending and keeps the countersignature
+
+```yaml
+requirements: {TX: [TX-Q-0028]}
+trigger: financial_exposure
+priorities:
+  legal: Neutral.
+  financial: The payout stays shut until a down payment clears or is waived; NLS isn't reset on a loan whose premium already left.
+  agency: Doesn't countersign twice.
+  insured: The payment site shows the down payment as due again.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Keep the record open and the draw out on a bounce. Deferred; draw timing and returns will be redone with the credit facility, and today's handling works until then.
+  - A new NLS code per requirement. Rejected; NLS is for servicing and billing, and the list says what holds a loan up.
+```
+
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. NLS keeps its four codes and today's writers: 21 at origination, 22 when a down payment Bridgeline collects is
+posted (an agency- or partner-collected loan goes 21 to 23), 23 once countersigned with the draw queued, and 24 once the payout is
+approved in Modern Treasury (the gross credit, or every split payout). A down payment that bounces before any
+premium is paid follows today's handling: NLS goes back to 21 with the reversal, the payment site shows the down
+payment as due, the payout record is closed and ops returns the draw; the countersignature is kept. A new down
+payment moves the loan to 22, queues a new draw and moves it to 23, and the payout goes once every requirement is
+done. A bounce after any premium was paid posts the reversal but leaves NLS where it is and alerts ops (Tripp,
+2026-12-14); today's code resets it to 21, which this changes. When a draw is returned is out of scope until the credit
+facility work.
+

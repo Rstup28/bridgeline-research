@@ -138,7 +138,7 @@ it is the record an examiner asks for and our evidence if a cancellation or shor
 ```yaml
 owner: Claude
 status: open
-for: [LA-0024]
+for: [LA-0053]
 ```
 
 The system has no NOPFA recorded as mailed for any of them. Record each hand mailing found (date,
@@ -188,7 +188,7 @@ Input to the disbursement and NOPFA redesign workstream.
 ```yaml
 owner: development
 status: open
-for: [BR-0025, DEC-0011, LA-0028, LA-0026]
+for: [BR-0072, DEC-0011, LA-0028, LA-0052]
 ```
 
 ipf-borrower or ipf-portal payout-watch: alert when a payout has waited one business day for Modern
@@ -227,7 +227,7 @@ research queue first (TD-0018); the per-program question (OQ-0011) is handled se
 owner: Tripp
 kind: research
 status: open
-for: [OQ-0001, BR-0022]
+for: [OQ-0001, BR-0071]
 ```
 
 Tripp is researching this himself; it goes to counsel only if the research leaves it open.
@@ -362,7 +362,7 @@ Find the current Memorandum of Agreement and any reinstatement request form in D
 ```yaml
 owner: Tripp
 status: open
-for: [LA-0035, LA-0024, LA-0026]
+for: [LA-0035, LA-0053, LA-0052]
 ```
 
 The workflow maps and audits need each loan's NLS transaction and status history: the only record of

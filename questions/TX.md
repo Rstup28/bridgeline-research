@@ -11,7 +11,7 @@ legacy_ids: [C2]
 status: open
 meanwhile: 'Fund and notify directly unless authorized in writing'
 who_can_answer: Tripp (research), then counsel if needed
-depends: [TX-Q-0026, BR-0022]
+depends: [TX-Q-0026, BR-0071]
 ```
 
 County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)?
@@ -205,10 +205,15 @@ application with the ECOA notice, 1002.9(a)(3)(i)) also meets the larger-busines
 
 ## OQ-0009 TAC 25.44: what counts as "processing" and "amounts due"; is a delay notice needed when the gate holds for the agency's own missing step?
 
+Answered by Tripp, 2026-12-13 (TX-I-0012): processing is complete when the agency countersigns, and paying
+amounts due is a separate duty ("promptly"), so the five working days and the delay notice don't attach to
+the payout.
+
 ```yaml
 legacy_ids: [C18]
-status: open
-meanwhile: 'Send delay notices'
+status: answered
+answered_by: TX-I-0012
+answered: 2026-12-13
 who_can_answer: counsel
 depends: [TX-Q-0028, BR-0025]
 ```
