@@ -39,3 +39,4 @@
 - LA-0044 Texas Medical Liability JUA coverage is blocked
 - LA-0045 Texas Automobile Insurance Plan policies are blocked
 - LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured
+- LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told

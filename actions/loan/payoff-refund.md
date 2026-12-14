@@ -54,3 +54,22 @@ where: "no refund flow in ipf-borrower; ops by hand"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
+
+## LA-0047 A partial prepayment pays the next installment, then shortens the loan
+
+```yaml
+stage: payoff-refund
+what: A payment larger than the installment is posted as one NLS PAYMENT, which pays the next installment and puts the rest on principal, taking off the final installments; the installment amount does not change.
+to_whom: insured
+when: The day the payment is received.
+applies_to: every Texas loan
+rules: [BR-0060]
+build: built
+where: "ipf-borrower postRegularPayment (portal and autopay payments); procedures/nls-payments.md for money ops receives"
+proof: {system: NLS, table: payment history, field: Payment_Method_Reference}
+effective: {from: 2026-12-13, applies_to_loans: all}
+```
+
+Built: NLS's own payment waterfall does what BR-0060 says (production BPF-3374955). The interest-only last
+line NLS projects after a prepayment should be credited by NLS when principal reaches zero; check it the first
+time (procedures/nls-payments.md).

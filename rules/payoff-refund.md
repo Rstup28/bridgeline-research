@@ -93,3 +93,6 @@ TC 220 for the remainder gave the same figures, so no special XML is needed. Two
 relying on it: the tests left an interest-only last payment of $8.33, which must be checked against a
 production loan. Production agrees so far: BPF-3374955's two $1,000 payments on a $524 installment each paid
 one installment and put the rest on principal. No interest credit is owed (342.353).
+
+Procedure: `procedures/nls-payments.md` (the XML, what NLS does with it, and the $8.33 line, which NLS
+should credit itself when principal reaches zero).

@@ -66,3 +66,18 @@ where: "ops by hand"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
+
+## LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told
+
+```yaml
+stage: servicing
+what: An error of ours in the insured's favour is posted in NLS as one PAYMENT of the overcharge, the day it is found; the insured is told in writing the date and amount of the next payment due; on an autopay loan the next debit is lowered by the same amount.
+to_whom: insured
+when: The day the error is found.
+applies_to: every Texas loan
+rules: [BR-0061, BR-0029]
+build: manual
+where: "procedures/nls-payments.md (by hand in NLS; pending credit set by hand in ipf-borrower); notice not built"
+proof: none
+effective: {from: 2026-12-14, applies_to_loans: all}
+```

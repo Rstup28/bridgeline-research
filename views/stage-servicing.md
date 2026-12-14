@@ -65,3 +65,22 @@
 - TX requirement TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
   - TX-P-0135 (28 Tex. Admin. Code §25.55): "An insurance premium finance company may not offset monies paid to an insured by mistake unless it notifies the insured that it is offsetting against an insured's account. The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
   - TX-P-0136 (28 Tex. Admin. Code §25.56): "(a) Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured when the insured has an existing obligation to the licensee. The licensee must notify the insured in writing of the date and amount of the next payment due after this credit has been given."
+
+## LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told
+- **What:** An error of ours in the insured's favour is posted in NLS as one PAYMENT of the overcharge, the day it is found; the insured is told in writing the date and amount of the next payment due; on an autopay loan the next debit is lowered by the same amount.
+- **To whom:** insured
+- **When:** The day the error is found.
+- **Applies to:** every Texas loan
+- **Built:** manual (procedures/nls-payments.md (by hand in NLS; pending credit set by hand in ipf-borrower); notice not built)
+- **Proof:** none (finding)
+
+**Rule BR-0061 An error in the insured's favour found on a loan is credited to the next payments as an NLS PAYMENT**
+- TX requirement TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
+  - TX-P-0135 (28 Tex. Admin. Code §25.55): "An insurance premium finance company may not offset monies paid to an insured by mistake unless it notifies the insured that it is offsetting against an insured's account. The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
+  - TX-P-0136 (28 Tex. Admin. Code §25.56): "(a) Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured when the insured has an existing obligation to the licensee. The licensee must notify the insured in writing of the date and amount of the next payment due after this credit has been given."
+- TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
+  - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
+
+**Rule BR-0029 Every change to what the insured owes or when is told to the insured by email the same day**
+- TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
+  - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."

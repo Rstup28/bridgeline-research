@@ -191,6 +191,8 @@ charge that should not have been in the loan, a figure we entered wrong (the hel
 Not return premium from an insurer, including a premium the insurer itself miscalculated (BR-0062), not the
 insured's own extra payment (BR-0060), not money paid to an insured by mistake (BR-0054).
 
+Procedure: `procedures/nls-payments.md`.
+
 **How it posts in NLS** (tested in NLS test 2026-12-13, loan RPTEST-20261213-10). One PAYMENT of the amount E,
 effective the day the error is found:
 
@@ -262,6 +264,8 @@ $1,045.79, installment 1 paid, $2,500 returned on 12/13: k = 9, PMT = $289.33, n
 C = 9 x 289.33 - 2,500 = $103.97. The count is taken from the PFA's schedule, not from what has been paid, so
 an insured who paid ahead stays ahead and one who is behind still owes the past-due installment at its old
 amount.
+
+Procedure: `procedures/nls-return-premium.md`.
 
 **How it posts.** `procedures/nls-return-premium.md`, with the figures and the XML from
 `procedures/scripts/return_premium.py`. One NLS block, effective the day received: TC 220 (R), TC 308 (C),

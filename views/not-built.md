@@ -53,3 +53,4 @@
 - LA-0044 Texas Medical Liability JUA coverage is blocked: not_built (nothing; carrier matching does not flag the JUA)
 - LA-0045 Texas Automobile Insurance Plan policies are blocked: not_built (nothing; carrier matching does not flag TAIPA)
 - LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured: manual (ops by hand)
+- LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told: manual (procedures/nls-payments.md (by hand in NLS; pending credit set by hand in ipf-borrower); notice not built)

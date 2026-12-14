@@ -55,3 +55,19 @@
   - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
   - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
   - TX-P-0061 (Tex. Fin. Code §342.353): "Sec. 342.353. NO REFUND ON PARTIAL PREPAYMENT OR OF AMOUNT LESS THAN $1. A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."
+
+## LA-0047 A partial prepayment pays the next installment, then shortens the loan
+- **What:** A payment larger than the installment is posted as one NLS PAYMENT, which pays the next installment and puts the rest on principal, taking off the final installments; the installment amount does not change.
+- **To whom:** insured
+- **When:** The day the payment is received.
+- **Applies to:** every Texas loan
+- **Built:** built (ipf-borrower postRegularPayment (portal and autopay payments); procedures/nls-payments.md for money ops receives)
+- **Proof:** NLS / payment history / Payment_Method_Reference
+
+**Rule BR-0060 An insured's partial prepayment pays the next installment first, then the final installments**
+- TX requirement TX-Q-0029 The insured may pay off at any time and gets a refund credit of unearned finance charge; none under $5
+  - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
+  - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."
+  - TX-P-0061 (Tex. Fin. Code §342.353): "Sec. 342.353. NO REFUND ON PARTIAL PREPAYMENT OR OF AMOUNT LESS THAN $1. A refund is not required under this subchapter for a partial prepayment or if the amount to be refunded is less than $1."
+- TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
+  - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
