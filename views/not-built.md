@@ -34,7 +34,6 @@
 - LA-0021 Every collection contact is logged: partial (ipf-portal admin application page: contact log (not built, TD-0010); emails today only in communication_outbox)
 - LA-0022 NOITC mailed to the insured, automatically: differs (ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor)
 - LA-0023 NOITC copy mailed to the agent, automatically: differs (ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor)
-- LA-0025 County mutual check before notice and payout: not_built (no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred)
 - LA-0028 Ops alerted after one business day waiting for approval or for a payee: partial (ipf-borrower: Slack alerts on creation (notifyDisbursementPendingApproval, held alerts); no alert on age; no daily queue)
 - LA-0029 Financing statement sent with each payout: not_built (not built; hand payouts send a Remittance Advice and Commission Statement (payout-statements skill) without it)
 - LA-0030 The borrower portal shows a live payoff figure and takes payment of it: partial (ipf-borrower: calculatePayoffBalance (src/lib/nls/fetchLoanDetails.ts), payment/create, paid-in-full email)
@@ -54,3 +53,4 @@
 - LA-0048 NOPFA mailed to each insurer at its TDI address: differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9))
 - LA-0049 Binder and invoice requested from countersignature, in one daily email: partial (ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7))
 - LA-0050 Each quote-financed policy checked line by line against its binder: differs (ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4))
+- LA-0051 County mutual policies are blocked: not_built (nothing; carriers carry no county-mutual flag)

@@ -28,4 +28,4 @@ Other views:
 
 Manual procedures: [TX-first-cancellation](../procedures/TX-first-cancellation.md). Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). Counsel issues by file: [counsel/README.md](../counsel/README.md).
 
-Records: company_action 12, counsel 30, decision 17, form 7, interpretation 12, loan_action 49, negative 1, provision 160, question 21, requirement 60, rule 62, source 429, todo 29
+Records: company_action 12, counsel 30, decision 18, form 7, interpretation 12, loan_action 50, negative 1, provision 160, question 21, requirement 60, rule 63, source 429, todo 29

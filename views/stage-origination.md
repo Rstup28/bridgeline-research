@@ -78,18 +78,18 @@
 ## LA-0041 A signed PFA found unacceptable is returned to the agent with the reason
 - **What:** If a signed PFA is ever found unacceptable, it is voided and returned to the agent with the reason.
 - **To whom:** agent
-- **When:** Within 3 working days of the insured's signature (DEC-0016).
+- **When:** Within 3 working days of the agency's countersignature (DEC-0018).
 - **Applies to:** every Texas loan
 - **Built:** manual (by hand if it ever happens; void path exists (void_agreement_to_ready))
 - **Proof:** none (finding)
 
 **Rule BR-0040 We never change a PFA after it is sent; a change means void and re-send; a signed PFA found unacceptable goes back to the agent within 3 working days**
-- Decision DEC-0016 We decide whether a signed PFA is acceptable within 3 working days of receiving it: value **3**
+- Decision DEC-0018 We decide whether a signed PFA is acceptable within 3 working days of the agency's countersignature: value **3**
 - TX requirement TX-Q-0044 We never alter a PFA without the insured's agreement, and return an unacceptable PFA to the agent within three working days
   - TX-P-0103 (28 Tex. Admin. Code §25.43): "An insurance premium finance company may not alter any insurance premium finance agreement unless agreed to by the insured. The insurance premium finance company shall return any unacceptable agreement to the agent from whom it was received within three working days of the date of receipt."
 
 ## LA-0042 A PFA not both signed and down-paid by day 30 is queued for void and repricing **(provisional: rests on an open question)**
-- **What:** The insured receives signing reminders; at day 30 a PFA not both signed and down-paid goes to an approval queue to be voided, and the deal is priced again.
+- **What:** The insured receives signing reminders; at day 30 a PFA not both signed and down-paid goes to an approval queue, where ops either voids it and the deal is priced again, or leaves it outstanding with a reason; one left outstanding stays on the queue until it is signed and paid, or voided.
 - **To whom:** insured, agent, ops
 - **When:** Day 30 after the PFA is sent (DEC-0013).
 - **Applies to:** every Texas PFA sent for signature
@@ -141,3 +141,16 @@
 **Rule BR-0056 We do not finance Texas Automobile Insurance Plan policies; the portal blocks them**
 - TX requirement TX-Q-0060 A Texas Automobile Insurance Plan policy is financed only after the TAIPA comparison disclosure, in English and Spanish
   - TX-P-0139 (28 Tex. Admin. Code §25.9): "(a) Before an insurance premium finance company may finance a policy insured through the Texas Automobile Insurance Plan Association (TAIPA), it must require disclosure to the insured or prospective insured the payment plan available through TAIPA. A comparison between the terms of financing the policy with an insurance premium finance company and the use of the payment plan available through TAIPA must be made."
+
+## LA-0051 County mutual policies are blocked **(provisional: rests on an open question)**
+- **What:** A policy written by a Texas county mutual is blocked at pricing; we do not finance it.
+- **To whom:** agent
+- **When:** At extraction or pricing, when the carrier is matched.
+- **Applies to:** every Texas deal with a county mutual policy
+- **Built:** not_built (nothing; carriers carry no county-mutual flag)
+- **Proof:** none (finding)
+
+**Rule BR-0071 We do not finance county mutual policies; the portal blocks them**
+- TX requirement TX-Q-0026 A county mutual is notified and funded directly unless it authorizes otherwise in writing
+  - TX-P-0051 (Tex. Ins. Code §651.165): "(b) An insurance premium finance company shall notify and fund all premiums to a county mutual insurance company unless the insurance premium finance company is authorized in writing by the county mutual insurance company to notify or fund an agent or managing general agent."
+  - TX-P-0035 (28 Tex. Admin. Code §25.64): "(b) The word "insurer," as used in the Insurance Code, Articles 24.17 and 24.22, means the company or other entity formally liable on the insurance risk. It does not mean an insurance agent. Accordingly, notice to an insurance agent or to a managing general agency of the insurer is not notice under the Insurance Code, Article 24.22, unless the premium finance company has received written authorization from a county mutual insurance company to notify an agent or managing general agent. If the insurance premium finance company gave notice to the insurer in accordance with the Insurance Code, Article 24.22, the insurer shall, as provided in the Insurance Code, Article 24.17, return whatever unearned premiums are due under the insurance contract directly to the insurance premium finance company within 60 days. Return of unearned premium through an accounts current with an agent or agency does not satisfy the insurer's obligation under the Insurance Code, Article 24.17."

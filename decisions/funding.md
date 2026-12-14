@@ -38,6 +38,9 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 Settled A4 (Modern Treasury approval, plus a daily approval queue), A5 (held with no payee; Tripp clears)
 and C23 (working days).
 
+Note, 2026-12-14: the five-working-day payment clock is retired (BR-0062); the one-business-day alert stands
+on its own. A payout held with no payee goes to ops (BR-0064).
+
 ## DEC-0017 The NOPFA is mailed once the insurer's policies are verified and paid, and never later than 25 days after countersignature
 
 ```yaml

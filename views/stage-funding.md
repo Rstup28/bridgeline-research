@@ -2,19 +2,6 @@
 
 # Loan stage: funding
 
-## LA-0025 County mutual check before notice and payout **(provisional: rests on an open question)**
-- **What:** Each carrier on the loan is checked for county-mutual status; for a county mutual, the notice goes to the mutual and the payout to an agent or MGA is refused without the mutual's written authorization on file.
-- **To whom:** ops
-- **When:** Before the NOPFA is generated and before any payout is created.
-- **Applies to:** every Texas loan
-- **Built:** not_built (no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred)
-- **Proof:** none (finding)
-
-**Rule BR-0022 A county mutual is notified and funded directly; the payout refuses an agent or MGA without written authorization**
-- TX requirement TX-Q-0026 A county mutual is notified and funded directly unless it authorizes otherwise in writing
-  - TX-P-0051 (Tex. Ins. Code §651.165): "(b) An insurance premium finance company shall notify and fund all premiums to a county mutual insurance company unless the insurance premium finance company is authorized in writing by the county mutual insurance company to notify or fund an agent or managing general agent."
-  - TX-P-0035 (28 Tex. Admin. Code §25.64): "(b) The word "insurer," as used in the Insurance Code, Articles 24.17 and 24.22, means the company or other entity formally liable on the insurance risk. It does not mean an insurance agent. Accordingly, notice to an insurance agent or to a managing general agency of the insurer is not notice under the Insurance Code, Article 24.22, unless the premium finance company has received written authorization from a county mutual insurance company to notify an agent or managing general agent. If the insurance premium finance company gave notice to the insurer in accordance with the Insurance Code, Article 24.22, the insurer shall, as provided in the Insurance Code, Article 24.17, return whatever unearned premiums are due under the insurance contract directly to the insurance premium finance company within 60 days. Return of unearned premium through an accounts current with an agent or agency does not satisfy the insurer's obligation under the Insurance Code, Article 24.17."
-
 ## LA-0028 Ops alerted after one business day waiting for approval or for a payee
 - **What:** A payout waiting one business day for Modern Treasury approval, or held with no payee, alerts ops; a daily approval queue lists the rest.
 - **To whom:** ops

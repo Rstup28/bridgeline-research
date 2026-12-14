@@ -46,7 +46,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0071
 alternatives:
   - Rely on knowing we finance no county mutuals. Rejected; the system checks every carrier.
 ```
@@ -100,7 +101,9 @@ still notified and paid as BR-0022 requires.
 
 A payment to an insurer carries the statement that the policy is financed and that we hold a power of
 attorney (25.63(b)). The rule speaks of a check; we pay by ACH, so we send the statement with any
-payment to an insurer rather than argue the difference.
+payment to an insurer rather than argue the difference. The NOPFA is that statement: it says the policy is financed
+and that we hold a power of attorney, and it goes to the insurer as BR-0063 sets out; the payee also gets its
+remittance advice. No payout is held for it (Tripp, 2026-12-14; the two stay separate actions).
 
 ## BR-0024 Every premium payout carries a statement that the policy is financed and that we hold a power of attorney
 
@@ -254,8 +257,8 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
   - Verify after paying (today). Rejected; the errors above.
   - Compare total premium within 5% or $500, TBD policies only (today). Rejected; it passed three real errors and raised two false alarms.
@@ -264,7 +267,7 @@ alternatives:
   - A waiver for every requirement. Rejected; countersignature, the payees' confirmation and verified accounts protect against paying without a contract, to nobody, or to the wrong account.
 ```
 
-Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. Rules 5, 7, 14 and 15 of the brief.
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. Rules 5, 7, 14 and 15 of the brief.
 - **The list.** Every live payout record has: the record is live, countersigned, down payment cleared, draw settled, and a verified payee account
   (the agency's on gross, each payee's on split). A split loan adds payees confirmed (invoice confirmed and the
   plan released). Each policy financed off a quote adds "policy verified", which holds up that insurer's notice
@@ -291,7 +294,9 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
   and stays in the ops queue until ops resolves it), the
   binder check (over any unverified policy, a held one included; Tripp, 2026-12-14, for flexibility). A gross lower total can be neither waived nor
   accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
-  accounts. A payout or notice done outside the system is recorded as done. Every payout records why it left:
+  accounts. A payout or notice done outside the system is recorded as done. A request to pay someone other than BR-0064's
+  payee is handled one-off by ops as a payout outside the system (`manual`); the list is not rebuilt for it (Tripp,
+  2026-12-14: handle these by hand until one is seen). Every payout records why it left:
   `verified`, `gate_override`, `agency_gate_off` or `manual`.
 
 ## BR-0066 Every agency is asked for its documents from countersignature, in one daily email per loan, worded by what they hold up
@@ -306,8 +311,8 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
   - A separate "ready to disburse" email. Rejected; a second stream for the same action.
   - Ask only agencies whose payment waits on the binder. Rejected; binders from every agency show how often they differ.
@@ -315,7 +320,7 @@ alternatives:
   - Keep the missing-policy reminder running as its own job for agencies whose payment doesn't wait. Rejected; two jobs would each have to know the other's rule, which is the coupling this design removes. Its wording is reused instead.
 ```
 
-Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. From the first weekday run at least 12 hours after countersignature, the agent of record (collaborators
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. From the first weekday run at least 12 hours after countersignature, the agent of record (collaborators
 copied) at every agency gets one email each weekday listing the binder for each quote-financed policy and, on a
 split loan, each policy's invoice, until everything is in. It says "confirm your payout" when any listed document
 holds up the payment (BR-0065). When only the notice waits, it says "confirm policy numbers", new wording in the missing-policy
@@ -336,14 +341,14 @@ priorities:
   insured: The payment site shows the down payment as due again.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
   - Keep the record open and the draw out on a bounce. Deferred; draw timing and returns will be redone with the credit facility, and today's handling works until then.
   - A new NLS code per requirement. Rejected; NLS is for servicing and billing, and the list says what holds a loan up.
 ```
 
-Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. NLS keeps its four codes and today's writers: 21 at origination, 22 when a down payment Bridgeline collects is
+Tripp, 2026-12-14: approved. Designed 2026-12-13 (rounds 6 and 7) in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews the build in the PRs. NLS keeps its four codes and today's writers: 21 at origination, 22 when a down payment Bridgeline collects is
 posted (an agency- or partner-collected loan goes 21 to 23), 23 once countersigned with the draw queued, and 24 once the payout is
 approved in Modern Treasury (the gross credit, or every split payout). A down payment that bounces before any
 premium is paid follows today's handling: NLS goes back to 21 with the reversal, the payment site shows the down

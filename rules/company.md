@@ -44,7 +44,7 @@ certificate.
 ## BR-0050 A move of the office, a new name or a move of accounts is filed with TDI 30 days ahead, and insureds are told
 
 ```yaml
-requirements: {TX: [TX-Q-0051]}
+requirements: {TX: [TX-Q-0051, TX-Q-0047]}
 trigger: legal_deadline
 priorities:
   legal: 25.26, 25.29 and 25.65 set the filings and the letters.
@@ -53,12 +53,13 @@ priorities:
   insured: Knows where to pay and whom it deals with.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives: []
 ```
 
-A change of owner (25.28) belongs to the entity structure workstream (BR-0031), whose memo of
+Tripp, 2026-12-14. Replaces BR-0043, which said only "before" the move; 25.26 sets 30 days and a letter to
+insureds. A change of owner (25.28) belongs to the entity structure workstream (BR-0031), whose memo of
 2026-07-13 already lists the filings. The licence already carries "Bridgeline Premium Finance" as an
 assumed name (OQ-0021, Tripp 2026-12-13), so a name filing arises only if the name changes.
 
@@ -138,8 +139,9 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives: []
 ```
 
-Money we owe an insured is refunded in full (BR-0027) rather than credited to later payments, so the
-25.56 credit route is not used.
+An overpayment we owe an insured is refunded in full (BR-0027) rather than credited to later payments, so the
+25.56 credit route is not used. Mid-term return premium is different: it is our collateral and reduces the
+balance (BR-0053).
 
 ## BR-0055 Only insurance premiums, with their taxes and fees, are financed
 

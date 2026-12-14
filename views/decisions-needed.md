@@ -6,14 +6,9 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0050** A move of the office, a new name or a move of accounts is filed with TDI 30 days ahead, and insureds are told. Stages: company. `rules/company.md`
 - **BR-0051** Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do. Stages: company. `rules/company.md`
 - **BR-0054** We never offset money paid to an insured by mistake without telling them first in writing. Stages: servicing. `rules/company.md`
 - **BR-0055** Only insurance premiums, with their taxes and fees, are financed. Stages: no action yet. `rules/company.md`
-- **BR-0065** Each loan's payout waits on one list of requirements; the binder check is on it unless the agency's setting is off, and three can be waived per loan. Stages: funding. `rules/funding.md`
-- **BR-0066** Every agency is asked for its documents from countersignature, in one daily email per loan, worded by what they hold up. Stages: funding. `rules/funding.md`
-- **BR-0070** NLS status follows the loan's progress; a down payment that bounces before payout sends the loan back to down payment pending and keeps the countersignature. Stages: funding. `rules/funding.md`
-- **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams
 
@@ -26,7 +21,7 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Open questions
 
-- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Stages: funding.
+- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Stages: origination.
 - **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Stages: no action yet.
 - **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Stages: delinquency.
 - **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Stages: no action yet.

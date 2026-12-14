@@ -45,7 +45,8 @@ rules: [BR-0022]
 build: not_built
 where: "no county-mutual flag on carriers; ipf-servicing mail types list 'statutory_entity' overlays as deferred"
 proof: none
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: LA-0051
 ```
 
 ## LA-0026 Premium paid out within five working days of acceptance
