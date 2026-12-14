@@ -264,11 +264,10 @@ alternatives:
 ```
 
 Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. Rules 5, 7, 14 and 15 of the brief.
-- **The list.** Every loan has: countersigned, down payment cleared, draw settled, and a verified payee account
+- **The list.** Every live payout record has: the record is live, countersigned, down payment cleared, draw settled, and a verified payee account
   (the agency's on gross, each payee's on split). A split loan adds payees confirmed (invoice confirmed and the
   plan released). Each policy financed off a quote adds "policy verified", which holds up that insurer's notice
-  always and the payout when the agency's reconciliation setting is on. Payee mode, who collects the down payment
-  and quote-or-binder are read only to build the list; the gate is every requirement that holds up the payout,
+  always and the payout when the agency's reconciliation setting is on. Payee mode and quote-or-binder are read only to build the list; the gate is every requirement that holds up the payout,
   done or waived.
 - **Three agency settings.** Payee mode (split, the default, or gross). Who collects the down payment (Bridgeline,
   the default, or the agency or its distribution partner; `payment_profiles.collects_down_payment`, unchanged):
