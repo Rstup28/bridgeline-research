@@ -482,8 +482,27 @@ Tripp, 2026-12-14: "this needs to be fixed." Two faults in ipf-borrower, on the 
 Fix: a manual payment on an autopay loan posts to NLS (BR-0060) and creates no pending credit, and each
 autopay debit is the amount NLS says is due. A BR-0061 credit is an NLS PAYMENT too, so it needs no
 subscription credit either. Until fixed, a BR-0061 credit of one installment or more on an autopay loan is
-held.
+held. Tripp, 2026-12-14: fix this before the first early payoff offer under the voluntary cancellation
+workflow goes out (TD-0038).
 
 Production, 2026-12-14 (read-only): 25 active subscriptions, none carrying a credit; no custom or total-due
 payment has ever been made on a loan with autopay. Neither fault has run yet; the next such payment
 triggers the first.
+
+## TD-0038 Run the voluntary cancellation workflow by hand on BPF-7410346, then spec it
+
+```yaml
+owner: ops
+status: open
+for: [LA-0011, LA-0012, LA-0014, LA-0015, BR-0063, BR-0010]
+```
+
+Tripp designed the workflow on 2026-12-14: `workflows/voluntary-cancellation/map.md`. An insured who cancels
+every policy keeps a live loan; we log the refund and its deadlines, email the insured (agency copied) that
+the schedule continues until the refund arrives, and offer an early payoff: the payoff under 342.351 less the
+expected gross refund, with the finance charge accrued until the refund arrives written off. Run it on Mac
+and Tac (offer about $587.19 if paid by 12/22, refund due from QuoteWell by 1/23, IPG's $375 commission by
+2/22) before writing rules or code. First: TD-0037 fixed; the figure checked against NLS; the write-off
+posting tested in NLS test; a rule in the close for a loan that ends early. Open questions are the map's Q1
+to Q5. Once the case closes, write the rules from it and update LA-0011 and LA-0012, which today cover only
+policies we cancel.

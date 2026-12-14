@@ -93,6 +93,17 @@ separate linked loan). It supersedes the older Dropbox `Additional_Premium_Spec.
 
 ## 4. Return premium
 
+Split by cause (Tripp, 2026-12-14), one workflow each:
+
+- **Overcharge**: our own error in the insured's favour. BR-0061, one NLS PAYMENT (`procedures/nls-payments.md`).
+- **Endorsement**: a mid-term reduction, or one policy of several cancelled. BR-0062 (below), and workstream 3
+  for additional premium.
+- **Voluntary cancellation**: the insured cancels every policy. Proposed by Tripp 2026-12-14 with an early
+  payoff offer, `workflows/voluntary-cancellation/map.md`; run by hand on BPF-7410346 first (TD-0038).
+- **Cancellation for non-payment**: our own notices, `views/stage-cancellation.md`. A separate workflow.
+
+The rest of this section is the endorsement case.
+
 **The question.** What happens when an insurer returns premium on a live loan (a mid-term reduction,
 not a cancellation). Simpler than it first looked: the method is decided.
 

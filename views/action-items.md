@@ -52,3 +52,4 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0004** Set NLS to accrue interest at the PFA rate, capped at 18%, from the acceleration date. For: BR-0011.
 - **TD-0008** Confirm that no NSF fee code is active in NLS. For: LA-0020, BR-0020.
 - **TD-0009** Read the NLS late-fee setup against BR-0013: day 11, 5% of the scheduled installment, once. For: LA-0019, BR-0013.
+- **TD-0038** Run the voluntary cancellation workflow by hand on BPF-7410346, then spec it. For: LA-0011, LA-0012, LA-0014, LA-0015, BR-0063, BR-0010.
