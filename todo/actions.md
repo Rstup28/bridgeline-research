@@ -395,3 +395,45 @@ full current period's interest less what has been paid toward it. Do not switch 
 not close (test loans 8 and 14). The pre-first-payment branch (policy start date, prorated by
 days ÷ 30) is untested. No production loan has been paid off yet, so no insured has been overcharged.
 Close this item (`status: done`, `done: <date>`) when the fix ships, and update LA-0030's `build`.
+
+## TD-0033 Return premium: revised schedule and notice to the insured, and the autopay amount
+
+```yaml
+owner: development
+status: open
+for: [BR-0062, LA-0035, BR-0029, TX-Q-0056]
+```
+
+When a return premium is posted (BR-0062, `procedures/nls-return-premium.md`): show the insured the revised
+schedule from NLS in the borrower portal and send the 25.50(3) notice (the amount of the decrease, its effective
+date and the method) the same day; set the autopay subscription's monthly amount (ipf-borrower `subscriptions`)
+to the new installment. Today none of the three happens: autopay would keep debiting the old installment.
+
+## TD-0034 Refund of unearned interest after a return premium: NLS's figure is too low
+
+```yaml
+owner: development
+status: open
+for: [BR-0062, BR-0026, LA-0030, TX-Q-0030]
+```
+
+NLS takes BR-0062's finance charge credit (TC 308) off the last installments' interest instead of lowering every
+remaining period's interest at the contract rate. A loan that runs to term is unaffected. One that ends early
+afterwards (payoff or cancellation) gets too small a refund from NLS's own figures: up to about $61 on a $2,500
+return on a $10,000 loan (runs in `workflows/return-premium/notes/nls-runs-2026-12-13.txt`). The payoff and
+cancellation figures must recompute the unearned interest on the reduced schedule for any loan with a return
+premium, and post the difference as a TC 308. Also ask Nortridge whether NLS can re-spread precomputed interest
+or reverse a TC 308.
+
+## TD-0035 Confirm NLS's interest rate equals the PFA's APR on every live loan
+
+```yaml
+owner: Claude
+status: open
+for: [BR-0062]
+kind: research
+```
+
+BR-0062's calculation uses the PFA's APR, and NLS's schedule is built from the rate on the NLS loan. For each live
+loan compare the signed proposal's APR (ipf-portal `pricing_proposals`) with the NLS loan's rate, and the PFA's
+first due date and term with NLS's. Any difference is listed before the first return premium is posted.

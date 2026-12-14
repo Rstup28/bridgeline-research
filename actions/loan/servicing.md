@@ -45,9 +45,9 @@ what: When an insurer returns premium on a live loan (an audit, a coverage reduc
 to_whom: insured, agent
 when: The day the return premium arrives.
 applies_to: every Texas loan with return premium while the loan is live
-rules: [BR-0029, BR-0059]
+rules: [BR-0029, BR-0062]
 build: manual
-where: no flow; ops by hand in NLS
+where: "procedures/nls-return-premium.md and procedures/scripts/return_premium.py (by hand in NLS); notice and autopay not built (TD-0033)"
 proof: none
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```

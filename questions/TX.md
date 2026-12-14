@@ -468,10 +468,11 @@ TDI licence carries "Bridgeline Premium Finance" as XT IPF's assumed name, so no
 ## OQ-0022 How is the finance charge credit on return premium computed?
 
 ```yaml
-status: open
+status: answered
+answered_by: BR-0062
+answered: 2026-12-14
 who_can_answer: Tripp, with counsel if the reading is unclear
-depends: [BR-0059]
-meanwhile: Credit the finance charge on the returned amount over the whole term (finance charge times return over amount financed), capped at the unearned interest still on the loan.
+depends: [BR-0062]
 ```
 
 25.50(2) credits the finance charge initially charged less the finance charge on the reduced amount financed
@@ -480,12 +481,17 @@ the amount financed. Read with 25.52 (the change counts for finance charges from
 unearned part from that day is credited: under the Rule of 78s, the same figure times the share of digits
 still to come. The first is larger, more so late in the loan.
 
+Answered by Tripp, 2026-12-14: recalculate at the PFA's APR on the scheduled balance less the return, over the
+installments scheduled after the day received: new installment = PMT(APR / 12, k, scheduled balance - R), and
+the credit is what the lower installments give up beyond R. Interest already earned on the returned premium is
+kept; neither the whole-term credit nor a Rule of 78s share is used (BR-0062).
+
 ## OQ-0023 Does an overcharge we find (25.56) follow the return premium rule?
 
 ```yaml
 status: open
 who_can_answer: Tripp
-depends: [BR-0059, BR-0061]
+depends: [BR-0062, BR-0061]
 meanwhile: Hold each case (the $31.47 Blue Prairie posting is held). BR-0061, proposed 2026-12-13, would answer this.
 ```
 

@@ -26,6 +26,6 @@ Other views:
 - [needs review](needs-review.md): records whose source text changed
 - [coverage](coverage.md): sources not yet read
 
-Manual procedures: [TX-first-cancellation](../procedures/TX-first-cancellation.md). Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). Counsel issues by file: [counsel/README.md](../counsel/README.md).
+Manual procedures: [TX-first-cancellation](../procedures/TX-first-cancellation.md), [nls-return-premium](../procedures/nls-return-premium.md). Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). Counsel issues by file: [counsel/README.md](../counsel/README.md).
 
-Records: company_action 12, counsel 30, decision 16, form 7, interpretation 10, loan_action 45, negative 1, provision 160, question 23, requirement 60, rule 60, source 429, todo 30
+Records: company_action 12, counsel 30, decision 16, form 7, interpretation 10, loan_action 45, negative 1, provision 160, question 23, requirement 60, rule 61, source 429, todo 33

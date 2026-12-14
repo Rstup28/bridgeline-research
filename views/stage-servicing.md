@@ -39,14 +39,14 @@
 - **To whom:** insured, agent
 - **When:** The day the return premium arrives.
 - **Applies to:** every Texas loan with return premium while the loan is live
-- **Built:** manual (no flow; ops by hand in NLS)
+- **Built:** manual (procedures/nls-return-premium.md and procedures/scripts/return_premium.py (by hand in NLS); notice and autopay not built (TD-0033))
 - **Proof:** none (finding)
 
 **Rule BR-0029 Every change to what the insured owes or when is told to the insured by email the same day**
 - TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
   - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
 
-**Rule BR-0059 Return premium on a live loan always erases the final installments, with a finance charge credit for the returned amount**
+**Rule BR-0062 Return premium on a live loan lowers every remaining installment, recalculated at the PFA's APR on the reduced balance**
 - TX requirement TX-Q-0056 A premium decrease is credited when the return premium arrives, as a current payment or with a finance charge credit; any premium change counts for finance charges from that day
   - TX-P-0132 (28 Tex. Admin. Code §25.50): "Decrease in the premium due to an improperly rated policy, improperly calculated premium, or any other premium reduction shall be effective on the date the insurance premium finance company received the return premium from the insurance company and shall be handled as follows:"
   - TX-P-0134 (28 Tex. Admin. Code §25.52): "Any increases or decreases in premiums of a policy financed under an insurance premium finance agreement due to changes in the policy subsequent to the inception date of the policy shall be considered effective, for finance charge adjustment purposes, on the date the insurance premium finance company receives the return premium from the insurance company or advances additional premium to the insurance company."

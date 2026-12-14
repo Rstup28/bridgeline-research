@@ -123,7 +123,8 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-13
-effective: {from: 2026-12-13, applies_to_loans: all}
+effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0062
 alternatives:
   - Under one installment, lower the next installment (BR-0058). Rejected; one method for every return is simpler to build and to explain.
   - Credit the next payments as a current payment (25.50(1), BR-0053). Rejected; a large return means skipped months then a tail.
@@ -131,6 +132,10 @@ alternatives:
 
 Tripp, 2026-12-13: "On return premium, we should always use method 2 and apply the return to the final
 installments."
+
+Superseded on 2026-12-14 by BR-0062: return premium now lowers every remaining installment, with the
+credit recalculated at the PFA's APR. The XML below also used the wrong interest code: TC 222 makes the
+interest balance negative; the finance charge credit is TC 308.
 
 **What it covers.** Return premium an insurer sends on a loan that stays live: an audit, a coverage
 reduction, a policy cancelled while others stay in force. Not a return that covers the whole payoff (that is
@@ -203,12 +208,72 @@ differs from return premium, which counts from the day the return arrives (25.52
 
       <TRANSACTIONS>
         <TRANSACTIONCODE TransactionCode="220" LoanNumber="{loan}" EffectiveDate="{date}" Amount="{E}" PaymentMethodReference="{ref}-principal" />
-        <TRANSACTIONCODE TransactionCode="222" LoanNumber="{loan}" EffectiveDate="{date}" Amount="{C}" PaymentMethodReference="{ref}-interest" />
+        <TRANSACTIONCODE TransactionCode="308" LoanNumber="{loan}" EffectiveDate="{date}" Amount="{C}" PaymentMethodReference="{ref}-interest" />
       </TRANSACTIONS>
       <LOAN UpdateFlag="1" LoanNumber="{loan}" PaymentAmount="{new installment}" />
 
   New installment = (remaining installments x regular installment - E - C) / remaining installments. On the
   test loan: (9 x 1,045.79 - 500 - 22.90) / 9 = $987.69, which NLS set on every remaining installment. NLS's
-  projected last payment ($1,010.59) did not net the $22.90 interest credit, the same display gap as BR-0059.
+  projected last payment ($1,010.59) did not net the $22.90 interest credit. That test posted the credit as
+  TC 222, the wrong code (it makes the interest balance negative); TC 308 is the interest credit, and with it
+  NLS set $987.69 on every remaining installment including the last (loan RPTEST-20261213-13).
 - Autopay must follow: under the threshold the next debit is lower by E (the subscription's pending credit,
   without a second NLS post); over it, the subscription's monthly amount becomes the new installment.
+
+## BR-0062 Return premium on a live loan lowers every remaining installment, recalculated at the PFA's APR on the reduced balance
+
+```yaml
+requirements:
+  TX: [TX-Q-0056, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: 25.50(2), the reading that revises the schedule "to reflect smaller monthly payments", with the finance charge recalculated "at the same finance charge rate on the reduced amount financed". Effective for finance charges the day the return premium is received (25.50, 25.52); the calculation starts from the last installment date, which credits the insured a little more than 25.52 requires. The insured is told the amount of the decrease, its effective date and the method (25.50(3)).
+  financial: Lower installments match what the insured now owes, so collections stay current; the finance charge is recalculated at the contract rate, never above it (25.51), and interest already earned on the returned premium is kept.
+  agency: The client's monthly payment comes down when the audit or endorsement lowers the premium.
+  insured: Pays less every month from the next unbilled installment, and stops paying interest on premium that was returned.
+constraints:
+  - "new installment = current installment - PMT(APR / 12, k, R), rounded to the cent; finance charge credit C = k x (current installment - new installment) - R"
+  - "k = installments on the PFA schedule due after the day the return premium is received (the less aggressive count); installments already past due or already billed keep their amount"
+  - "a return that covers the payoff is a payoff (BR-0026); the rest is refunded"
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Erase the final installments and keep the payment (BR-0059). Rejected; a return usually comes from an audit, which means less cash is coming in than expected, so the insured gets payment relief now.
+  - Credit the finance charge over the whole term (finance charge x R / amount financed). Rejected; it gives back interest we earned while the returned premium was financed.
+  - Credit the finance charge from the next installment date. Rejected; 25.52 makes the decrease effective the day received.
+  - Count k as the installments not yet billed. Rejected for the less aggressive count of installments scheduled after the day received.
+```
+
+Tripp, 2026-12-14: "in this instance, we should update the payment schedule to reflect smaller remaining
+payments (this is a change from what I said previously). I would love to just apply it to the end of the loan,
+but in practice, this is going to typically be because of an audit which implies that less cash is coming in
+than expected. so I think it's in our best interest to give them some payment relief by just reducing their
+monthly installment amount." On the credit: "recalculate the finance charge as of the date the return premium
+is received ... PMT(PFA APR/12, number of remaining installments, scheduled principal balance less return
+premium) ... we can take the less aggressive approach and say that it means the number of scheduled
+installments remaining ... then we would just surface the revised payment schedule to the insured."
+
+**What it covers.** Return premium an insurer sends on a loan that stays live: an audit, an endorsement or
+coverage reduction, a policy cancelled while others stay in force. Not a return that covers the payoff (a
+payoff, with the surplus refunded under BR-0009 and BR-0027), not money paid by mistake (BR-0054), not the
+insured's own extra payment (BR-0060), and not an error of ours (BR-0061).
+
+**The calculation.** PMT(APR / 12, k, scheduled balance - R), with the scheduled balance taken at the APR
+(the present value of the k remaining installments), is the same as the current installment less
+PMT(APR / 12, k, R), so only the installment, the APR, k and R are needed. The finance charge credit is what
+the lower installments give up beyond R. Example (RPTEST-20261213-24): $10,000 at 9.87%, 10 installments of
+$1,045.79, installment 1 paid, $2,500 returned on 12/13: k = 9, PMT = $289.33, new installment $756.46,
+C = 9 x 289.33 - 2,500 = $103.97. The count is taken from the PFA's schedule, not from what has been paid, so
+an insured who paid ahead stays ahead and one who is behind still owes the past-due installment at its old
+amount.
+
+**How it posts.** `procedures/nls-return-premium.md`, with the figures and the XML from
+`procedures/scripts/return_premium.py`. One NLS block, effective the day received: TC 220 (R), TC 308 (C),
+and the new installment as the loan's PaymentAmount. Tested 2026-12-13 on loans on schedule, paid ahead,
+behind, and with the next bill already generated.
+
+**Known limits.** NLS takes the finance charge credit off the last installments' interest rather than
+spreading it, so if the loan later ends early its own refund of unearned interest is too low (TD-0034). A bill
+NLS has already generated keeps the old amount, and the difference comes off the last installment. The
+§25.50(3) notice, the revised schedule and the autopay amount are not built (TD-0033).

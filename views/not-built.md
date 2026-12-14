@@ -45,7 +45,7 @@
 - LA-0032 An overpayment is refunded by ACH within 20 days: manual (no refund flow in ipf-borrower; ops by hand)
 - LA-0033 The insured is emailed when the balance or the schedule changes: partial (ipf-servicing: late_fee_assessed email (T+11); ipf-borrower: failed-payment email, payment confirmations; nothing for a schedule change or a change made by hand in NLS)
 - LA-0034 An endorsement is financed by Memorandum of Agreement, with written disclosures before the first amended payment: manual (no system support (settled T11); ops by hand)
-- LA-0035 Mid-term return premium is credited the day it arrives and the insured is told: manual (no flow; ops by hand in NLS)
+- LA-0035 Mid-term return premium is credited the day it arrives and the insured is told: manual (procedures/nls-return-premium.md and procedures/scripts/return_premium.py (by hand in NLS); notice and autopay not built (TD-0033))
 - LA-0039 A PFA with a policy number to follow needs the agent's attestation: partial (ipf-portal: src/lib/services/attestations/; MISSING_POLICY_ATTESTATION_MODE (observe by default, enforce available))
 - LA-0041 A signed PFA found unacceptable is returned to the agent with the reason: manual (by hand if it ever happens; void path exists (void_agreement_to_ready))
 - LA-0042 A PFA not both signed and down-paid by day 30 is queued for void and repricing: partial (ipf-servicing: pfa-signing-reminder-scheduler (insured reminders); no day-30 queue)

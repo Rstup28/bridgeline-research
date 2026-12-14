@@ -829,3 +829,333 @@ Success
     1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
     2 12/13/2026 pay   9112.39 int   74.93 princ   9037.46 bal       0.0 H
    NEXT BILL: 2027-02-01 principal 0.0 interest 0.0 total 0.0 | unearned 0.0 payoff -0.0
+##### loan 15: inst 1 on 12/01, payoff on 12/13 at principal + the whole period's interest (9037.46 + 74.93 = 9112.39)
+Success
+Success
+NLS payoff 9066.47 portal formula 9141.4 principal + full period interest 9112.39
+Success
+-- loan 15 after payoff acct 471: princ 0.0 int_bal 0.0 payoff 0.0 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 0.0 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay   9112.39 int   74.93 princ   9037.46 bal       0.0 H
+   NEXT BILL: 2027-01-01 principal 0.0 interest 0.0 total 0.0 | unearned 0.0 payoff 0.0
+{'Current_Suspense': 0.0, 'Addonint_Remaining': 0.0, 'Current_Interest_Balance': 0.0}
+   ('2026-12-13', 10, 'Trust Deposit', 1045.79)
+   ('2026-12-13', 222, 'Interest Reduction', 74.93)
+   ('2026-12-13', 220, 'Principal Reduction', 9037.46)
+   ('2026-12-13', 308, 'Unearned Addon Interest Reduction', 299.72)
+   ('2026-12-13', 214, 'Rule of 78s Actuarial Payment', 75.93)
+   ('2026-12-13', 10, 'Trust Deposit', 9112.39)
+   ('2026-12-13', 202, 'Interest Payment', 0.0)
+   ('2026-12-13', 10, 'Trust Deposit', 0.0)
+##### loan 16: payoff at the portal formula's figure
+portal figure 9141.4
+Success
+-- loan 16 acct 472: princ 0.0 int_bal 0.0 payoff 0.0 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 0.0 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay   9112.39 int   74.93 princ   9037.46 bal       0.0 H
+   NEXT BILL: 2027-01-01 principal 0.0 interest 0.0 total 0.0 | unearned 0.0 payoff 0.0
+{'Current_Suspense': 29.01, 'Addonint_Remaining': 0.0}
+##### loan 17: inst 1, prepay 2500 on 12/13, then payoff at principal + unpaid full-period interest
+NLS payoff 6566.47 portal 6641.4 full-period figure 6612.39
+Success
+-- loan 17 acct 473: princ 0.0 int_bal 0.0 payoff 0.0 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-02-01 next_amt 0.0 pmts_made 2
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    2 12/13/2026 pay   9112.39 int   74.93 princ   9037.46 bal       0.0 H
+   NEXT BILL: 2027-02-01 principal 0.0 interest 0.0 total 0.0 | unearned 0.0 payoff 0.0
+{'Current_Suspense': 0.0, 'Addonint_Remaining': 0.0}
+   ('2026-12-13', 308, 'Unearned Addon Interest Reduction', 299.72)
+##### loan 18: the PFA as it should have been written, $9,500
+-- loan 18 acct 474: princ 9500.0 int_bal 0.0 payoff 9500.0 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2026-12-01 next_amt 993.5 pmts_made 0
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal    9500.0 H
+    1 12/01/2026 pay     993.5 int   79.09 princ    914.41 bal   8585.59 
+    2 01/01/2027 pay     993.5 int   71.18 princ    922.32 bal   7663.27 
+    3 02/01/2027 pay     993.5 int   63.27 princ    930.23 bal   6733.04 
+    4 03/01/2027 pay     993.5 int   55.36 princ    938.14 bal    5794.9 
+    5 04/01/2027 pay     993.5 int   47.45 princ    946.05 bal   4848.85 
+    6 05/01/2027 pay     993.5 int   39.55 princ    953.95 bal    3894.9 
+    7 06/01/2027 pay     993.5 int   31.64 princ    961.86 bal   2933.04 
+    8 07/01/2027 pay     993.5 int   23.73 princ    969.77 bal   1963.27 
+    9 08/01/2027 pay     993.5 int   15.82 princ    977.68 bal    985.59 
+   10 09/01/2027 pay     993.5 int    7.91 princ    985.59 bal       0.0 
+finance charge 435.0 installment 993.5
+##### loan 19: $10,000 loan, inst 1 paid, $500 error: TC 220 500 + TC 308 22.90 + PaymentAmount 993.50 (the corrected PFA's installment)
+Success
+-- loan 19 acct 475: princ 8537.46 int_bal 29.01 payoff 8566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 993.5 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay     500.0 int     0.0 princ     500.0 bal   8537.46 H
+    2 01/01/2027 pay     993.5 int   74.93 princ    918.57 bal   7618.89 
+    3 02/01/2027 pay     993.5 int    66.6 princ     926.9 bal   6691.99 
+    4 03/01/2027 pay     993.5 int   58.28 princ    935.22 bal   5756.77 
+    5 04/01/2027 pay     993.5 int   49.95 princ    943.55 bal   4813.22 
+    6 05/01/2027 pay     993.5 int   41.63 princ    951.87 bal   3861.35 
+    7 06/01/2027 pay     993.5 int    33.3 princ     960.2 bal   2901.15 
+    8 07/01/2027 pay     993.5 int   24.98 princ    968.52 bal   1932.63 
+    9 08/01/2027 pay     993.5 int    2.08 princ    991.42 bal    941.21 
+   10 09/01/2027 pay    941.21 int     0.0 princ    941.21 bal       0.0 
+future payments 8889.21 total interest 435.0
+##### loan 20 (BR-0059 v2, smaller installments): R 2500 + C 114.48 whole-term, PaymentAmount = remaining owed / remaining installments
+{'code': 200, 'message': 'Success', 'executionTime': 110}
+-- RPTEST-20261213-20 acct 476: princ 6537.46 int_bal 29.01 payoff 6566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 755.29 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay    2500.0 int     0.0 princ    2500.0 bal   6537.46 H
+    2 01/01/2027 pay    755.29 int   74.93 princ    680.36 bal    5857.1 
+    3 02/01/2027 pay    755.29 int    66.6 princ    688.69 bal   5168.41 
+    4 03/01/2027 pay    755.29 int   58.28 princ    697.01 bal    4471.4 
+    5 04/01/2027 pay    755.29 int   49.95 princ    705.34 bal   3766.06 
+    6 05/01/2027 pay    755.29 int   10.41 princ    744.88 bal   3021.18 
+    7 06/01/2027 pay    755.29 int     0.0 princ    755.29 bal   2265.89 
+    8 07/01/2027 pay    755.29 int     0.0 princ    755.29 bal    1510.6 
+    9 08/01/2027 pay    755.29 int     0.0 princ    755.29 bal    755.31 
+   10 09/01/2027 pay    755.31 int     0.0 princ    755.31 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 680.36 interest 74.93 total 755.29 | unearned 231.16 payoff 6566.47
+sum future 6797.63 interest 260.17 | princ 6537.46 int_bal 29.01 unearned 231.16
+##### loan 22: TC 220 2500 + TC 308 all unearned 345.64 + TC 310 231.16 + PaymentAmount 755.29 (try to re-spread the interest)
+{'code': 200, 'message': 'Success', 'executionTime': 750}
+{'code': 200, 'message': 'Success', 'executionTime': 31}
+-- RPTEST-20261213-22 acct 478: princ 6537.46 int_bal 29.01 payoff 6566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 755.29 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay    2500.0 int     0.0 princ    2500.0 bal   6537.46 H
+    2 01/01/2027 pay    755.29 int   29.01 princ    726.28 bal   5811.18 
+    3 02/01/2027 pay    755.29 int     0.0 princ    755.29 bal   5055.89 
+    4 03/01/2027 pay    755.29 int     0.0 princ    755.29 bal    4300.6 
+    5 04/01/2027 pay    755.29 int     0.0 princ    755.29 bal   3545.31 
+    6 05/01/2027 pay    755.29 int     0.0 princ    755.29 bal   2790.02 
+    7 06/01/2027 pay    755.29 int     0.0 princ    755.29 bal   2034.73 
+    8 07/01/2027 pay    755.29 int     0.0 princ    755.29 bal   1279.44 
+    9 08/01/2027 pay    755.29 int     0.0 princ    755.29 bal    524.15 
+   10 09/01/2027 pay    524.15 int     0.0 princ    524.15 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 726.28 interest 29.01 total 755.29 | unearned 231.16 payoff 6566.47
+##### loan 23: installment 1 + 2000 extra paid 12/01 (paid ahead), state at 12/13
+-- RPTEST-20261213-23 acct 479: princ 7112.39 int_bal -45.92 payoff 7066.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-02-01 next_amt 1045.79 pmts_made 2
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    2 12/01/2026 pay   3045.79 int  158.18 princ   2887.61 bal   7112.39 H
+    3 02/01/2027 pay   1045.79 int    66.6 princ    979.19 bal    6133.2 
+    4 03/01/2027 pay   1045.79 int   58.28 princ    987.51 bal   5145.69 
+    5 04/01/2027 pay   1045.79 int   49.95 princ    995.84 bal   4149.85 
+    6 05/01/2027 pay   1045.79 int   41.63 princ   1004.16 bal   3145.69 
+    7 06/01/2027 pay   1045.79 int    33.3 princ   1012.49 bal    2133.2 
+    8 07/01/2027 pay   1045.79 int   24.98 princ   1020.81 bal   1112.39 
+    9 08/01/2027 pay   1045.79 int   16.65 princ   1029.14 bal     83.25 
+   10 09/01/2027 pay     91.58 int    8.33 princ     83.25 bal       0.0 
+   NEXT BILL: 2027-02-01 principal 979.19 interest 66.6 total 1045.79 | unearned 345.64 payoff 7066.47
+B 7112.39 U 345.64 int_bal -45.92 future sched interest 299.72 future pmts 7412.11
+##### loan 23 (paid ahead): B actual 7112.39  B scheduled 9037.46  U 345.64
+   C = U x R / B_sched = 95.61   (with actual B it would be 121.49)   new installment = P - (R+C)/k = 757.39
+{'code': 200, 'message': 'Success', 'executionTime': 487}
+-- RPTEST-20261213-23 acct 479: princ 4612.39 int_bal -45.92 payoff 4566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-02-01 next_amt 757.39 pmts_made 2
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    2 12/01/2026 pay   3045.79 int  158.18 princ   2887.61 bal   7112.39 H
+    0 12/13/2026 pay    2500.0 int     0.0 princ    2500.0 bal   4612.39 H
+    3 02/01/2027 pay    757.39 int    66.6 princ    690.79 bal    3921.6 
+    4 03/01/2027 pay    757.39 int   58.28 princ    699.11 bal   3222.49 
+    5 04/01/2027 pay    757.39 int   49.95 princ    707.44 bal   2515.05 
+    6 05/01/2027 pay    757.39 int   29.28 princ    728.11 bal   1786.94 
+    7 06/01/2027 pay    757.39 int     0.0 princ    757.39 bal   1029.55 
+    8 07/01/2027 pay    757.39 int     0.0 princ    757.39 bal    272.16 
+    9 08/01/2027 pay    272.16 int     0.0 princ    272.16 bal       0.0 
+   NEXT BILL: 2027-02-01 principal 690.79 interest 66.6 total 757.39 | unearned 250.03 payoff 4566.47
+   future payments 4816.5 future interest 204.11 | expected 4816.5
+##### loan 24 (BR-0059, PMT method): new installment = 1045.79 - PMT(9.87%/12, 9, 2500) = 756.46; C = 9 x (1045.79-756.46) - 2500 = 103.97
+   before: unearned 345.64 principal 9037.46
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/tmp/claude-0/s/330999221827/scratchpad/nls/lib.py", line 24, in xml
+    r=c.post_xml(x,test_mode=not commit)
+  File "/root/.claude/skills/synced/c95ce699-013d-4823-a4aa-1f7b43160329_69b5772b-770e-432f-ae40-2c5fbec364ea/nls/scripts/nls_client.py", line 194, in post_xml
+    return self._handle_response(response)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/root/.claude/skills/synced/c95ce699-013d-4823-a4aa-1f7b43160329_69b5772b-770e-432f-ae40-2c5fbec364ea/nls/scripts/nls_client.py", line 208, in _handle_response
+    raise Exception(f"API error {response.status_code}: {data}")
+Exception: API error 400: {'status': {'code': 400, 'message': 'Validation Error', 'executionTime': 740}, 'errors': [{'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=RPTEST-20261213-24): GL Date should be > Loan Origination Date and <= Todays Date;480', 'data': None}, {'path': 'Body', 'code': 100, 'message': 'TRANSACTIONCODE (LoanNumber=RPTEST-20261213-24): GL Date should be > Loan Origination Date and <= Todays Date;480', 'data': None}], 'payload': {'data': '<IMPORTERROR>\r\n<TRANSACTIONS>\r\n<Error>TRANSACTIONCODE (LoanNumber=RPTEST-20261213-24): GL Date should be &gt; Loan Origination Date and &lt;= Todays Date;480</Error>\r\n<Error>TRANSACTIONCODE (LoanNumber=RPTEST-20261213-24): GL Date should be &gt; Loan Origination Date and &lt;= Todays Date;480</Error>\r\n</TRANSACTIONS>\r\n</IMPORTERROR>\r\n'}}
+##### loan 24 (BR-0059, PMT method), effective 12/13 (NLS refuses a GL date after its own today)
+{'code': 200, 'message': 'Success', 'executionTime': 419}
+{'code': 200, 'message': 'Success', 'executionTime': 216}
+-- RPTEST-20261213-24 acct 480: princ 6537.46 int_bal 29.01 payoff 6566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 756.46 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay    2500.0 int     0.0 princ    2500.0 bal   6537.46 H
+    2 01/01/2027 pay    756.46 int   74.93 princ    681.53 bal   5855.93 
+    3 02/01/2027 pay    756.46 int    66.6 princ    689.86 bal   5166.07 
+    4 03/01/2027 pay    756.46 int   58.28 princ    698.18 bal   4467.89 
+    5 04/01/2027 pay    756.46 int   49.95 princ    706.51 bal   3761.38 
+    6 05/01/2027 pay    756.46 int   20.92 princ    735.54 bal   3025.84 
+    7 06/01/2027 pay    756.46 int     0.0 princ    756.46 bal   2269.38 
+    8 07/01/2027 pay    756.46 int     0.0 princ    756.46 bal   1512.92 
+    9 08/01/2027 pay    756.46 int     0.0 princ    756.46 bal    756.46 
+   10 09/01/2027 pay    756.46 int     0.0 princ    756.46 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 681.53 interest 74.93 total 756.46 | unearned 241.67 payoff 6566.47
+   future payments 6808.14 expected 6808.14  last 756.46
+##### loan 25: no-op LOAN update (PaymentAmount unchanged) to trigger processing
+{'code': 200, 'message': 'Success', 'executionTime': 762}
+-- RPTEST-20261213-25 acct 481: princ 10000.0 int_bal 0.0 payoff 10000.0 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2026-12-01 next_amt 1045.79 pmts_made 0
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 
+    2 01/01/2027 pay   1045.79 int   74.93 princ    970.86 bal    8066.6 
+    3 02/01/2027 pay   1045.79 int    66.6 princ    979.19 bal   7087.41 
+    4 03/01/2027 pay   1045.79 int   58.28 princ    987.51 bal    6099.9 
+    5 04/01/2027 pay   1045.79 int   49.95 princ    995.84 bal   5104.06 
+    6 05/01/2027 pay   1045.79 int   41.63 princ   1004.16 bal    4099.9 
+    7 06/01/2027 pay   1045.79 int    33.3 princ   1012.49 bal   3087.41 
+    8 07/01/2027 pay   1045.79 int   24.98 princ   1020.81 bal    2066.6 
+    9 08/01/2027 pay   1045.79 int   16.65 princ   1029.14 bal   1037.46 
+   10 09/01/2027 pay   1045.79 int    8.33 princ   1037.46 bal       0.0 
+   NEXT BILL: 2026-12-01 principal 962.54 interest 83.25 total 1045.79 | unearned 457.9 payoff 10000.0
+   tx 2026-11-01 100 Principal Advance 10000.0
+   tx 2026-11-01 110 Precomputed Interest 457.9
+##### loan 26: no-op LOAN update (PaymentAmount unchanged) to trigger processing
+{'code': 200, 'message': 'Success', 'executionTime': 647}
+-- RPTEST-20261213-26 acct 482: princ 10000.0 int_bal 0.0 payoff 10000.0 cur_due 0.0 past_due 0.0 mat 2027-09-20 next_due 2026-12-20 next_amt 1045.79 pmts_made 0
+    0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/20/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 
+    2 01/20/2027 pay   1045.79 int   74.93 princ    970.86 bal    8066.6 
+    3 02/20/2027 pay   1045.79 int    66.6 princ    979.19 bal   7087.41 
+    4 03/20/2027 pay   1045.79 int   58.28 princ    987.51 bal    6099.9 
+    5 04/20/2027 pay   1045.79 int   49.95 princ    995.84 bal   5104.06 
+    6 05/20/2027 pay   1045.79 int   41.63 princ   1004.16 bal    4099.9 
+    7 06/20/2027 pay   1045.79 int    33.3 princ   1012.49 bal   3087.41 
+    8 07/20/2027 pay   1045.79 int   24.98 princ   1020.81 bal    2066.6 
+    9 08/20/2027 pay   1045.79 int   16.65 princ   1029.14 bal   1037.46 
+   10 09/20/2027 pay   1045.79 int    8.33 princ   1037.46 bal       0.0 
+   NEXT BILL: 2026-12-20 principal 962.54 interest 83.25 total 1045.79 | unearned 457.9 payoff 10000.0
+   tx 2026-11-20 100 Principal Advance 10000.0
+   tx 2026-11-20 110 Precomputed Interest 457.9
+##### loan 25 after a 0.01 payment on 12/13 (forces processing)
+-- RPTEST-20261213-25 acct 481: princ 10000.0 int_bal 112.26 payoff 10164.54 cur_due 1098.07 past_due 1098.07 mat 2027-09-01 next_due 2027-01-01 next_amt 1045.79 pmts_made 0
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    0 12/13/2026 pay      0.01 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/13/2026 pay   1098.07 int   83.25 princ    962.54 bal   9037.46 
+    2 01/01/2027 pay   1045.79 int   74.93 princ    970.86 bal    8066.6 
+    3 02/01/2027 pay   1045.79 int    66.6 princ    979.19 bal   7087.41 
+    4 03/01/2027 pay   1045.79 int   58.28 princ    987.51 bal    6099.9 
+    5 04/01/2027 pay   1045.79 int   49.95 princ    995.84 bal   5104.06 
+    6 05/01/2027 pay   1045.79 int   41.63 princ   1004.16 bal    4099.9 
+    7 06/01/2027 pay   1045.79 int    33.3 princ   1012.49 bal   3087.41 
+    8 07/01/2027 pay   1045.79 int   24.98 princ   1020.81 bal    2066.6 
+    9 08/01/2027 pay   1045.79 int   16.65 princ   1029.14 bal   1037.46 
+   10 09/01/2027 pay   1045.79 int    8.33 princ   1037.46 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 970.86 interest 74.93 total 1045.79 | unearned 345.64 payoff 10164.54
+   tx 2026-11-01 100 Principal Advance 10000.0
+   tx 2026-11-01 110 Precomputed Interest 457.9
+   tx 2026-11-21 120 Principal Billing 962.54
+   tx 2026-11-21 122 Interest Billing 83.25
+   tx 2026-12-12 150 Late Fee 52.29
+   tx 2026-12-13 250 Late Fee Payment 0.01
+   tx 2026-12-13 10 Trust Deposit 0.01
+##### loan 26 after a 0.01 payment on 12/13 (forces processing)
+-- RPTEST-20261213-26 acct 482: princ 10000.0 int_bal 63.81 payoff 10063.82 cur_due 1045.78 past_due 0.0 mat 2027-09-20 next_due 2027-01-20 next_amt 1045.79 pmts_made 0
+    0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/13/2026 pay      0.01 int    0.01 princ       0.0 bal   10000.0 H
+    1 12/20/2026 pay   1045.78 int   83.24 princ    962.54 bal   9037.46 
+    2 01/20/2027 pay   1045.79 int   74.93 princ    970.86 bal    8066.6 
+    3 02/20/2027 pay   1045.79 int    66.6 princ    979.19 bal   7087.41 
+    4 03/20/2027 pay   1045.79 int   58.28 princ    987.51 bal    6099.9 
+    5 04/20/2027 pay   1045.79 int   49.95 princ    995.84 bal   5104.06 
+    6 05/20/2027 pay   1045.79 int   41.63 princ   1004.16 bal    4099.9 
+    7 06/20/2027 pay   1045.79 int    33.3 princ   1012.49 bal   3087.41 
+    8 07/20/2027 pay   1045.79 int   24.98 princ   1020.81 bal    2066.6 
+    9 08/20/2027 pay   1045.79 int   16.65 princ   1029.14 bal   1037.46 
+   10 09/20/2027 pay   1045.79 int    8.33 princ   1037.46 bal       0.0 
+   NEXT BILL: 2027-01-20 principal 970.86 interest 74.93 total 1045.79 | unearned 394.07 payoff 10063.82
+   tx 2026-11-20 100 Principal Advance 10000.0
+   tx 2026-11-20 110 Precomputed Interest 457.9
+   tx 2026-12-10 120 Principal Billing 962.54
+   tx 2026-12-10 122 Interest Billing 83.25
+   tx 2026-12-13 202 Interest Payment 0.01
+   tx 2026-12-13 214 Rule of 78s Actuarial Payment 0.01
+   tx 2026-12-13 10 Trust Deposit 0.01
+##### loan 25: k=9 reduction PMT=289.33 new installment 756.46 interest credit 103.97
+{'code': 200, 'message': 'Success', 'executionTime': 528}
+{'code': 200, 'message': 'Success', 'executionTime': 450}
+-- RPTEST-20261213-25 acct 481: princ 7500.0 int_bal 112.26 payoff 7664.54 cur_due 1098.07 past_due 1098.07 mat 2027-09-01 next_due 2027-01-01 next_amt 756.46 pmts_made 0
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    0 12/13/2026 pay   2500.01 int     0.0 princ    2500.0 bal    7500.0 H
+    1 12/13/2026 pay   1098.07 int   83.25 princ    962.54 bal   6537.46 
+    2 01/01/2027 pay    756.46 int   74.93 princ    681.53 bal   5855.93 
+    3 02/01/2027 pay    756.46 int    66.6 princ    689.86 bal   5166.07 
+    4 03/01/2027 pay    756.46 int   58.28 princ    698.18 bal   4467.89 
+    5 04/01/2027 pay    756.46 int   49.95 princ    706.51 bal   3761.38 
+    6 05/01/2027 pay    756.46 int   20.92 princ    735.54 bal   3025.84 
+    7 06/01/2027 pay    756.46 int     0.0 princ    756.46 bal   2269.38 
+    8 07/01/2027 pay    756.46 int     0.0 princ    756.46 bal   1512.92 
+    9 08/01/2027 pay    756.46 int     0.0 princ    756.46 bal    756.46 
+   10 09/01/2027 pay    756.46 int     0.0 princ    756.46 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 681.53 interest 74.93 total 756.46 | unearned 241.67 payoff 7664.54
+   future payments 7906.21
+   tx 2026-12-13 250 Late Fee Payment 0.01
+   tx 2026-12-13 10 Trust Deposit 0.01
+   tx 2026-12-13 220 Principal Reduction 2500.0
+   tx 2026-12-13 308 Unearned Addon Interest Reduction 103.97
+##### loan 26: k=10 reduction PMT=261.45 new installment 784.34 interest credit 114.50
+{'code': 200, 'message': 'Success', 'executionTime': 69}
+{'code': 200, 'message': 'Success', 'executionTime': 950}
+-- RPTEST-20261213-26 acct 482: princ 7500.0 int_bal 63.81 payoff 7563.81 cur_due 1045.78 past_due 0.0 mat 2027-09-20 next_due 2027-01-20 next_amt 784.34 pmts_made 0
+    0 11/20/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/13/2026 pay   2500.01 int    0.01 princ    2500.0 bal    7500.0 H
+    1 12/20/2026 pay   1045.78 int   83.24 princ    962.54 bal   6537.46 
+    2 01/20/2027 pay    784.34 int   74.93 princ    709.41 bal   5828.05 
+    3 02/20/2027 pay    784.34 int    66.6 princ    717.74 bal   5110.31 
+    4 03/20/2027 pay    784.34 int   58.28 princ    726.06 bal   4384.25 
+    5 04/20/2027 pay    784.34 int   49.95 princ    734.39 bal   3649.86 
+    6 05/20/2027 pay    784.34 int   10.39 princ    773.95 bal   2875.91 
+    7 06/20/2027 pay    784.34 int     0.0 princ    784.34 bal   2091.57 
+    8 07/20/2027 pay    784.34 int     0.0 princ    784.34 bal   1307.23 
+    9 08/20/2027 pay    784.34 int     0.0 princ    784.34 bal    522.89 
+   10 09/20/2027 pay    522.89 int     0.0 princ    522.89 bal       0.0 
+   NEXT BILL: 2027-01-20 principal 709.41 interest 74.93 total 784.34 | unearned 279.57 payoff 7563.81
+   future payments 7843.39
+   tx 2026-12-13 214 Rule of 78s Actuarial Payment 0.01
+   tx 2026-12-13 10 Trust Deposit 0.01
+   tx 2026-12-13 220 Principal Reduction 2500.0
+   tx 2026-12-13 308 Unearned Addon Interest Reduction 114.5
+##### loan 27: end to end with procedures/scripts/return_premium.py output posted verbatim
+installments remaining k     9
+reduction PMT(APR/12,k,R)    289.33
+new installment              756.46
+finance charge credit C      103.97  (TC 308)
+principal credit             2500.00  (TC 220)
+expected schedule            756.46, 756.46, 756.46, 756.46, 756.46, 756.46, 756.46, 756.46, 756.46
+still owed on these          6808.14  (plus anything already past due)
+
+<?xml version="1.0" encoding="utf-8"?>
+<NLS CommitBlock="1" EnforceTagExistence="1">
+  <TRANSACTIONS>
+    <TRANSACTIONCODE TransactionCode="220" LoanNumber="RPTEST-20261213-27" EffectiveDate="12/13/2026" Amount="2500.00" PaymentMethodReference="RPTEST27-principal" />
+    <TRANSACTIONCODE TransactionCode="308" LoanNumber="RPTEST-20261213-27" EffectiveDate="12/13/2026" Amount="103.97" PaymentMethodReference="RPTEST27-interest" />
+  </TRANSACTIONS>
+  <LOAN UpdateFlag="1" LoanNumber="RPTEST-20261213-27" PaymentAmount="756.46" />
+</NLS>
+
+Before: the effective date may not be after NLS's own today; post a dry run first.
+After, check in NLS: next bill = new installment (or the old amount if it was already billed);
+the sum of future scheduled payments = 6808.14 plus any past-due amount;
+unearned interest fell by exactly 103.97; principal fell by exactly 2500.00.
+Then: change the autopay subscription's monthly amount, and send the 25.50(3) notice with the
+revised schedule (amount of the decrease, effective date, method).
+
+dry run Success
+commit Success
+-- RPTEST-20261213-27 acct 483: princ 6537.46 int_bal 29.01 payoff 6566.47 cur_due 0.0 past_due 0.0 mat 2027-09-01 next_due 2027-01-01 next_amt 756.46 pmts_made 1
+    0 11/01/2026 pay       0.0 int     0.0 princ       0.0 bal   10000.0 H
+    1 12/01/2026 pay   1045.79 int   83.25 princ    962.54 bal   9037.46 H
+    0 12/13/2026 pay    2500.0 int     0.0 princ    2500.0 bal   6537.46 H
+    2 01/01/2027 pay    756.46 int   74.93 princ    681.53 bal   5855.93 
+    3 02/01/2027 pay    756.46 int    66.6 princ    689.86 bal   5166.07 
+    4 03/01/2027 pay    756.46 int   58.28 princ    698.18 bal   4467.89 
+    5 04/01/2027 pay    756.46 int   49.95 princ    706.51 bal   3761.38 
+    6 05/01/2027 pay    756.46 int   20.92 princ    735.54 bal   3025.84 
+    7 06/01/2027 pay    756.46 int     0.0 princ    756.46 bal   2269.38 
+    8 07/01/2027 pay    756.46 int     0.0 princ    756.46 bal   1512.92 
+    9 08/01/2027 pay    756.46 int     0.0 princ    756.46 bal    756.46 
+   10 09/01/2027 pay    756.46 int     0.0 princ    756.46 bal       0.0 
+   NEXT BILL: 2027-01-01 principal 681.53 interest 74.93 total 756.46 | unearned 241.67 payoff 6566.47
+   future payments 6808.14 | unearned 345.64 -> 241.67 | principal 9037.46 -> 6537.46
+   tx 220 2500.0 1015 1200
+   tx 308 103.97 2120 1250
+   ph RPTEST27-principal 2500.0
+   ph RPTEST27-principal 2500.0

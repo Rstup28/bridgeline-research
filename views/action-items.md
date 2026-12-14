@@ -8,6 +8,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 
 - **TD-0005** Research the Certificate of Mailing: what it is, who issues it, and which mail vendors provide it (Claude). For: OQ-0007, OQ-0016, TX-I-0001.
 - **TD-0018** Research: is one written authorization per county mutual enough under 651.165(b)? (Tripp). For: OQ-0001, BR-0022.
+- **TD-0035** Confirm NLS's interest rate equals the PFA's APR on every live loan (Claude). For: BR-0062.
 
 ## Claude
 
@@ -40,6 +41,8 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0026** Development: block Texas Medical Liability JUA and Texas Automobile Insurance Plan policies at pricing. For: BR-0041, LA-0044, BR-0056, LA-0045.
 - **TD-0027** Development: print every PFA figure at 10 pt or larger and make the finance charge and APR stand out. For: FORM-TX-PFA-LAYOUT, TX-Q-0038.
 - **TD-0032** Borrower portal payoff figure counts this period's interest twice. For: LA-0030, BR-0026, TX-Q-0030, TD-0016.
+- **TD-0033** Return premium: revised schedule and notice to the insured, and the autopay amount. For: BR-0062, LA-0035, BR-0029, TX-Q-0056.
+- **TD-0034** Refund of unearned interest after a return premium: NLS's figure is too low. For: BR-0062, BR-0026, LA-0030, TX-Q-0030.
 
 ## ops
 
