@@ -285,9 +285,9 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
 - **How a hold ends.** Ops records an outcome with its amount. A lower total on a gross loan waits for the
   lower-total rule from Tripp's return-premium work, incorporated by reference once it is decided.
 - **Waivers, by a Bridgeline super admin only, never an agency, with a reason, on one payout record (a record a
-  bounce closes takes its waivers with it):** the down payment clearing, the draw settling (open: recommended to drop
-  until the credit facility work, since no payout can leave before the draw funds), the binder check (open: whether
-  it covers held policies or only those still waiting for a binder). A gross lower total can be neither waived nor
+  bounce closes takes its waivers with it):** the down payment clearing, the draw settling (only once the draw is initiated in Modern Treasury; the payout goes
+  from the operating account while the draw is in flight, and a draw that fails afterwards goes to ops urgently), the
+  binder check (open: whether it covers held policies or only those still waiting for a binder). A gross lower total can be neither waived nor
   accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
   accounts. A payout or notice done outside the system is recorded as done. Every payout records why it left:
   `verified`, `gate_override`, `agency_gate_off` or `manual`.
@@ -347,6 +347,7 @@ approved in Modern Treasury (the gross credit, or every split payout). A down pa
 premium is paid follows today's handling: NLS goes back to 21 with the reversal, the payment site shows the down
 payment as due, the payout record is closed and ops returns the draw; the countersignature is kept. A new down
 payment moves the loan to 22, queues a new draw and moves it to 23, and the payout goes once every requirement is
-done. Today a bounce after premium was paid also resets NLS to 21; whether to stop that is open. When a draw is returned is out of scope until the credit
+done. A bounce after any premium was paid posts the reversal but leaves NLS where it is and alerts ops (Tripp,
+2026-12-14); today's code resets it to 21, which this changes. When a draw is returned is out of scope until the credit
 facility work.
 
