@@ -161,9 +161,15 @@ until the redesigned workflow replaces it (2026-12-13).
 
 ```yaml
 owner: development
-status: open
-for: [DEC-0010, BR-0021, LA-0024]
+status: done
+done: 2026-12-14
+for: [DEC-0019, BR-0073, LA-0053]
 ```
+
+Closed 2026-12-14 (Tripp: agreed). Replaced by DEC-0019 and BR-0073: the NOPFA is mailed once the
+insurer's policies are verified and paid, and never later than 25 days after countersignature. The
+origination plan builds it (ipf-portal `docs/plans/2026-12-13-post-signature-origination-master-plan.md`,
+PRs 8 and 9). The text below is the original item.
 
 ipf-portal `requestNopfaMail`: ready at funding (or by day 30 after the insured signs, whichever is first),
 not at confirmed policy numbers and activation. ipf-servicing NOPFA: print every payee (gross: the
@@ -171,17 +177,18 @@ paid party; split: the billing company that received the net premium, never the 
 of the agency's name, and allow a policy without a confirmed number. Input to the disbursement and NOPFA
 redesign workstream.
 
-## TD-0014 Development: county-mutual flag on carriers and a release-gate check
+## TD-0014 Development: block county mutual policies at pricing
 
 ```yaml
 owner: development
 status: open
-for: [BR-0022, LA-0025]
+for: [BR-0071, LA-0051]
 ```
 
-Settled A1. A flag on `carriers`, written authorizations on file per county mutual, the release gate
-refusing an agency or MGA payout without one, and the NOPFA addressed to the mutual.
-Input to the disbursement and NOPFA redesign workstream.
+Rewritten 2026-12-14 (Tripp: agreed). BR-0071 replaces settled A1: we do not finance county mutual
+policies, so no written authorizations, release-gate check or NOPFA addressing are needed. Build: a
+county-mutual flag on `carriers` and a block at extraction or pricing when a matched carrier is a Texas
+county mutual (LA-0051). OQ-0001 stays open; LA-0051 is provisional on it.
 
 ## TD-0015 Development: alerts after one business day of waiting, and a daily approval queue
 
