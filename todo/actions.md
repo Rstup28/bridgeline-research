@@ -457,3 +457,18 @@ against payment history's `User_Reference`. NLS stores the XML's `PaymentMethodR
 assumed the same). NLS itself accepts a repeated reference (`workflows/return-premium/notes/nls-fieldcheck-2026-12-14.txt`),
 so a retried post (the `after()` post in payment/create, the retry-nls-posts cron) can credit a loan twice. Match
 on `Payment_Method_Reference`, with a test fixture shaped like NLS's real response.
+
+## TD-0037 Autopay's credit-covered path posts an installment to NLS a second time
+
+```yaml
+owner: development
+status: open
+for: [BR-0061, BR-0060]
+```
+
+ipf-borrower `src/app/api/autopay/process/route.ts` (`processCreditCoveredPayment`): when the subscription's
+`pending_credit_amount` covers the installment, the job skips the debit and posts a full installment to NLS
+(`postRegularPayment`). The credit it consumes came from money already posted to NLS (a manual payment, or a
+BR-0061 credit), so NLS is credited twice. Never triggered in production as of 2026-12-13. Until fixed, a BR-0061
+credit of one installment or more on an autopay loan is held. Fix: the credit-covered path advances the
+subscription without posting to NLS.

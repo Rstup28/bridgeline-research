@@ -10,7 +10,6 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **BR-0051** Everyone who works Texas loans is pointed to this corpus, and XT IPF answers for what they do. Stages: company. `rules/company.md`
 - **BR-0054** We never offset money paid to an insured by mistake without telling them first in writing. Stages: servicing. `rules/company.md`
 - **BR-0055** Only insurance premiums, with their taxes and fees, are financed. Stages: no action yet. `rules/company.md`
-- **BR-0061** An error in the insured's favour found on a loan is credited to the next installment when it is small, and otherwise recalculates every remaining installment. Stages: no action yet. `rules/servicing.md`
 - **DEC-0002** The printed NOITC cancellation date is at least 11 days after the actual mailing date (value 11). Stages: cancellation. `decisions/cancellation.md`
 
 ## Deferred to other workstreams
@@ -35,4 +34,3 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Stages: cancellation.
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Stages: origination.
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
-- **OQ-0023** Does an overcharge we find (25.56) follow the return premium rule? Stages: no action yet.

@@ -161,64 +161,59 @@ its own REVERSEPAYMENT. How C is computed is OQ-0022. The build must also:
 - update the projected maturity shown to the insured (NLS did not change Curr_Maturity_Date);
 - tell autopay nothing: the debit stays the full installment until the last, smaller one.
 
-## BR-0061 An error in the insured's favour found on a loan is credited to the next installment when it is small, and otherwise recalculates every remaining installment
+## BR-0061 An error in the insured's favour found on a loan is credited to the next payments as an NLS PAYMENT
 
 ```yaml
 requirements:
-  TX: [TX-Q-0058, TX-Q-0056, TX-Q-0033]
+  TX: [TX-Q-0058, TX-Q-0033]
 trigger: financial_exposure
 priorities:
-  legal: Under the threshold, 25.56(a) (credit to the next payment, with written notice of the date and amount of the next payment due). Over it, the credit is spread over every remaining payment with the proportionate interest originally charged on it (25.56(b)'s interest credit); where the error is a miscalculated premium, 25.50(2) names this treatment itself ("revised to reflect smaller monthly payments").
-  financial: A small error costs one adjusted bill, not a new schedule. A large one leaves the loan as it should have been written, with no tail and no skipped months.
-  agency: The client sees one lower bill, or a lower payment for the rest of the loan.
-  insured: Gets back the overcharge and, on a large one, the interest charged on it, in every remaining payment.
+  legal: 25.56(a), "Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured", with written notice of the date and amount of the next payment due after the credit. 25.56(a) requires no interest credit.
+  financial: One posting, the same one NLS uses for any payment; no schedule rebuild for an error that is usually small.
+  agency: The client sees a lower next bill.
+  insured: The overcharge comes off the next bill; if it is larger than one installment, the rest comes off the final installments, with their interest, as any extra payment does (BR-0060).
 constraints:
-  - "threshold = min(X, the regular installment); X = $100 to start, a setting ops can change"
+  - "on an autopay loan, the next debit is lowered by the credit through the subscription's pending credit; a credit of one installment or more is held for Tripp (TD-0037)"
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
-  - Treat it as return premium (BR-0059, final installments). Rejected; an error at origination means the contract was wrong from the start, so every payment should come down.
-  - Always credit the next payment (25.56(a)). Rejected over the threshold; a large error skips months then leaves a tail.
+  - Under a threshold of min($100, installment) credit the next payment, over it lower every remaining installment (the proposed version of this rule). Rejected; clerical errors should be rare, so one simple method.
+  - The return premium method (BR-0062, smaller remaining installments with an interest credit). Rejected for the same reason; that rule rests on 25.50, this one on 25.56.
+  - Credit the final maturing installments with the proportionate interest (25.56(b)). Rejected; 25.56(a) is simpler.
 ```
 
-Tripp, 2026-12-13: "if the overcharge is less than some threshold, we just apply it to the next installment.
-I don't want to recalculate an entire payment scheduled for a $31.47 refund ... if the overcharge is over that
-threshold, recalculate the payment schedule entirely so that every monthly installment is reduced ... I think
-it should be min($X, installment amount) ... Maybe we set this at $100 to start?"
+Tripp, 2026-12-14: "let's just lean on 25.56(a) and apply it to the next payments using PAYMENT. this is the
+simplest approach, and we shouldn't have many of these clerical errors."
 
-**What it covers.** An error found in the insured's favour on a live loan: a wrong amount financed, a charge
-that should not have been in the loan, a premium we miscalculated (the $31.47 Blue Prairie case). Not return
-premium an insurer sends (BR-0059), not the insured's own extra payment (BR-0060), not money paid to an insured
-by mistake (BR-0054).
+**What it covers.** An error of ours found in the insured's favour on a live loan: a wrong amount financed, a
+charge that should not have been in the loan, a figure we entered wrong (the held $31.47 Blue Prairie posting).
+Not return premium from an insurer, including a premium the insurer itself miscalculated (BR-0062), not the
+insured's own extra payment (BR-0060), not money paid to an insured by mistake (BR-0054).
 
-**The interest credit over the threshold** is the whole-term figure, finance charge x error / amount financed:
-the contract was wrong from day one, so the insured is put where a correct contract would have put them. This
-differs from return premium, which counts from the day the return arrives (25.52, OQ-0022).
+**How it posts in NLS** (tested in NLS test 2026-12-13, loan RPTEST-20261213-10). One PAYMENT of the amount E,
+effective the day the error is found:
 
-**How it posts in NLS** (tested in NLS test 2026-12-13).
-- Under the threshold (loan RPTEST-20261213-10): a PAYMENT of the amount, effective the day found.
-  NLS lowered the next installment from $1,045.79 to $1,014.32 and changed nothing else.
-  `<PAYMENT LoanNumber="{loan}" EffectiveDate="{MM/DD/YYYY}" Amount="{E}" PaymentMethodReference="{ref}" />`
-  NLS has no non-cash payment method (only None, the cash and ACH types, and From Suspense, which needs a
-  suspense balance), so the books must tell this credit from cash by its reference; how it is booked is a
-  question for the close.
-- Over the threshold (loan RPTEST-20261213-9, a $500 error): principal and interest credits, then the new
-  installment, in one block.
-
+    <NLS CommitBlock="1" EnforceTagExistence="1">
       <TRANSACTIONS>
-        <TRANSACTIONCODE TransactionCode="220" LoanNumber="{loan}" EffectiveDate="{date}" Amount="{E}" PaymentMethodReference="{ref}-principal" />
-        <TRANSACTIONCODE TransactionCode="308" LoanNumber="{loan}" EffectiveDate="{date}" Amount="{C}" PaymentMethodReference="{ref}-interest" />
+        <PAYMENT LoanNumber="{loan}" EffectiveDate="{MM/DD/YYYY}" Amount="{E}" PaymentMethodReference="ERR-{YYYYMMDD}-{loan}" />
       </TRANSACTIONS>
-      <LOAN UpdateFlag="1" LoanNumber="{loan}" PaymentAmount="{new installment}" />
+    </NLS>
 
-  New installment = (remaining installments x regular installment - E - C) / remaining installments. On the
-  test loan: (9 x 1,045.79 - 500 - 22.90) / 9 = $987.69, which NLS set on every remaining installment. NLS's
-  projected last payment ($1,010.59) did not net the $22.90 interest credit. That test posted the credit as
-  TC 222, the wrong code (it makes the interest balance negative); TC 308 is the interest credit, and with it
-  NLS set $987.69 on every remaining installment including the last (loan RPTEST-20261213-13).
-- Autopay must follow: under the threshold the next debit is lower by E (the subscription's pending credit,
-  without a second NLS post); over it, the subscription's monthly amount becomes the new installment.
+NLS lowered the next bill from $1,045.79 to $1,014.32 ($31.47 less) and changed nothing else. A credit larger
+than the next installment pays that installment and the rest goes to principal, taking off the final
+installments, whose interest NLS credits when the loan closes (BR-0060; BPF-3374955 in production). Before
+posting, search the loan's payment history for the reference: NLS accepts a repeat (TD-0036).
+
+**What else follows.**
+- The insured gets written notice of the date and amount of the next payment due after the credit (25.56(a)),
+  the same day (BR-0029).
+- On an autopay loan, add E to the active subscription's `pending_credit_amount` (ipf-borrower), so the next
+  debit is the installment less E and the NLS post of that debit matches the lower bill. Only while E is below
+  one installment: at one installment or more, autopay's credit-covered path posts a full installment to NLS a
+  second time (TD-0037), so hold the case for Tripp.
+- NLS has no non-cash payment method, so the PAYMENT reads as cash; the books tell it apart by its reference
+  (a question for the close), and the borrower portal shows it as a payment (TD-0033).
 
 ## BR-0062 Return premium on a live loan lowers every remaining installment, recalculated at the PFA's APR on the reduced balance
 

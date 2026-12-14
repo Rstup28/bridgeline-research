@@ -489,11 +489,15 @@ kept; neither the whole-term credit nor a Rule of 78s share is used (BR-0062).
 ## OQ-0023 Does an overcharge we find (25.56) follow the return premium rule?
 
 ```yaml
-status: open
+status: answered
+answered_by: BR-0061
+answered: 2026-12-14
 who_can_answer: Tripp
 depends: [BR-0062, BR-0061]
-meanwhile: Hold each case (the $31.47 Blue Prairie posting is held). BR-0061, proposed 2026-12-13, would answer this.
 ```
 
 25.56 allows a current payment or a credit to the final installments with a proportionate interest credit,
 the same two choices as 25.50. BR-0058 covered overcharges; BR-0059 covers return premium only.
+
+Answered by Tripp, 2026-12-14: no. An overcharge rests on 25.56(a) and is credited to the next payments as an
+NLS PAYMENT (BR-0061); return premium rests on 25.50 (BR-0062).
