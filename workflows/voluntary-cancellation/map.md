@@ -82,7 +82,7 @@ If the insured takes the offer, the only money left to come is the refund, which
 | 5 | If the insured takes it: they pay by ACH or a payment link, and it is posted to NLS effective the day received. | Insured; ops in NLS | BR-0008 |
 | 6 | The insured turns autopay off after paying. Ops checks the day before the next debit and cancels that debit if autopay is still on. | Insured in the portal; ops | Tripp, 2026-12-14 |
 | 7 | The refund arrives and is posted effective the day received. If the offer was paid, the finance charge accrued since that payment is written off and the loan closes at zero (Q3). | Ops in NLS | §25.53; BR-0008 |
-| 8 | Settle any difference: refund a surplus of $1 or more within 20 days, or bill a shortfall. Ask the agency to remit a netted commission now, on the cancellation papers, and follow up when the refund arrives; the statute's day 90 (agency) and day 120 (insurer) are the backstop, not the ask (Tripp, 2026-12-14). | Ops | BR-0063, DEC-0017; §651.162(c) |
+| 8 | Settle any difference: refund a surplus of $1 or more within 20 days, or bill a shortfall. Once the refund arrives and confirms the cancellation and the amount, ask the agency to remit a netted commission; the statute's day 90 (agency) and day 120 (insurer) are the backstop (Tripp, 2026-12-14). | Ops | BR-0063, DEC-0017; §651.162(c) |
 
 If the insured does not take the offer, steps 5 to 7 are replaced by the existing rules: installments continue; a missed one starts the reminders and the notice of intent to cancel (LA-0022), then the notice of cancellation (LA-0004, LA-0005) and acceleration at the PFA rate (BR-0011); the refund is credited when it lands (BR-0062 on a live loan, against the accelerated balance otherwise); and a shortfall is closed out and demanded (BR-0010, LA-0015).
 
@@ -221,7 +221,7 @@ One commercial general liability policy with LIO Specialty, placed through Quote
 2. **The figure.** $587.19 confirmed against the 12/13 sync (principal $4,478.74, period finance charge $41.83, no late charges); recheck the morning it is sent, pay-by date 12/22.
 3. **Counsel.** Have the offer email read before it goes out (Q5).
 4. **Q3.** Test the write-off posting in NLS test before the refund arrives (QuoteWell owes it by 1/23).
-5. **IPG.** Ask IPG to remit the $375 commission now, on the cancellation papers; follow up when QuoteWell's refund arrives.
+5. **IPG.** When QuoteWell's refund arrives, ask IPG to remit the $375 commission (not before: the refund confirms the cancellation and the amount).
 6. **The close.** A rule for an early termination before the loan closes (K9).
 
 # 9. Conclusion
