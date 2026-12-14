@@ -43,6 +43,7 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0032** Borrower portal payoff figure counts this period's interest twice. For: LA-0030, BR-0026, TX-Q-0030, TD-0016.
 - **TD-0033** Return premium: revised schedule and notice to the insured, and the autopay amount. For: BR-0062, LA-0035, BR-0029, TX-Q-0056.
 - **TD-0034** Refund of unearned interest after a return premium: NLS's figure is too low. For: BR-0062, BR-0026, LA-0030, TX-Q-0030.
+- **TD-0036** ipf-borrower's NLS duplicate-post checks never match. For: LA-0030, BR-0062.
 
 ## ops
 

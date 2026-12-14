@@ -441,3 +441,19 @@ kind: research
 BR-0062's calculation uses the PFA's APR, and NLS's schedule is built from the rate on the NLS loan. For each live
 loan compare the signed proposal's APR (ipf-portal `pricing_proposals`) with the NLS loan's rate, and the PFA's
 first due date and term with NLS's. Any difference is listed before the first return premium is posted.
+
+## TD-0036 ipf-borrower's NLS duplicate-post checks never match
+
+```yaml
+owner: development
+status: open
+for: [LA-0030, BR-0062]
+```
+
+ipf-borrower `src/lib/nls/client.ts` (`isRegularPaymentAlreadyPosted`, `isDownPaymentAlreadyPosted` and the
+lookup near line 485) guards against posting the same payment to NLS twice by matching the MT payment order id
+against payment history's `User_Reference`. NLS stores the XML's `PaymentMethodReference` in
+`Payment_Method_Reference` and leaves `User_Reference` empty (NLS test, 2026-12-13/14, every row read; production
+assumed the same). NLS itself accepts a repeated reference (`workflows/return-premium/notes/nls-fieldcheck-2026-12-14.txt`),
+so a retried post (the `after()` post in payment/create, the retry-nls-posts cron) can credit a loan twice. Match
+on `Payment_Method_Reference`, with a test fixture shaped like NLS's real response.
