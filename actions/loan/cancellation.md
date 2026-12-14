@@ -240,11 +240,11 @@ effective: {from: 2026-12-10, applies_to_loans: all}
 
 ```yaml
 stage: cancellation
-what: If returned premium exceeds the balance, the excess (if $5 or more) is paid by ACH to the insured's account on file; unclaimed money is reported to the Comptroller.
+what: If returned premium exceeds the balance, the excess (if $1 or more, DEC-0017) is paid by ACH to the insured's account on file; unclaimed money is reported to the Comptroller.
 to_whom: insured
 when: Within DEC-0005's limit of receiving the returned premium; warn at day 10, at risk at day 15.
 applies_to: every loan where returned premium exceeds the amount owed
-rules: [BR-0009]
+rules: [BR-0063]
 build: not_built
 where: "not built; would be a Modern Treasury credit from ipf-borrower"
 proof: none

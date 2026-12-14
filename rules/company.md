@@ -189,7 +189,7 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 alternatives: []
 ```
 
-Money we owe an insured is refunded in full (BR-0027) rather than credited to later payments, so the
+Money we owe an insured is refunded (BR-0064) rather than credited to later payments, so the
 25.56 credit route is not used.
 
 ## BR-0055 Only insurance premiums, with their taxes and fees, are financed

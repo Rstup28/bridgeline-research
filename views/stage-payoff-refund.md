@@ -43,14 +43,15 @@
   - TX-P-0062 (28 Tex. Admin. Code §25.46): "When an insured or co-obligor asks the licensee for the net amount necessary to pay the insured's indebtedness in full, the licensee shall quote the requested information to the person making such inquiry."
 
 ## LA-0032 An overpayment is refunded by ACH within 20 days
-- **What:** Any amount received beyond what the loan owes is refunded in full by ACH to the insured's account on file.
+- **What:** Any amount received beyond what the loan owes, if $1 or more (DEC-0017), is refunded by ACH to the insured's account on file.
 - **To whom:** insured
 - **When:** Within 20 days of receiving it.
 - **Applies to:** every Texas loan with a credit balance
 - **Built:** manual (no refund flow in ipf-borrower; ops by hand)
 - **Proof:** none (finding)
 
-**Rule BR-0027 Any amount paid beyond what is owed is refunded in full by ACH within 20 days**
+**Rule BR-0064 Any amount paid beyond what is owed is refunded by ACH within 20 days; none under DEC-0017's $1**
+- Decision DEC-0017 No cash refund to an insured under $1: value **1**
 - TX requirement TX-Q-0029 The insured may pay off at any time and gets a refund credit of unearned finance charge; none under $5
   - TX-P-0056 (Tex. Ins. Code §651.158): "(a) Notwithstanding the provisions of any premium finance agreement to the contrary, an insured may pay the balance due under the agreement in full at any time before the maturity of the final installment of the balance."
   - TX-P-0057 (Tex. Ins. Code §651.158): "(b) If an insured pays a premium finance agreement in full as authorized by this section and the agreement included an amount for a charge, the insured is entitled to receive for the prepayment by cash or renewal a refund credit in accordance with Subchapter H, Chapter 342, Finance Code, and rules adopted under that subchapter. If the amount of the credit for prepayment is less than $5, the insured is not entitled to a refund credit."

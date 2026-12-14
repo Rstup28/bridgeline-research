@@ -44,11 +44,11 @@ The contact log (LA-0021, TD-0010) will be its proof.
 
 ```yaml
 stage: payoff-refund
-what: Any amount received beyond what the loan owes is refunded in full by ACH to the insured's account on file.
+what: Any amount received beyond what the loan owes, if $1 or more (DEC-0017), is refunded by ACH to the insured's account on file.
 to_whom: insured
 when: Within 20 days of receiving it.
 applies_to: every Texas loan with a credit balance
-rules: [BR-0027]
+rules: [BR-0064]
 build: manual
 where: "no refund flow in ipf-borrower; ops by hand"
 proof: none

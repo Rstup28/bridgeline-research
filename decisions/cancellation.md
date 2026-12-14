@@ -114,9 +114,32 @@ decided: 2026-12-10
 effective: {from: 2026-12-10, applies_to_loans: all}
 ```
 
-Settled C13 and Q-T15: refunds go by ACH to the insured's account on file; none under $5; unclaimed
-money goes to the Comptroller. Ops is warned at day 10 and the refund is at risk at day 15, so the
+Settled C13 and Q-T15: refunds go by ACH to the insured's account on file; none under $5 (now $1, DEC-0017);
+unclaimed money goes to the Comptroller. Ops is warned at day 10 and the refund is at risk at day 15, so the
 legal limit is never the working target.
+
+## DEC-0017 No cash refund to an insured under $1
+
+```yaml
+value: 1
+unit: dollars; a surplus or overpayment below this is not refunded
+options:
+  - {value: 0, note: "Refund every cent. What BR-0027 did for overpayments."}
+  - {value: 1, note: "The figure 342.353 uses for refunds under ch. 342."}
+  - {value: 5, note: "The statute's floor for a surplus (25.10(g)) and the PFA's for the refund credit."}
+recommendation: 1
+choice: 1
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+```
+
+Tripp, 2026-12-14: "let's just add a $1 floor, I think that's the typical state limit. replace all references
+to a floor on a refund with $1." It covers cash refunds: a surplus of returned premium (BR-0063) and an
+overpayment (BR-0064). It does not change the refund credit of finance charge on a payoff, which keeps the
+PFA's "no refund of less than $5.00" (Tripp, 2026-12-14: "it's fine to leave the PFA floor as $5"); NLS
+posts that credit at any amount in any case. No bound: Texas allows keeping a surplus under $5 and sets no
+floor for an overpayment, so $1 is within the law either way.
 
 ## DEC-0006 A cancelled loan is closed out within 30 days of the last expected returned premium
 

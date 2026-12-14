@@ -253,8 +253,10 @@ installments remaining ... then we would just surface the revised payment schedu
 
 **What it covers.** Return premium an insurer sends on a loan that stays live: an audit, an endorsement or
 coverage reduction, a policy cancelled while others stay in force. Not a return that covers the payoff (a
-payoff, with the surplus refunded under BR-0009 and BR-0027), not money paid by mistake (BR-0054), not the
-insured's own extra payment (BR-0060), and not an error of ours (BR-0061).
+payoff, with the surplus refunded under BR-0063), not money paid by mistake (BR-0054), not the
+insured's own extra payment (BR-0060), and not an error of ours (BR-0061). Tripp confirmed on 2026-12-14 that a return covering the
+payoff stays a payoff under BR-0026, keeping interest through the next installment date (342.351), rather than
+the PMT formula.
 
 **The calculation.** PMT(APR / 12, k, scheduled balance - R), with the scheduled balance taken at the APR
 (the present value of the k remaining installments), is the same as the current installment less

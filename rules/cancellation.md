@@ -202,10 +202,39 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-10
-effective: {from: 2026-12-10, applies_to_loans: all}
+effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0063
 alternatives:
   - Refund by check. Rejected; we always hold the insured's bank account (settled Q-T15).
 ```
+
+Superseded on 2026-12-14 by BR-0063: the floor is now $1 (DEC-0017), not the statute's $5.
+
+## BR-0063 Any surplus is refunded by ACH within DEC-0005's limit; none under DEC-0017's $1; unclaimed money to the Comptroller
+
+```yaml
+requirements: {TX: [TX-Q-0015]}
+decisions: [DEC-0005, DEC-0017]
+trigger: legal_deadline
+priorities:
+  legal: 20 days from receipt; failing to return amounts due is a licence ground. The statute lets us keep a surplus under $5 (25.10(g)); we refund down to $1.
+  financial: Neutral; it is the insured's money.
+  agency: Neutral.
+  insured: Gets the money back fast, to the account they already pay from, down to $1.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Refund by check. Rejected; we always hold the insured's bank account (settled Q-T15).
+  - Keep the statute's $5 floor (BR-0009). Rejected; one $1 floor for every cash refund.
+```
+
+Supersedes BR-0009; only the floor changed. Tripp, 2026-12-14: "let's just add a $1 floor, I think that's
+the typical state limit. replace all references to a floor on a refund with $1." A surplus is any return
+premium beyond what the loan owes, whether the policy was cancelled or a mid-term return paid the loan off
+(BR-0062). The refund credit of finance charge on a payoff is not a cash refund and keeps the PFA's $5
+(Tripp, 2026-12-14).
 
 ## BR-0010 A shortfall is closed out within DEC-0006's limit and demanded from the insured
 

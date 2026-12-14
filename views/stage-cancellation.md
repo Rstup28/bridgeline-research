@@ -252,15 +252,16 @@ Manual procedure: [TX-first-cancellation](../procedures/TX-first-cancellation.md
   - TX-P-0026 (28 Tex. Admin. Code §25.53): "If an insurance premium finance agreement is to be prepaid by return premium due to cancellation of the financed policy, the finance charge stops accruing on the date the return premium is received by the insurance premium finance company on that part of the outstanding indebtedness equal to the return premium."
 
 ## LA-0014 Surplus refunded to the insured
-- **What:** If returned premium exceeds the balance, the excess (if $5 or more) is paid by ACH to the insured's account on file; unclaimed money is reported to the Comptroller.
+- **What:** If returned premium exceeds the balance, the excess (if $1 or more, DEC-0017) is paid by ACH to the insured's account on file; unclaimed money is reported to the Comptroller.
 - **To whom:** insured
 - **When:** Within DEC-0005's limit of receiving the returned premium; warn at day 10, at risk at day 15.
 - **Applies to:** every loan where returned premium exceeds the amount owed
 - **Built:** not_built (not built; would be a Modern Treasury credit from ipf-borrower)
 - **Proof:** none (finding)
 
-**Rule BR-0009 Any surplus is refunded by ACH within DEC-0005's limit; none under $5; unclaimed money to the Comptroller**
+**Rule BR-0063 Any surplus is refunded by ACH within DEC-0005's limit; none under DEC-0017's $1; unclaimed money to the Comptroller**
 - Decision DEC-0005 Any surplus is refunded within 20 days of receipt, by ACH to the account the insured pays from: value **20**
+- Decision DEC-0017 No cash refund to an insured under $1: value **1**
 - TX requirement TX-Q-0015 Any surplus goes back to the insured within 20 days of receipt; none under $5
   - TX-P-0014 (Tex. Ins. Code §651.162): "(g) If the crediting of return premiums to the account of an insured results in a surplus over the amount due from the insured, the insurance premium finance company shall refund the excess to the insured. If the amount of the excess is less than $5, the insured is not entitled to a refund."
   - TX-P-0020 (28 Tex. Admin. Code §25.10): "(c) The insurance premium finance company shall return any monies due to the insured within 20 days from the date returned unearned premiums are received from the insurer or agent."

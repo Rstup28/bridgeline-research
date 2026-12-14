@@ -108,5 +108,5 @@ not a cancellation). Simpler than it first looked: the method is decided.
 - TX-P-0137: an insurer that knows of our PFA must tell us of any return premium.
 - TD-0021 is the development item.
 - Not this flow: return premium after cancellation (DEC-0004, TX-Q-0010, TX-Q-0013) and refunds of a
-  surplus (BR-0009, BR-0027, DEC-0005); see `views/stage-cancellation.md` and
+  surplus (BR-0063, BR-0064, DEC-0005, DEC-0017); see `views/stage-cancellation.md` and
   `views/stage-payoff-refund.md`.

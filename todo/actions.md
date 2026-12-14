@@ -459,17 +459,31 @@ assumed the same). NLS itself accepts a repeated reference (`workflows/return-pr
 so a retried post (the `after()` post in payment/create, the retry-nls-posts cron) can credit a loan twice. Match
 on `Payment_Method_Reference`, with a test fixture shaped like NLS's real response.
 
-## TD-0037 Autopay's credit-covered path posts an installment to NLS a second time
+## TD-0037 Autopay turns a prepayment into skipped debits and posts installments to NLS twice
 
 ```yaml
 owner: development
 status: open
-for: [BR-0061, BR-0060]
+for: [BR-0060, BR-0061]
 ```
 
-ipf-borrower `src/app/api/autopay/process/route.ts` (`processCreditCoveredPayment`): when the subscription's
-`pending_credit_amount` covers the installment, the job skips the debit and posts a full installment to NLS
-(`postRegularPayment`). The credit it consumes came from money already posted to NLS (a manual payment, or a
-BR-0061 credit), so NLS is credited twice. Never triggered in production as of 2026-12-13. Until fixed, a BR-0061
-credit of one installment or more on an autopay loan is held. Fix: the credit-covered path advances the
-subscription without posting to NLS.
+Tripp, 2026-12-14: "this needs to be fixed." Two faults in ipf-borrower, on the same path:
+
+1. **A prepayment on an autopay loan becomes pay-ahead.** `src/lib/payments/processOneTimePayment.ts` (about
+   line 332) records a custom, total-due or monthly payment made while autopay is active as the
+   subscription's `pending_credit_amount`, and the MT webhook's settlement handler (`handlers.ts`, about line
+   346) adds it on settlement. The autopay job (`src/app/api/autopay/process/route.ts`) then debits the
+   installment less the credit. NLS has already applied the payment as BR-0060 says (the next installment,
+   then principal), so the insured skips debits that NLS still expects. BR-0060 rejected paying ahead.
+2. **The credit-covered path double-posts.** When the credit covers the installment,
+   `processCreditCoveredPayment` skips the debit and posts a full installment to NLS (`postRegularPayment`).
+   The money was already posted once, so NLS is credited twice.
+
+Fix: a manual payment on an autopay loan posts to NLS (BR-0060) and creates no pending credit, and each
+autopay debit is the amount NLS says is due. A BR-0061 credit is an NLS PAYMENT too, so it needs no
+subscription credit either. Until fixed, a BR-0061 credit of one installment or more on an autopay loan is
+held.
+
+Production, 2026-12-14 (read-only): 25 active subscriptions, none carrying a credit; no custom or total-due
+payment has ever been made on a loan with autopay. Neither fault has run yet; the next such payment
+triggers the first.

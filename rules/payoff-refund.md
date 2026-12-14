@@ -35,14 +35,41 @@ priorities:
 constraints: []
 decider: Tripp
 decided: 2026-12-13
-effective: {from: 2026-12-13, applies_to_loans: all}
+effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
+superseded_by: BR-0064
 alternatives:
   - Apply the $5 floor to overpayments too. Rejected; keeping an insured's money needs a reason the statute gives.
 ```
 
+Superseded on 2026-12-14 by BR-0064: an overpayment under $1 is not refunded (DEC-0017).
+
 Decided by Tripp 2026-12-13. Drawn from settled C13 and Q-T15 (refunds within 20 days, by ACH to the account on file), which were
 answered for refunds generally. The 20 days for an overpayment is our own choice; the statute's 20 days is
 for a surplus after cancellation (TX-Q-0015).
+
+## BR-0064 Any amount paid beyond what is owed is refunded by ACH within 20 days; none under DEC-0017's $1
+
+```yaml
+requirements: {TX: [TX-Q-0029]}
+decisions: [DEC-0017]
+trigger: financial_exposure
+priorities:
+  legal: Money we are not owed is the insured's. No statute sets a floor for money paid in error; the $1 is our choice, the same figure 342.353 uses for refunds under ch. 342.
+  financial: No ACH sent for cents.
+  agency: Neutral.
+  insured: Gets the money back quickly, to the account they paid from, down to $1.
+constraints: []
+decider: Tripp
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
+alternatives:
+  - Refund every cent (BR-0027). Rejected; one $1 floor for every cash refund.
+  - Apply the PFA's $5 floor. Rejected; that floor is for the refund credit of finance charge.
+```
+
+Supersedes BR-0027; only the floor changed. Tripp, 2026-12-14: "let's just add a $1 floor, I think that's
+the typical state limit. replace all references to a floor on a refund with $1." The 20 days is our own
+choice, from settled C13 and Q-T15; the statute's 20 days is for a surplus of return premium (TX-Q-0015, BR-0063).
 
 ## BR-0028 A refund we cannot deliver is held, and after three years reported and delivered to the Comptroller
 

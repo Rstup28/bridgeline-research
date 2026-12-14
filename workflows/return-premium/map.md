@@ -1,9 +1,11 @@
 ---
 title: "Return premium: how it runs today, and what automating it depends on"
-subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 1)"
+subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 2)"
 ---
 
 This memo maps what happens when return premium reaches XT IPF, for whoever writes the spec to automate it.
+
+*Rev. 2 (2026-12-14).* The crediting method is now BR-0062, which superseded BR-0053, BR-0058 and BR-0059: every remaining installment is lowered and the finance charge recalculated at the PFA's APR. The NLS posting is in `procedures/nls-return-premium.md`. Q2 is answered, and a surplus is refunded down to $1 (BR-0063, DEC-0017). The evidence is unchanged.
 
 - **Grades.** Every step carries an evidence grade, and every fact traces to the evidence ledger in Appendix A.
 - **Window.** Evidence dated 2026-01-01 to 2026-12-13.
@@ -99,7 +101,7 @@ No system supports any step: no intake, no matching, no posting, no notice to th
 - **Out of scope:**
   - sending the notices of intent and of cancellation (`views/stage-cancellation.md`);
   - additional premium (workstream 3);
-  - borrower overpayments (BR-0027);
+  - borrower overpayments (BR-0064);
   - chasing a late insurer after a non-payment cancellation (LA-0011, LA-0012), which is touched only where it shares a step.
 
 **How it runs, and what the rules add.** Solid boxes are what people do today. Dashed boxes are steps the rules require that no case shows.
@@ -120,10 +122,10 @@ No system supports any step: no intake, no matching, no posting, no notice to th
 | Step | What happens | Rule | Grade |
 |---|---|---|---|
 | 7 | Record the expected return on the day we learn of it, with the amount, the policy and the payer. | LA-0011 | REQUIRED |
-| 8 | Match the cash to the loan on the day it lands. | BR-0053 | REQUIRED |
-| 9 | Post in NLS effective the receipt date, as a current payment that reduces the next payments. | BR-0053, BR-0008 | REQUIRED |
-| 10 | Email the insured and the agency the new figures the same day. | BR-0029 | REQUIRED |
-| 11 | Refund any surplus of $5 or more by ACH within 20 days. | BR-0009, DEC-0005 | REQUIRED |
+| 8 | Match the cash to the loan on the day it lands. | BR-0062, BR-0008 | REQUIRED |
+| 9 | Post in NLS effective the receipt date: the return off principal, the finance charge credit, and every remaining installment lowered. | BR-0062, BR-0008 | REQUIRED |
+| 10 | Email the insured and the agency the revised schedule the same day. | BR-0029, BR-0062 | REQUIRED |
+| 11 | Refund any surplus of $1 or more by ACH within 20 days. | BR-0063, DEC-0005, DEC-0017 | REQUIRED |
 | 12 | Recover the agent's unearned commission. | LA-0012 | REQUIRED |
 | 13 | Bill or close out the shortfall, and set the NLS status. | LA-0015, DEC-0006 | REQUIRED |
 | 14 | Book it in the close (accounts 1220, 1230 and 2030). | none in the close yet | REQUIRED |
@@ -156,15 +158,15 @@ No system supports any step: no intake, no matching, no posting, no notice to th
 **Law and rules**
 
 **K1. A return is effective, and must be credited, the day XT IPF receives it (keystone).**\
-*Source.* TX-Q-0056 and TX-Q-0014.[^q56] BR-0053 chose method 1, a current payment that reduces the next payments, on 2026-12-13. BR-0008 requires the NLS effective date to equal the receipt date.\
+*Source.* TX-Q-0056 and TX-Q-0014.[^q56] BR-0062 (2026-12-14) lowers every remaining installment to PMT(APR/12, k, scheduled balance less the return), k being the installments due after the day received. BR-0008 requires the NLS effective date to equal the receipt date.\
 *What it forces.* Same-day visibility of the cash and of which loan it belongs to. Every other deadline runs from this date.
 
 **K2. The insured is told the same day.**\
-*Source.* TX-Q-0033;[^q33] BR-0029. TX-P-0136 requires written notice of the next payment's date and amount when an amount owed to the insured is credited forward.[^p136]\
-*What it forces.* An automatic email whose content comes from the new NLS schedule.
+*Source.* TX-Q-0033;[^q33] BR-0029 and BR-0062. §25.50(3) requires notice of the decrease, its effective date and the method.\
+*What it forces.* An automatic email carrying the revised schedule, whose content comes from the new NLS schedule.
 
-**K3. A surplus goes back within 20 days, none under $5.**\
-*Source.* TX-Q-0015;[^q15] BR-0009 and DEC-0005. Failing to return it is a licence ground.\
+**K3. A surplus goes back within 20 days, none under $1.**\
+*Source.* TX-Q-0015;[^q15] BR-0063, DEC-0005 and DEC-0017. The statute would allow keeping a surplus under $5; we refund down to $1. Failing to return it is a licence ground.\
 *What it forces.* A refund rail to the insured's account on file, with a clock. None exists today [E22].
 
 **K4. Payment through an agent's account current is not payment by the insurer.**\
@@ -183,7 +185,7 @@ No system supports any step: no intake, no matching, no posting, no notice to th
 
 **K7. NLS has the statuses but no posting recipe.**\
 *Source.* `ipf-portal/src/lib/services/nls/nls-client/rest-client.ts`: 26 CARRIER REFUND PEND and 27 BORROWER REFUND PEND exist, and no code sets them [E21]. BRI-444 is in Backlog.\
-*What it forces.* A choice of transaction code and status sequence (Q2).
+*What it forces.* A status sequence. The codes are settled by BR-0062: TC 220, TC 308 and a new installment amount in one commit block (`procedures/nls-return-premium.md`).
 
 **K8. The close has no rule for it.**\
 *Source.* `bridgeline-close`: accounts 1220, 1230 and 2030 are unused, and early termination is refused at Generate (D127) [E23].\
@@ -278,7 +280,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 - **No standing remittance instructions** existed until a wholesaler asked, on 12/07 [E11, E12].
 - **Received money is not applied.** BPF-2090044's $31.47 has been held for 4.5 months [E16].
 - **One person.** Tripp gives the guidance, does the maths and talks to counsel. A Claude artifact served as the procedure [E7].
-- **Billing continues on a cancelled policy** while the return is pending. That is correct under method 1, but the insured has not been told why [E4].
+- **Billing continues on a cancelled policy** while the return is pending. That is correct until the cash arrives (BR-0062 lowers the installments from then), but the insured has not been told why [E4].
 
 # 9. What exists today
 
@@ -299,7 +301,8 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 - **Documents:**
   - Collection Policy (2026-03-04);
   - Credit Loss Policy FIN-CL-001 (2026-01-28) [E25];
-  - ACH Remittance Instructions (2026-12-08) [E12].
+  - ACH Remittance Instructions (2026-12-08) [E12];
+  - `procedures/nls-return-premium.md` and its script (2026-12-14), the NLS posting for BR-0062.
 - **Skills:**
   - none covers receiving or posting return premium;
   - `bridgeline-agency-comp` says a voluntary cancel repaid by return premium ends in status 30, which triggers the commission offset.
@@ -308,18 +311,19 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 
 **Credit or accelerate a loan whose policies are all cancelled.**
 
-- *The corpus:* LA-0035 includes "a policy cancelled by the insured mid-term", and BR-0053 credits it as a current payment.
+- *The corpus:* LA-0035 includes "a policy cancelled by the insured mid-term", and BR-0062 credits it and lowers the remaining installments.
 - *The Credit Loss Policy:* status 26, accelerated maturity, unearned interest written off [E25]. It is written for a cancellation after a borrower default; an insured-request cancellation is outside its scope.
 - *What happens:* status 24, autopay running [E4].
 
-**Crediting method.**
+**Crediting method (resolved).**
 
-- *BR-0053:* method 1, which rejected re-amortizing.
-- *Practice:* on 7/31 Tripp chose to re-amortize when an amount is substantial [E15], which is method 2.
+- *Before:* BR-0053, method 1, which rejected re-amortizing.
+- *Practice:* on 7/31 Tripp chose to re-amortize when an amount is substantial [E15].
+- *Now:* BR-0062 re-amortizes every return, whatever its size.
 
 **Same-day posting.**
 
-- *BR-0053 and BR-0008:* post on the day of receipt.
+- *BR-0062 and BR-0008:* post on the day of receipt.
 - *What happens:* the one receipt is unposted after 4.5 months [E16].
 
 **Who tells us.**
@@ -331,7 +335,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 
 - *BR-0054's note (proposed):* money owed to an insured is refunded, not credited forward.
 - *The overfunding:* it was to be credited forward [E15].
-- *The resolution:* §25.50 treats an overfunding as a premium reduction, so method 1 applies. The records should say so.
+- *The resolution:* §25.50 treats an overfunding as a premium reduction, so BR-0062 applies: the remaining installments fall.
 
 # 11. Open questions for the spec
 
@@ -339,9 +343,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 *Why it matters.* It sets the NLS status, whether billing and interest continue, when the agency comp offset runs, and the close. The options are to credit and keep billing (LA-0035, today's practice), or to accelerate into status 26 (the Credit Loss Policy).\
 *Who answers.* Tripp.
 
-**Q2. Method 1 only, or re-amortize above a threshold, and with which NLS transaction code?**\
-*Why it matters.* It decides what posting does and what the email says. Keeping BR-0053 as decided needs no new record. A threshold would need a superseding rule.\
-*Who answers.* Tripp.
+**Q2. Answered.** BR-0062 (2026-12-14): every return lowers every remaining installment, with no threshold. The NLS posting and a script that computes it are in `procedures/nls-return-premium.md` and `procedures/scripts/return_premium.py`.
 
 **Q3. Where is return premium paid, and how do payers reference the loan?**\
 *Why it matters.* Matching cash to loans depends on it. The options:
@@ -384,7 +386,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 **Needs action now.**
 
 1. **BPF-7410346.** Confirm QuoteWell has the 12/08 instructions, and decide whether the 12/23 autopay debit runs.
-2. **BPF-2090044.** Post the $31.47 effective 7/29, and tell the insured.
+2. **BPF-2090044.** Post the $31.47 effective 7/29 under BR-0062, and send the insured the revised schedule.
 
 # 12. Conclusion
 
@@ -449,5 +451,4 @@ Return premium is a handful of manual emails around one person.
 [^q56]: 28 Tex. Admin. Code §25.50, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.50>, and §25.52, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.52> (TX-Q-0056, TX-P-0132, TX-P-0134). Finance charge stops on returned premium the day received, §25.53, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.53> (TX-Q-0014).
 [^q33]: 28 Tex. Admin. Code §25.48, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.48> (TX-Q-0033, TX-P-0067).
 [^q15]: Tex. Ins. Code §651.162, <https://tcss.legis.texas.gov/resources/IN/htm/IN.651.htm#651.162>, and 28 Tex. Admin. Code §25.10, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.10> (TX-Q-0015).
-[^p136]: 28 Tex. Admin. Code §25.56, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.56> (TX-P-0136).
 [^p35]: 28 Tex. Admin. Code §25.64, <https://www.law.cornell.edu/regulations/texas/28-Tex-Admin-Code-SS-25.64> (TX-P-0035).
