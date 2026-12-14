@@ -286,7 +286,8 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
   lower-total rule from Tripp's return-premium work, incorporated by reference once it is decided.
 - **Waivers, by a Bridgeline super admin only, never an agency, with a reason, on one payout record (a record a
   bounce closes takes its waivers with it):** the down payment clearing, the draw settling (only once the draw is initiated in Modern Treasury; the payout goes
-  from the operating account while the draw is in flight, and a draw that fails afterwards goes to ops urgently), the
+  from the operating account while the draw is in flight, and a draw that fails afterwards is recorded on the record
+  and stays in the ops queue until ops resolves it), the
   binder check (open: whether it covers held policies or only those still waiting for a binder). A gross lower total can be neither waived nor
   accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
   accounts. A payout or notice done outside the system is recorded as done. Every payout records why it left:
@@ -329,7 +330,7 @@ requirements: {TX: [TX-Q-0028]}
 trigger: financial_exposure
 priorities:
   legal: Neutral.
-  financial: The payout stays shut until a down payment clears; today's bounce handling already does this.
+  financial: The payout stays shut until a down payment clears or is waived; NLS isn't reset on a loan whose premium already left.
   agency: Doesn't countersign twice.
   insured: The payment site shows the down payment as due again.
 constraints: []
