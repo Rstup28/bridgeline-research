@@ -75,13 +75,14 @@ priorities:
   insured: Neutral.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives:
   - A formal training programme with sign-off. Heavier than a team this size needs.
 ```
 
 The corpus's stage views are the reference: what to do, and why.
+Approved by Tripp 2026-12-14.
 
 ## BR-0052 An advertising file is kept: every written solicitation, with its dates of use
 
@@ -134,14 +135,15 @@ priorities:
   insured: No surprise deduction.
 constraints: []
 decider: Tripp
-status: proposed
-effective: {from: 2026-12-13, applies_to_loans: all}
+decided: 2026-12-14
+effective: {from: 2026-12-14, applies_to_loans: all}
 alternatives: []
 ```
 
 An overpayment we owe an insured is refunded in full (BR-0027) rather than credited to later payments, so the
 25.56 credit route is not used. Mid-term return premium is different: it is our collateral and reduces the
 balance (BR-0053).
+Approved by Tripp 2026-12-14.
 
 ## BR-0055 We never finance motor club dues
 
