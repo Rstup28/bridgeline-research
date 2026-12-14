@@ -272,9 +272,8 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
   done or waived.
 - **Three agency settings.** Payee mode (split, the default, or gross). Who collects the down payment (Bridgeline,
   the default, or the agency or its distribution partner; `payment_profiles.collects_down_payment`, unchanged):
-  when Bridgeline collects, "down payment cleared" means the payment cleared and the payout is the whole premium;
-  when the agency or partner collects, it means their recorded receipt or collection, and the payout is the
-  amount financed. The reconciliation setting (on by default for agencies added from now; existing agencies start
+  it decides which proof ops records and whether the payout is the whole premium (Bridgeline collects) or the amount
+  financed; "down payment cleared" stays today's rule: a succeeded down payment or ops' recorded receipt. The reconciliation setting (on by default for agencies added from now; existing agencies start
   off, except the two already uploading).
 - **What is verified.** Every policy financed off a quote, when its binder arrives: base premium within $1,
   each tax and fee exact, MEP, dates, carrier and the parties named, read with the invoice, agency fee
@@ -286,8 +285,11 @@ Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles 
   due. A lower MEP or other date shift is logged.
 - **How a hold ends.** Ops records an outcome with its amount. A lower total on a gross loan waits for the
   lower-total rule from Tripp's return-premium work, incorporated by reference once it is decided.
-- **Waivers, by a Bridgeline super admin only, never an agency, with a reason, per loan:** the down payment
-  clearing, the draw settling, the binder check. No waiver for countersignature, payees confirmed or payee
+- **Waivers, by a Bridgeline super admin only, never an agency, with a reason, on one payout record (a record a
+  bounce closes takes its waivers with it):** the down payment clearing, the draw settling (open: recommended to drop
+  until the credit facility work, since no payout can leave before the draw funds), the binder check (open: whether
+  it covers held policies or only those still waiting for a binder). A gross lower total can be neither waived nor
+  accepted until its rule exists. No waiver for countersignature, payees confirmed or payee
   accounts. A payout or notice done outside the system is recorded as done. Every payout records why it left:
   `verified`, `gate_override`, `agency_gate_off` or `manual`.
 
@@ -315,8 +317,8 @@ alternatives:
 Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. From the first weekday run at least 12 hours after countersignature, the agent of record (collaborators
 copied) at every agency gets one email each weekday listing the binder for each quote-financed policy and, on a
 split loan, each policy's invoice, until everything is in. It says "confirm your payout" when any listed document
-holds up the payment (BR-0065). When only the notice waits, it reuses the missing-policy reminder's wording and
-template ("confirm policy numbers"), widened from TBD policies to every quote-financed policy and pointing at the
+holds up the payment (BR-0065). When only the notice waits, it says "confirm policy numbers", new wording in the missing-policy
+reminder's style, without that reminder's claim that the NOPFA can't go until numbers arrive, and pointing at the
 same upload panel. Once the down payment has cleared, the draw has settled and only documents hold up the payment,
 it also copies the agency's finance contact. One job sends both wordings; the missing-policy reminder job and the
 per-agency upload switch are retired.
@@ -340,12 +342,12 @@ alternatives:
   - A new NLS code per requirement. Rejected; NLS is for servicing and billing, and the list says what holds a loan up.
 ```
 
-Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. NLS keeps its four codes and today's writers: 21 until the down payment is submitted, 22 once it is (the
-agency can countersign only after this), 23 once countersigned with the draw queued, and 24 once the payout is
+Working rule from the 2026-12-13 design (round 6), proposed until Tripp settles the final version; it is revised in place until then. The design is in `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; Grant reviews it in the PRs. NLS keeps its four codes and today's writers: 21 at origination, 22 when a down payment Bridgeline collects is
+posted (an agency- or partner-collected loan goes 21 to 23), 23 once countersigned with the draw queued, and 24 once the payout is
 approved in Modern Treasury (the gross credit, or every split payout). A down payment that bounces before any
 premium is paid follows today's handling: NLS goes back to 21 with the reversal, the payment site shows the down
 payment as due, the payout record is closed and ops returns the draw; the countersignature is kept. A new down
 payment moves the loan to 22, queues a new draw and moves it to 23, and the payout goes once every requirement is
-done. A bounce after premium was paid reverts nothing. When a draw is returned is out of scope until the credit
+done. Today a bounce after premium was paid also resets NLS to 21; whether to stop that is open. When a draw is returned is out of scope until the credit
 facility work.
 

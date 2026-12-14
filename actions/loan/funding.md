@@ -141,7 +141,8 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 ```
 
 Replaces LA-0026 (five working days) and LA-0027 (the delay notice, retired by TX-I-0012). Partial: the gate
-and the sweeper exist; the binder condition, the release reason and the gross payee change are planned.
+and the sweeper exist; the binder condition, the release reason and the gross payee change are planned. The proof field covers gross credits; a split payout's proof is
+`disbursement_payouts.status` reaching `approved` with its MT payment order id.
 
 ## LA-0048 NOPFA mailed to each insurer at its TDI address
 
