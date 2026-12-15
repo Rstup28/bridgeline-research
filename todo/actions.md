@@ -526,7 +526,7 @@ posting tested in NLS test; a rule in the close for a loan that ends early. Open
 to Q5. Once the case closes, write the rules from it and update LA-0011 and LA-0012, which today cover only
 policies we cancel.
 
-## TD-0039 Development: the NLS posting for an overcharge in the amount financed (BR-0075)
+## TD-0039 Development: the NLS posting for an overcharge in the amount financed (BR-0078)
 
 ```yaml
 owner: development
