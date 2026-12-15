@@ -506,3 +506,63 @@ the same two choices as 25.50. BR-0058 covered overcharges; BR-0059 covers retur
 
 Answered by Tripp, 2026-12-14: no. An overcharge rests on 25.56(a) and is credited to the next payments as an
 NLS PAYMENT (BR-0061); return premium rests on 25.50 (BR-0062).
+
+## OQ-0024 When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway?
+
+```yaml
+status: open
+meanwhile: 'Assume the overpayment is collected: the insured is credited under BR-0075 effective the day the money is received back, and ops chases the agency or billing party for the refund.'
+who_can_answer: Tripp
+depends: [BR-0075]
+```
+
+Deferred by Tripp, 2026-12-15: "can we defer this decision for now and just assume we collect the return premium?
+the only way we'd be notified of this is if the carrier / agency notifies us, which means they need to return the
+cash". Open: whether, after some time, the insured is credited without the money, and whether the loss sits with
+us or is recovered from the agency.
+
+## OQ-0025 Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several?
+
+```yaml
+status: open
+meanwhile: 'Draft the NOPFA data to BR-0077; do not build it (ipf-portal post-signature origination PR 9) until counsel has answered.'
+who_can_answer: counsel
+depends: [BR-0077, BR-0073, BR-0074]
+```
+
+Counsel's NOPFA advice (COUNSEL-TX-2026-01-07#2, COUNSEL-TX-2026-01-07#5) reviewed the template's content and the
+power-of-attorney reference when the retail agency was the only payee; it does not address split payouts or
+several payees per insurer. The question for counsel: is naming each policy's billing party, and not the agency
+paid its commission, "to whom the premium was paid" for 651.165, and is one notice naming several billing parties
+for one insurer sufficient.
+
+## OQ-0026 How does a finance charge credit change the agency's compensation and the close's agency spread?
+
+```yaml
+status: open
+meanwhile: 'Agency comp and the close are unchanged by a finance charge credit; ops lists each loan credited under BR-0062 or BR-0075 for Tripp and the close.'
+who_can_answer: Tripp
+depends: [BR-0062, BR-0075]
+```
+
+The agency spread is part of the finance charge, so a finance charge credit (BR-0062, and BR-0075 on every
+overcharge in the amount financed) lowers the spread actually earned. Nothing follows it today: ipf-servicing's
+agency comp statements accrue the fixed `pricing_proposals.agency_spread_amount` frozen at signing
+(`_shared/agency-comp/accrual-candidates.ts`) and offset only on a charge-off or payoff (`offset.ts`); the close
+(bridgeline-close) accrues and amortizes the spread from `RAW_AgencySpread` against the final scheduled payment,
+which a reprice does not move. Options: reduce the agency's accrual by its share of C (an adjustment on the next
+statement); leave comp as earned at signing; or offset only on termination as today.
+
+## OQ-0027 Is a fee we charged by mistake, once paid, an overpayment refunded under BR-0064 or a credit to the next installments under 25.56(a)?
+
+```yaml
+status: open
+meanwhile: 'Credit it to the next payments: BR-0061, the decided rule, until BR-0076 is decided.'
+who_can_answer: Tripp
+depends: [BR-0054, BR-0061, BR-0076, BR-0064]
+```
+
+BR-0054 (decided 2026-12-14) says an overpayment we owe an insured is refunded (BR-0064) "rather than credited to
+later payments, so the 25.56 credit route is not used". BR-0061 (decided the same day) and BR-0076 credit an error
+of ours under 25.56(a). They agree if an overpayment means only money the insured sent beyond what was owed, and an
+error means an amount we charged wrongly; the records do not say so.

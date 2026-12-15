@@ -5,7 +5,7 @@ post-signature origination workflow. It sits above the NOPFA map (`workflows/nop
 detailed map of the notice itself and is not repeated here.
 
 Specced 2026-12-13: `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md` (decisions recorded here as
-TX-I-0011, TX-I-0012, BR-0065, BR-0066, BR-0070 and BR-0072 to BR-0074 (BR-0065, BR-0066, BR-0070 and BR-0073 proposed), DEC-0019, LA-0049, LA-0050, LA-0052 and LA-0053).
+TX-I-0011, TX-I-0012, BR-0065, BR-0066, BR-0070 and BR-0072 to BR-0074 (BR-0065, BR-0066, BR-0070 and BR-0073 decided 2026-12-14), DEC-0019, LA-0049, LA-0050, LA-0052 and LA-0053).
 
 Sources searched: all Bridgeline Outlook mailboxes in both domains plus partners@, support@, processing@ and
 payables@; Dropbox (XT IPF); Granola (Tripp's account); Slack; Linear; Notion; production Supabase (read-only);

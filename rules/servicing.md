@@ -278,3 +278,109 @@ behind, and with the next bill already generated.
 spreading it, so if the loan later ends early its own refund of unearned interest is too low (TD-0034). A bill
 NLS has already generated keeps the old amount, and the difference comes off the last installment. The
 §25.50(3) notice, the revised schedule and the autopay amount are not built (TD-0033).
+
+## BR-0075 An overcharge in the amount financed on a signed PFA is credited with a finance charge credit, and every remaining installment is lowered
+
+```yaml
+requirements:
+  TX: [TX-Q-0056, TX-Q-0058, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: 25.50 names "an improperly rated policy, improperly calculated premium, or any other premium reduction", and method (2) is the credit plus a finance charge credit at the same rate with smaller payments (TX-Q-0056). Premium not yet paid out leaves the insured where a correct PFA would have put them, which is at least what 25.50 or 25.56 requires. Premium already paid out is literally 25.50(2), effective when the overpayment comes back. The insured gets the 25.50(3) notice of the decrease, its effective date and the method; no new PFA is signed (Tripp, 2026-12-15, counsel confirmed).
+  financial: One formula for every case, the one already tested for return premium (BR-0062). We never pay out more than the bound premium; on a gross loan the difference goes back to the warehouse, as a split loan's `total_lower` return already does. Interest is recalculated at the contract rate, never above it (25.51).
+  agency: The billing party or agency is paid the bound amount; the client's monthly payment comes down.
+  insured: Ends where a correct PFA would have put them, or, when the premium had already gone out, pays less from the day the overpayment comes back.
+constraints:
+  - "new installment = current installment - PMT(APR / 12, k, R), rounded to the cent; finance charge credit C = k x (current installment - new installment) - R; R is the overcharge"
+  - "k = the installments remaining due after the effective date; installments already paid or billed keep their amount"
+  - "premium not yet paid out when the overcharge is found: effective at day 0 (the loan's start), k = the full term; if an installment has already come due, the installments paid or billed stand and the rest reprice from the day it is found"
+  - "premium already paid out: effective the day the overpayment is received back from the agency or billing party (25.50: when the premium finance company receives the return premium), k = installments scheduled after that day (BR-0062's less aggressive count)"
+  - "an overcharge that covers the payoff is a payoff (BR-0026)"
+decider: Tripp
+status: proposed
+questions: [OQ-0024, OQ-0026]
+effective: {from: 2026-12-15, applies_to_loans: all}
+alternatives:
+  - Credit it to the next payments as an NLS PAYMENT (BR-0061, decided 2026-12-14, and the brief's open item for a lower bound total). Rejected; an overcharge in the amount financed carries finance charge, and lowering every installment is fairer and clearer.
+  - Rewrite the PFA at the bound amount and have it signed again. Not needed; with the same APR, term and dates it gives the same schedule as the day-0 case (PMT is linear), and the notice is enough.
+  - A different method for each cause (binder lower, wrong taxes or fees, improper rating). Rejected; one rule.
+```
+
+Proposed by Tripp, 2026-12-15: "crediting the account balance for any overcharge + reduction in finance charge
+and recalculating the payment schedule always feels like the fairest and least confusing option ... we can just
+set one rule for these kind of overcharges"; and "I think we can generalize the logic for A and B to 'number of
+remaining installments due' ... the logic is always the same for calculating the credit then". On the notice:
+"consider the notice confirmed by counsel" (Tripp, 2026-12-15; no counsel issue in `counsel/` covers it, so
+the record rests on his statement).
+
+**What it covers.** Anything that lowers the amount financed on a signed PFA: a binder bound for less than the
+quote we financed, wrong taxes or fees in the amount financed, an improperly rated policy. It is BR-0062's method
+with the effective date and k generalised. It is the lower-total rule BR-0065 incorporates by reference, so
+once decided it settles how a lower total on a gross loan ends: pay the agency the bound amount and return the
+difference to the warehouse. Not return premium on a live loan from an insurer for a change after inception
+(BR-0062, the same formula), not a charge that never entered the amount financed (BR-0076), not the insured's
+own extra payment (BR-0060), not money paid to an insured by mistake (BR-0054).
+
+**Once decided** it takes over the part of BR-0061 that covers "a wrong amount financed" and "a charge that should
+not have been in the loan" (when that charge was financed), and the narrower answer OQ-0023 gave for those.
+BR-0061 stays in force until then.
+
+**The two cases.**
+- *Not yet paid out* (the binder check holds the payout under BR-0065): k is the full term, the schedule is
+  what a PFA written at the bound amount would carry, and the payout goes out at the bound amount. On a split
+  loan that is today's accepted lower total and `total_lower` return; on a gross loan it is not built (TD-0041).
+- *Already paid out*: nothing is credited until the overpayment comes back (OQ-0024 for when it doesn't). The
+  first case is BPF-2090044: $31.47 overfunded, returned by the agency on 7/29 and never posted; under this rule
+  it posts effective 7/29 with k the installments scheduled after that day (today BR-0061 would post a PAYMENT,
+  and the return-premium map says BR-0062).
+
+**How it posts.** As BR-0062 (`procedures/nls-return-premium.md`): TC 220 (R), TC 308 (C) and the new installment
+as PaymentAmount. A day-0 effective date, before the first installment, has not been tested in NLS (TD-0039). The
+25.50(3) notice, the revised schedule and the autopay amount are not built (TD-0033). A lower finance charge also
+lowers the agency spread inside it (OQ-0026).
+
+## BR-0076 An error of ours outside the amount financed is credited to the next installments in order, under 25.56(a)
+
+```yaml
+requirements:
+  TX: [TX-Q-0058, TX-Q-0033]
+trigger: financial_exposure
+priorities:
+  legal: Leans on 25.56(a), "Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured", with written notice of the date and amount of the next payment due after the credit. No interest credit is required, and none is due, since the amount was never financed.
+  financial: The credit goes where the money was wrongly taken, the next bills, without a schedule rebuild.
+  agency: The client sees lower next bills.
+  insured: Gets back what we collected by mistake in the very next payments, first, then second, and so on.
+constraints:
+  - "the credit E is applied to the next installment; any rest to the installment after it, and so on in order, never to the final installments"
+  - "on an autopay loan a credit of one installment or more is held for Tripp while TD-0037 is open"
+decider: Tripp
+status: proposed
+questions: [OQ-0027]
+effective: {from: 2026-12-15, applies_to_loans: all}
+alternatives:
+  - BR-0061 as decided 2026-12-14 (one NLS PAYMENT; anything beyond the next installment goes to the final installments, as BR-0060's partial prepayment). Rejected for the order; the rest of it stands.
+  - BR-0075's method. Rejected; these errors are not part of the amount financed and carry no finance charge.
+```
+
+Proposed by Tripp, 2026-12-15, to replace BR-0061 once decided: "when we update BR-0061, note that it leans on
+25.56(a)"; and "if we genuinely collected more from the insured than we should've, we should just apply the
+credit to the next installments (first, then second, etc) rather than first than last (as the partial
+prepayment handles this)". BR-0061 stays decided and in force until Tripp decides this record; then BR-0061
+gets `effective.to` and `superseded_by: BR-0076`.
+
+**What it covers.** An error of ours in the insured's favour that is not part of the amount financed: a late fee
+or NSF fee charged by mistake, a figure we entered wrong that did not change the amount financed. An overcharge in
+the amount financed is BR-0075. Not return premium (BR-0062), not the insured's own extra payment (BR-0060), not
+money paid to an insured by mistake (BR-0054).
+
+**How it posts.** Not yet known. BR-0061's tested posting (one NLS PAYMENT, `procedures/nls-payments.md`) lowers
+the next bill for a credit up to one installment, which is the same result here; above one installment NLS sends
+the rest to principal, taking off the final installments, which is not this rule. Crediting the following
+installments in order needs a different posting that has not been tested (TD-0040). Until it is, a credit of one
+installment or more goes to Tripp.
+
+**What else follows.**
+- The insured gets written notice of the date and amount of the next payment due after the credit (25.56(a)), the
+  same day (BR-0029).
+- On an autopay loan, a credit below one installment lowers the next debit through the subscription's pending
+  credit; a credit of one installment or more is held (TD-0037).

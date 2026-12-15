@@ -358,3 +358,42 @@ done. A bounce after any premium was paid posts the reversal but leaves NLS wher
 2026-12-14); today's code resets it to 21, which this changes. When a draw is returned is out of scope until the credit
 facility work.
 
+
+## BR-0077 On a split loan the NOPFA names each policy's billing party, all of them when one insurer's policies were billed through several; on a gross loan, the retail agency
+
+```yaml
+requirements: {TX: [TX-Q-0024]}
+trigger: legal_deadline
+priorities:
+  legal: The notice says to whom the premium was paid (TX-Q-0024). On a split loan the premium is paid to the billing party, which remits it to the insurer; the agency's commission and fee are not premium paid toward the policy.
+  financial: The insurer sees the party it will deal with about the premium and any return, so unearned premium is less likely to go astray.
+  agency: The retail agency is not named for its commission on a split loan.
+  insured: Neutral.
+constraints:
+  - "split loan: each policy's billing party (the party remitting premium to the insurer), from the payout record (BR-0074); never the agency's commission or fee"
+  - "one insurer's policies billed through several billing parties: the one notice names every one of them"
+  - "gross loan: the retail agency (BR-0074)"
+decider: Tripp
+status: proposed
+questions: [OQ-0025]
+effective: {from: 2026-12-15, applies_to_loans: all}
+alternatives:
+  - Name every party paid on the loan, the agency for its commission included. Rejected; the commission is not premium paid toward the policy.
+  - Name one billing party per notice and send one notice per billing party. Rejected; BR-0073 sends one notice per insurer.
+```
+
+Proposed by Tripp, 2026-12-15: "yes, the NOPFA should only name each policy's billing party on a split loan. if
+for some reason there's a NOPFA with multiple policies with one carrier financed through multiple billing
+parties, I think we should name all billing parties". Refines BR-0073's "the party actually paid, from the
+payout record" and follows BR-0074's payees. To be checked with counsel by issue ID before ipf-portal's
+post-signature origination PR 9 (NOPFA data) is built; the counsel files do not settle it (OQ-0025).
+
+**Related: the request keeps asking after a waiver.** A Bridgeline super admin's waiver of the binder check
+(BR-0065) releases the payout but leaves the policy unverified, so its insurer's notice still waits for it and
+the daily request (BR-0066) keeps asking for that policy, worded "confirm policy numbers": the NOPFA needs the
+policy number. Decided by Tripp 2026-12-14 as decision D40 of
+`ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`; implied by BR-0065 and BR-0066 but not
+written in either, so recorded here.
+
+**Built today.** No. ipf-servicing's NOPFA data (`_shared/notices/nopfa-data.ts`, `premiumPayee`) prints the
+retail agency's name on every notice, as one string (TD-0042).
