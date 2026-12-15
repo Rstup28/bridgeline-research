@@ -539,8 +539,9 @@ for one insurer sufficient.
 ## OQ-0026 How does a finance charge credit change the agency's compensation and the close's agency spread?
 
 ```yaml
-status: open
-meanwhile: 'Agency comp and the close are unchanged by a finance charge credit; ops lists each loan credited under BR-0062 or BR-0075 for Tripp and the close.'
+status: answered
+answered_by: BR-0075
+answered: 2026-12-15
 who_can_answer: Tripp
 depends: [BR-0062, BR-0075]
 ```
@@ -552,6 +553,10 @@ agency comp statements accrue the fixed `pricing_proposals.agency_spread_amount`
 (bridgeline-close) accrues and amortizes the spread from `RAW_AgencySpread` against the final scheduled payment,
 which a reprice does not move. Options: reduce the agency's accrual by its share of C (an adjustment on the next
 statement); leave comp as earned at signing; or offset only on termination as today.
+
+Answered by Tripp, 2026-12-15: "let's just leave it fixed at signing for now. if this becomes a real issue, we can
+revisit". A finance charge credit under BR-0062 or BR-0075 does not change the agency's compensation: comp stays
+the spread frozen at signing, accrued and offset as today, and the close is unchanged.
 
 ## OQ-0027 Is a fee we charged by mistake, once paid, an overpayment refunded under BR-0064 or a credit to the next installments under 25.56(a)?
 

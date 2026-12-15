@@ -539,7 +539,9 @@ differences not yet tested in NLS: a day-0 effective date, before the first inst
 out, k = the full term), and an effective date months back (the overpayment received back, BPF-2090044's 7/29).
 Extend `procedures/scripts/return_premium.py` and `procedures/nls-return-premium.md` to take the effective date
 and k from BR-0075. To be pressure-tested with Tripp's NLS pressure-test skill before it is built (Tripp,
-2026-12-15). Built only once BR-0075 is decided.
+2026-12-15). BR-0075 was decided 2026-12-15. No product PR delivers this posting (ipf-portal's post-signature
+origination PR 4 pays the bound amount but does not post to NLS): until it is built, after the NLS pressure
+test, ops posts by hand per `procedures/nls-return-premium.md`.
 
 ## TD-0040 Development: an NLS posting that credits the next installments in order (BR-0076)
 
@@ -555,7 +557,8 @@ takes off the final installments (RPTEST-20261213-8). Find and test a posting th
 order without touching principal or the finance charge (for example a credit held and applied bill by bill, or
 the PAYMENT plus a schedule edit). Until then a credit of one installment or more goes to Tripp. To be
 pressure-tested with Tripp's NLS pressure-test skill before it is built (Tripp, 2026-12-15). Built only once
-BR-0076 is decided.
+BR-0076 is decided. No product PR delivers this posting: until it is built, after the NLS pressure test, ops
+posts by hand per procedure (`procedures/nls-payments.md`).
 
 ## TD-0041 Development: a lower total pays the bound amount on a gross loan, and the insured's loan is repriced on both kinds
 
@@ -571,7 +574,9 @@ premium and `returnWaitsForGate` (`src/lib/disbursement/payouts.ts`) handles a `
 split record; ipf-portal's post-signature origination plan puts gross pay-bound-and-return in PR 4. Split:
 ipf-portal's accept-total action (`src/lib/services/payouts/actions.ts`, `AcceptTotalDialog.tsx`) pays the lower
 figures and returns the shortfall, then says the borrower's loan "must be corrected in NLS by hand", with no
-method; point it at BR-0075 and its procedure. Built only once BR-0075 is decided.
+method; point it at BR-0075 and its procedure. BR-0075 was decided 2026-12-15. Delivered by ipf-portal PR 4 of
+the post-signature origination program (gross pay-bound-and-return); the insured's NLS reprice is TD-0039, which
+ops posts by hand until it is built.
 
 ## TD-0042 Development: the NOPFA names each policy's billing party on a split loan
 
@@ -584,6 +589,6 @@ for: [BR-0077, BR-0073, BR-0074, OQ-0025]
 ipf-servicing `_shared/notices/nopfa-data.ts` sets `premiumPayee` to the retail agency's name on every notice
 (its comment: revisit if direct-to-wholesaler disbursement ships), and `_shared/pdf/generate-notice-of-pfa.ts`
 prints it as one string. BR-0077 needs the payee per policy from the payout record: on a split loan each policy's
-billing party, every one of them for an insurer billed through several; on a gross loan the retail agency. This is
-ipf-portal's post-signature origination PR 9 (NOPFA data, payee by rule 8). Not before counsel answers OQ-0025
-and BR-0077 is decided.
+billing party, every one of them for an insurer billed through several; on a gross loan the retail agency. BR-0077 was
+decided 2026-12-15. Delivered by PR 9 of the post-signature origination program (planned in ipf-portal's
+plans; NOPFA data, payee by rule 8), in ipf-servicing; not before counsel answers OQ-0025.

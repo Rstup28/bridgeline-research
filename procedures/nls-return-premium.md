@@ -7,7 +7,9 @@ BR-0062 by hand or builds it follows this page and `scripts/return_premium.py`.
 ## 1. Check it is BR-0062
 
 - The money came from the insurer (or the agent passing it on) for a premium decrease on a loan that is still
-  live. An error of ours is BR-0061; the insured's own extra payment is BR-0060.
+  live. An error of ours outside the amount financed is BR-0061; the insured's own extra payment is BR-0060.
+- An overcharge in the amount financed (BR-0075, decided 2026-12-15) uses the same formula, with its own
+  effective date and k; its posting is not yet tested (TD-0039), so do not post one from this page until it is.
 - If the return covers today's payoff (principal plus the full current period's interest), stop: it is a
   payoff (BR-0026). Post the payoff and refund the rest. The script stops on this case.
 

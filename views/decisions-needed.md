@@ -6,9 +6,7 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0075** An overcharge in the amount financed on a signed PFA is credited with a finance charge credit, and every remaining installment is lowered. Stages: no action yet. `rules/servicing.md`
 - **BR-0076** An error of ours outside the amount financed is credited to the next installments in order, under 25.56(a). Stages: no action yet. `rules/servicing.md`
-- **BR-0077** On a split loan the NOPFA names each policy's billing party, all of them when one insurer's policies were billed through several; on a gross loan, the retail agency. Stages: no action yet. `rules/funding.md`
 
 ## Deferred to other workstreams
 
@@ -33,5 +31,4 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
 - **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Stages: no action yet.
 - **OQ-0025** Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several? Stages: no action yet.
-- **OQ-0026** How does a finance charge credit change the agency's compensation and the close's agency spread? Stages: no action yet.
 - **OQ-0027** Is a fee we charged by mistake, once paid, an overpayment refunded under BR-0064 or a credit to the next installments under 25.56(a)? Stages: no action yet.

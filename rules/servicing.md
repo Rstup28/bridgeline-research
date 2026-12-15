@@ -297,7 +297,7 @@ constraints:
   - "premium already paid out: effective the day the overpayment is received back from the agency or billing party (25.50: when the premium finance company receives the return premium), k = installments scheduled after that day (BR-0062's less aggressive count)"
   - "an overcharge that covers the payoff is a payoff (BR-0026)"
 decider: Tripp
-status: proposed
+decided: 2026-12-15
 questions: [OQ-0024, OQ-0026]
 effective: {from: 2026-12-15, applies_to_loans: all}
 alternatives:
@@ -311,7 +311,7 @@ and recalculating the payment schedule always feels like the fairest and least c
 set one rule for these kind of overcharges"; and "I think we can generalize the logic for A and B to 'number of
 remaining installments due' ... the logic is always the same for calculating the credit then". On the notice:
 "consider the notice confirmed by counsel" (Tripp, 2026-12-15; no counsel issue in `counsel/` covers it, so
-the record rests on his statement).
+the record rests on his statement). Decided by Tripp, 2026-12-15: "BR-0075 -- confirmed".
 
 **What it covers.** Anything that lowers the amount financed on a signed PFA: a binder bound for less than the
 quote we financed, wrong taxes or fees in the amount financed, an improperly rated policy. It is BR-0062's method
@@ -321,23 +321,24 @@ difference to the warehouse. Not return premium on a live loan from an insurer f
 (BR-0062, the same formula), not a charge that never entered the amount financed (BR-0076), not the insured's
 own extra payment (BR-0060), not money paid to an insured by mistake (BR-0054).
 
-**Once decided** it takes over the part of BR-0061 that covers "a wrong amount financed" and "a charge that should
+**From 2026-12-15** it takes over the part of BR-0061 that covers "a wrong amount financed" and "a charge that should
 not have been in the loan" (when that charge was financed), and the narrower answer OQ-0023 gave for those.
-BR-0061 stays in force until then.
+BR-0061 stays in force for everything else until BR-0076 is decided.
 
 **The two cases.**
 - *Not yet paid out* (the binder check holds the payout under BR-0065): k is the full term, the schedule is
   what a PFA written at the bound amount would carry, and the payout goes out at the bound amount. On a split
   loan that is today's accepted lower total and `total_lower` return; on a gross loan it is not built (TD-0041).
 - *Already paid out*: nothing is credited until the overpayment comes back (OQ-0024 for when it doesn't). The
-  first case is BPF-2090044: $31.47 overfunded, returned by the agency on 7/29 and never posted; under this rule
-  it posts effective 7/29 with k the installments scheduled after that day (today BR-0061 would post a PAYMENT,
-  and the return-premium map says BR-0062).
+  first case is BPF-2090044: $15,961.11 financed against a final $15,929.64, so $31.47 overfunded, returned by
+  the agency on 7/29 and never posted. It is governed by this rule: it posts effective 7/29 with k the
+  installments scheduled after that day, by the same formula as BR-0062. The posting waits for TD-0039's NLS
+  pressure test (an effective date months back has not been tested).
 
 **How it posts.** As BR-0062 (`procedures/nls-return-premium.md`): TC 220 (R), TC 308 (C) and the new installment
 as PaymentAmount. A day-0 effective date, before the first installment, has not been tested in NLS (TD-0039). The
 25.50(3) notice, the revised schedule and the autopay amount are not built (TD-0033). A lower finance charge also
-lowers the agency spread inside it (OQ-0026).
+lowers the agency spread inside it; the agency's compensation stays fixed at signing (Tripp, 2026-12-15, OQ-0026).
 
 ## BR-0076 An error of ours outside the amount financed is credited to the next installments in order, under 25.56(a)
 

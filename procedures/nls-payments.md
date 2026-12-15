@@ -10,7 +10,8 @@ and production loan BPF-3374955.
 | Money | Rule | Amount posted | Effective date |
 |---|---|---|---|
 | The insured pays more than the installment | BR-0060 | the whole payment | the day received |
-| We find an error of ours in the insured's favour (a wrong amount financed, a charge that should not be there, a figure entered wrong) | BR-0061 | the overcharge E | the day the error is found |
+| We find an error of ours in the insured's favour outside the amount financed (a charge that should not be there, a figure entered wrong) | BR-0061 | the overcharge E | the day the error is found |
+| We find an overcharge in the amount financed (a wrong amount financed, a financed charge that should not be there) | BR-0075 | not this page: `procedures/nls-return-premium.md` (TD-0039) | |
 | The insurer returns premium, including a premium it miscalculated | BR-0062 | not this page | |
 
 ## The XML

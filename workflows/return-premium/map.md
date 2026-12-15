@@ -386,7 +386,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 **Needs action now.**
 
 1. **BPF-7410346.** Confirm QuoteWell has the 12/08 instructions, and decide whether the 12/23 autopay debit runs.
-2. **BPF-2090044.** Post the $31.47 effective 7/29 under BR-0062, and send the insured the revised schedule.
+2. **BPF-2090044.** Post the $31.47 effective 7/29 under BR-0075 (an overcharge in the amount financed, paid out and returned by the agency; the same formula as BR-0062), and send the insured the revised schedule. The posting waits for TD-0039's NLS pressure test.
 
 # 12. Conclusion
 
