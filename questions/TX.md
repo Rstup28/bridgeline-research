@@ -527,11 +527,16 @@ first asks for it goes to Tripp.
 ## OQ-0025 Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several?
 
 ```yaml
-status: open
-meanwhile: 'Draft the NOPFA data to BR-0077; do not build it (ipf-portal post-signature origination PR 9) until counsel has answered.'
-who_can_answer: counsel
+status: answered
+answered_by: BR-0077
+answered: 2026-12-15
+who_can_answer: Tripp
 depends: [BR-0077, BR-0073, BR-0074]
 ```
+
+Answered by Tripp, 2026-12-15, without a counsel check: "remove the counsel check on naming each policy's billing party
+on the NOFPA, treat this as settled. to clarify, we only do this on split loans". BR-0077 stands as decided: a split
+loan's notice names each policy's billing party; a gross loan's names the retail agency. PR 9 may be built to it.
 
 Counsel's NOPFA advice (COUNSEL-TX-2026-01-07#2, COUNSEL-TX-2026-01-07#5) reviewed the template's content and the
 power-of-attorney reference when the retail agency was the only payee; it does not address split payouts or

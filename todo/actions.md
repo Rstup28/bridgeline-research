@@ -593,7 +593,7 @@ ipf-servicing `_shared/notices/nopfa-data.ts` sets `premiumPayee` to the retail 
 prints it as one string. BR-0077 needs the payee per policy from the payout record: on a split loan each policy's
 billing party, every one of them for an insurer billed through several; on a gross loan the retail agency. BR-0077 was
 decided 2026-12-15. Delivered by PR 9 of the post-signature origination program (planned in ipf-portal's
-plans; NOPFA data, payee by rule 8), in ipf-servicing; not before counsel answers OQ-0025.
+plans; NOPFA data, payee by rule 8), in ipf-servicing. OQ-0025 answered 2026-12-15 (no counsel check).
 
 ## TD-0043 Development: fix autopay before any credit or reprice is built
 

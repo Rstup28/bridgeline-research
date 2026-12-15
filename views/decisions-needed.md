@@ -30,5 +30,4 @@ Nothing.
 - **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Stages: origination.
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
 - **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Stages: servicing.
-- **OQ-0025** Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several? Stages: no action yet.
 - **OQ-0028** How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)? Stages: servicing.

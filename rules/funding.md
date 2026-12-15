@@ -286,7 +286,7 @@ Proposed by Tripp, 2026-12-15: "yes, the NOPFA should only name each policy's bi
 for some reason there's a NOPFA with multiple policies with one carrier financed through multiple billing
 parties, I think we should name all billing parties". Decided by Tripp, 2026-12-15: "BR-0077 -- good". Refines BR-0073's "the party actually paid, from the
 payout record" and follows BR-0074's payees. It is still to be checked with counsel before ipf-portal's
-post-signature origination PR 9 (NOPFA data) is built; the counsel files do not settle it (OQ-0025, open).
+post-signature origination PR 9 (NOPFA data) is built; the counsel files do not settle it (OQ-0025, answered by Tripp 2026-12-15: settled without a counsel check, split loans only).
 
 **Related: the request keeps asking after a waiver.** A Bridgeline super admin's waiver of the binder check
 (BR-0065) releases the payout but leaves the policy unverified, so its insurer's notice still waits for it and
