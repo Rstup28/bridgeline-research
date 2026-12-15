@@ -80,28 +80,6 @@ deferred_to: PFA eligibility and policy start date workstream
 
 The decision is chase or void; see BR-0047 for why voiding for a missing down payment is limited.
 
-## DEC-0016 We decide whether a signed PFA is acceptable within 3 working days of receiving it
-
-```yaml
-value: 3
-unit: working days after the insured signs (Monday to Friday, not federal bank holidays)
-bound:
-  TX: {requirement: TX-Q-0044, direction: max}
-options:
-- {value: 1, note: Same next-day review as payouts (DEC-0011); more margin.}
-- {value: 3, note: The rule's limit.}
-recommendation: 1
-choice: 3
-decider: Tripp
-effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
-decided: 2026-12-13
-superseded_by: DEC-0018
-```
-
-Decided by Tripp 2026-12-13 at the rule's own limit, with no build. Everything that could make a PFA
-unacceptable is checked before it is sent, so in practice a signed PFA is never returned. If one ever is,
-it goes back to the agent with the reason within 3 working days of the insured's signature.
-
 ## DEC-0018 We decide whether a signed PFA is acceptable within 3 working days of the agency's countersignature
 
 ```yaml
@@ -124,4 +102,3 @@ Tripp, 2026-12-14: "always count from countersignature". 25.43 counts from the d
 agreement, and we receive it at the agency's countersignature (TX-I-0011), so every clock that runs from
 receipt starts there. Replaces DEC-0016, which counted from the insured's signature. No build: everything
 that could make a PFA unacceptable is checked before it is sent.
-

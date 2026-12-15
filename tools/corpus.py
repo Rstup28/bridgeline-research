@@ -245,7 +245,7 @@ class Corpus:
             for t in self.links(rid):
                 tr = self.records.get(t)
                 if t != r.get("superseded_by") and tr and tr.get("superseded_by"):
-                    self.warn(f"{rid}: still links {t}, which {tr['superseded_by']} superseded")
+                    self.err(f"{rid}: still links {t}, which {tr['superseded_by']} superseded")
 
     def _check_interpretations(self, dep):
         for iid, i in self.of_type("interpretation").items():

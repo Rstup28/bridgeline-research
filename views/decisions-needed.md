@@ -6,9 +6,7 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-- **BR-0076** Cash we collected by mistake is credited to the next installments in order, under 25.56(a). Stages: no action yet. `rules/servicing.md`
-- **BR-0078** Anything that lowers what we financed is credited by one formula: every remaining installment is lowered at the PFA's APR, and a credit that leaves nothing owed pays the loan off. Stages: no action yet. `rules/servicing.md`
-- **BR-0079** We never offset money paid to an insured by mistake without telling them first in writing; money owed to the insured of a live loan is credited, not refunded. Stages: no action yet. `rules/company.md`
+Nothing.
 
 ## Deferred to other workstreams
 
@@ -33,5 +31,4 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
 - **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Stages: servicing.
 - **OQ-0025** Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several? Stages: no action yet.
-- **OQ-0027** Is a fee we charged by mistake, once paid, an overpayment refunded under BR-0064 or a credit to the next installments under 25.56(a)? Stages: no action yet.
-- **OQ-0028** How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)? Stages: no action yet.
+- **OQ-0028** How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)? Stages: servicing.

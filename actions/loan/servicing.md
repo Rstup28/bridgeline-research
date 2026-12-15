@@ -45,7 +45,7 @@ what: When an insurer returns premium on a live loan (an audit, a coverage reduc
 to_whom: insured, agent
 when: The day the return premium arrives.
 applies_to: every Texas loan with return premium while the loan is live
-rules: [BR-0029, BR-0062]
+rules: [BR-0029, BR-0078]
 build: manual
 where: "procedures/nls-return-premium.md and procedures/scripts/return_premium.py (by hand in NLS); notice and autopay not built (TD-0033)"
 proof: none
@@ -60,7 +60,7 @@ what: Before any money paid to an insured by mistake is offset against the accou
 to_whom: insured
 when: Before the offset.
 applies_to: every Texas loan with a mistaken payment
-rules: [BR-0054]
+rules: [BR-0079]
 build: manual
 where: "ops by hand"
 proof: none
@@ -75,7 +75,7 @@ what: An error of ours in the insured's favour is posted in NLS as one PAYMENT o
 to_whom: insured
 when: The day the error is found.
 applies_to: every Texas loan
-rules: [BR-0061, BR-0029]
+rules: [BR-0076, BR-0029]
 build: manual
 where: "procedures/nls-payments.md (by hand in NLS; pending credit set by hand in ipf-borrower); notice not built"
 proof: none
@@ -90,11 +90,11 @@ what: When we find that a signed PFA financed more than it should (a binder boun
 to_whom: insured, agent
 when: The day the overpayment comes back, or at once (effective day 0) when the premium was not yet paid out.
 applies_to: every Texas loan with an overcharge in the amount financed
-rules: [BR-0075, BR-0029]
+rules: [BR-0078, BR-0029]
 build: not_built
 where: "procedures/nls-return-premium.md by hand once TD-0039's NLS pressure test passes; ipf-portal returns a split loan's lower total to the warehouse but leaves the loan to be corrected in NLS by hand (AcceptTotalDialog); notice not built (TD-0033); autopay first (TD-0043)"
 proof: none
 effective: {from: 2026-12-15, applies_to_loans: all}
 ```
 
-The decision tree's call 11. BR-0078 (proposed) would take this over from BR-0075 with the same steps.
+The decision tree's call 11. Governed by BR-0078 since 2026-12-15 (it replaced BR-0075 with the same steps).

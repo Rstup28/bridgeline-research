@@ -270,7 +270,7 @@ form's late-charge and refund-method items given only by reference (TX-I-0006).
 ```yaml
 owner: development
 status: open
-for: [BR-0029, LA-0035, BR-0062]
+for: [BR-0029, LA-0035, BR-0078]
 ```
 
 The opposite of an endorsement: premium returned on a live loan. Record it the day it arrives, post it in
@@ -419,7 +419,7 @@ Close this item (`status: done`, `done: <date>`) when the fix ships, and update 
 ```yaml
 owner: development
 status: open
-for: [BR-0062, LA-0035, BR-0029, TX-Q-0056]
+for: [BR-0078, LA-0035, BR-0029, TX-Q-0056]
 ```
 
 When a return premium is posted (BR-0062, `procedures/nls-return-premium.md`): show the insured the revised
@@ -436,7 +436,7 @@ credit, not a payment.
 ```yaml
 owner: development
 status: open
-for: [BR-0062, BR-0075, BR-0078, BR-0026, LA-0030, TX-Q-0030]
+for: [BR-0078, BR-0026, LA-0030, TX-Q-0030]
 ```
 
 NLS takes BR-0062's finance charge credit (TC 308) off the last installments' interest instead of lowering every
@@ -454,7 +454,7 @@ built (Tripp, 2026-12-15).
 ```yaml
 owner: Claude
 status: open
-for: [BR-0062]
+for: [BR-0078]
 kind: research
 ```
 
@@ -467,7 +467,7 @@ first due date and term with NLS's. Any difference is listed before the first re
 ```yaml
 owner: development
 status: open
-for: [LA-0030, BR-0062]
+for: [LA-0030, BR-0078]
 ```
 
 ipf-borrower `src/lib/nls/client.ts` (`isRegularPaymentAlreadyPosted`, `isDownPaymentAlreadyPosted` and the
@@ -483,7 +483,7 @@ on `Payment_Method_Reference`, with a test fixture shaped like NLS's real respon
 ```yaml
 owner: development
 status: open
-for: [BR-0060, BR-0061]
+for: [BR-0060, BR-0076]
 ```
 
 Tripp, 2026-12-14: "this needs to be fixed." Two faults in ipf-borrower, on the same path:
@@ -531,7 +531,7 @@ policies we cancel.
 ```yaml
 owner: development
 status: open
-for: [BR-0075, TX-Q-0056, TD-0021]
+for: [BR-0078, TX-Q-0056, TD-0021]
 ```
 
 BR-0075 posts as BR-0062 does (TC 220 for R, TC 308 for C, the new installment as PaymentAmount), with two
@@ -542,7 +542,7 @@ and k from BR-0075. To be pressure-tested with Tripp's NLS pressure-test skill b
 2026-12-15). BR-0075 was decided 2026-12-15. No product PR delivers this posting (ipf-portal's post-signature
 origination PR 4 pays the bound amount but does not post to NLS): until it is built, after the NLS pressure
 test, ops posts by hand per `procedures/nls-return-premium.md`.
-BR-0078 (proposed 2026-12-15) would replace BR-0075 with the same formula; this item then serves it, with the
+BR-0078 replaced BR-0075 on 2026-12-15 with the same formula; this item serves it, with the
 difference on installments already paid going to BR-0076's posting (TD-0040).
 
 ## TD-0040 Development: an NLS posting that credits the next installments in order (BR-0076)
@@ -567,16 +567,16 @@ posts by hand per procedure (`procedures/nls-payments.md`).
 ```yaml
 owner: development
 status: open
-for: [BR-0075, BR-0065, TD-0039]
+for: [BR-0078, BR-0065, TD-0039]
 ```
 
-Gross: BR-0065 holds a lower total on a gross loan until BR-0075; once decided, pay the retail agency the bound
+Gross: BR-0065 holds a lower total on a gross loan until BR-0078 (which replaced BR-0075) applies: pay the retail agency the bound
 amount and return the difference to the warehouse. Not built: ipf-borrower's `createCreditPO` credits the full
 premium and `returnWaitsForGate` (`src/lib/disbursement/payouts.ts`) handles a `total_lower` return only on a
 split record; ipf-portal's post-signature origination plan puts gross pay-bound-and-return in PR 4. Split:
 ipf-portal's accept-total action (`src/lib/services/payouts/actions.ts`, `AcceptTotalDialog.tsx`) pays the lower
 figures and returns the shortfall, then says the borrower's loan "must be corrected in NLS by hand", with no
-method; point it at BR-0075 and its procedure. BR-0075 was decided 2026-12-15. Delivered by ipf-portal PR 4 of
+method; point it at BR-0078 and its procedure (BR-0078 decided 2026-12-15). Delivered by ipf-portal PR 4 of
 the post-signature origination program (gross pay-bound-and-return); the insured's NLS reprice is TD-0039, which
 ops posts by hand until it is built.
 
@@ -600,7 +600,7 @@ plans; NOPFA data, payee by rule 8), in ipf-servicing; not before counsel answer
 ```yaml
 owner: development
 status: open
-for: [BR-0062, BR-0075, BR-0076, BR-0078, LA-0035, LA-0054]
+for: [BR-0078, BR-0076, LA-0035, LA-0054]
 after: [TD-0037]
 ```
 
@@ -626,7 +626,7 @@ for: [BR-0078, TX-Q-0014, OQ-0028]
 after: [TD-0043]
 ```
 
-Under BR-0078 (proposed) a credit whose new installment is at or below zero pays the loan off at the balance at the
+Under BR-0078 a credit whose new installment is at or below zero pays the loan off at the balance at the
 PFA's rate as of the last installment date, which is below NLS's Rule of 78s payoff (ipf-borrower
 `src/lib/nls/fetchLoanDetails.ts`, copied in ipf-servicing `nls-sync/utils.ts`). Find and test the posting that closes
 the loan at that figure (for example TC 220 for the balance and a TC 308 for the difference) and refunds the rest
@@ -638,7 +638,7 @@ BR-0078 is decided. Pressure-tested with Tripp's NLS pressure-test skill before 
 ```yaml
 owner: development
 status: open
-for: [BR-0062, BR-0075, BR-0076, BR-0078, BR-0063, BR-0064]
+for: [BR-0078, BR-0076, BR-0063, BR-0064]
 ```
 
 Read 2026-12-15 (bridgeline-close `master`). `engine/generate_journal_entries.py` and `app/jegen.py` treat every

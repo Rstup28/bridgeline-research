@@ -101,7 +101,7 @@ quote: (2) credit the return premium on the insured's account balance plus finan
 disposition: loan_obligation
 ```
 
-Method (2) of 25.50: the return premium plus a finance charge credit at the contract rate on the reduced amount financed; the schedule is revised to smaller payments, or the credits go to the final installments. BR-0062 (and BR-0078, proposed) use the smaller payments.
+Method (2) of 25.50: the return premium plus a finance charge credit at the contract rate on the reduced amount financed; the schedule is revised to smaller payments, or the credits go to the final installments. BR-0078 uses the smaller payments.
 
 ## TX-P-0159 The insured is told of the decrease, its effective date and the method
 
@@ -125,4 +125,4 @@ quote: (b) Alternatively, if the error correction or adjustment to an account is
 disposition: loan_obligation
 ```
 
-25.56(b), the alternative to (a): the final maturing installments, plus the interest originally charged on the amount, with written notice of the amount and the change to the final installments. Not used: an overcharge in the amount financed is credited under 25.50 (BR-0075; BR-0078, proposed; TX-I-0013).
+25.56(b), the alternative to (a): the final maturing installments, plus the interest originally charged on the amount, with written notice of the amount and the change to the final installments. Not used: an overcharge in the amount financed is credited under 25.50 (BR-0078, TX-I-0013).

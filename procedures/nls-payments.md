@@ -1,7 +1,9 @@
 # Procedure: posting a partial prepayment or an overcharge credit in NLS
 
-Carries out BR-0060 (an insured's partial prepayment) and BR-0061 (an error of ours in the insured's favour).
-Both are one NLS PAYMENT. Return premium is a different posting: `procedures/nls-return-premium.md` (BR-0062).
+Carries out BR-0060 (an insured's partial prepayment) and BR-0076 (cash we collected by mistake; it replaced BR-0061
+on 2026-12-15).
+Both are one NLS PAYMENT. Return premium and an overcharge in the amount financed are a different posting:
+`procedures/nls-return-premium.md` (BR-0078).
 Written 2026-12-14 from tests in NLS test on 2026-12-13 (`workflows/return-premium/notes/nls-runs-2026-12-13.txt`)
 and production loan BPF-3374955.
 
@@ -10,9 +12,9 @@ and production loan BPF-3374955.
 | Money | Rule | Amount posted | Effective date |
 |---|---|---|---|
 | The insured pays more than the installment | BR-0060 | the whole payment | the day received |
-| We find an error of ours in the insured's favour outside the amount financed (a charge that should not be there, a figure entered wrong) | BR-0061 | the overcharge E | the day the error is found |
-| We find an overcharge in the amount financed (a wrong amount financed, a financed charge that should not be there) | BR-0075 | not this page: `procedures/nls-return-premium.md` (TD-0039) | |
-| The insurer returns premium, including a premium it miscalculated | BR-0062 | not this page | |
+| We find cash we collected by mistake (a fee charged and paid, installments paid at the old amount after a BR-0078 credit) | BR-0076 | the credit E, below one installment only (above it, TD-0040: take it to Tripp) | the day the error is found |
+| We find an overcharge in the amount financed (a wrong amount financed, a financed charge that should not be there) | BR-0078 | not this page: `procedures/nls-return-premium.md` (TD-0039) | |
+| The insurer returns premium, including a premium it miscalculated | BR-0078 | not this page | |
 
 ## The XML
 
@@ -23,9 +25,9 @@ and production loan BPF-3374955.
     </NLS>
 
 - Reference: the MT payment order id for a portal or autopay payment (ipf-borrower posts these itself);
-  `ERR-{YYYYMMDD}-{loan}` for a BR-0061 credit; the check or wire reference for money ops receives.
+  `ERR-{YYYYMMDD}-{loan}` for a BR-0076 credit; the check or wire reference for money ops receives.
 - No PaymentMethod attribute: NLS has no non-cash method (only None, the cash and ACH types, and From Suspense,
-  which needs a suspense balance), so a BR-0061 credit reads as cash and is told apart by its reference.
+  which needs a suspense balance), so a BR-0076 credit reads as cash and is told apart by its reference.
 
 ## What NLS does with it (tested)
 
@@ -59,11 +61,10 @@ and production loan BPF-3374955.
 
 ## What else follows
 
-- BR-0061: written notice to the insured of the date and amount of the next payment due after the credit
+- BR-0076: written notice to the insured of the date and amount of the next payment due after the credit
   (25.56(a)), the same day (BR-0029).
-- BR-0061 on an autopay loan: add E to the active subscription's `pending_credit_amount` in ipf-borrower, so the
-  next debit is the installment less E. Only while E is below one installment; at one installment or more hold
-  it for Tripp (TD-0037: the credit-covered path posts a full installment to NLS again).
+- BR-0076 on an autopay loan: hold it for Tripp until autopay is fixed (TD-0043). Adding E to the subscription's
+  `pending_credit_amount` is what TD-0037 turns into pay-ahead or a second NLS posting.
 - BR-0060 needs nothing else when it comes through the portal; ipf-borrower posts it.
-- The borrower portal shows any PAYMENT as a payment; for a BR-0061 credit that reads as money the insured
+- The borrower portal shows any PAYMENT as a payment; for a BR-0076 credit that reads as money the insured
   paid (TD-0033).

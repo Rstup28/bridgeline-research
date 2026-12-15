@@ -5,6 +5,8 @@ subtitle: "Bridgeline Premium Finance · XT IPF, LLC · Workflow map (rev. 2)"
 
 This memo maps what happens when return premium reaches XT IPF, for whoever writes the spec to automate it.
 
+*Rev. 3 (2026-12-15).* BR-0078 replaced BR-0062 and BR-0075 with one formula for every reduction in what we financed, return premium and our own overcharges alike; a credit that leaves nothing owed now pays the loan off by the same formula, not a Rule of 78s payoff (TD-0044). Installments paid at the old amount go to the next payments (BR-0076). Autopay must be fixed first (TD-0043). Where this memo says BR-0062 or BR-0075, read BR-0078.
+
 *Rev. 2 (2026-12-14).* The crediting method is now BR-0062, which superseded BR-0053, BR-0058 and BR-0059: every remaining installment is lowered and the finance charge recalculated at the PFA's APR. The NLS posting is in `procedures/nls-return-premium.md`. Q2 is answered, and a surplus is refunded down to $1 (BR-0063, DEC-0017). The evidence is unchanged.
 
 - **Grades.** Every step carries an evidence grade, and every fact traces to the evidence ledger in Appendix A.
@@ -333,9 +335,9 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 
 **Credit forward or refund.**
 
-- *BR-0054's note (proposed):* money owed to an insured is refunded, not credited forward.
+- *BR-0054's note:* money owed to an insured is refunded, not credited forward (replaced 2026-12-15 by BR-0079: credited while the loan is live).
 - *The overfunding:* it was to be credited forward [E15].
-- *The resolution:* §25.50 treats an overfunding as a premium reduction, so BR-0062 applies: the remaining installments fall.
+- *The resolution:* §25.50 treats an overfunding as a premium reduction (TX-I-0013), so BR-0078 applies: the remaining installments fall.
 
 # 11. Open questions for the spec
 
@@ -386,7 +388,7 @@ A premium reduction under §25.50: the broker fee fell at binding, so XT IPF ove
 **Needs action now.**
 
 1. **BPF-7410346.** Confirm QuoteWell has the 12/08 instructions, and decide whether the 12/23 autopay debit runs.
-2. **BPF-2090044.** Post the $31.47 effective 7/29 under BR-0075 (an overcharge in the amount financed, paid out and returned by the agency; the same formula as BR-0062), and send the insured the revised schedule. The posting waits for TD-0039's NLS pressure test.
+2. **BPF-2090044.** Post the $31.47 effective 7/29 under BR-0078 (an overcharge in the amount financed, paid out and returned by the agency), credit the $18.35 on installments already paid to the next payments (BR-0076), and send the insured one notice with the revised schedule. Waits for TD-0039's NLS pressure test, the close's posting rules (TD-0045) and, if the loan is on autopay, TD-0043.
 
 # 12. Conclusion
 

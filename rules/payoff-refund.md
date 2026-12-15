@@ -22,31 +22,6 @@ alternatives:
 Settled Q-T8 (self-serve payoff) and the refund method Tripp chose on 2026-01-08 on counsel's advice. A
 request by phone or email is answered with the same figure, and logged (BR-0016).
 
-## BR-0027 Any amount paid beyond what is owed is refunded in full by ACH within 20 days
-
-```yaml
-requirements: {TX: [TX-Q-0029]}
-trigger: financial_exposure
-priorities:
-  legal: Money we are not owed is the insured's; no floor applies to an overpayment (651.158(b)'s $5 is about the refund credit, not money paid in error).
-  financial: Neutral.
-  agency: Neutral.
-  insured: Gets the money back quickly, to the account they paid from.
-constraints: []
-decider: Tripp
-decided: 2026-12-13
-effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
-superseded_by: BR-0064
-alternatives:
-  - Apply the $5 floor to overpayments too. Rejected; keeping an insured's money needs a reason the statute gives.
-```
-
-Superseded on 2026-12-14 by BR-0064: an overpayment under $1 is not refunded (DEC-0017).
-
-Decided by Tripp 2026-12-13. Drawn from settled C13 and Q-T15 (refunds within 20 days, by ACH to the account on file), which were
-answered for refunds generally. The 20 days for an overpayment is our own choice; the statute's 20 days is
-for a surplus after cancellation (TX-Q-0015).
-
 ## BR-0064 Any amount paid beyond what is owed is refunded by ACH within 20 days; none under DEC-0017's $1
 
 ```yaml

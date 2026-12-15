@@ -1,17 +1,23 @@
 # Procedure: posting return premium on a live loan in NLS, until the system does it
 
-Carries out BR-0062 for LA-0035. Written 2026-12-14 from tests in NLS test on 2026-12-13
+Carries out BR-0078 (which replaced BR-0062 and BR-0075 on 2026-12-15) for LA-0035 and LA-0054. Written 2026-12-14 from tests in NLS test on 2026-12-13
 (`workflows/return-premium/notes/nls-runs-2026-12-13.txt`, loans RPTEST-20261213-20 to -27). Whoever applies
-BR-0062 by hand or builds it follows this page and `scripts/return_premium.py`.
+BR-0078 by hand or builds it follows this page and `scripts/return_premium.py`.
 
-## 1. Check it is BR-0062
+## 1. Check it is BR-0078
 
 - The money came from the insurer (or the agent passing it on) for a premium decrease on a loan that is still
-  live. An error of ours outside the amount financed is BR-0061; the insured's own extra payment is BR-0060.
-- An overcharge in the amount financed (BR-0075, decided 2026-12-15) uses the same formula, with its own
-  effective date and k; its posting is not yet tested (TD-0039), so do not post one from this page until it is.
-- If the return covers today's payoff (principal plus the full current period's interest), stop: it is a
-  payoff (BR-0026). Post the payoff and refund the rest. The script stops on this case.
+  live. Cash we collected by mistake is BR-0076; the insured's own extra payment is BR-0060.
+- An overcharge in the amount financed is BR-0078 too, effective the day the money comes back (day 0, k the
+  full term, if the premium was never paid out); its posting is not yet tested (TD-0039), so do not post one
+  from this page until it is.
+- Autopay first: until TD-0043 is fixed, take any case on an autopay loan to Tripp.
+- If the new installment would be zero or less, the credit pays the loan off (BR-0078) at the formula's balance,
+  below NLS's own payoff. That posting is not tested (TD-0044): stop and take it to Tripp. The script stops on
+  this case.
+- Installments due after the effective date but paid or billed at the old amount: the difference goes to the
+  next payments (BR-0076, `procedures/nls-payments.md`).
+- A loan already cancelled (accelerated) is not this page (OQ-0028).
 
 ## 2. Gather the inputs
 

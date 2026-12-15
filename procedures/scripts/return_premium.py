@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Return premium on a live loan (BR-0062): the figures and the NLS XML.
+"""Return premium or an overcharge on a live loan (BR-0078): the figures and the NLS XML.
 
 Computes, never posts. Run it, read the output, post the XML in NLS with a dry run first
 (test_mode / CommitBlock check), then for real, then run the post-checks it prints.
 
-The rule (BR-0062, 28 TAC 25.50(2), 25.52):
+The rule (BR-0078, which replaced BR-0062 and BR-0075 on 2026-12-15; 28 TAC 25.50(2), 25.52):
     k   = installments on the PFA schedule due after the day the return premium was received
     red = PMT(APR / 12, k, R)               rounded to the cent
     new installment = current installment - red
@@ -71,10 +71,10 @@ def compute(*, R, installment, apr, first_due, term, received, unearned, payoff,
     if stop:
         return {"k": k, "stop": stop}
     if k == 0:
-        stop.append("no installment is due after the day received: this is a payoff, not BR-0062")
+        stop.append("no installment is due after the day received: the credit pays the loan off (BR-0078); its posting is not tested (TD-0044), take it to Tripp")
     if R >= cents(payoff):
-        stop.append(f"the return ({R}) covers the payoff ({cents(payoff)}): post it as a payoff "
-                    "(BR-0026) and refund the rest")
+        stop.append(f"the return ({R}) covers the payoff ({cents(payoff)}): it pays the loan off (BR-0078); "
+                    "its posting is not tested (TD-0044), take it to Tripp")
     if stop:
         return {"k": k, "stop": stop}
     red = cents(pmt(Decimal(str(apr)) / 100 / 12, k, R))
@@ -83,7 +83,7 @@ def compute(*, R, installment, apr, first_due, term, received, unearned, payoff,
     principal = R
     notes = []
     if new <= 0:
-        return {"k": k, "stop": [f"new installment would be {new}: treat as a payoff"]}
+        return {"k": k, "stop": [f"new installment would be {new}: the credit pays the loan off (BR-0078); its posting is not tested (TD-0044), take it to Tripp"]}
     if C > cents(unearned):
         # Only possible in the last period or two. NLS cannot take more interest off than is unearned;
         # the rest of the credit comes off principal instead, so the insured is credited in full.

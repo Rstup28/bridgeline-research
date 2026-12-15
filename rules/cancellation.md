@@ -5,56 +5,6 @@ satisfies, by state; numbers come from decision records (`decisions/cancellation
 
 Each decided rule records who decided it and when; `status: proposed` waits for Tripp, and `deferred_to` names the workstream that will settle it.
 
-## BR-0001 Tripp approves every NOITC and every cancellation before anything is mailed
-
-```yaml
-requirements: {TX: [TX-Q-0001, TX-Q-0002, TX-Q-0005]}
-trigger: legal_deadline
-priorities:
-  legal: A wrongful cancellation (wrong ground, cure date short, or default already cured) is the most serious servicing error we can make. A person checks each one.
-  financial: Cancelling ends cover and starts the unearned premium recovery; doing it by mistake costs us the loan and the relationship.
-  agency: The agent hears from us before the client loses cover by mistake.
-  insured: A human looks at every case before cover is at stake.
-constraints: []
-decider: Tripp
-decided: 2026-12-10
-effective: {from: 2026-12-10, to: 2026-12-12, applies_to_loans: all}
-superseded_by: BR-0018
-alternatives:
-  - Automatic NOITC and NOC on the ladder with no approval. Rejected; volume is small and the cost of a wrong cancellation is high.
-  - Approve the NOC only. Rejected 2026-12-11; the NOITC sets the cure date the NOC depends on.
-```
-
-Each NOITC and each NOC appears on the daily approval queue. A decision not to cancel is recorded too:
-who, when, why. Settled ledger T4 (cancellations) and 2026-12-11 (NOITCs).
-
-## BR-0002 The NOITC goes by mail to the insured and the agent the day it is approved, with a cure date at least 11 days after mailing
-
-```yaml
-requirements: {TX: [TX-Q-0002, TX-Q-0003, TX-Q-0004, TX-Q-0008]}
-interpretations: [TX-I-0001, TX-I-0002]
-decisions: [DEC-0001, DEC-0002]
-questions: [OQ-0007]
-trigger: legal_deadline
-priorities:
-  legal: The 10-day cure period runs from the actual mailing date; DEC-0002 keeps a day of margin and the check is against the mailing date, not the generation date.
-  financial: The NOITC is the first step to recovering unearned premium (TX-I-0002); a defective one can cost the collateral.
-  agency: The agent gets the same notice the same day and can help the insured cure.
-  insured: As much cure time as the ladder allows; the T+1 to T+16 emails run alongside.
-constraints: []
-decider: Tripp
-decided: 2026-06-30
-effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
-superseded_by: BR-0019
-alternatives:
-  - Email the NOITC. Rejected; the statute requires mailing (TX-I-0001).
-  - Print the cure date before mailing and mail whenever the cart is approved. Rejected; a late mailing shortens the statutory period.
-```
-
-Requested at T+1, mailed once Tripp approves, never after DEC-0001's last day. One piece to the insured
-and one to the agent; for a TMLIUA policy a third copy to TMLIUA (TX-Q-0008). Each piece has proof of
-mailing. Mail class: OQ-0007 (meanwhile, Certificate of Mailing or certified).
-
 ## BR-0003 Only a missed installment triggers cancellation; payments go to the installment before any fee
 
 ```yaml
@@ -187,28 +137,6 @@ alternatives: []
 ```
 
 The NLS effective date must equal the receipt date.
-
-## BR-0009 Any surplus is refunded by ACH within DEC-0005's limit; none under $5; unclaimed money to the Comptroller
-
-```yaml
-requirements: {TX: [TX-Q-0015]}
-decisions: [DEC-0005]
-trigger: legal_deadline
-priorities:
-  legal: 20 days from receipt; failing to return amounts due is a licence ground.
-  financial: Neutral; it is the insured's money.
-  agency: Neutral.
-  insured: Gets the money back fast, to the account they already pay from.
-constraints: []
-decider: Tripp
-decided: 2026-12-10
-effective: {from: 2026-12-10, to: 2026-12-14, applies_to_loans: all}
-superseded_by: BR-0063
-alternatives:
-  - Refund by check. Rejected; we always hold the insured's bank account (settled Q-T15).
-```
-
-Superseded on 2026-12-14 by BR-0063: the floor is now $1 (DEC-0017), not the statute's $5.
 
 ## BR-0063 Any surplus is refunded by ACH within DEC-0005's limit; none under DEC-0017's $1; unclaimed money to the Comptroller
 

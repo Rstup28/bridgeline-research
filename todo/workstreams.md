@@ -95,9 +95,9 @@ separate linked loan). It supersedes the older Dropbox `Additional_Premium_Spec.
 
 Split by cause (Tripp, 2026-12-14), one workflow each:
 
-- **Overcharge**: our own error in the insured's favour. An overcharge in the amount financed: BR-0075 (decided
-  2026-12-15, BR-0062's method; posting TD-0039). Any other error: BR-0061, one NLS PAYMENT
-  (`procedures/nls-payments.md`), until BR-0076 (proposed 2026-12-15: the next installments in order) is decided.
+- **Overcharge**: our own error in the insured's favour. An overcharge in the amount financed: BR-0078 (decided
+  2026-12-15, one formula with return premium; posting TD-0039). Cash collected by mistake: BR-0076 (decided
+  2026-12-15: the next installments in order; posting TD-0040). Autopay first (TD-0043).
 - **Endorsement**: a mid-term reduction, or one policy of several cancelled. BR-0062 (below), and workstream 3
   for additional premium.
 - **Voluntary cancellation**: the insured cancels every policy. Proposed by Tripp 2026-12-14 with an early
@@ -112,11 +112,11 @@ not a cancellation). Simpler than it first looked: the method is decided.
 **Law and rules that constrain it**
 - TX-Q-0056 (credit the decrease when the return premium arrives, as a current payment or with a
   finance charge credit; the change counts for finance charges from that day).
-- BR-0062 (decided 2026-12-14, superseding BR-0059: return premium lowers every remaining installment,
-  new installment = current installment - PMT(APR / 12, k, R) with k the installments scheduled after the day
-  received; TC 220 + TC 308 + PaymentAmount, `procedures/nls-return-premium.md`; answers OQ-0022) and BR-0060
+- BR-0078 (decided 2026-12-15, superseding BR-0062 and BR-0075: every reduction in what we financed lowers every
+  remaining installment, new installment = current installment - PMT(APR / 12, k, R) with k the installments
+  scheduled after the day received, and a credit that leaves nothing owed pays the loan off; TC 220 + TC 308 + PaymentAmount, `procedures/nls-return-premium.md`; answers OQ-0022) and BR-0060
   (an insured's partial prepayment pays the next installment, then the final ones; a plain NLS PAYMENT); OQ-0023
-  (answered: an overcharge follows BR-0061; since 2026-12-15 an overcharge in the amount financed follows BR-0075, and BR-0076, proposed, would replace the rest of BR-0061). TD-0033 (notice, schedule, autopay), TD-0034 (refund after early end),
+  (answered: an overcharge follows BR-0061; since 2026-12-15 an overcharge in the amount financed follows BR-0078 and cash collected by mistake BR-0076, which replaced BR-0061). TD-0043 (autopay first). TD-0033 (notice, schedule, autopay), TD-0034 (refund after early end),
   TD-0035 (APR check). LA-0035, BR-0029 (the insured is told the same day).
 - TX-P-0137: an insurer that knows of our PFA must tell us of any return premium.
 - TD-0021 is the development item.

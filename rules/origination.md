@@ -203,23 +203,6 @@ charge, and the Rule of 78s refund method with a table by term. Our pricing is s
 chart states limits and methods rather than listing rates. An insured who asks before then gets the
 same in a letter.
 
-## BR-0043 Any move of the place of business is noticed to TDI in writing before it happens
-
-```yaml
-requirements:
-  TX: [TX-Q-0047]
-trigger: legal_deadline
-priorities: {legal: 651.104 and 651.105., financial: Neutral., agency: Neutral., insured: Neutral.}
-constraints: []
-decider: Tripp
-effective: {from: 2026-12-13, to: 2026-12-14, applies_to_loans: all}
-superseded_by: BR-0050
-alternatives: []
-decided: 2026-12-13
-```
-
-Separate from the mailing-address change of 25.27 (BR-0033), which was the PO box move.
-
 ## BR-0044 Our marketing states no rate except as an APR and makes no claim about rates or terms we cannot stand behind
 
 ```yaml
@@ -326,4 +309,3 @@ alternatives:
 
 Tripp, 2026-12-14: "let's block county-mutual policies right now". Replaces BR-0022. The same treatment as
 the JUA (BR-0041) and TAIPA (BR-0056).
-

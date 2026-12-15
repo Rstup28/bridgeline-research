@@ -37,7 +37,7 @@
 - TX requirement TX-Q-0057 An amendment never raises the rate above the ceiling for the larger amount
   - TX-P-0133 (28 Tex. Admin. Code §25.51): "When amending an insurance premium finance agreement, the agent or insurance premium finance company may not charge the insured a rate which exceeds that permitted under the Credit Code. When an increase in the principal amount financed creates a total amount financed greater than that permitted on the original loan made under either Article 5069-3.15 or 5069-3.16 of the Credit Code, the finance charge rate on the insurance premium finance agreement shall be reduced so as not to exceed the maximum amount permitted under the Texas Credit Code. This shall apply regardless of whether an additional finance charge is charged on the additional premium."
 
-## LA-0035 Mid-term return premium is credited the day it arrives and the insured is told
+## LA-0035 Mid-term return premium is credited the day it arrives and the insured is told **(provisional: rests on an open question)**
 - **What:** When an insurer returns premium on a live loan (an audit, a coverage reduction, a policy cancelled by the insured mid-term), the amount is posted in NLS the day it arrives, the schedule or balance is adjusted, and the insured and the agent are told the new figures.
 - **To whom:** insured, agent
 - **When:** The day the return premium arrives.
@@ -49,13 +49,19 @@
 - TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
   - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
 
-**Rule BR-0062 Return premium on a live loan lowers every remaining installment, recalculated at the PFA's APR on the reduced balance**
+**Rule BR-0078 Anything that lowers what we financed is credited by one formula: every remaining installment is lowered at the PFA's APR, and a credit that leaves nothing owed pays the loan off**
 - TX requirement TX-Q-0056 A premium decrease is credited when the return premium arrives, as a current payment or with a finance charge credit; any premium change counts for finance charges from that day
   - TX-P-0132 (28 Tex. Admin. Code §25.50): "Decrease in the premium due to an improperly rated policy, improperly calculated premium, or any other premium reduction shall be effective on the date the insurance premium finance company received the return premium from the insurance company and shall be handled as follows:"
   - TX-P-0157 (28 Tex. Admin. Code §25.50): "(1) credit the amount of return premium to the insured's account balance as a current payment and reduce in like amount the insured's next payment(s) due. No reduction of the original finance charge is necessary when the credit of return premium is given in this manner; or"
   - TX-P-0158 (28 Tex. Admin. Code §25.50): "(2) credit the return premium on the insured's account balance plus finance charge credit on the returned premium equal to the difference between the amount of finance charge initially charged and the amount that should have been charged at the same finance charge rate on the reduced amount financed. The insured's repayment schedule shall be revised to reflect smaller monthly payments due to the reduction of the account balance or the finance charge and premium credits shall be applied to the final maturing installments;"
   - TX-P-0159 (28 Tex. Admin. Code §25.50): "(3) the insurance premium finance company shall notify the insured of the decrease in premium, the effective date of the decrease and the method chosen to reflect the insured's reduced repayment obligation."
   - TX-P-0134 (28 Tex. Admin. Code §25.52): "Any increases or decreases in premiums of a policy financed under an insurance premium finance agreement due to changes in the policy subsequent to the inception date of the policy shall be considered effective, for finance charge adjustment purposes, on the date the insurance premium finance company receives the return premium from the insurance company or advances additional premium to the insurance company."
+- TX requirement TX-Q-0014 Finance charge stops on returned premium the day we receive it
+  - TX-P-0026 (28 Tex. Admin. Code §25.53): "If an insurance premium finance agreement is to be prepaid by return premium due to cancellation of the financed policy, the finance charge stops accruing on the date the return premium is received by the insurance premium finance company on that part of the outstanding indebtedness equal to the return premium."
+- TX requirement TX-Q-0015 Any surplus goes back to the insured within 20 days of receipt; none under $5
+  - TX-P-0014 (Tex. Ins. Code §651.162): "(g) If the crediting of return premiums to the account of an insured results in a surplus over the amount due from the insured, the insurance premium finance company shall refund the excess to the insured. If the amount of the excess is less than $5, the insured is not entitled to a refund."
+  - TX-P-0020 (28 Tex. Admin. Code §25.10): "(c) The insurance premium finance company shall return any monies due to the insured within 20 days from the date returned unearned premiums are received from the insurer or agent."
+  - TX-P-0017 (Tex. Ins. Code §651.204): "(2) the department learns from any source that the license holder has failed to return all amounts due from an insurance premium finance company to the person whose insurance policy has been canceled as required by Section 651.162."
 - TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
   - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
 
@@ -67,7 +73,7 @@
 - **Built:** manual (ops by hand)
 - **Proof:** none (finding)
 
-**Rule BR-0054 We never offset money paid to an insured by mistake without telling them first in writing**
+**Rule BR-0079 We never offset money paid to an insured by mistake without telling them first in writing; money owed to the insured of a live loan is credited, not refunded**
 - TX requirement TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
   - TX-P-0135 (28 Tex. Admin. Code §25.55): "An insurance premium finance company may not offset monies paid to an insured by mistake unless it notifies the insured that it is offsetting against an insured's account. The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
   - TX-P-0136 (28 Tex. Admin. Code §25.56): "(a) Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured when the insured has an existing obligation to the licensee. The licensee must notify the insured in writing of the date and amount of the next payment due after this credit has been given."
@@ -81,7 +87,7 @@
 - **Built:** manual (procedures/nls-payments.md (by hand in NLS; pending credit set by hand in ipf-borrower); notice not built)
 - **Proof:** none (finding)
 
-**Rule BR-0061 An error in the insured's favour found on a loan is credited to the next payments as an NLS PAYMENT**
+**Rule BR-0076 Cash we collected by mistake is credited to the next installments in order, under 25.56(a)**
 - TX requirement TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
   - TX-P-0135 (28 Tex. Admin. Code §25.55): "An insurance premium finance company may not offset monies paid to an insured by mistake unless it notifies the insured that it is offsetting against an insured's account. The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
   - TX-P-0136 (28 Tex. Admin. Code §25.56): "(a) Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured when the insured has an existing obligation to the licensee. The licensee must notify the insured in writing of the date and amount of the next payment due after this credit has been given."
@@ -101,17 +107,19 @@
 - **Built:** not_built (procedures/nls-return-premium.md by hand once TD-0039's NLS pressure test passes; ipf-portal returns a split loan's lower total to the warehouse but leaves the loan to be corrected in NLS by hand (AcceptTotalDialog); notice not built (TD-0033); autopay first (TD-0043))
 - **Proof:** none (finding)
 
-**Rule BR-0075 An overcharge in the amount financed on a signed PFA is credited with a finance charge credit, and every remaining installment is lowered**
+**Rule BR-0078 Anything that lowers what we financed is credited by one formula: every remaining installment is lowered at the PFA's APR, and a credit that leaves nothing owed pays the loan off**
 - TX requirement TX-Q-0056 A premium decrease is credited when the return premium arrives, as a current payment or with a finance charge credit; any premium change counts for finance charges from that day
   - TX-P-0132 (28 Tex. Admin. Code §25.50): "Decrease in the premium due to an improperly rated policy, improperly calculated premium, or any other premium reduction shall be effective on the date the insurance premium finance company received the return premium from the insurance company and shall be handled as follows:"
   - TX-P-0157 (28 Tex. Admin. Code §25.50): "(1) credit the amount of return premium to the insured's account balance as a current payment and reduce in like amount the insured's next payment(s) due. No reduction of the original finance charge is necessary when the credit of return premium is given in this manner; or"
   - TX-P-0158 (28 Tex. Admin. Code §25.50): "(2) credit the return premium on the insured's account balance plus finance charge credit on the returned premium equal to the difference between the amount of finance charge initially charged and the amount that should have been charged at the same finance charge rate on the reduced amount financed. The insured's repayment schedule shall be revised to reflect smaller monthly payments due to the reduction of the account balance or the finance charge and premium credits shall be applied to the final maturing installments;"
   - TX-P-0159 (28 Tex. Admin. Code §25.50): "(3) the insurance premium finance company shall notify the insured of the decrease in premium, the effective date of the decrease and the method chosen to reflect the insured's reduced repayment obligation."
   - TX-P-0134 (28 Tex. Admin. Code §25.52): "Any increases or decreases in premiums of a policy financed under an insurance premium finance agreement due to changes in the policy subsequent to the inception date of the policy shall be considered effective, for finance charge adjustment purposes, on the date the insurance premium finance company receives the return premium from the insurance company or advances additional premium to the insurance company."
-- TX requirement TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
-  - TX-P-0135 (28 Tex. Admin. Code §25.55): "An insurance premium finance company may not offset monies paid to an insured by mistake unless it notifies the insured that it is offsetting against an insured's account. The insurance premium finance company shall preserve a copy of such notice in the individual file of the insured."
-  - TX-P-0136 (28 Tex. Admin. Code §25.56): "(a) Any amount found to be due an insured may be credited to the next payment(s) on the account of the insured when the insured has an existing obligation to the licensee. The licensee must notify the insured in writing of the date and amount of the next payment due after this credit has been given."
-  - TX-P-0160 (28 Tex. Admin. Code §25.56): "(b) Alternatively, if the error correction or adjustment to an account is related to an improper charge or proceeds improperly held by licensee on which interest has been precomputed, the licensee may credit the final maturing installment(s) of the contract provided credit is also given the insured for the proportionate interest originally charged on the amount being credited. The licensee must notify the insured in writing of any amount being credited and the resulting change in the final maturing installments."
+- TX requirement TX-Q-0014 Finance charge stops on returned premium the day we receive it
+  - TX-P-0026 (28 Tex. Admin. Code §25.53): "If an insurance premium finance agreement is to be prepaid by return premium due to cancellation of the financed policy, the finance charge stops accruing on the date the return premium is received by the insurance premium finance company on that part of the outstanding indebtedness equal to the return premium."
+- TX requirement TX-Q-0015 Any surplus goes back to the insured within 20 days of receipt; none under $5
+  - TX-P-0014 (Tex. Ins. Code §651.162): "(g) If the crediting of return premiums to the account of an insured results in a surplus over the amount due from the insured, the insurance premium finance company shall refund the excess to the insured. If the amount of the excess is less than $5, the insured is not entitled to a refund."
+  - TX-P-0020 (28 Tex. Admin. Code §25.10): "(c) The insurance premium finance company shall return any monies due to the insured within 20 days from the date returned unearned premiums are received from the insurer or agent."
+  - TX-P-0017 (Tex. Ins. Code §651.204): "(2) the department learns from any source that the license holder has failed to return all amounts due from an insurance premium finance company to the person whose insurance policy has been canceled as required by Section 651.162."
 - TX requirement TX-Q-0033 The insured is told promptly of any adjustment to the balance or change to the payment schedule
   - TX-P-0067 (28 Tex. Admin. Code §25.48): "The insured shall be promptly advised by the insurance premium finance company of any adjustments made to the account balance and of any changes in the repayment schedule."
 

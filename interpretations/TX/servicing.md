@@ -38,8 +38,7 @@ privileged: false
 status: working
 ```
 
-Our reading, not counsel's. Drafted 2026-12-15 with BR-0078 (proposed) and takes effect with it; confirm when BR-0078 is
-decided. Tripp, 2026-12-15: "I think in practice we're talking about rare events and small dollars, so I think this is a
+Our reading, not counsel's. Confirmed by Tripp with BR-0078, 2026-12-15. Tripp, 2026-12-15: "I think in practice we're talking about rare events and small dollars, so I think this is a
 fine interpretation." It does not change TX-I-0009, which reads "premiums" for the agent-signing $1,000 test only, before
 taxes and fees; the two readings serve different provisions, each in the cautious direction for its own purpose. The
 risk is that an examiner reads 25.56 as the only route for our own errors; the insured is not worse off under this

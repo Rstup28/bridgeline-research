@@ -12,66 +12,6 @@ cancellation has ever happened, so nothing here has run for real.
 Applies to every Texas loan whose PFA carries the power of attorney, which is every loan on our current
 PFA.
 
-## LA-0001 Tripp approves the NOITC before it is mailed
-
-```yaml
-stage: cancellation
-what: The loan appears on the daily approval queue with the missed installment, days past due and the
-  cure date the notice would print; Tripp approves or records why not.
-to_whom: ops (Tripp)
-when: From T+1 on a missed installment, until DEC-0001's last day.
-applies_to: every Texas loan with an installment past due (down payment settled, not paid off)
-rules: [BR-0001, BR-0003]
-build: not_built
-where: 'ipf-portal: approval queue (not built); today the mail-requests pass requests the NOITC with no
-  approval step'
-proof: none
-effective: {from: 2026-12-10, to: 2026-12-12, applies_to_loans: all}
-superseded_by: LA-0022
-```
-
-## LA-0002 NOITC mailed to the insured
-
-```yaml
-stage: cancellation
-what: The Notice of Intent to Cancel is generated with a printed cancellation date that clears DEC-0002 from the actual mailing date, and mailed to the insured's mailing address on the PFA.
-to_whom: insured
-when: The day it is approved; never after DEC-0001's last day.
-applies_to: every Texas loan approved under LA-0001
-rules: [BR-0002]
-build: partial
-where: "ipf-servicing: communications-scheduler mail-requests pass (NOITC request at T+1), mail-dispatch to the mail vendor"
-channel: mail
-proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
-effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
-superseded_by: LA-0022
-```
-
-Partial: the printed date is T+16 computed before mailing, and the stale check uses days past due at
-request time, not the mailed date. Today's vendor is LetterStream (being replaced): every NOITC sent to
-its API since 2026-11-02 failed (HTTP 403), so recent NOITCs went through its web app by hand and are not
-in `mail_outbox`.
-A refused request is marked processed with no alert. No approval step.
-
-## LA-0003 NOITC copy mailed to the agent
-
-```yaml
-stage: cancellation
-what: The same notice mailed to the agent or broker named in the PFA.
-to_whom: agent
-when: Same day as LA-0002.
-applies_to: every Texas loan approved under LA-0001
-rules: [BR-0002]
-build: partial
-where: "ipf-servicing: same NOITC mail request (one piece per recipient), mail-dispatch to the mail vendor"
-channel: mail
-proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
-effective: {from: 2026-06-30, to: 2026-12-12, applies_to_loans: all}
-superseded_by: LA-0023
-```
-
-Same gaps as LA-0002. Evidence must show both pieces; one recipient without proof is a finding.
-
 ## LA-0004 Tripp approves the cancellation
 
 ```yaml

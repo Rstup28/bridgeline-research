@@ -23,29 +23,6 @@ alternatives:
 NLS assesses it (late-loan event at 11 days past due). The check that matters is NLS's charge against
 this rule: date, amount and count per installment.
 
-## BR-0014 No NSF or returned-payment fee is charged until OQ-0005 is answered
-
-```yaml
-requirements: {TX: [TX-Q-0021]}
-questions: [OQ-0005]
-trigger: legal_deadline
-priorities:
-  legal: 651.108 bars any fee chapter 651 does not authorize; the authority for this one is unsettled.
-  financial: $30 per returned payment; small against the risk of a 651.166 forfeiture of all charges.
-  agency: Neutral.
-  insured: Not charged a fee we may not be entitled to.
-constraints: []
-decider: Tripp
-decided: 2026-12-10
-effective: {from: 2026-12-10, to: 2026-12-13, applies_to_loans: all}
-superseded_by: BR-0020
-alternatives:
-  - Charge the $30 the PFA mentions. Held until OQ-0005.
-```
-
-Settled C7. The PFA still says "$30 or the maximum amount permitted by law, whichever is less"; nothing
-is charged under it for now.
-
 ## BR-0015 The insured gets a daily email from T+1 to T+15, the agent on set days
 
 ```yaml

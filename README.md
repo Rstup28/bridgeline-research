@@ -97,7 +97,8 @@ Fields by record type (`tools/corpus.py check` enforces them):
 | Counsel issue `COUNSEL-<ST>-<date>#<n>` | headings in `counsel/` files; the text stays there |
 
 `effective` is `{from: <date>, to: <date once superseded>, applies_to_loans: new|all}`. Changing a
-decided record means a new record and `superseded_by` on the old one, never an edit. A record still
+decided record means a new record and `superseded_by` on the old one, never an edit. The old record then moves to its
+folder's `superseded.md`, and no live record may link it. A record still
 `status: proposed` may be revised in place until Tripp decides it. Adding a cross-reference or fixing a
 typo is not a change of substance.
 

@@ -22,7 +22,7 @@ what: Written notice to TDI before relocating; the endorsement is kept with the 
 to_whom: TDI
 when: Before any move of the place of business.
 applies_to: the company
-rules: [BR-0043]
+rules: [BR-0050]
 build: manual
 where: "Tripp"
 proof: none

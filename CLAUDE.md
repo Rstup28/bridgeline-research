@@ -65,7 +65,10 @@ yet checked); they don't block.
 - **Every loan is commercial.** A consumer-only rule doesn't apply, and the record says so.
 - **One state's analysis is never copied to another state** (L14). The insured's home state governs.
 - **Decided records are superseded, never edited.** Give the old one `effective.to` and
-  `superseded_by`, and write a new one. A record still `status: proposed` (not yet decided by Tripp)
+  `superseded_by`, and write a new one. Then move the old record into its folder's `superseded.md`, the archive (`rules/superseded.md`,
+  `decisions/superseded.md`, `actions/loan/superseded.md`), and repoint every live record to the new one: `check`
+  fails on a live record that still links a superseded one. Superseded records are archived, not deleted, so a loan
+  can always be traced to the rule that governed it (Tripp, 2026-12-15). A record still `status: proposed` (not yet decided by Tripp)
   may be revised in place. Fixing a typo or adding a cross-reference is not a change of substance.
 - **Tripp decides.** Draft new rules and decisions as `status: proposed` with a recommendation; only
   his answer makes them `decided`. Record his words as the reason.
@@ -81,7 +84,7 @@ yet checked); they don't block.
   1. **The corpus.** Grep every record, procedure, script, workflow map and to-do that cites the new record,
      the record it replaces, and each requirement it cites. Read every other rule and decision on the same
      requirements or topic. Look for contradictions, method descriptions that no longer hold, and links to
-     replaced records (`check` warns on a live record whose YAML still links a superseded one).
+     replaced records (`check` fails on a live record whose YAML still links a superseded one).
   2. **The code and the data.** Search `ipf-portal`, `ipf-borrower`, `ipf-servicing` (and `bridgeline-close`
      for anything that books) for where today's behaviour is implemented, and compare it with the rule. Where
      they disagree, read production data (read-only) to see whether the conflicting path has run and how many

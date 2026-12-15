@@ -511,9 +511,9 @@ NLS PAYMENT (BR-0061); return premium rests on 25.50 (BR-0062).
 
 ```yaml
 status: open
-meanwhile: 'Assume the overpayment is collected: the insured is credited under BR-0075 effective the day the money is received back, and ops chases the agency or billing party for the refund.'
+meanwhile: 'Assume the overpayment is collected: the insured is credited under BR-0078 effective the day the money is received back, and ops chases the agency or billing party for the refund. An overpayment still unreturned 60 days after ops first asks for it goes to Tripp.'
 who_can_answer: Tripp
-depends: [BR-0075]
+depends: [BR-0078]
 ```
 
 Deferred by Tripp, 2026-12-15: "can we defer this decision for now and just assume we collect the return premium?
@@ -521,8 +521,8 @@ the only way we'd be notified of this is if the carrier / agency notifies us, wh
 cash". Open: whether, after some time, the insured is credited without the money, and whether the loss sits with
 us or is recovered from the agency.
 
-Proposed 2026-12-15 (the decision tree's call 7), not decided: keep it deferred, but an overpayment unreturned 60 days
-after ops first asks for it goes to Tripp. Under BR-0078 (proposed) the meanwhile is unchanged.
+Decided 2026-12-15 (the decision tree's call 7): it stays deferred, and an overpayment unreturned 60 days after ops
+first asks for it goes to Tripp.
 
 ## OQ-0025 Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several?
 
@@ -564,8 +564,9 @@ the spread frozen at signing, accrued and offset as today, and the close is unch
 ## OQ-0027 Is a fee we charged by mistake, once paid, an overpayment refunded under BR-0064 or a credit to the next installments under 25.56(a)?
 
 ```yaml
-status: open
-meanwhile: 'Credit it to the next payments: BR-0061, the decided rule, until BR-0076 is decided.'
+status: answered
+answered_by: BR-0079
+answered: 2026-12-15
 who_can_answer: Tripp
 depends: [BR-0054, BR-0061, BR-0076, BR-0064]
 ```
@@ -574,6 +575,10 @@ BR-0054 (decided 2026-12-14) says an overpayment we owe an insured is refunded (
 later payments, so the 25.56 credit route is not used". BR-0061 (decided the same day) and BR-0076 credit an error
 of ours under 25.56(a). They agree if an overpayment means only money the insured sent beyond what was owed, and an
 error means an amount we charged wrongly; the records do not say so.
+
+Answered 2026-12-15 by BR-0079 and BR-0076: a fee we charged by mistake, once paid, is cash collected by
+mistake and is credited to the next installments (BR-0076); only money owed once nothing is left on the loan is
+refunded (BR-0064).
 
 ## OQ-0028 How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)?
 
@@ -584,7 +589,7 @@ who_can_answer: Tripp
 depends: [BR-0078, BR-0010, BR-0026, BR-0063, TX-Q-0014]
 ```
 
-BR-0078 (proposed) counts the installments scheduled after the return is received, but a cancelled loan has been
+BR-0078 counts the installments scheduled after the return is received, but a cancelled loan has been
 accelerated: the balance is due in full and installments may be past due. What "the remaining installments" means
 there (for example, the past-due installments plus the PFA-schedule balance at the last installment date, less the
 return) is left to the cancellation workflow. Tripp, 2026-12-15: "we're getting into the cancellation workflow, which
