@@ -30,7 +30,8 @@ privileged: false
 status: working
 ```
 
-Settled C8 (2026-12-10). Built as `agentMaySignForInsured` in ipf-portal.
+Settled C8 (2026-12-10). Built as `agentMaySignForInsured` in ipf-portal. This reading is for the $1,000 test only;
+for financing and premium decreases, financed taxes and fees are premium (TX-I-0013).
 
 ## TX-I-0010 A PFA whose policy number is still to come is complete when every required content is filled in
 

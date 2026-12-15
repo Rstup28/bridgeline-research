@@ -436,7 +436,7 @@ credit, not a payment.
 ```yaml
 owner: development
 status: open
-for: [BR-0062, BR-0026, LA-0030, TX-Q-0030]
+for: [BR-0062, BR-0075, BR-0078, BR-0026, LA-0030, TX-Q-0030]
 ```
 
 NLS takes BR-0062's finance charge credit (TC 308) off the last installments' interest instead of lowering every
@@ -542,6 +542,8 @@ and k from BR-0075. To be pressure-tested with Tripp's NLS pressure-test skill b
 2026-12-15). BR-0075 was decided 2026-12-15. No product PR delivers this posting (ipf-portal's post-signature
 origination PR 4 pays the bound amount but does not post to NLS): until it is built, after the NLS pressure
 test, ops posts by hand per `procedures/nls-return-premium.md`.
+BR-0078 (proposed 2026-12-15) would replace BR-0075 with the same formula; this item then serves it, with the
+difference on installments already paid going to BR-0076's posting (TD-0040).
 
 ## TD-0040 Development: an NLS posting that credits the next installments in order (BR-0076)
 
@@ -592,3 +594,56 @@ prints it as one string. BR-0077 needs the payee per policy from the payout reco
 billing party, every one of them for an insurer billed through several; on a gross loan the retail agency. BR-0077 was
 decided 2026-12-15. Delivered by PR 9 of the post-signature origination program (planned in ipf-portal's
 plans; NOPFA data, payee by rule 8), in ipf-servicing; not before counsel answers OQ-0025.
+
+## TD-0043 Development: fix autopay before any credit or reprice is built
+
+```yaml
+owner: development
+status: open
+for: [BR-0062, BR-0075, BR-0076, BR-0078, LA-0035, LA-0054]
+after: [TD-0037]
+```
+
+Tripp, 2026-12-15: "we need to fix autopay separately, flag that as a prerequisite for implementing any of this refund
+/ return premium logic". Three faults, all in ipf-borrower (read 2026-12-15 on `main`):
+1. A manual payment on an autopay loan becomes `pending_credit_amount`, so the next debits are skipped although NLS
+   applied the payment (TD-0037, 1).
+2. When the credit covers an installment, `processCreditCoveredPayment` (`src/app/api/autopay/process/route.ts`) posts
+   a full installment to NLS with no money moving, counts it as paid and emails the insured a payment confirmation
+   (TD-0037, 2).
+3. `subscriptions.monthly_amount` is written only at enrollment (`src/app/api/autopay/enroll/route.ts`); nothing
+   updates it after a reprice, so autopay keeps debiting the old installment (TD-0033's autopay part).
+The fix: each autopay debit is the amount NLS says is due; a manual payment or a BR-0076 credit creates no
+subscription credit. Until it ships, no credit under BR-0062, BR-0075, BR-0076 or BR-0078 is built, and one on an
+autopay loan is held for Tripp.
+
+## TD-0044 Development: the NLS posting when a BR-0078 credit pays the loan off
+
+```yaml
+owner: development
+status: open
+for: [BR-0078, TX-Q-0014, OQ-0028]
+after: [TD-0043]
+```
+
+Under BR-0078 (proposed) a credit whose new installment is at or below zero pays the loan off at the balance at the
+PFA's rate as of the last installment date, which is below NLS's Rule of 78s payoff (ipf-borrower
+`src/lib/nls/fetchLoanDetails.ts`, copied in ipf-servicing `nls-sync/utils.ts`). Find and test the posting that closes
+the loan at that figure (for example TC 220 for the balance and a TC 308 for the difference) and refunds the rest
+(BR-0063). `procedures/scripts/return_premium.py` today stops on this case and sends it to BR-0026; change it once
+BR-0078 is decided. Pressure-tested with Tripp's NLS pressure-test skill before it is built (TD-0021).
+
+## TD-0045 Development: the close books return premium, overcharge credits and refunds to insureds
+
+```yaml
+owner: development
+status: open
+for: [BR-0062, BR-0075, BR-0076, BR-0078, BR-0063, BR-0064]
+```
+
+Read 2026-12-15 (bridgeline-close `master`). `engine/generate_journal_entries.py` and `app/jegen.py` treat every
+TC 220 as a collection through Modern Treasury (DR 1024, matched to an MT settlement), so a TC 220 for return
+premium or an overcharge, whose cash came from an insurer or agency, would sit unsettled and fail `cash_in_transit`.
+No rule books a finance charge credit (TC 308), and a new NLS code blocks Approve through `tc_coverage`. Nothing
+books a refund to an insured (2030 Borrower Refunds Payable and 1023 exist unused). Needed before the first posting
+under any of these rules, BPF-2090044's included.

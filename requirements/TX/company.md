@@ -80,7 +80,7 @@ TX-P-0127 (§25.90), TX-P-0128 (§74.103).
 ## TX-Q-0056 A premium decrease is credited when the return premium arrives, as a current payment or with a finance charge credit; any premium change counts for finance charges from that day
 
 ```yaml
-provisions: [TX-P-0132, TX-P-0134]
+provisions: [TX-P-0132, TX-P-0157, TX-P-0158, TX-P-0159, TX-P-0134]
 topic: servicing.premium_change
 effective: {from: 1995-05-17, applies_to_loans: all}
 ```
@@ -103,12 +103,12 @@ TX-P-0133 (§25.51).
 ## TX-Q-0058 Money paid to an insured by mistake is offset only after telling the insured; an amount owed to an insured may be credited to the next payments with written notice of the next payment
 
 ```yaml
-provisions: [TX-P-0135, TX-P-0136]
+provisions: [TX-P-0135, TX-P-0136, TX-P-0160]
 topic: servicing.offsets_credits
 effective: {from: 1995-05-17, applies_to_loans: all}
 ```
 
-TX-P-0135 (§25.55), with a copy of the notice in the insured's file; TX-P-0136 (§25.56).
+TX-P-0135 (§25.55), with a copy of the notice in the insured's file; TX-P-0136 (§25.56(a)); TX-P-0160 (§25.56(b), the final installments with their proportionate interest).
 
 ## TX-Q-0059 Only insurance premiums are financed; motor club dues are not
 

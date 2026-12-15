@@ -74,3 +74,55 @@ quote: If an insurance company receives notice of a financed insurance premium, 
 disposition: third_party_duty
 ```
 
+
+
+## TX-P-0157 A premium decrease may be credited as a current payment, reducing the next payments, with no finance charge change
+
+```yaml
+source: TX-S-TAC25.50
+quote: (1) credit the amount of return premium to the insured's account balance as a current payment and
+  reduce in like amount the insured's next payment(s) due. No reduction of the original finance charge
+  is necessary when the credit of return premium is given in this manner; or
+disposition: loan_obligation
+```
+
+Method (1) of 25.50: the return premium comes off the next payment(s) and the finance charge is not reduced.
+
+## TX-P-0158 Or credited with a finance charge credit at the same rate, with smaller payments or credits to the final installments
+
+```yaml
+source: TX-S-TAC25.50
+quote: (2) credit the return premium on the insured's account balance plus finance charge credit on the
+  returned premium equal to the difference between the amount of finance charge initially charged and
+  the amount that should have been charged at the same finance charge rate on the reduced amount financed.
+  The insured's repayment schedule shall be revised to reflect smaller monthly payments due to the reduction
+  of the account balance or the finance charge and premium credits shall be applied to the final maturing
+  installments;
+disposition: loan_obligation
+```
+
+Method (2) of 25.50: the return premium plus a finance charge credit at the contract rate on the reduced amount financed; the schedule is revised to smaller payments, or the credits go to the final installments. BR-0062 (and BR-0078, proposed) use the smaller payments.
+
+## TX-P-0159 The insured is told of the decrease, its effective date and the method
+
+```yaml
+source: TX-S-TAC25.50
+quote: (3) the insurance premium finance company shall notify the insured of the decrease in premium,
+  the effective date of the decrease and the method chosen to reflect the insured's reduced repayment
+  obligation.
+disposition: loan_obligation
+```
+
+## TX-P-0160 Alternatively, an improper charge on precomputed interest may be credited to the final installments with its proportionate interest
+
+```yaml
+source: TX-S-TAC25.56
+quote: (b) Alternatively, if the error correction or adjustment to an account is related to an improper
+  charge or proceeds improperly held by licensee on which interest has been precomputed, the licensee
+  may credit the final maturing installment(s) of the contract provided credit is also given the insured
+  for the proportionate interest originally charged on the amount being credited. The licensee must notify
+  the insured in writing of any amount being credited and the resulting change in the final maturing installments.
+disposition: loan_obligation
+```
+
+25.56(b), the alternative to (a): the final maturing installments, plus the interest originally charged on the amount, with written notice of the amount and the change to the final installments. Not used: an overcharge in the amount financed is credited under 25.50 (BR-0075; BR-0078, proposed; TX-I-0013).

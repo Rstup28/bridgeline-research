@@ -521,6 +521,9 @@ the only way we'd be notified of this is if the carrier / agency notifies us, wh
 cash". Open: whether, after some time, the insured is credited without the money, and whether the loss sits with
 us or is recovered from the agency.
 
+Proposed 2026-12-15 (the decision tree's call 7), not decided: keep it deferred, but an overpayment unreturned 60 days
+after ops first asks for it goes to Tripp. Under BR-0078 (proposed) the meanwhile is unchanged.
+
 ## OQ-0025 Does counsel agree that the NOPFA names only each policy's billing party on a split loan, and all of them when one insurer's policies were billed through several?
 
 ```yaml
@@ -571,3 +574,20 @@ BR-0054 (decided 2026-12-14) says an overpayment we owe an insured is refunded (
 later payments, so the 25.56 credit route is not used". BR-0061 (decided the same day) and BR-0076 credit an error
 of ours under 25.56(a). They agree if an overpayment means only money the insured sent beyond what was owed, and an
 error means an amount we charged wrongly; the records do not say so.
+
+## OQ-0028 How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)?
+
+```yaml
+status: open
+meanwhile: 'As today: the return is applied to the Rule of 78s payoff (BR-0026), a shortfall is closed out and demanded (BR-0010) and a surplus refunded within 20 days (BR-0063).'
+who_can_answer: Tripp
+depends: [BR-0078, BR-0010, BR-0026, BR-0063, TX-Q-0014]
+```
+
+BR-0078 (proposed) counts the installments scheduled after the return is received, but a cancelled loan has been
+accelerated: the balance is due in full and installments may be past due. What "the remaining installments" means
+there (for example, the past-due installments plus the PFA-schedule balance at the last installment date, less the
+return) is left to the cancellation workflow. Tripp, 2026-12-15: "we're getting into the cancellation workflow, which
+is a larger exercise. let's table for now". The risk meanwhile: 25.53 stops the finance charge on the returned part
+the day it is received, and the Rule of 78s payoff keeps it to the next installment date, a few days' interest on the
+returned amount.

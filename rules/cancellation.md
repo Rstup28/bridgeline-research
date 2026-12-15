@@ -217,7 +217,7 @@ requirements: {TX: [TX-Q-0015]}
 decisions: [DEC-0005, DEC-0017]
 trigger: legal_deadline
 priorities:
-  legal: 20 days from receipt; failing to return amounts due is a licence ground. The statute lets us keep a surplus under $5 (25.10(g)); we refund down to $1.
+  legal: 20 days from receipt; failing to return amounts due is a licence ground. The statute lets us keep a surplus under $5 (651.162(g)); we refund down to $1.
   financial: Neutral; it is the insured's money.
   agency: Neutral.
   insured: Gets the money back fast, to the account they already pay from, down to $1.

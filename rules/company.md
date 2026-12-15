@@ -231,3 +231,29 @@ decided: 2026-12-13
 ```
 
 The same treatment as the JUA (BR-0041).
+
+## BR-0079 We never offset money paid to an insured by mistake without telling them first in writing; money owed to the insured of a live loan is credited, not refunded
+
+```yaml
+requirements: {TX: [TX-Q-0058]}
+trigger: legal_deadline
+priorities:
+  legal: 25.55, with a copy of the notice in the insured's file. Money owed to an insured while the loan is live is credited to it under 25.56(a) or 25.50 (TX-P-0136, TX-P-0158).
+  financial: Recovers the mistake; credits stay on the loan while the insured still owes us.
+  agency: Neutral.
+  insured: No surprise deduction; money we owe them comes off what they owe.
+constraints: []
+decider: Tripp
+status: proposed
+questions: [OQ-0027]
+effective: {from: 2026-12-15, applies_to_loans: all}
+alternatives:
+  - BR-0054's note, an overpayment refunded rather than credited and the 25.56 credit route not used. Rejected; BR-0061, BR-0076 and BR-0078 all credit a live loan.
+```
+
+Proposed 2026-12-15 (the decision tree's call 4) to replace BR-0054 once decided; BR-0054 stays decided and in force
+until then. The rule itself is unchanged: an offset of money paid to an insured by mistake comes only after written
+notice. What changes is the note that sits under it. Money the insured sent beyond what was due is a partial
+prepayment while the loan is live (BR-0060) and is refunded only once nothing is owed (BR-0064); cash we collected by
+mistake is credited to the next payments (BR-0076); a reduction in what we financed lowers the remaining installments
+(BR-0062 and BR-0075; BR-0078, proposed). Answers OQ-0027 once decided.

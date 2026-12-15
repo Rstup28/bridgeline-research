@@ -41,13 +41,16 @@ Open to-dos (`todo/`), by owner. Done items stay in the file with their date.
 - **TD-0027** Development: print every PFA figure at 10 pt or larger and make the finance charge and APR stand out. For: FORM-TX-PFA-LAYOUT, TX-Q-0038.
 - **TD-0032** Borrower portal payoff figure counts this period's interest twice. For: LA-0030, BR-0026, TX-Q-0030, TD-0016.
 - **TD-0033** Return premium: revised schedule and notice to the insured, and the autopay amount. For: BR-0062, LA-0035, BR-0029, TX-Q-0056.
-- **TD-0034** Refund of unearned interest after a return premium: NLS's figure is too low. For: BR-0062, BR-0026, LA-0030, TX-Q-0030.
+- **TD-0034** Refund of unearned interest after a return premium: NLS's figure is too low. For: BR-0062, BR-0075, BR-0078, BR-0026, LA-0030, TX-Q-0030.
 - **TD-0036** ipf-borrower's NLS duplicate-post checks never match. For: LA-0030, BR-0062.
 - **TD-0037** Autopay turns a prepayment into skipped debits and posts installments to NLS twice. For: BR-0060, BR-0061.
 - **TD-0039** Development: the NLS posting for an overcharge in the amount financed (BR-0075). For: BR-0075, TX-Q-0056, TD-0021.
 - **TD-0040** Development: an NLS posting that credits the next installments in order (BR-0076). For: BR-0076, TX-Q-0058, TD-0037.
 - **TD-0041** Development: a lower total pays the bound amount on a gross loan, and the insured's loan is repriced on both kinds. For: BR-0075, BR-0065, TD-0039.
 - **TD-0042** Development: the NOPFA names each policy's billing party on a split loan. For: BR-0077, BR-0073, BR-0074, OQ-0025.
+- **TD-0043** Development: fix autopay before any credit or reprice is built. For: BR-0062, BR-0075, BR-0076, BR-0078, LA-0035, LA-0054. After TD-0037.
+- **TD-0044** Development: the NLS posting when a BR-0078 credit pays the loan off. For: BR-0078, TX-Q-0014, OQ-0028. After TD-0043.
+- **TD-0045** Development: the close books return premium, overcharge credits and refunds to insureds. For: BR-0062, BR-0075, BR-0076, BR-0078, BR-0063, BR-0064.
 
 ## ops
 

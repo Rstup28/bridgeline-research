@@ -39,3 +39,4 @@
 - LA-0046 An offset of a mistaken payment is preceded by a written notice to the insured
 - LA-0048 An overcharge we find is credited to the insured's next payments, and the insured is told
 - LA-0051 County mutual policies are blocked
+- LA-0054 An overcharge in the amount financed is credited and the insured is told the new schedule
