@@ -45,12 +45,14 @@ rules/         what we do, and why, within the law
 decisions/     set points (e.g. how many days) with the options we weighed
 actions/       what happens on a loan (loan/) or for the company (company/)
 forms/         what each form must meet, and whether it does
-questions/     open questions, with the position we follow meanwhile, and answered ones
+questions/     open questions, with the position we follow meanwhile, and answered ones, by loan state
+               (signing/, executed/, funded/) or global/<domain>/, one file per jurisdiction
 negative/      laws verified not to exist
 counsel/       privileged advice, in full
 views/         generated summaries; never edit by hand
 procedures/    step-by-step manual procedures, drawn from the actions, for work not yet built
-todo/          action items by owner (actions.md) and briefs for the servicing workstreams (workstreams.md)
+todo/          action items by loan state (signing/, executed/, funded/) or global/<domain>/, and briefs for
+               the servicing workstreams (workstreams.md)
 ```
 
 **Scoping rules** (from legal-os; numbered rules in [LESSONS.md](LESSONS.md)):

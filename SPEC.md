@@ -310,7 +310,8 @@ If the legislature later enacts the authority, the record is marked `withdrawn`,
 ### 4.10 Action items
 
 Work the corpus finds that someone has to do: a check in NLS, a question for counsel, a form update, a
-development request. One record each, `TD-NNNN`, in `todo/`:
+development request. One record each, `TD-NNNN`, in `todo/`, filed by the loan state it changes (`signing/`, `executed/`,
+`funded/`) or, when it spans states, under `global/<domain>/` (todo/README.md):
 
 - `owner`: who does it (Tripp, ops, development, Claude);
 - `status`: `open` or `done`, with `done: <date>`;
@@ -318,7 +319,7 @@ development request. One record each, `TD-NNNN`, in `todo/`:
 - `kind: research` for a research item, which `views/action-items.md` lists as the research queue.
 
 A development request is written only from a decided record. `views/action-items.md` lists the open
-ones by owner. When one is done, the records it serves change in the same commit.
+ones by loan state and domain, naming each owner. When one is done, the records it serves change in the same commit.
 
 ## 5. IDs and citations
 
@@ -429,10 +430,12 @@ decisions/              decision records (set points and other choices)
 actions/loan/           one file per loan stage
 actions/company/
 forms/                  form records; files/ holds the current versions, hashed
-questions/              open and answered questions, one file per state
+questions/              open and answered questions by loan state or global/<domain>/, one file per
+                        jurisdiction (questions/README.md)
 negative/               verified absences
 procedures/             step-by-step manual procedures for work not yet built
-todo/                   action items (actions.md) and workstream briefs (workstreams.md)
+todo/                   action items by loan state or global/<domain>/ (todo/README.md) and workstream
+                        briefs (workstreams.md)
 counsel/                privileged; full text
 views/                  generated, committed: one page per loan stage, company, forms, not built,
                         no proof, open questions, decisions needed, action items, mail

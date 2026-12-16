@@ -1,4 +1,4 @@
-# Open questions: Arkansas
+# Open questions: Funded, Arkansas
 
 Arkansas is not a served state (`states.yaml`). These wait until it is.
 

@@ -28,4 +28,4 @@ Other views:
 
 Manual procedures: [TX-first-cancellation](../procedures/TX-first-cancellation.md), [nls-payments](../procedures/nls-payments.md), [nls-return-premium](../procedures/nls-return-premium.md). Workstream briefs: [todo/workstreams.md](../todo/workstreams.md). Counsel issues by file: [counsel/README.md](../counsel/README.md).
 
-Records: company_action 12, counsel 30, decision 19, form 7, interpretation 13, loan_action 53, negative 1, provision 164, question 28, requirement 60, rule 75, source 429, todo 43
+Records: company_action 12, counsel 30, decision 19, form 7, interpretation 13, loan_action 53, negative 1, provision 164, question 28, requirement 60, rule 75, source 429, todo 45

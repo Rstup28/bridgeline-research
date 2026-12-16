@@ -2,15 +2,28 @@
 
 # Open questions
 
-- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Meanwhile: Fund and notify directly unless authorized in writing
-- **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Meanwhile: Ceilings, default charge, refund credit only
-- **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Meanwhile: Pending NLS accrual read
+By the loan state each bears on (`questions/`), then questions that span states, by domain.
+
+## Signing
+
 - **OQ-0008** Reg B (12 CFR 1002.9(a)(3)) for business credit: does a portal rejection shown to the agent satisfy adverse-action notice to the insured? Meanwhile: No notice: we never formally decline; the portal blocks the application (BR-0039, Tripp 2026-12-13).
-- **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: Surplus lines and TWIA policies get the general notices (LA-0022, LA-0005); a surplus lines agent's return of unearned premium follows TX-Q-0013. TAIPA and TMLIUA policies are not financed (BR-0056, BR-0041).
+- **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Meanwhile: Allow it under the agent attestation, with a placeholder that is never a blank (TX-I-0010).
+- **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Meanwhile: A 30-day window from the day the PFA is sent (DEC-0013); ops watches by hand any deal whose policy is already in force.
+
+## Executed
+
+- **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Meanwhile: Fund and notify directly unless authorized in writing
+- **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Meanwhile: Assume the overpayment is collected: the insured is credited under BR-0078 effective the day the money is received back, and ops chases the agency or billing party for the refund. An overpayment still unreturned 60 days after ops first asks for it goes to Tripp.
+
+## Funded
+
 - **OQ-0012** Is "not to exceed the maximum rate permitted by applicable law" (live PFA, pfa-2026-08-03.ts:140) a stated rate, or does the 6% default apply after cancellation? Meanwhile: Accrue at the PFA rate, never above 18% a year (BR-0011, Tripp 2026-12-13, on COUNSEL-TX-2026-01-13#2 and #3). Confirm with WBD (TD-0002); update the PFA if needed (TD-0003).
 - **OQ-0015** Does Ark. Code 23-66-319 bind a premium finance lender's cancellation of a commercial policy? Meanwhile: No Arkansas loans until answered; if we ever cancel an Arkansas policy, send a 10-day notice of intent to the insured and the agent of record before any notice to the insurer
 - **OQ-0016** How long after the NOITC is generated does the mail vendor actually mail it, and should postal delivery time be added? Meanwhile: Print the later of the due date plus 16 and the expected mailing date plus 11 (DEC-0002).
-- **OQ-0018** Is a PFA signed with a policy number "to follow" (agent attestation) fully completed under 651.156 and 651.164(c)(2)? Meanwhile: Allow it under the agent attestation, with a placeholder that is never a blank (TX-I-0010).
-- **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Meanwhile: A 30-day window from the day the PFA is sent (DEC-0013); ops watches by hand any deal whose policy is already in force.
-- **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Meanwhile: Assume the overpayment is collected: the insured is credited under BR-0078 effective the day the money is received back, and ops chases the agency or billing party for the refund. An overpayment still unreturned 60 days after ops first asks for it goes to Tripp.
 - **OQ-0028** How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)? Meanwhile: As today: the return is applied to the Rule of 78s payoff (BR-0026), a shortfall is closed out and demanded (BR-0010) and a surplus refunded within 20 days (BR-0063).
+
+## Legal (global)
+
+- **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Meanwhile: Ceilings, default charge, refund credit only
+- **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Meanwhile: Pending NLS accrual read
+- **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: Surplus lines and TWIA policies get the general notices (LA-0022, LA-0005); a surplus lines agent's return of unearned premium follows TX-Q-0013. TAIPA and TMLIUA policies are not financed (BR-0056, BR-0041).

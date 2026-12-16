@@ -497,10 +497,23 @@ def render_views(c):
         for aid, a in sorted(allact.items()) if a.get("build") != "built")
     pages["no-proof.md"] = banner + "# Actions that leave no proof\n\n" + "".join(
         f"- {aid} {a['_title']}\n" for aid, a in sorted(allact.items()) if a.get("proof") == "none")
-    pages["open-questions.md"] = banner + "# Open questions\n\n" + "".join(
-        f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
-        f"Meanwhile: {norm(o.get('meanwhile', ''))}\n"
-        for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open")
+    def area(r, top):
+        # The loan state or global domain a todo or question is filed under (its folder below top/).
+        parts = Path(r["_file"]).parts[1:-1]
+        return "/".join(parts) or top
+    AREA_ORDER = ["signing", "executed", "funded"]
+    def area_key(a):
+        return (AREA_ORDER.index(a) if a in AREA_ORDER else len(AREA_ORDER), a)
+    def area_title(a):
+        return a.split("/", 1)[1].replace("-", " ").capitalize() + " (global)" if a.startswith("global/") else a.capitalize()
+    oq = [(oid, o) for oid, o in sorted(c.of_type("question").items()) if o.get("status") == "open"]
+    qv = [banner, "# Open questions\n\n", "By the loan state each bears on (`questions/`), then questions that "
+          "span states, by domain.\n"]
+    for a in sorted({area(o, "questions") for _, o in oq}, key=area_key):
+        qv.append(f"\n## {area_title(a)}\n\n")
+        qv += [f"- **{oid}** {o['_title'].rstrip('.')}{'' if o['_title'].endswith('?') else '.'} "
+               f"Meanwhile: {norm(o.get('meanwhile', ''))}\n" for oid, o in oq if area(o, "questions") == a]
+    pages["open-questions.md"] = "".join(qv)
     # Decisions needed: anything drafted but not decided, plus open questions, by stage.
     def stages_of(rid):
         hits = {a.get("stage") or "company" for aid, a in allact.items()
@@ -523,21 +536,21 @@ def render_views(c):
     pages["decisions-needed.md"] = "".join(dn)
 
     # Action items: open to-dos by owner, each with what it serves.
-    ai = [banner, "# Action items\n\n", "Open to-dos (`todo/`), by owner. Done items stay in the file "
-          "with their date.\n"]
+    ai = [banner, "# Action items\n\n", "Open to-dos (`todo/`), by the loan state each changes, then work "
+          "that spans states, by domain. Done items stay in the file with their date.\n"]
     todos = [(t, r) for t, r in sorted(c.of_type("todo").items()) if r.get("status") == "open"]
     research = [(t, r) for t, r in todos if r.get("kind") == "research"]
     if research:
         ai.append("\n## Research queue\n\n")
         ai += [f"- **{tid}** {r['_title']} ({r['owner']}). For: {', '.join(r['for'])}.\n" for tid, r in research]
     todos = [(t, r) for t, r in todos if r.get("kind") != "research"]
-    for owner in sorted({r["owner"] for _, r in todos}):
-        ai.append(f"\n## {owner}\n\n")
+    for a in sorted({area(r, "todo") for _, r in todos}, key=area_key):
+        ai.append(f"\n## {area_title(a)}\n\n")
         for tid, r in todos:
-            if r["owner"] != owner:
+            if area(r, "todo") != a:
                 continue
             after = f" After {', '.join(r['after'])}." if r.get("after") else ""
-            ai.append(f"- **{tid}** {r['_title']}. For: {', '.join(r['for'])}.{after}\n")
+            ai.append(f"- **{tid}** {r['_title']} ({r['owner']}). For: {', '.join(r['for'])}.{after}\n")
     if not todos:
         ai.append("\nNothing open.\n")
     pages["action-items.md"] = "".join(ai)

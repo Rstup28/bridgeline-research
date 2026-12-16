@@ -28,7 +28,7 @@ ticket, Slack or a public artifact. Refer to it by issue ID (`COUNSEL-TX-2026-07
 | What is not built, or built differently from the rule | `views/not-built.md` |
 | Decisions waiting for Tripp | `views/decisions-needed.md` |
 | Open questions and the interim position on each | `views/open-questions.md` |
-| Action items by owner, and the research queue | `views/action-items.md` |
+| Action items by loan state (Signing, Executed, Funded, then global by domain), and the research queue | `views/action-items.md` (records in `todo/<state>/` and `todo/global/<domain>/`) |
 | Forms and whether each meets the law | `views/forms.md` |
 | The four servicing workflows being designed | `todo/workstreams.md` |
 | A workflow's map, audit and the pipeline that automates it | `workflows/README.md` |
