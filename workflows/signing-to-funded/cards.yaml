@@ -462,7 +462,7 @@ cards:
         cls: ''
       - kind: br
         t: Day 25 after countersignature
-        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set) (S43, S60). A PFA accepted after day 25 sends its notices the day it is accepted'
+        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set), and the loan not ended, voided or cancelled (S43, S60, S61). A PFA accepted after day 25 sends its notices the day it is accepted'
         st: tripp+change
         kids:
         - kind: act
@@ -472,8 +472,9 @@ cards:
             - draft+change
           - - Alerts to ops from day 20; escalation at day 27 if any is not sent
             - tripp+change
-          - - 'If the loan looks dead at day 25: ops says send them, or the record closes'
-            - draft
+          - - 'An ended loan (voided, or cancelled before funding, E11) sends no NOPFA; a notice already sent stays sent and
+              the cancellation flow decides what follows (S61). Which field marks a loan ended is set by phase 1 (void and delete)'
+            - tripp+change
           - - 'Today there is no day-25 trigger: a loan whose policy numbers are not settled gets no NOPFA, and
               the sweep stops looking after 60 days'
             - draft+today

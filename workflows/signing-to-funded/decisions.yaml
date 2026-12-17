@@ -308,6 +308,13 @@ settled:
     the trigger fires that day. Answers audit A5.
   - NOPFAs sent
   - Tripp, 2026-12-17
+- - S61
+  - The day-25 trigger also requires the loan not to be ended (voided, or cancelled before funding). An ended loan
+    sends no NOPFA; one already sent stays sent and the cancellation flow decides what follows. Which field marks a
+    loan ended is set when phase 1 designs void and delete. Replaces BR-0073's "anything else that looks dead goes
+    to ops".
+  - NOPFAs sent
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -392,12 +399,6 @@ open:
     the NOPFA may already name the old payee.'
   - Payout orders paid
   - Deferred to the error-case drill-down (Tripp, 2026-12-17).
-- - O48
-  - 'Day 25 on a loan that looks dead (the insured never paid again, the deal fell through): send every NOPFA anyway,
-    or let ops hold them?'
-  - NOPFAs sent
-  - 'Draft: ops says send them, or the record closes. Recommend sending unless the record is closed, since a late
-    notice is a breach and an unneeded one is not.'
 - - O49
   - 'The mailing vendor and its sent event. Today LetterStream, and mailed_at comes from its mailed status. The
     new vendor is probably Lob: which of its events marks a NOPFA sent (for certified mail, the mailing or the USPS
@@ -477,3 +478,4 @@ retired:
 - [E2, 'A resolution case of down payment settled, not an error case (S47); the cards keep the label']
 - [O47, Settled as S53]
 - [O53, Settled as S60]
+- [O48, Settled as S61]

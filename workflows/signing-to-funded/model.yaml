@@ -141,7 +141,7 @@ record_statuses:
 
 notices:
   nopfa:
-    trigger: earlier of the loan becoming Funded and day 25 after countersignature with the PFA accepted (S41, S43, S60)
+    trigger: earlier of the loan becoming Funded and day 25 after countersignature with the PFA accepted and the loan not ended (S41, S43, S60, S61)
     unit: one per insurer, all generated at once
     mail: certified, to the insurer's TDI address of record (BR-0073)
     email: every unique party among the billing company, the surplus lines agent and the MGA or wholesaler (S54)
@@ -165,7 +165,6 @@ holds:
   - {where: nopfa, who: ops, what: confirm an unconfirmed carrier match, review and edit the NOPFA fields, approve it, ui: none, note: S59; Match review exists for the match only}
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
-  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead, ui: tbd, note: O48}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
