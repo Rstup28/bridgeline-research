@@ -745,7 +745,7 @@ cards:
         cls: ''
       - kind: br
         t: Day 25 after countersignature
-        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set), and the loan not ended, voided or cancelled (S43, S60, S61). A PFA accepted after day 25 sends its notices the day it is accepted'
+        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set), the down payment settled (S86), and the loan not ended, voided or cancelled (S43, S60, S61). A PFA accepted, or a down payment settled, after day 25 sends its notices that day'
         st: tripp+change
         kids:
         - kind: act
@@ -754,6 +754,9 @@ cards:
               given, the expected payee'
             - draft+change
           - - Alerts to ops from day 20; escalation at day 27 if any is not sent
+            - tripp+change
+          - - 'Accepted but the down payment not settled at day 25: no NOPFA, an ops alert (hold H32); ops chases it or
+              cancels before day 30 (S86)'
             - tripp+change
           - - 'An ended loan (voided, or cancelled before funding, E11) sends no NOPFA; a notice already sent stays sent and
               the cancellation flow decides what follows (S61). Which field marks a loan ended is applications.ended_at (O56)'
@@ -1557,25 +1560,28 @@ cards:
           items:
           - - The date shown to the agent on the loan and to the insured on the signing and payment pages
             - draft+notbuilt
-          - - Warning to the agent and the insured 3 days before (O72; schedule in T4)
-            - draft+notbuilt
+          - - Warning to the agent and the insured 3 days before (S83; schedule in T4)
+            - tripp+notbuilt
           - - 'The amount due grows as installments come due: the down payment plus every installment due by the day
               it is paid (S81; today <code>amountDueAtSigning</code>)'
             - tripp+today
+          - - 'After milestone 2, an installment that falls due before funding is shown as due in the payment portal and
+              can be paid (S85; today nothing shows at NLS status 22 or 23)'
+            - tripp+change
           kids: []
       - kind: br
         t: Expired
         trig: <code>expires_at</code> passes without milestone 2
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: 'no'
         kids:
         - kind: act
           items:
           - - 'The PFA voided in SignWell; the NLS loan closed if the insured signed (T11); the loan back to pricing
-              for a new PFA, as Generate new PFA (S78), not ended (O72)'
-            - draft+notbuilt
-          - - The agent emailed that the PFA expired and a new one can be sent
-            - draft+notbuilt
+              for a new PFA, as Generate new PFA (S78), not ended (S83)'
+            - tripp+notbuilt
+          - - The agent emailed that the PFA expired and a new one can be sent (S83)
+            - tripp+notbuilt
           - - 'Ending it needs no 25.43 return: nothing was received before countersignature (S79)'
             - tripp
           kids: []
@@ -1656,7 +1662,7 @@ cards:
       (<code>daily-cashflow.ts</code>), so the installments already due are collected with the down payment, before
       the agency can countersign.'
     - '<b>Today.</b> A sent PFA never expires. Finance links expire 7 days after pricing and the API''s price check stops
-      at 168 hours or day 30; DEC-0013''s 30 days from sending is decided but not built. Grant''s signing work may hold
+      at 168 hours or day 30, and both stay (S84); DEC-0013''s 30 days from sending is decided but not built, and goes. Grant''s signing work may hold
       other logic: the PR flags this rule to him (T15).'
     - '<b>After milestone 2 nothing expires.</b> Ending then is a cancel with a refund (S68), not automatic; an agency
       that never countersigns is hold H3.'

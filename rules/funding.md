@@ -390,8 +390,9 @@ Designed 2026-12-17 in `workflows/signing-to-funded/` (S41, S43, S52, S54, S55).
 workflow is designed; once Tripp decides it, it replaces BR-0073's timing, alert days and corrected-notice line,
 and DEC-0019's trigger (its 25 days are unchanged). BR-0073 and DEC-0019 stay in force until then.
 - **When:** the earlier of the loan's status changing to Funded and calendar day 25 after countersignature with
-  the PFA accepted and the loan not ended, voided or cancelled (S60, S61; a PFA accepted after day 25 sends its
-  notices that day; an ended loan sends none, and BR-0073's "looks dead" ops hold goes), for every insurer on the loan at
+  the PFA accepted, the down payment settled and the loan not ended, voided or cancelled (S60, S61, S86; a PFA
+  accepted, or a down payment settled, after day 25 sends its notices that day; an accepted loan whose down payment
+  has not settled at day 25 alerts ops to chase it or cancel before day 30; an ended loan sends none, and BR-0073's "looks dead" ops hold goes), for every insurer on the loan at
   once. On the day-25 path a missing policy number prints TBD and an unpaid payee is
   the expected one.
 - **Alerts:** to ops from day 20; escalation at day 27 (to confirm).

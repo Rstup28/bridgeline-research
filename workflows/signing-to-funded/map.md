@@ -66,7 +66,9 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 - **PFA expiry (2026-12-17, S79 to S82):** TX-I-0011 confirmed; acceptance at the earlier of the down payment settling
   and 3 working days after countersignature (per state); milestone 2 is the whole amount due at signing; every PFA
   expires at the later of the earliest effective date + 10 days and sent + 7 days. Proposed BR-0083 and DEC-0020
-  (to replace BR-0046 and DEC-0013). Open: O72 to O74. Flag the rule to Grant in the PRs (T15). Audit A23 to A27.
+  (to replace BR-0046 and DEC-0013). Then S83 to S86: expiry sends the loan back to pricing, DEC-0013's
+  price window retired, installments due before funding payable in the portal, day 25 also needs the down payment
+  settled (ops alert, H32). Flag the rule to Grant in the PRs (T15). Audit A23 to A27.
 
 ## Phases
 

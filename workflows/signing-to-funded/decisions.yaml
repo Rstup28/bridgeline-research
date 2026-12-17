@@ -442,6 +442,30 @@ settled:
     concern.'
   - PFA expiry
   - Tripp, 2026-12-17
+- - S83
+  - 'At expiry (S82) milestone 2 must have been met: the insured signed and the whole amount due submitted. If not, the
+    PFA is voided in SignWell (and the NLS loan closed if the insured signed) and the loan goes back to pricing for a
+    new PFA, as Generate new PFA does; it is not ended. The agent is told at expiry, and the agent and the insured are
+    warned 3 days before. Answers O72.'
+  - PFA expiry
+  - Tripp, 2026-12-17
+- - S84
+  - 'S82 retires DEC-0013''s 30-day price window for the portal PFA. The API''s price guarantee (168 hours, day 30) and
+    finance links'' 7 days stay: they are price checks before a PFA exists, not PFA expiry. Answers O73.'
+  - PFA expiry
+  - Tripp, 2026-12-17
+- - S85
+  - 'An installment that falls due after milestone 2 and before the loan is performing is shown as due in the payment
+    portal, with the usual reminders, so it can be paid before funding. Today ipf-borrower''s deriveCurrentDuePayment
+    shows nothing due at NLS status 22 or 23; that is fixed. Not a gate 4 condition (TX-I-0003). Answers O74.'
+  - PFA expiry
+  - Tripp, 2026-12-17 ("we need to fix this")
+- - S86
+  - 'The day-25 NOPFA trigger also requires the down payment settled. A loan at day 25 whose PFA is accepted (S80) but
+    whose down payment has not settled sends no NOPFA and alerts ops, who chase the down payment or cancel; the notices
+    go the day it settles. Answers audit A24.'
+  - NOPFAs sent
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -581,27 +605,6 @@ open:
   - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
-- - O72
-  - 'What happens at expiry (S82), and what must be done by then? Recommend: milestone 2 (signed and the amount due
-    submitted) must be met by expires_at, since the agency cannot countersign without it (S81). At expiry the PFA is
-    voided in SignWell (and the NLS loan closed if the insured signed) and the loan goes back to pricing for a new PFA,
-    as Generate new PFA does (S78), not ended: the deal is usually still alive. The agent is told at expiry; a warning
-    to the agent and the insured 3 days before.'
-  - PFA expiry
-  - 'Draft: confirm. BR-0046 said "voided and repriced", which this matches.'
-- - O73
-  - 'Does S82 retire DEC-0013''s 30-day price window entirely? A PFA sent 60 days before the policy starts would stay
-    open 70 days on its original price.'
-  - PFA expiry
-  - 'Recommend: yes for the portal PFA; the API keeps its own price guarantee (168 hours, day 30) and finance links
-    their 7 days, which are price checks before a PFA exists, not PFA expiry.'
-- - O74
-  - 'An installment that falls due after milestone 2 and before the loan is performing: the payment portal shows no
-    payment due while NLS is at status 22 or 23 (deriveCurrentDuePayment), so the insured cannot pay it, and the loan
-    funds already past due. Show it as due in the portal (recommended), or collect it as a gate 4 condition?'
-  - PFA expiry
-  - 'Recommend: show it as due at any status, with the usual reminders; no gate 4 condition (it is an installment,
-    collected like any other, TX-I-0003).'
 - - O68
   - 'E1 (the agency declines to countersign after the insured paid) is, like E2, a resolution case of milestone 3, not an
     error case: no milestone relied on it. Drop the E1 marker as S47 dropped E2, and treat a decline in SignWell after
@@ -629,7 +632,7 @@ open:
     document; if none within the cancel window, the loan is cancelled (S69, S70). Never pay an insolvent carrier.'
 todo:
 - - T15
-  - 'Flag the PFA expiry rule (S82, and O72 once answered) to Grant in the PR that builds it, and in the signing-session
+  - 'Flag the PFA expiry rule (S82, S83) to Grant in the PR that builds it, and in the signing-session
     hand-off: today''s code has other clocks (finance links expire 7 days after pricing; the API price check stops at
     168 hours or day 30; DEC-0013''s 30 days from sending is not built; nothing voids a sent PFA).'
   - PFA expiry
@@ -696,6 +699,9 @@ todo:
   - All policies confirmed
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
+- [O72, Settled as S83]
+- [O73, Settled as S84]
+- [O74, Settled as S85]
 - [E2, 'A resolution case of down payment settled, not an error case (S47); the cards keep the label']
 - [O47, Settled as S53]
 - [O53, Settled as S60]

@@ -278,15 +278,19 @@ alternatives:
   - Measure from the invoice's due date. Not taken; not known for every policy.
 ```
 
-Designed 2026-12-17 in `workflows/signing-to-funded/` (S79 to S82). Stays proposed while the workflow is
+Designed 2026-12-17 in `workflows/signing-to-funded/` (S79 to S85). Stays proposed while the workflow is
 designed; once Tripp decides it, it replaces BR-0046 and DEC-0013 and answers OQ-0020. BR-0046 and DEC-0013 stay
 in force until then.
 - **The date:** `expires_at` = the later of the earliest policy effective date + 10 days and the day the PFA is
   sent + 7 days (S82). Shown to the agent and the insured.
 - **What must happen by then:** the insured signs and submits the whole amount due at signing: the down payment
   plus every installment already due by the day it is paid. The agency cannot countersign before it (S81).
-- **At expiry (draft, workflow O72):** the PFA is voided, the NLS loan closed if the insured signed, and the loan
-  goes back to pricing for a new PFA.
+- **At expiry (S83):** the PFA is voided, the NLS loan closed if the insured signed, and the loan goes back to
+  pricing for a new PFA; it is not ended. The agent and the insured are warned 3 days before, the agent told at expiry.
+- **The price (S84):** this replaces DEC-0013's 30 days for the portal PFA; the API's price guarantee and finance
+  links' 7 days are price checks before a PFA exists and stay.
+- **After milestone 2 (S85):** an installment that falls due before funding is shown as due in the payment portal
+  and can be paid.
 - **Acceptance after countersignature (S80):** at the earlier of the down payment settling and 3 working days
   after countersignature (a per-state setting; Texas 3, 25.43), at countersignature if it settled first.
 
