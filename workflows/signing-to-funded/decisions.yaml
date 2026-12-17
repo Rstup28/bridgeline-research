@@ -288,7 +288,7 @@ settled:
   - Three gate 4 conditions get switches, so payouts can go early on an agency's request - down payment settled,
     warehouse draw settled and all policies confirmed. This replaces BR-0065's agency binder-check setting (audit
     A2). Each switch's scope (global, agency, loan), its default and who may turn it are phase 1 (O52).
-  - Gate 4
+  - Switches and waivers
   - Tripp, 2026-12-17
 - - S58
   - With all policies confirmed switched off for a loan, the agency still confirms the payouts, entering every
@@ -340,7 +340,8 @@ open:
 - - O7
   - If the insured never pays again, what ends the loan? (The idle draw is revisited with Third Coast, S42.)
   - 'Down payment settles: No'
-  - 'Proposed DEC-0015 (a person decides at day 10: chase or void) is the nearest rule.'
+  - 'Proposed DEC-0015 (a person decides at day 10: chase or void) is the nearest rule. Phase 1 drafts the void
+    itself (O56, O57): reason down_payment_not_repaid. When to void stays here.'
 - - O14
   - When the reminders resume (S13), does the 14-day reminder window restart from the return, and what does the
     reminder say?
@@ -356,7 +357,8 @@ open:
     a void or decline). S24 has no such condition. Is a closed record covered by the stage (the loan is no longer
     Executed), or does gate 4 need it?
   - 'Gate 4: payout orders created'
-  - 'Recommended: the stage covers it; a voided or declined agreement leaves Executed, so gate 4 is never read.'
+  - 'Recommended: the ended marker covers it (O56): gate 4 reads nothing on an ended loan, so it needs no condition
+    for a closed record.'
 - - O27
   - 'A binder that differs from what was financed on something other than the premium (another carrier, other dates):
     the agency''s pick (S34) covers amounts only. What happens?'
@@ -427,9 +429,71 @@ open:
 - - O52
   - For each switch (S57) - global, agency or loan scope, its default, who may turn it, and whether it replaces the
     matching waiver in BR-0065 (down payment, draw, binder) or sits beside it.
-  - Gate 4
-  - 'Phase 1. Recommend: loan scope, default on, turned by a super admin with a reason, as BR-0065''s waivers;
-    one mechanism instead of a switch and a waiver.'
+  - Switches and waivers
+  - 'Draft (model.yaml, switches): two layers, as BR-0065 and ipf-portal PR 606 already have them. An agency setting
+    exists only for all policies confirmed (it replaces BR-0065''s reconciliation setting), default on; down
+    payment settled and warehouse draw settled get no agency setting. Each of the three keeps a one-loan waiver
+    (W1, W2, W3). Both layers are set only by a Bridgeline super admin, with a reason, never by the agency, and
+    logged; a change applies to loans whose gate has not opened yet. Global scope is OFAC''s alone (S28). This
+    replaces the earlier recommendation (loan scope only), because S57 lets payouts go early "on an agency''s
+    request" and audit A2 kept the agency setting.'
+- - O54
+  - With all policies confirmed switched off (agency setting or waiver), all documents collected still holds the
+    payouts until every binder and invoice is in (S30). So the switch only skips the comparison; it does not let
+    an agency that won't send binders before payment be paid early, which was BR-0065's reason for the setting.
+    Should switching off all policies confirmed also release the document wait, or do documents always gate?
+  - Switches and waivers
+  - 'Draft: documents always gate (S30); the setting skips only the comparison, and BR-0065''s "paid on time"
+    reason is dropped. The alternative is one switch over both conditions, as BR-0065''s binder check had it.'
+- - O55
+  - Which agencies start with all policies confirmed off? BR-0065 started existing agencies off, except the two
+    already uploading, and new agencies on.
+  - Switches and waivers
+  - 'Draft: every agency on, as S30''s reasoning implies; an agency is set off only on its request. Data gap: which
+    agencies would wait, and how long their binders take today (not queried).'
+- - O56
+  - Which field marks a loan ended (S61)?
+  - Ending a loan
+  - 'Draft: today''s applications.ended_at and ended_reason (migration 0286), with ended_by and a note, and status
+    cancelled; end_application stays the one writer, widened from pricing to a signed loan with no approved payout
+    order. Set once, never cleared; nothing leaves it. Ended is a fact on the loan, like acceptance (S23), not a
+    fourth stage: the loan keeps the stage it reached and shows "Ended". Reasons: price_lapsed (today),
+    agency_declined, insured_withdrew, down_payment_not_repaid, policy_not_bound, pfa_unacceptable, replaced, ops;
+    each maps to one funding-record closed_reason. Funded loans never set it (O58). Alternative: a terminal Ended
+    stage.'
+- - O57
+  - Who may void a signed loan, and up to when?
+  - Ending a loan
+  - 'Draft: a Bridgeline super admin, with a reason, from the insured''s signature until the first payout order is
+    approved. With orders created but none approved, ops first cancels every order in Modern Treasury. The agency
+    and the insured ask; they never void. Today there is no void after the insured signs, only delete with a super
+    admin override (BRI-359).'
+- - O58
+  - Can a loan be voided once any payout order is approved, or once it is Funded?
+  - Ending a loan
+  - 'Draft: never. Premium has left or is leaving, so the loan goes on to Funded and ends through servicing (payoff,
+    or the cancellation flow, which recovers unearned premium). Those closures do not set the ended marker.'
+- - O59
+  - The money on a loan voided before funding. A settled down payment; the warehouse draw; the NLS loan.
+  - Ending a loan
+  - 'Draft: the down payment is refunded in full by ACH to the account it came from, within DEC-0005''s 20 days
+    (an agency-collected one is the agency''s to refund). The draw stays in Modern Treasury with an urgent alert,
+    since nothing goes back to the warehouse for now (S42); this is the case most likely to force S42''s return
+    path. NLS: ops voids the loan by hand (NLS changes are ask-first).'
+- - O60
+  - A loan voided before funding after its NOPFAs went (day 25 passed). The insurer was told we finance a policy we
+    will never pay. Do we tell the insurer the PFA is void, and how?
+  - Ending a loan
+  - 'Open, legal: for counsel. Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
+    premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
+    email to the same parties (S54).'
+- - O61
+  - Delete after the insured signs. BR-0032 keeps everything about a live loan; today a super admin can still
+    delete a signed application while no money moved (BRI-359, Grant's missed-policy case).
+  - Ending a loan
+  - 'Draft: retire the override. Delete only while no agreement on the application carries the insured''s
+    signature; after that, void (O57) with reason replaced, which also stops the reminders the override was built
+    to stop. Grant''s call, since the override is his.'
 todo:
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches

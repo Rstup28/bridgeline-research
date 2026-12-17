@@ -23,15 +23,19 @@ objects:
   condition: One fact the gate reads, true, false or waived; one SQL function each, re-run by a trigger on the
     facts it reads and by the sweeper (S21, S27).
   status: true, false or waived, for a condition. Waived is an override recorded with who and why.
-  switch: Turns a condition on or off; while off its gate does not read it. Scope (global, agency, loan) is
-    phase 1 work (O52). Three gate 4 conditions get one (S57); today only the binder check has an agency setting
-    (BR-0065), which S57 replaces.
+  switch: Turns a condition on or off; while off its gate does not read it. Three gate 4 conditions get one
+    (S57) and OFAC has one (S28). Scope, default and who turns each is drafted under `switches` (O52); nothing of
+    BR-0065's agency setting or waivers is built today (ipf-portal PR 606 drafts both, unmerged).
   waiver: Lets one loan through a condition that is false. Waivers are left out of the proper-path cards.
   trigger: The event that sets a condition or meets a milestone.
   action: What the system or a person does when a trigger fires.
   resolution_case: A condition that is false (or stalled) before its milestone; it has a resolution path.
   error_case: A condition a met milestone relied on turns false afterwards (E1 to E11 proper, E12 to E19 under a
     waiver); see cards.yaml flow.E.
+  ended: A loan that will not fund. A fact on the loan, like acceptance, not a stage (draft, O56); see `endings`.
+  void: To end a loan that has been signed, before any premium leaves; the records stay. Also, for a PFA nobody
+    has signed, to withdraw it and send a new one (BR-0040), which does not end the loan.
+  delete: To remove a loan's rows. Only before the insured signs (draft, O61; BR-0032).
 
 stages:
   - id: signing
@@ -45,9 +49,18 @@ stages:
   - id: funded
     from: milestone 6 met (every payout completed, S51)
     until: out of this flow (servicing)
+    in_this_flow: milestone 6's reaction (status Funded, activity, Slack, the NOPFA trigger), a payout returned
+      after completion (E9), a payout paid twice or high (E10); everything after is servicing
+    ends_by: servicing only (payoff, the cancellation flow); never voided or deleted (draft, O58)
     status: tripp
 
 facts_outside_gates:
+  - id: ended
+    what: The loan will not fund (S61). Set once, never cleared, by one writer; every gate, clock and request reads
+      it first (gate 4, the day-25 NOPFA trigger, the document request, the down payment reminders)
+    field: "applications.ended_at, ended_reason, ended_by, with status cancelled (draft, O56): today's columns from
+      0286, written only by end_application, widened to signed loans"
+    status: draft
   - id: accepted
     what: The PFA is accepted (agreements.accepted_at), at the later of the down payment settling and
       countersignature; Notice of Acceptance and agreement-complete email then (S4, S12)
@@ -135,7 +148,11 @@ gates:
         status: tripp
 
 record_statuses:
-  payout: [planned, sent, approved, completed, failed, denied]   # gross today marks the whole record failed; S51 changes it
+  # The full list today's table allows (0284). voided: a planned payout dropped (no order); cancelled: ops cancelled
+  # an order in Modern Treasury before approval (how a void clears orders, O57); returned or reversed after
+  # completion is E9. Gross today marks the whole record failed; S51 changes it.
+  payout: [planned, sent, approved, completed, voided, denied, failed, cancelled, returned, reversed]
+  funding_record_closed_reason: [down_payment_returned, not_countersigned, agreement_declined, agreement_resent, policy_cancelled, ops]   # today (0284); each ended_reason maps to one (O56)
   nopfa: [pending, held, submitted, sent, returned]               # sent only on the mailing vendor's confirmation (S52)
   loan_stage: [signing, executed, funded]
 
@@ -149,6 +166,95 @@ notices:
     resend_when: a policy number or the carrier changes; nothing else (S55)
     alerts: from day 20 (S54); escalation day 27 (draft)
     holds: [carrier match unconfirmed (S59), required field missing, Lloyd's recipient (O51)]
+
+# O52, draft. Two layers for the conditions that can be relaxed: an agency setting (every loan of one agency) and
+# a waiver (one loan). Both are set by a Bridgeline super admin only, with a reason, never by the agency (BR-0065),
+# and logged as activity. An agency setting off means its gate does not read the condition for that agency's loans;
+# the condition is still computed and shown. A waiver sets one loan's condition to waived. A change applies to every
+# loan whose gate has not yet opened; a met milestone stays met (S49). Global scope is OFAC's alone.
+switches:
+  - condition: down_payment_settled
+    agency_setting: none, draft (every loan of an agency paid before its insured's money is in is a credit
+      decision, not a setting; an agency that collects the down payment itself already goes by attestation, W4)
+    loan_waiver: W1, super admin with a reason (BR-0065)
+    default: on
+    status: draft
+  - condition: warehouse_draw_settled
+    agency_setting: none, draft (the draw is the lender's money, not the agency's choice)
+    loan_waiver: W2, super admin with a reason, only once the draw is initiated (BR-0065)
+    default: on
+    status: draft
+  - condition: all_policies_confirmed
+    agency_setting: "yes: replaces BR-0065's reconciliation setting (PR 606 drafts it as features.recon_gates_payout).
+      While off, binders and invoices are still read and compared and holds still go to ops (BR-0065); only the
+      payout stops waiting, and the agency enters every amount (S58)"
+    loan_waiver: W3, super admin with a reason
+    default: on for every agency added from now; existing agencies O55
+    status: draft
+  - condition: all_documents_collected
+    agency_setting: none (S30)
+    loan_waiver: none (S30); but see O54, since switching off all policies confirmed releases nothing while this waits
+    default: on, always
+    status: draft
+  - {condition: agency_countersigned, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
+  - {condition: payouts_confirmed, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
+  - {condition: payee_accounts_verified, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
+  - condition: ofac_screening_clear
+    global_setting: off (S28, S56); a super admin turns it on when a lender requires it
+    agency_setting: none
+    loan_waiver: none (a flagged screen is cleared by compliance, not waived)
+    default: off
+    status: tripp (deferred)
+
+# Void and delete at each point of the loan's life (draft, O56 to O61). Signing is Grant's domain; its rows record
+# today and what this design assumes from it.
+endings:
+  - at: Signing, no insured signature on any agreement
+    delete: allowed (the agent for its own, an agency admin, a super admin; today)
+    void: void the PFA and send a new one (agent's Withdraw PFA, void_agreement_to_ready; BR-0040), back to pricing,
+      not an ending. An application can also be ended at pricing (end_application, price_lapsed; today)
+    status: draft+today (Grant's session)
+  - at: Signing, the insured signed, not countersigned
+    delete: never (an NLS loan exists from the insured's signature; BR-0032). Today a super admin can override
+      while no money moved (BRI-359); O61 retires it
+    void: a super admin, with a reason. Why it happens - the agency declines to countersign (E1), the PFA is
+      replaced (a missed policy), the down payment is not paid (DEC-0015's day-10 decision), BR-0046's 30 days
+    actions: SignWell document cancelled; the loan marked ended; the funding record (if a draw was requested)
+      closed; a settled down payment refunded (O59); NLS loan voided by hand; reminders stop
+    status: draft (Grant's session)
+  - at: Executed, no payout order (milestone 4 not met)
+    delete: never
+    void: a super admin, with a reason (O57). Why it happens - a policy not bound or cancelled before funding (E11),
+      the down payment returned and not paid again (O7), the PFA found unacceptable within 3 working days of
+      countersignature (BR-0040, DEC-0018), the loan replaced by a new application
+    actions: the loan marked ended (O56); planned payouts voided and the funding record closed with the matching
+      reason; a settled down payment refunded in full (O59); the draw stays in Modern Treasury with an urgent alert
+      (S42, O59); NLS loan voided by hand; no NOPFA if none was sent (S61), and O60 if one was; the insured and the
+      agency told (copy, phase 4); acceptance stays recorded (S5)
+    status: draft
+  - at: Executed, payout orders created, none approved (milestone 4 met, 5 not)
+    delete: never
+    void: as above, once ops has cancelled every order in Modern Treasury (payout status cancelled); an order that
+      cannot be cancelled moves the loan to the next row (O57)
+    status: draft
+  - at: Executed, any payout order approved or completed
+    delete: never
+    void: never; premium has left or is leaving. The loan goes on to Funded and ends through the cancellation flow
+      (O58)
+    status: draft
+  - at: Funded
+    delete: never
+    void: never; it ends through servicing (payoff, the cancellation flow), which does not set the ended marker (O58)
+    status: draft
+
+# Every move between stages, and the terminal states.
+transitions:
+  - {from: signing, to: executed, by: milestone 3, status: tripp}
+  - {from: executed, to: funded, by: milestone 6, status: tripp}
+  - {from: signing, to: ended, by: delete or end before the insured signs (today), or void after (super admin), status: draft}
+  - {from: executed, to: ended, by: void while no payout order is approved (O57), status: draft}
+  - {from: funded, to: servicing, by: out of this flow, status: tripp}
+  - {from: ended, to: nothing, by: "terminal: nothing leaves it (as end_application today); a new application is the way back", status: draft}
 
 # Every place the flow waits on a person. Phase 2 checks each has a resolution path, and that every ops hold has
 # a screen to act from (ui: exists | partial | none | tbd).
@@ -165,10 +271,15 @@ holds:
   - {where: nopfa, who: ops, what: confirm an unconfirmed carrier match, review and edit the NOPFA fields, approve it, ui: none, note: S59; Match review exists for the match only}
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
+  - {where: switches, who: ops, what: set an agency's setting or waive one loan's condition, with a reason, ui: none, note: O52; PR 606 drafts record_gate_override}
+  - {where: endings, who: ops, what: void a signed loan, with a reason, ui: none, note: "O57; today only delete exists, with a signed override (BRI-359)"}
+  - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury before a void, ui: exists (Modern Treasury)}
+  - {where: endings, who: ops, what: void the loan in NLS, ui: none, note: by hand in NLS today}
+  - {where: endings, who: ops, what: refund a settled down payment on an ended loan, ui: none, note: O59}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
-  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: next}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O61)}
   - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
   - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}

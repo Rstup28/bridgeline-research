@@ -67,8 +67,9 @@ flow:
   - - Switch
     - 4
     - obj
-    - Turns one condition on or off for every loan. While off, its gate does not read it, so it never blocks (OFAC
-      screening starts off, S28). Different from a waiver, which lets one loan past one condition.
+    - 'Turns one condition off for many loans: for every loan (OFAC screening starts off, S28), or for one agency''s
+      loans (all policies confirmed, O52). While off, its gate does not read it, so it never blocks. Only a Bridgeline
+      super admin turns one. Different from a waiver, which lets one loan past one condition.'
   - - Waiver
     - 5
     - obj
@@ -88,6 +89,12 @@ flow:
     - lang
     - A condition is false and its gate has not opened, so the loan waits. Nothing past the gate has happened, so
       nothing has to be undone.
+  - - Void and delete
+    - 0
+    - lang
+    - 'To void is to end a signed loan before any premium leaves; it is marked ended and every record stays. To delete
+      is to remove the rows, allowed only while nobody has signed. Ended is a fact on the loan, like acceptance, not a
+      stage (O56).'
   - - Error case
     - 0
     - lang
@@ -438,7 +445,226 @@ cards:
     - []
     - []
     - []
+  - - ''
+    - Switches and waivers
+    - 'Every gate 4 condition: whether it can be relaxed, for one agency or one loan, and by whom (O52, draft)'
+    - []
+    - []
+    - []
+    - []
+  - - ''
+    - Ending a loan
+    - 'Void and delete at each point of the loan''s life, and the field that marks a loan ended (S61; O56 to O61, draft)'
+    - []
+    - []
+    - []
+    - []
   TREES:
+    Switches and waivers:
+      kind: q
+      t: Which condition?
+      kids:
+      - kind: br
+        t: Down payment settled
+        trig: 'agency setting: none. One-loan waiver: W1'
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - A super admin waives it on one loan, with a reason; the payouts can go before the insured's money is in
+              (BR-0065)
+            - tripp+notbuilt
+          - - 'No agency setting: paying every loan of an agency before its down payment settles is a credit decision,
+              not a setting (O52)'
+            - draft
+          kids: []
+      - kind: br
+        t: Warehouse draw settled
+        trig: 'agency setting: none. One-loan waiver: W2, once the draw is initiated'
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - A super admin waives it on one loan, with a reason; the payouts go from the operating account while the
+              draw is in flight, and a draw that then fails stays in the ops queue (BR-0065)
+            - tripp+notbuilt
+          - - 'No agency setting: the draw is the lender''s money (O52)'
+            - draft
+          kids: []
+      - kind: br
+        t: All policies confirmed
+        trig: 'agency setting: yes, default on (O55). One-loan waiver: W3'
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - The agency setting replaces BR-0065's reconciliation setting (S57); ipf-portal PR 606 drafts it as
+              <code>features.recon_gates_payout</code>, unmerged
+            - draft+notbuilt
+          - - 'While off: binders and invoices are still read and compared, and holds still go to ops; only the payout
+              stops waiting (BR-0065)'
+            - draft+notbuilt
+          - - The agency enters every payout amount, since no confirmed figure exists (S58)
+            - tripp+notbuilt
+          - - All documents collected still waits for every binder and invoice (S30), so this skips the comparison
+              only (O54)
+            - open
+          kids: []
+      - kind: br
+        t: The other four
+        trig: all documents collected, agency countersigned, payouts confirmed, payee accounts verified
+        st: tripp
+        cls: 'no'
+        kids:
+        - kind: act
+          items:
+          - - 'No setting and no waiver: the documents always gate (S30); countersignature, the payouts'' confirmation
+              and verified accounts protect against paying without a contract, to nobody, or to the wrong account
+              (BR-0065)'
+            - tripp
+          kids: []
+      - kind: br
+        t: OFAC screening clear
+        trig: 'global setting: off (S28, S56)'
+        st: tripp+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - A super admin turns it on for every loan when a lender requires it; a flagged screen is cleared by
+              compliance, never waived
+            - tripp+notbuilt
+          kids: []
+    Ending a loan:
+    - kind: q
+      t: Where is the loan?
+      kids:
+      - kind: br
+        t: Signing, nobody has signed
+        trig: no agreement on the application carries the insured's signature
+        st: draft+today
+        cls: 'yes'
+        kids:
+        - kind: act
+          items:
+          - - 'Delete: allowed, for the agent''s own, an agency admin or a super admin (today)'
+            - draft+today
+          - - 'Void the PFA and send a new one: the agent''s Withdraw PFA, back to pricing (BR-0040,
+              <code>void_agreement_to_ready</code>); this does not end the loan'
+            - draft+today
+          - - An application at pricing can be ended (<code>end_application</code>, a lapsed API price; today)
+            - draft+today
+          kids: []
+      - kind: br
+        t: Signing, the insured signed
+        trig: the insured signed; the agency has not countersigned. An NLS loan exists from the insured's signature
+        st: draft+change
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - 'Delete: never (BR-0032). Today a super admin can override while no money moved (BRI-359); retired
+              (O61)'
+            - draft+change
+          - - 'Void: a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the PFA is
+              replaced, the down payment never comes (DEC-0015), BR-0046''s 30 days'
+            - draft+notbuilt
+          - - 'The same actions as a void in Executed, plus: the SignWell document cancelled. Signing is Grant''s
+              session; this row records what the design assumes'
+            - draft+notbuilt
+          kids: []
+      - kind: br
+        t: Executed, no payout order
+        trig: countersigned; gate 4 has not opened (milestone 4 not met)
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - 'Delete: never'
+            - draft
+          - - 'Void: a super admin, with a reason (O57). Why: a policy not bound or cancelled before funding (E11),
+              the down payment returned and not paid again (O7), the PFA found unacceptable within 3 working days
+              (BR-0040, DEC-0018), the loan replaced by a new application'
+            - draft+notbuilt
+          - - The loan marked ended, once, by one writer (O56); gate 4, the day-25 NOPFA trigger, the document
+              request and the down payment reminders all stop reading it
+            - draft+change
+          - - Planned payouts voided; the funding record closed with the matching reason
+            - draft+today
+          - - A settled down payment refunded in full, within 20 days (O59)
+            - draft+notbuilt
+          - - The draw stays in Modern Treasury, with an urgent alert (S42, O59)
+            - draft
+          - - 'NLS: ops voids the loan by hand'
+            - draft+today
+          - - No NOPFA if none was sent (S61); if one was, O60
+            - tripp+change
+          - - The insured and the agency told the loan is void (copy in phase 4); the acceptance stays recorded (S5)
+            - draft+notbuilt
+          kids: []
+      - kind: br
+        t: Executed, orders created, none approved
+        trig: milestone 4 met, milestone 5 not
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - Ops cancels every order in Modern Treasury (payout status <code>cancelled</code>), then the void runs as
+              above (O57)
+            - draft+notbuilt
+          - - An order that can no longer be cancelled moves the loan to the next branch
+            - draft
+          kids: []
+      - kind: br
+        t: Executed, an order approved or paid
+        trig: any payout order approved (milestone 5 met for that payout) or completed
+        st: draft
+        cls: err
+        kids:
+        - kind: act
+          items:
+          - - 'Never voided or deleted: premium has left or is leaving. The loan goes on to Funded and ends through
+              the cancellation flow, which recovers unearned premium (O58)'
+            - draft
+          kids: []
+      - kind: br
+        t: Funded
+        trig: milestone 6 met
+        st: draft
+        cls: err
+        kids:
+        - kind: act
+          items:
+          - - Never voided or deleted. It ends through servicing (payoff, the cancellation flow), which does not set
+              the ended marker (O58)
+            - draft
+          kids: []
+    - kind: q
+      t: The ended marker (S61)
+      kids:
+      - kind: br
+        t: Set
+        trig: a void, or <code>end_application</code> at pricing (a delete removes the loan, so it sets nothing)
+        st: draft+change
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - '<code>applications.ended_at</code>, <code>ended_reason</code>, who and a note, with status
+              <code>cancelled</code>: today''s columns (0286), widened to signed loans (O56)'
+            - draft+change
+          - - 'Reasons: <code>price_lapsed</code> (today), <code>agency_declined</code>, <code>insured_withdrew</code>,
+              <code>down_payment_not_repaid</code>, <code>policy_not_bound</code>, <code>pfa_unacceptable</code>,
+              <code>replaced</code>, <code>ops</code>; each maps to one funding-record closed reason'
+            - draft+change
+          - - Written once, never cleared, nothing leaves it; the loan keeps the stage it reached and shows "Ended"
+            - draft
+          kids: []
     NOPFAs sent:
     - kind: q
       t: Which comes first?
@@ -1247,6 +1473,31 @@ cards:
           kids: []
         cls: ''
   TREE_NOTES:
+    Switches and waivers:
+    - '<b>Two layers (O52).</b> An agency setting turns a condition off for every loan of one agency; a waiver lets
+      one loan past one condition. The gate does not read a condition that is off; the condition is still computed
+      and shown, so ops can see what the loan went past.'
+    - <b>Only Bridgeline turns them.</b> A super admin, with a reason, logged as activity; never the agency
+      (BR-0065). An agency asks, by email or from its screen once there is one.
+    - <b>What a change reaches.</b> Every loan whose gate has not opened yet. A milestone already met stays met
+      (S49), so turning a setting back on never recalls an order.
+    - <b>Today.</b> Nothing of BR-0065's agency setting or its waivers is built. ipf-portal PR 606 (unmerged)
+      drafts <code>record_gate_override</code> (the binder waiver on the loan, the down payment and draw waivers on
+      the live funding record) and seeds the agency setting.
+    Ending a loan:
+    - <b>Three words.</b> <i>Delete</i> removes the rows, and is allowed only while nobody has signed. <i>Void</i>
+      ends a signed loan before any premium leaves; every record stays (BR-0032). <i>Void the PFA</i>, for one nobody
+      signed, withdraws it so a new one can be sent, and does not end the loan.
+    - <b>The cut-off is the first approved payout order (O57, O58).</b> Until then nothing has left Modern
+      Treasury that ops cannot cancel. After it, the loan funds and ends the way any funded loan ends.
+    - <b>Ended is a fact, not a stage (O56).</b> As with acceptance (S23), the stages stay Signing, Executed and
+      Funded. Every gate, clock and request reads <i>not ended</i> first, which answers O24 and gives S61 its field.
+    - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the
+      insurer. A void before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an
+      insurer that already has our NOPFA is O60.
+    - <b>Today.</b> After the insured signs there is no void, only delete with a super admin override (BRI-359),
+      and the NLS loan is voided by hand. The funding record can be closed from the Payouts card
+      (<code>close_disbursement_outbox</code>), which is the piece a void reuses.
     NOPFAs sent:
     - <b>Two triggers, one batch (S41).</b> Whichever comes first sends every insurer's notice; the other then does
       nothing. On the Funded path the policy numbers are real; on the day-25 path a policy whose binder has not
