@@ -643,6 +643,20 @@ open:
   - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
+- - O75
+  - 'A gate 4 checklist for the agency and for ops: one row per condition with its status, what it waits on, the plain
+    reason and the action, read from loan_conditions. Does it become the frame of the agency''s signed-loan page,
+    replacing the Confirm your payout panel (its upload, pick and confirm actions becoming rows), and the centre of the
+    admin Payouts card?'
+  - Ops holds and their screens
+  - 'Recommend: yes, one component for both audiences, each seeing only what it may; designed with the
+    experience-review skill (T17) and judged on a Vercel preview.'
+- - O76
+  - 'Which waivers can an agency request from the checklist? S75 keeps the waiver itself with a Bridgeline super admin.'
+  - Ops holds and their screens
+  - 'Recommend: all documents collected and all policies confirmed only (W3), with a reason; the request is an ops
+    hold (H34) and the agency is told the answer. Not the down payment or the draw (W1, W2): a credit decision we would
+    always refuse.'
 - - O68
   - 'E1 (the agency declines to countersign after the insured paid) is, like E2, a resolution case of milestone 3, not an
     error case: no milestone relied on it. Drop the E1 marker as S47 dropped E2, and treat a decline in SignWell after
@@ -656,6 +670,16 @@ open:
   - Error cases
   - 'Deferred to the endorsement and return premium flow (S95). Never pay an insolvent carrier meanwhile.'
 todo:
+- - T16
+  - 'Update ipf-portal PR 606''s loan_conditions so each row carries waiting_on, detail (per policy or payee), action
+    and agency visibility, computed by the condition functions, not re-derived by each screen. Phase 5.'
+  - Ops holds and their screens
+- - T17
+  - 'Build the experience-review skill in ipf-portal, one method for two audiences (ops, agency): an action inventory
+    from today''s code plus the planned changes in model.yaml and decisions.yaml, each row tagged Today, Change, New or
+    Removed; grouping by job; two or three layouts as /dev/ui stories judged by bridgeline-standard, then reviewed on a
+    Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75). Re-run as each PR merges.'
+  - Ops holds and their screens
 - - T15
   - 'Flag the PFA expiry rule (S82, S83) to Grant in the PR that builds it, and in the signing-session
     hand-off: today''s code has other clocks (finance links expire 7 days after pricing; the API price check stops at
