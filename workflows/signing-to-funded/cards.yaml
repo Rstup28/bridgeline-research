@@ -68,7 +68,7 @@ flow:
     - 4
     - obj
     - 'Turns one condition off for many loans: for every loan (OFAC screening starts off, S28), or for one agency''s
-      loans (all policies confirmed, O52). While off, its gate does not read it, so it never blocks. Only a Bridgeline
+      loans (all policies confirmed and all documents collected, S75, S76). While off, its gate does not read it, so it never blocks. Only a Bridgeline
       super admin turns one. Different from a waiver, which lets one loan past one condition.'
   - - Waiver
     - 5
@@ -95,7 +95,7 @@ flow:
     - 'One act under two names (S66): the loan is ended with end_application, kept in the database, and drops out
       of every view and every communication. Before the down payment is submitted it is a delete; after, a cancel,
       possible until the first payout order is approved (S71). A reason is always required (S67). Ended is a fact
-      on the loan, like acceptance, not a stage (O56).'
+      on the loan, like acceptance, not a stage (S77).'
   - - Error case
     - 0
     - lang
@@ -448,14 +448,14 @@ cards:
     - []
   - - ''
     - Switches and waivers
-    - 'Every gate 4 condition: whether it can be relaxed, for one agency or one loan, and by whom (O52, draft)'
+    - 'Every gate 4 condition: whether it can be relaxed, for one agency or one loan, and by whom (S75, S76)'
     - []
     - []
     - []
     - []
   - - ''
     - Ending a loan
-    - 'Void and delete at each point of the loan''s life, and the field that marks a loan ended, by the last milestone met (S62; S61, O56 to O63)'
+    - 'Void and delete at each point of the loan''s life, and the field that marks a loan ended, by the last milestone met (S62; S61, S63 to S78)'
     - []
     - []
     - []
@@ -468,7 +468,7 @@ cards:
       - kind: br
         t: Down payment settled
         trig: 'agency setting: none. One-loan waiver: W1'
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
@@ -477,13 +477,13 @@ cards:
               (BR-0065)
             - tripp+notbuilt
           - - 'No agency setting: paying every loan of an agency before its down payment settles is a credit decision,
-              not a setting (O52)'
-            - draft
+              not a setting (S75)'
+            - tripp
           kids: []
       - kind: br
         t: Warehouse draw settled
         trig: 'agency setting: none. One-loan waiver: W2, once the draw is initiated'
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
@@ -491,13 +491,13 @@ cards:
           - - A super admin waives it on one loan, with a reason; the payouts go from the operating account while the
               draw is in flight, and a draw that then fails stays in the ops queue (BR-0065)
             - tripp+notbuilt
-          - - 'No agency setting: the draw is the lender''s money (O52)'
-            - draft
+          - - 'No agency setting: the draw is the lender''s money (S75)'
+            - tripp
           kids: []
       - kind: br
         t: All policies confirmed
-        trig: 'agency setting: yes, default on (O55). One-loan waiver: W3'
-        st: draft+notbuilt
+        trig: 'agency setting: yes, default on for every agency (S75). One-loan waiver: W3'
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
@@ -510,21 +510,33 @@ cards:
             - draft+notbuilt
           - - The agency enters every payout amount, since no confirmed figure exists (S58)
             - tripp+notbuilt
-          - - All documents collected still waits for every binder and invoice (S30), so this skips the comparison
-              only (O54)
-            - open
+          - - On its own this skips only the comparison; to pay before the binder, documents are turned off too (S76, O67)
+            - tripp
           kids: []
       - kind: br
-        t: The other four
-        trig: all documents collected, agency countersigned, payouts confirmed, payee accounts verified
+        t: All documents collected
+        trig: 'agency setting: yes, default on. One-loan waiver: yes (S76)'
+        st: tripp+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - An agency that won't send binders before payment can be paid; this revises S30's "in every case" (S76)
+            - tripp+notbuilt
+          - - Turning it off also turns off the comparison for policies whose documents are missing; a document that
+              did arrive is still compared (O67)
+            - draft+notbuilt
+          kids: []
+      - kind: br
+        t: The other three
+        trig: agency countersigned, payouts confirmed, payee accounts verified
         st: tripp
         cls: 'no'
         kids:
         - kind: act
           items:
-          - - 'No setting and no waiver: the documents always gate (S30); countersignature, the payouts'' confirmation
-              and verified accounts protect against paying without a contract, to nobody, or to the wrong account
-              (BR-0065)'
+          - - 'No setting and no waiver: countersignature, the payouts'' confirmation and verified accounts protect
+              against paying without a contract, to nobody, or to the wrong account (BR-0065)'
             - tripp
           kids: []
       - kind: br
@@ -558,8 +570,8 @@ cards:
           - - 'The loan is ended, not removed: kept in the database, gone from every view, no more emails or
               notifications (S66). Today the rows are removed'
             - tripp+change
-          - - 'Void the PFA: Withdraw PFA, back to pricing (S64)'
-            - tripp+today
+          - - 'Generate new PFA: the PFA voided, back to pricing (S64, S78); today''s Withdraw PFA, renamed'
+            - tripp+change
           kids: []
       - kind: br
         t: 1 Insured signs
@@ -578,8 +590,9 @@ cards:
             - tripp+notbuilt
           - - The loan ended, not removed, as before milestone 1 (S66)
             - tripp+change
-          - - 'Withdraw PFA: back to pricing to send a corrected PFA, same popup, the NLS loan closed (O63)'
-            - draft+notbuilt
+          - - 'Generate new PFA: back to pricing to send a corrected PFA, same popup, the NLS loan closed (S78); Delete
+              is a separate button'
+            - tripp+notbuilt
           kids: []
       - kind: br
         t: 2 Down payment submitted
@@ -1490,7 +1503,7 @@ cards:
         cls: ''
   TREE_NOTES:
     Switches and waivers:
-    - '<b>Two layers (O52).</b> An agency setting turns a condition off for every loan of one agency; a waiver lets
+    - '<b>Two layers (S75).</b> An agency setting turns a condition off for every loan of one agency; a waiver lets
       one loan past one condition. The gate does not read a condition that is off; the condition is still computed
       and shown, so ops can see what the loan went past.'
     - <b>Only Bridgeline turns them.</b> A super admin, with a reason, logged as activity; never the agency
@@ -1509,9 +1522,9 @@ cards:
       a super admin.'
     - '<b>One way to end (S66).</b> A delete and a cancel both call <i>end_application</i>.
       Today, by contrast, <i>delete</i> removes the rows (one activity row records it).
-      <i>Withdraw PFA</i> voids the PFA and sends the loan back to pricing; the loan goes on. <i>end_application</i>
+      <i>Generate new PFA</i> voids the PFA and sends the loan back to pricing; the loan goes on (S78). <i>end_application</i>
       keeps the row and marks it ended (status <code>cancelled</code>, <code>ended_at</code>, <code>ended_reason</code>);
-      today it is used only for an API application at pricing whose price lapsed. The ended marker drafted in O56 is
+      today it is used only for an API application at pricing whose price lapsed. The ended marker (S77) is
       that same field, widened.'
     - <b>What ended turns off (S66, T12).</b> Every view, count, digest and sender reads the loan as live only while
       it is not ended, read directly from the loan, with no sweeper. Nothing about an ended loan reaches the agency,

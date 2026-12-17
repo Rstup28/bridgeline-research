@@ -391,6 +391,31 @@ settled:
     Treasury is fine for now. It goes back with the rest of S42''s returns, once Third Coast closes.'
   - Ending a loan
   - Tripp, 2026-12-17 (O59)
+- - S75
+  - 'The switches as drafted: all policies confirmed gets an agency setting, on by default for every agency, existing
+    ones included; down payment settled and warehouse draw settled get no agency setting; each keeps a one-loan
+    waiver (W1 to W3). Only a Bridgeline super admin turns a setting or a waiver, with a reason, logged. A change
+    applies to loans whose gate has not opened. Global scope is OFAC''s alone. Answers O52 and O55.'
+  - Switches and waivers
+  - Tripp, 2026-12-17
+- - S76
+  - 'All documents collected also gets an agency setting and a one-loan waiver, so an agency that won''t send
+    binders before payment can still be paid. This revises S30 ("in every case"): the documents gate unless
+    Bridgeline turns that off. Answers O54.'
+  - Switches and waivers
+  - Tripp, 2026-12-17
+- - S77
+  - 'The ended marker is applications.ended_at and ended_reason, widened to signed loans, with the free-text reason
+    (S67), who and when; end_application is its one writer; nothing leaves it. Ended is a fact on the loan, not a
+    stage: the loan keeps the stage it reached and shows "Ended". Answers O56.'
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S78
+  - 'Before milestone 2 the agency has two buttons: Generate new PFA (the current PFA voided in SignWell, the loan
+    back to pricing to send a corrected one; after milestone 1 also the NLS loan closed, same popup) and Delete
+    (S63, S65). Generate new PFA replaces the name Withdraw PFA before milestone 1 too. Answers O63.'
+  - Ending a loan
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -502,41 +527,6 @@ open:
   - Same-day ACH and CCD for borrower debits.
   - Payment processing
   - Logged as TD-0046 and TD-0047; confirm with Modern Treasury first.
-- - O52
-  - For each switch (S57) - global, agency or loan scope, its default, who may turn it, and whether it replaces the
-    matching waiver in BR-0065 (down payment, draw, binder) or sits beside it.
-  - Switches and waivers
-  - 'Draft (model.yaml, switches): two layers, as BR-0065 and ipf-portal PR 606 already have them. An agency setting
-    exists only for all policies confirmed (it replaces BR-0065''s reconciliation setting), default on; down
-    payment settled and warehouse draw settled get no agency setting. Each of the three keeps a one-loan waiver
-    (W1, W2, W3). Both layers are set only by a Bridgeline super admin, with a reason, never by the agency, and
-    logged; a change applies to loans whose gate has not opened yet. Global scope is OFAC''s alone (S28). This
-    replaces the earlier recommendation (loan scope only), because S57 lets payouts go early "on an agency''s
-    request" and audit A2 kept the agency setting.'
-- - O54
-  - With all policies confirmed switched off (agency setting or waiver), all documents collected still holds the
-    payouts until every binder and invoice is in (S30). So the switch only skips the comparison; it does not let
-    an agency that won't send binders before payment be paid early, which was BR-0065's reason for the setting.
-    Should switching off all policies confirmed also release the document wait, or do documents always gate?
-  - Switches and waivers
-  - 'Draft: documents always gate (S30); the setting skips only the comparison, and BR-0065''s "paid on time"
-    reason is dropped. The alternative is one switch over both conditions, as BR-0065''s binder check had it.'
-- - O55
-  - Which agencies start with all policies confirmed off? BR-0065 started existing agencies off, except the two
-    already uploading, and new agencies on.
-  - Switches and waivers
-  - 'Draft: every agency on, as S30''s reasoning implies; an agency is set off only on its request. Data gap: which
-    agencies would wait, and how long their binders take today (not queried).'
-- - O56
-  - Which field marks a loan ended (S61)?
-  - Ending a loan
-  - 'Draft: today''s applications.ended_at and ended_reason (migration 0286), with ended_by and a note, and status
-    cancelled; end_application stays the one writer, widened from pricing to a signed loan with no approved payout
-    order. Set once, never cleared; nothing leaves it. Ended is a fact on the loan, like acceptance (S23), not a
-    fourth stage: the loan keeps the stage it reached and shows "Ended". The reason is the
-    free text S67 requires (price_lapsed stays for the API''s own ending), with who and at which milestone; the
-    funding record is closed with reason ops, the text carried over. Funded loans never set it (S71). Alternative: a terminal Ended
-    stage. Under S66 it is what every ending writes, so it is the one marker every view and sender reads.'
 - - O66
   - 'After milestone 3 the PFA can be accepted (S12) and the Notice of Acceptance sent. S69 lets the agency cancel an
     accepted PFA without the insured asking. Is that within our rights, given the insured signed and paid?'
@@ -546,21 +536,21 @@ open:
     insured asked for, or agreed to, this cancellation"), recorded as an attestation with the reason (as the
     missing-policy attestation is today); a Bridgeline admin cancelling records the same. Before acceptance, no
     attestation.'
+- - O67
+  - 'With all documents collected off but all policies confirmed on, a policy financed off a quote still cannot be
+    confirmed without its binder, so the payouts still wait. Should turning documents off also turn off the
+    comparison for the policies whose documents are missing?'
+  - Switches and waivers
+  - 'Recommend: yes, they go together. Turning documents off (setting or waiver) also turns policies off for any
+    policy with a missing document; a policy whose documents did arrive is still compared. That is BR-0065''s one
+    binder check, in the new conditions.'
 - - O60
   - A loan voided before funding after its NOPFAs went (day 25 passed). The insurer was told we finance a policy we
     will never pay. Do we tell the insurer the PFA is void, and how?
   - Ending a loan
-  - 'Open, legal: for counsel. Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
+  - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
-- - O63
-  - 'Between milestones 1 and 2, should there be a void besides delete: withdraw the signed PFA and go back to
-    pricing, to correct it and send a new one?'
-  - Ending a loan
-  - 'Recommend yes, as the same Withdraw PFA used before milestone 1, with the same popup. Delete is for a deal that
-    is dead; withdraw is for one that needs a corrected PFA (Grant''s missed-policy case, where today the agency
-    starts a new application). It closes the NLS loan too; the next signature originates a new one, with a new loan
-    number. The signed PFA stays as history on the superseded agreement, as a declined one does today.'
 todo:
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
@@ -631,4 +621,9 @@ retired:
 - [O59, Settled as S74]
 - [O64, Settled as S72]
 - [O65, Settled as S73]
+- [O52, Settled as S75]
+- [O54, Settled as S76]
+- [O55, Settled as S75]
+- [O56, Settled as S77]
+- [O63, Settled as S78]
 - [O61, 'Replaced by S65: delete stays allowed after the insured signs; how its rows are kept is O62']
