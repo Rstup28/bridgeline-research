@@ -6,7 +6,9 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 
 ## Proposed
 
-Nothing.
+- **BR-0080** The payouts wait on eight conditions read live at gate 4; each payout is paid, failed or replaced on its own, and the loan is Funded when every payout is completed. Stages: no action yet. `rules/funding.md`
+- **BR-0081** A down payment returned after countersignature and before any payout keeps the funding record and the draw; the insured pays again to have the PFA accepted. Stages: no action yet. `rules/funding.md`
+- **BR-0082** Every insurer's NOPFA is sent at once, at the earlier of the loan becoming Funded and day 25 after countersignature; sent means the mailing vendor confirmed it; it is resent only for a new policy number or carrier. Stages: no action yet. `rules/funding.md`
 
 ## Deferred to other workstreams
 
@@ -31,3 +33,5 @@ Nothing.
 - **OQ-0020** How should the deadlines for signing the PFA and clearing the down payment be tied to the policy start date? Stages: no action yet.
 - **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Stages: servicing.
 - **OQ-0028** How does BR-0078 apply when return premium reaches a loan already cancelled (accelerated)? Stages: servicing.
+- **OQ-0029** Must we screen insureds and payees against OFAC's lists, and when? Stages: no action yet.
+- **OQ-0030** Lloyd's: who receives the NOPFA by mail? Stages: no action yet.

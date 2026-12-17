@@ -1,0 +1,444 @@
+# The workflow's decision log. settled: [id, decision, applies to, source]. open: [id, question, applies to,
+# where it stands]. todo: [id, item, applies to]. Ids S, O and T are local to this workflow, not corpus record
+# ids; where a decision changes a corpus record, the proposed record cites the S id (see map.md).
+settled:
+- - S1
+  - 'A loan passes six milestones: 1 insured signs, 2 down payment submitted, 3 agency countersigns, 4 payout orders
+    created, 5 payout orders approved, 6 payout orders paid. A milestone is a checkpoint on the loan, met when its
+    gate clears.'
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S2
+  - 'Three loan stages sit on the milestones: Signing until milestone 3; Executed after milestone 3 (the agency''s
+    countersignature alone); Funded after milestone 6. This replaces the brief''s A10 definition of Executed (countersigned
+    and down payment cleared).'
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S3
+  - 'The Notice of Acceptance and the acceptance email go at acceptance (S12: the later of the down payment settling
+    and countersignature), not at countersignature.'
+  - Down payment settles
+  - Tripp, 2026-12-16
+- - S4
+  - The PFA's acceptance is recorded as a timestamp, <code>agreements.accepted_at</code>, not as a new agreement
+    status.
+  - Down payment settles
+  - Tripp, 2026-12-16
+- - S5
+  - 'Once set, an acceptance is never withdrawn: <code>accepted_at</code> stays and the record is locked, and no
+    email withdraws it.'
+  - Down payment settles
+  - Tripp, 2026-12-16
+- - S6
+  - 'A down payment returned after countersignature and before any payout: the down payment record is marked failed;
+    the insured and the agency are emailed that it was returned and the insured must pay again on the payment portal;
+    NLS goes back to status 21; the warehouse draw stays in Modern Treasury.'
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16
+- - S7
+  - The same actions apply whether the return arrives before or after acceptance. The two stay separate branches
+    for now.
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16
+- - S8
+  - 'A down payment returned after a payout went out (E3): an urgent alert to ops.'
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16 (as today)
+- - S9
+  - The agency review is cut for now.
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S11
+  - The down payment is also reversed in NLS (TC 503), whether the return arrives before or after acceptance.
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16 (as today)
+- - S12
+  - 'The PFA is accepted when both hold: the down payment settled and the agency countersigned. Whichever happens
+    last triggers the acceptance.'
+  - Down payment settles
+  - Tripp, 2026-12-16
+- - S13
+  - 'After a down payment is returned (no payout yet), the daily down payment reminders to the insured restart.
+    They already do: the reminder job stops only while the down payment reads as received, and a return resets it
+    to failed.'
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16 (as today)
+- - S14
+  - 'S6 replaces decided BR-0070 (record closed, ops returns the draw, a new down payment queues a new draw): the
+    record stays live, and the insured''s new down payment uses the same draw. Written into the research corpus
+    at the end of the session; ipf-borrower''s <code>closeDrawOnBounce</code> changes to match.'
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16
+- - S15
+  - '<code>payment_order.cancelled</code> and <code>payment_order.reversed</code> on a down payment take the No
+    branch, but only when no other down payment on the agreement has succeeded or is still processing, so cancelling
+    or reversing a duplicate never touches a good payment. When they do take it, the actions are the same, except
+    that ops writes the email to the insured: "your down payment was returned" is not what happened.'
+  - 'Down payment settles: No'
+  - Tripp, 2026-12-16
+- - S21
+  - 'A gate is never stored. Each condition carries a status (true, false or waived); a gate is open when every
+    one of its conditions is true or waived, and is read from them every time. A trigger sets only its own condition.
+    Each gate has one reaction in one place (gate 4: create the payout orders), so no condition''s card checks the
+    others. An error case is a condition turning false after a milestone that relied on it was met.'
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S22
+  - 'OFAC screening of the insured and every payee is a condition of gate 4: while its switch is on (S28), no payout
+    goes out until it is clear. Not built today (T3).'
+  - 'Gate 4: payout orders created'
+  - Tripp, 2026-12-16
+- - S23
+  - '"Accepted" is not a stage. The stages stay Signing, Executed and Funded; acceptance is a fact on the agreement
+    (<code>accepted_at</code>, S4).'
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S24
+  - 'Gate 4 has eight conditions: agency countersigned; down payment settled; warehouse draw settled; all documents
+    collected; all policies confirmed; payouts confirmed; payee accounts verified; OFAC screening clear.'
+  - 'Gate 4: payout orders created'
+  - Tripp, 2026-12-16; revised 2026-12-17 (S33)
+- - S25
+  - For now, a draw that does not settle (failed, returned, cancelled or reversed, at any point) gets an urgent
+    alert to ops and nothing more. Retries, returns after settlement, a draw returned after a payout (E4) and loans
+    that get no draw are rethought when Third Coast comes on.
+  - 'Warehouse draw settles: No'
+  - Tripp, 2026-12-16
+- - S26
+  - The draw is requested when the down payment is submitted, not at countersignature. This is how it works today.
+  - Warehouse draw settles
+  - Tripp, 2026-12-16 (as today)
+- - S27
+  - 'Conditions are stored, and the database keeps them current: a <code>loan_conditions</code> table (status, set
+    at, set by, waived by and why); one SQL function per condition computes true or false from its facts; a trigger
+    on the fact tables re-runs it and writes the row only when the value changes; waived is an override the function
+    never clears; the gate is a view over the rows; the sweeper re-derives every condition and flags any that disagree.'
+  - Flow 1
+  - Tripp, 2026-12-16
+- - S28
+  - OFAC screening clear sits behind a switch, off on day 1. While off, gate 4 does not read it, so it never blocks
+    the payouts. It is not built yet (T3).
+  - 'Gate 4: payout orders created'
+  - Tripp, 2026-12-16
+- - S29
+  - The payout documents request replaces the missing-policy email for every loan, gross or split.
+  - All documents collected
+  - Tripp, 2026-12-17
+- - S30
+  - 'The payout orders wait for every document a policy needs, in every case: requiring them first lowers the chance
+    of a wrong payout.'
+  - All documents collected
+  - Tripp, 2026-12-17
+- - S31
+  - 'What each policy needs: financed off a quote: gross, the binder; split, the binder and the invoice. Financed
+    off a binder: gross, nothing; split, the invoice. A document we already hold is never asked for again.'
+  - All documents collected
+  - Tripp, 2026-12-17
+- - S32
+  - 'The invoice is a second check on the premium: on a split loan, its figures for each policy it covers are compared
+    with the financed premium and the binder''s.'
+  - All policies confirmed
+  - Tripp, 2026-12-17
+- - S33
+  - 'All documents collected, all policies confirmed, payouts confirmed and payee accounts verified are four separate
+    conditions of gate 4. None is a prerequisite of another, though on a split loan an account can be verified only
+    once its invoice is read: each says what the loan is waiting on (the agency''s uploads; the agency''s pick or
+    ops; who is paid and how much; whether each account is safe). Documents, payouts and accounts branch on gross
+    or split; documents and policies branch on what each policy was financed off.'
+  - 'Gate 4: payout orders created'
+  - Tripp, 2026-12-17
+- - S34
+  - 'A premium difference between the financed figure, the binder and the invoice is put to the agency: it sees
+    only the figures that exist and the payouts under each, and picks the right one. Three outcomes: the financed
+    premium is confirmed; a higher figure (financed too low, O31); a lower figure (financed too high, O32).'
+  - 'All policies confirmed: They differ'
+  - Tripp, 2026-12-17
+- - S35
+  - 'On a split loan the invoice owns the premium: the payouts are built from the invoice''s figures, so the split
+    cannot drift from what the billing company asks. The invoice''s premium check belongs to all policies confirmed,
+    and payouts confirmed reads the confirmed figure.'
+  - All policies confirmed
+  - Tripp, 2026-12-17
+- - S36
+  - As documents come in, each policy is reconciled on its own. Once its amount is confirmed, its payouts are shown
+    to the agency to confirm by default, prefilled and editable. One prefill function fills them from the invoice;
+    when the agency picked a figure other than the invoice's (S34), it leaves the split blank and the agency enters
+    it.
+  - All policies confirmed
+  - Tripp, 2026-12-17
+- - S37
+  - An invoice is compared on premium plus taxes and fees, leaving out the agency fee line. A full sweep over every
+    active loan tests which reconciliation logic holds before it is built (T6).
+  - All policies confirmed
+  - Tripp, 2026-12-17 (as the spec 2 brief, section 3)
+- - S38
+  - Today's binder tolerance (premium within 5% or $500) is dropped. Every comparison, binder or invoice, accepts
+    a difference of $0.01 on each line item. Today the invoice check is exact to the cent (spec 2 brief, section
+    3), so a one-cent difference goes to ops.
+  - All policies confirmed
+  - Tripp, 2026-12-17
+- - S39
+  - 'S36''s payout confirmation applies to gross loans too: the same screen, with one line.'
+  - Payouts confirmed
+  - Tripp, 2026-12-17
+- - S40
+  - There is no separate plan release. The agency's confirmation of the payouts writes them; gate 4 opening creates
+    the orders; ops approves them once, in Modern Treasury (milestone 5). Replaces today's Build and release on
+    the Payouts card. A payout the agency edited sends ops an alert; there is no approval in the portal, only in
+    Modern Treasury.
+  - Payouts confirmed
+  - Tripp, 2026-12-17
+- - S41
+  - The NOPFAs are generated and sent all at once, for every insurer on the loan, at the earlier of (a) the loan's
+    status changing to Funded (milestone 6) and (b) day 25 after countersignature (S43), not insurer by insurer
+    as each policy is confirmed. Supersedes decided BR-0073's one-per-insurer timing at the end of the session.
+  - NOPFAs sent
+  - Tripp, 2026-12-17
+- - S42
+  - 'Nothing is sent back to the warehouse for now, in any case: no returned draws, no shortfall returns (today''s
+    BP025 return included). Every return path is revisited once Third Coast closes.'
+  - Flow 1
+  - Tripp, 2026-12-17
+- - S43
+  - 'Day 25 for the NOPFAs counts from countersignature, not acceptance: 28 TAC 25.64(a) counts 30 days from receipt
+    (countersignature, TX-I-0011), which comes no later than acceptance, so this meets both it and Ins. Code 651.165(c)''s
+    31 days from acceptance.'
+  - NOPFAs sent
+  - Tripp, 2026-12-17 (as today)
+- - S44
+  - When the agency confirms a split loan's payouts, it sees its default account for its commission, with the option
+    to pick another account on file or add a new one. A different or new account is flagged to ops for review and
+    verification, and starts unverified.
+  - Payouts confirmed
+  - Tripp, 2026-12-17
+- - S45
+  - Once a payout order exists, its account cannot be changed in the portal. A payee that needs it changed contacts
+    us, and ops handles it by hand (E8).
+  - Payee accounts verified
+  - Tripp, 2026-12-17
+- - S46
+  - 'The gross payout confirmation (S39) offers the same account choice as split (S44): the agency sees its default
+    account and can pick another on file or add a new one. A different or new account is flagged to ops, starts
+    unverified, and becomes the frozen recipient account.'
+  - Payouts confirmed
+  - Tripp, 2026-12-17
+- - S47
+  - 'A down payment returned after countersignature and before any payout is a resolution case of down payment settled,
+    not an error case: gate 4 never opened. The E2 marker is dropped; the branch and its actions are unchanged.'
+  - Flow 1
+  - Tripp, 2026-12-17
+- - S48
+  - The reference section keeps only the error cases (kept current) and the waivers. The old condition table, resolution
+    cases, earlier notes and decisions-needed tables are deleted; gate 4's cards and the decision logs replace them.
+  - Flow 1
+  - Tripp, 2026-12-17
+- - S49
+  - Gate and milestone stay separate terms. A milestone is met when its gate opens, and stays met. The gate is read
+    live from its conditions, which can change afterwards; when one turns false the gate closes, but the milestone
+    does not change. That is what makes an error case.
+  - Flow 1
+  - Tripp, 2026-12-17
+- - S50
+  - 'The payout email goes at approval (milestone 5), so each payee knows its payment is on the way: gross, the
+    agency''s disbursement contact (as today); split, each billing company with its remittance advice and the agency
+    with its commission statement (today sent by hand). The wording says the payment is on its way, not that it
+    was paid.'
+  - Payout orders approved
+  - 'Tripp, 2026-12-17 (split and wording: draft, confirm)'
+- - S51
+  - A payout that fails or is returned before it completes is marked failed on its own, gross or split; it does
+    not fail the loan or its funding record (today a gross failure marks the whole record failed). A new order replaces
+    it. The loan becomes Funded when every payout is completed (milestone 6).
+  - Payout orders paid
+  - Tripp, 2026-12-17
+- - S52
+  - Each NOPFA is marked sent only when the mailing vendor confirms the piece, not when we submit it; that date
+    is written once. Which vendor event counts depends on the vendor (O49).
+  - NOPFAs sent
+  - Tripp, 2026-12-17
+- - S53
+  - Activity disbursed and the Slack completed post fire for every loan when milestone 6 is met, gross or split
+    (today gross only).
+  - Payout orders paid
+  - Tripp, 2026-12-17 (O47)
+- - S54
+  - 'Besides the mailed notice to the insurer, each NOPFA is emailed to every unique party among: the billing company,
+    the surplus lines agent, and the MGA or wholesaler. Day-25 alerts to ops start at day 20.'
+  - NOPFAs sent
+  - Tripp, 2026-12-17
+- - S55
+  - A NOPFA already sent is sent again, to the right insurer, only when (a) the identifying information changed
+    (a policy number, e.g. it went with TBD) or (b) the party it must be delivered to changed (the carrier). Any
+    other change (amounts, dates, a policy removed or cut) sends nothing.
+  - NOPFAs sent
+  - Tripp, 2026-12-17
+- - S56
+  - 'OFAC screening is deferred: nothing is built until a lender or partner tells us what it needs. The condition
+    stays defined on gate 4 with its switch off everywhere (S28), so it never blocks. A research memo (2026-12-17)
+    found the rules reach the insured as well as payees, and that liability is strict; it is kept with the workflow
+    for when a lender asks.'
+  - OFAC screening clear
+  - Tripp, 2026-12-17
+- - S10
+  - OFAC screening of the insured and every payee is its own path from countersignature. It does not gate the warehouse
+    draw.
+  - Flow 1
+  - Tripp, 2026-12-16
+open:
+- - O1
+  - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
+    so "the PFA is not accepted" is untrue there.
+  - 'Down payment settles: No, accepted'
+  - 'Recommended: "your down payment was returned; please pay it again on the payment portal", with no mention of
+    acceptance.'
+- - O2
+  - What happens beyond the alert when a down payment is returned after a payout went out (E3)? Is the loan cancelled?
+  - 'Down payment settles: No, payout'
+  - Open (G55).
+- - O3
+  - 'Keep the down payment triggers as they are today: <code>payment_order.completed</code> for Yes; <code>payment_order.returned</code>
+    and <code>payment_order.failed</code> for No?'
+  - Down payment settles
+  - 'Today''s behaviour. Recommended: keep.'
+- - O20
+  - The failure email before acceptance copies the agency and says the agreement is not accepted, and that paying
+    again on the payment portal resubmits it. Today's email goes to the insured only and says the payment failed.
+    What is the exact wording?
+  - 'Down payment settles: No, not accepted'
+  - 'A change. Recommended: write it with T1 and T2.'
+- - O7
+  - If the insured never pays again, what ends the loan? (The idle draw is revisited with Third Coast, S42.)
+  - 'Down payment settles: No'
+  - 'Proposed DEC-0015 (a person decides at day 10: chase or void) is the nearest rule.'
+- - O14
+  - When the reminders resume (S13), does the 14-day reminder window restart from the return, and what does the
+    reminder say?
+  - 'Down payment settles: No'
+  - Today they resume only within 14 days of the first down payment notice; a return after that gets no reminders.
+- - O15
+  - 'Keep the draw triggers as they are today: <code>payment_order.completed</code> for Yes; <code>failed</code>,
+    <code>returned</code>, <code>cancelled</code> or <code>reversed</code> for No?'
+  - Warehouse draw settles
+  - 'Today''s behaviour. Recommended: keep.'
+- - O24
+  - Today's gate also refuses a payout record that is closed (<code>returning</code> or <code>returned</code>, after
+    a void or decline). S24 has no such condition. Is a closed record covered by the stage (the loan is no longer
+    Executed), or does gate 4 need it?
+  - 'Gate 4: payout orders created'
+  - 'Recommended: the stage covers it; a voided or declined agreement leaves Executed, so gate 4 is never read.'
+- - O27
+  - 'A binder that differs from what was financed on something other than the premium (another carrier, other dates):
+    the agency''s pick (S34) covers amounts only. What happens?'
+  - All policies confirmed
+  - 'Open, to resolve later: the actions for every policy reconciliation failure deserve their own pass. Today ops
+    confirms by hand or waits for another binder.'
+- - O31
+  - 'Financed too low (the agency picks a higher figure): amend the PFA by a memorandum of agreement, or the agency
+    attests the insured will pay the difference in full? What does each need, and what happens to the money already
+    drawn?'
+  - 'All policies confirmed: They differ'
+  - To flesh out and pressure test later.
+- - O32
+  - 'Financed too high (the agency picks a lower figure): the payouts use the lower figure, the payment schedule
+    is amended and the insured and agency told. How is the schedule amended? (What happens to the extra drawn money
+    is revisited with Third Coast, S42.)'
+  - 'All policies confirmed: They differ'
+  - To flesh out later; not built.
+- - O37
+  - 'The resolution cases for an unverified account: a new account, one matching another payee''s (possible fraud),
+    one suspended after an ACH return, one not paid in 12 months (the last two are in the spec 2 brief and not built).
+    Each comes down to contacting the payee to confirm or reconfirm.'
+  - 'Payee accounts verified: No'
+  - To design later.
+- - O44
+  - 'After a denial, how is a new order created? Today split has Retry on the Payouts card; gross has no clean path.
+    Proposed: ops records why; a wrong amount, payee or account sets that gate 4 condition false, so the new order
+    comes when gate 4 opens again; any other reason gets a Send again that re-reads gate 4 first.'
+  - 'Payout orders approved: Denied'
+  - 'Draft: confirm.'
+- - O45
+  - NLS status 24 (performing) is written at approval today, before the money moves. Keep it at approval, or move
+    it to paid (milestone 6)?
+  - Payout orders approved
+  - 'Recommended: keep at approval for now and decide with O11 (where servicing starts), after checking what in
+    servicing reads status 24.'
+- - O46
+  - 'A payout returned after it completed (E9): what follows? Today a Problem alert, and ops sends a new order by
+    hand (nothing goes back to the warehouse, S42). The loan stays Funded (S49). If the payee or account changes,
+    the NOPFA may already name the old payee.'
+  - Payout orders paid
+  - Deferred to the error-case drill-down (Tripp, 2026-12-17).
+- - O48
+  - 'Day 25 on a loan that looks dead (the insured never paid again, the deal fell through): send every NOPFA anyway,
+    or let ops hold them?'
+  - NOPFAs sent
+  - 'Draft: ops says send them, or the record closes. Recommend sending unless the record is closed, since a late
+    notice is a breach and an unneeded one is not.'
+- - O49
+  - 'The mailing vendor and its sent event. Today LetterStream, and mailed_at comes from its mailed status. The
+    new vendor is probably Lob: which of its events marks a NOPFA sent (for certified mail, the mailing or the USPS
+    acceptance scan)?'
+  - NOPFAs sent
+  - 'Open: recommend the earliest event that proves the piece entered the mail, kept write-once, as mailed_at is
+    today.'
+- - O50
+  - 'A NOPFA returned undeliverable: what follows? Today nothing records it (LetterStream gives no returned status;
+    delivered and returned have no producer).'
+  - NOPFAs sent
+  - 'Open: depends on what the new vendor reports (O49).'
+- - O51
+  - 'Lloyd''s: who receives the NOPFA by mail? Today ops picks the service-of-suit agent when the binder names none.
+    Best practice is not settled.'
+  - NOPFAs sent
+  - 'Open: research question.'
+- - O11
+  - 'Where does servicing start: at Executed, or when the down payment settles?'
+  - Flow 1 / flow 2
+  - Open.
+- - O13
+  - Same-day ACH and CCD for borrower debits.
+  - Payment processing
+  - Logged as TD-0046 and TD-0047; confirm with Modern Treasury first.
+todo:
+- - T9
+  - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
+    the payee (account-owner name-match services, Plaid and others). Evaluate the tools; replace the phone call.'
+  - Payee accounts verified
+- - T8
+  - 'Revise TX-I-0011 in the research corpus: its premise (countersignature is also acceptance) no longer holds
+    under S12, so it must say which date 651.165(c)''s acceptance and 25.64(a)''s receipt each mean, and record
+    S43.'
+  - NOPFAs sent
+- - T7
+  - 'Design the agency''s experience end to end: uploading binders and invoices, confirming amounts, confirming
+    payees and payouts, as each loan needs. Spend real time on it once the architecture is settled; it is what agencies
+    will feel most.'
+  - Flow 1
+- - T5
+  - Extend the payout documents request to every loan, gross and split, asking only for what each policy needs (S29,
+    S31), and retire the missing-policy email (ipf-servicing <code>missing-policy-scheduler</code>).
+  - All documents collected
+- - T6
+  - 'Sweep every active loan''s financed, binder and invoice figures: refine the extraction prompt and test which
+    reconciliation logic holds across the three documents (S37, S38), before building S34.'
+  - All policies confirmed
+- - T4
+  - 'Review the alerts schedule and the communications schedule across every flow: who is told what, when, and how
+    often. Alerts are built once the gates and conditions exist (S21).'
+  - Flow 1
+- - T3
+  - 'OFAC screening: deferred (S56). Build it, its condition on gate 4 and its switch only when a lender or partner
+    requires it; the research memo is kept with the workflow.'
+  - OFAC screening clear
+- - T1
+  - Write the copy ops sends the insured (agency copied) when ops cancels a down payment order before it goes to
+    the bank (S15).
+  - 'Down payment settles: No'
+- - T2
+  - Write the copy ops sends the insured (agency copied) when ops reverses a down payment that already went through
+    (S15).
+  - 'Down payment settles: No'
+# Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
+retired:
+- [E2, 'A resolution case of down payment settled, not an error case (S47); the cards keep the label']
+- [O47, Settled as S53]

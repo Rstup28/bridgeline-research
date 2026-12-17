@@ -1,0 +1,1415 @@
+# The page's content: the flow summary, the Executed-stage cards and their decision trees.
+# Read by page/build.py. Edit here, then rebuild the page. Shapes are documented in map.md.
+flow:
+  TITLE: 'Flow 1: signing to funded'
+  PURPOSE: 'From the insured''s signature to every payout paid, with every insurer''s notice sent. This is the proper
+    case: every gate enforced, nothing waived. After countersignature, eight conditions are each set by their own
+    triggers and meet at gate 4.'
+  STAGES:
+  - - '1'
+    - Insured signs
+  - - '2'
+    - Down payment submitted
+  - - '3'
+    - Agency countersigns
+  - - '4'
+    - Payout orders created
+  - - '5'
+    - Payout orders approved
+  - - '6'
+    - Payout orders paid
+  - - N
+    - NOPFAs sent
+  LOAN_STAGES:
+  - - Signing
+    - 3
+  - - Executed
+    - 3
+  STAGE_NOTE: 'Each column is the gate to that milestone. The loan is Signing through milestone 3, Executed once
+    the agency countersigns (milestone 3 met), and Funded once every payout order is paid (milestone 6 met). Milestones
+    1 to 6 belong to the loan; 4 to 6 are met once every payout reaches them. N is not a loan milestone: every insurer''s
+    NOPFA is sent together, at the earlier of Funded and day 25 after countersignature.'
+  UNPLACED:
+  - When the down payment settles, after countersignature
+  - Notice of Acceptance and agreement-complete email (Tripp, 2026-12-16). Where servicing starts (installment schedule
+    written) is still open
+  VOCAB:
+  - - Stage
+    - 0
+    - obj
+    - 'Where the loan stands overall, read from its milestones: Signing until the agency countersigns (milestone
+      3); Executed after milestone 3; Funded after the payout orders are paid (milestone 6).'
+  - - Milestone
+    - 1
+    - obj
+    - 'A checkpoint on the loan, met when its gate opens, and recorded on the loan with the time it was met: 1 insured
+      signs, 2 down payment submitted, 3 agency countersigns, 4 payout orders created, 5 payout orders approved,
+      6 payout orders paid. Some milestones change the stage. Once met, a milestone stays met: the conditions that
+      opened its gate can change later, but the milestone does not (S49).'
+  - - Gate
+    - 2
+    - obj
+    - 'The set of conditions a milestone needs. A gate is never stored: it is read from its conditions every time,
+      and is open when every condition is true or waived. A gate can close again when a condition turns false; that
+      never un-meets its milestone. Each gate has one reaction, in one place: when it opens, the milestone''s work
+      is done (for gate 4, the payout orders are created).'
+  - - Condition
+    - 3
+    - obj
+    - One fact a gate needs, such as “the down payment settled”. A condition belongs to the loan, carries a status,
+      and is changed only by its own triggers.
+  - - Status
+    - 4
+    - obj
+    - 'The value of a condition: <b>true</b> (the fact holds), <b>false</b> (it does not, or no longer does) or
+      <b>waived</b> (it does not hold, but someone allowed the loan past it). Each status records what set it and
+      when.'
+  - - Switch
+    - 4
+    - obj
+    - Turns one condition on or off for every loan. While off, its gate does not read it, so it never blocks (OFAC
+      screening starts off, S28). Different from a waiver, which lets one loan past one condition.
+  - - Waiver
+    - 5
+    - obj
+    - Setting a condition to waived, with who did it and why. Each waiver can create error cases of its own; which
+      waivers to build is decided separately.
+  - - Trigger
+    - 0
+    - lang
+    - 'The event that sets a condition''s status: a Modern Treasury webhook, a signature, an upload, a person''s
+      action in the portal.'
+  - - Action
+    - 0
+    - lang
+    - 'What the system does when a trigger fires or a gate opens: an email, an NLS post, a payment order, an alert.'
+  - - Resolution case
+    - 0
+    - lang
+    - A condition is false and its gate has not opened, so the loan waits. Nothing past the gate has happened, so
+      nothing has to be undone.
+  - - Error case
+    - 0
+    - lang
+    - A condition turns false after a milestone that relied on it was met (the down payment returned after the payout
+      orders were created). Something past the gate has to be undone, corrected or absorbed.
+  E:
+  - - E1
+    - The agency declines to countersign after the insured paid the down payment
+    - Down payment collected for an agreement that now closes
+    - proper
+    - Refund the down payment and close the NLS loan, both by hand (A10, not built)
+    - partial
+  - - E3
+    - The down payment is returned after a payout went out
+    - Payouts sent; an ACH debit can come back after it settles (an unauthorized return, up to 60 days)
+    - proper
+    - Urgent alert; nothing undone. Whether the loan is cancelled is open (G55)
+    - none
+  - - E4
+    - The warehouse draw is returned after payouts went out
+    - Payouts sent from money that is no longer there
+    - proper
+    - Urgent alert; the rest is rethought with Third Coast (S25, S42)
+    - none
+  - - E5
+    - A binder arrives after the day-25 NOPFA and differs from it (carrier, policy number, dates)
+    - NOPFA sent with TBD numbers and the expected insurer
+    - proper
+    - A new NOPFA only if the policy number or carrier changed (S55)
+    - none
+  - - E6
+    - A policy is removed, or its financed amount cut, after its insurer's NOPFA was sent
+    - NOPFA sent naming a policy the loan no longer finances
+    - proper
+    - No new NOPFA (S55)
+    - none
+  - - E7
+    - An invoice or binder changes after the agency confirmed the payouts and a payout order exists
+    - Payout order created; a payout with an order cannot be voided
+    - proper
+    - Not defined
+    - none
+  - - E8
+    - A payee changes its bank details after a payout order was created, before it is paid
+    - Payout order in flight to the old account
+    - proper
+    - Not changeable in the portal; the payee contacts us and ops handles it by hand (S45)
+    - known
+  - - E9
+    - A payout is returned after it completed
+    - Loan already Funded and NLS at 24
+    - proper
+    - Problem alert; ops sends a new order (nothing goes back to the warehouse, S42). The loan's Funded status is
+      not walked back
+    - partial
+  - - E10
+    - A payout is paid twice, or above the accepted figure
+    - Loan already Funded
+    - proper
+    - Recovery requested from the payee; Tripp writes off what is not recovered
+    - known
+  - - E11
+    - The insured cancels a policy, or its carrier fails, after countersignature and before funding
+    - 'Executed: the draw requested and the binders asked for; servicing may have started'
+    - proper
+    - Not defined before funding (meets the cancellation flow)
+    - none
+  - - E12
+    - The down payment never arrives after funding
+    - Down payment waived; loan funded
+    - W1
+    - Deferred
+    - null
+  - - E13
+    - The down payment is returned after funding
+    - Down payment waived; loan funded
+    - W1
+    - Deferred (as E3, but more likely)
+    - null
+  - - E14
+    - The draw fails after payouts went out
+    - Draw waived once initiated
+    - W2
+    - Deferred (as E4, but more likely)
+    - null
+  - - E15
+    - The binder shows a lower premium than was paid out
+    - Payout sent before the binder
+    - W3
+    - 'Deferred: the payee was overpaid'
+    - null
+  - - E16
+    - The binder shows a different carrier or billing party than was paid
+    - Payout sent before the binder
+    - W3
+    - 'Deferred: the wrong party was paid'
+    - null
+  - - E17
+    - The policy was never bound
+    - Payout sent for a policy that does not exist
+    - W3
+    - Deferred
+    - null
+  - - E18
+    - An attestation turns out false after payouts went out
+    - Down payment proven by the agency's word
+    - W4
+    - Deferred
+    - null
+  - - E19
+    - Modern Treasury and the record disagree; a second payout goes through Modern Treasury
+    - Payout paid outside Modern Treasury
+    - W5
+    - Deferred
+    - null
+  W:
+  - - W1
+    - Waive the down payment on one loan
+    - Super admin, with a reason
+    - Execution and payouts with no cleared down payment
+  - - W2
+    - Waive the draw once initiated
+    - Super admin, with a reason
+    - Payouts before warehouse money settles
+  - - W3
+    - Waive the binder check (one loan), or an agency's binder-check setting off (every loan)
+    - Super admin; agency setting
+    - Payouts before the binder is received and compared
+  - - W4
+    - Accept the agency's attestation that it collected the down payment
+    - Agency, then ops
+    - A down payment Bridgeline never sees settle
+  - - W5
+    - Record a payout as paid outside Modern Treasury
+    - Ops
+    - A payout the system did not send
+cards:
+  EXEC:
+  - - ''
+    - Down payment settles
+    - Money track; a condition of gate 4
+    - - - 'The PFA is accepted: Notice of Acceptance and agreement-complete email to the insured, the agency copied'
+        - tripp
+      - - Counts toward gate 4 (payout orders created)
+        - draft
+      - - Whether servicing starts here or at Executed
+        - open
+    - - - Still processing
+        - - Waits; Modern Treasury reports it completed at about 08:00 CT on the third bank business day after submission
+        - draft
+    - - - E2
+        - Returned after countersignature, before any payout
+        - - The down payment is marked failed when Modern Treasury's return (or failure) webhook arrives
+          - 'Email the insured and the agency: the down payment was returned and the PFA is not accepted; to resubmit
+            the PFA for acceptance, the insured pays the down payment again on the payment portal'
+          - 'NLS: the down payment is reversed and the status goes back to 21'
+          - 'Nothing happens to the warehouse draw: it stays in Modern Treasury'
+        - tripp
+      - - E3
+        - Returned after a payout went out
+        - - Urgent alert to ops; nothing is undone. Whether the loan is cancelled is open (G55)
+        - open
+    - - <b>E2 differs from what is decided and built.</b> BR-0070 (decided 2026-12-14) and ipf-borrower's <code>closeDrawOnBounce</code>
+        close the funding record on a bounce, void any planned payouts and have ops return the draw; a new down
+        payment then opens a new record with a new draw. Keeping the draw in Modern Treasury means the record stays
+        live and waits for the new down payment. Proposed BR-0081 records this; it replaces BR-0070's bounce handling
+        once the design is decided, and changes <code>bounce.ts</code>.
+      - <b>If the Notice of Acceptance already went.</b> A return can arrive after Modern Treasury reports the payment
+        completed (one monthly payment's R29 arrived with its completion). The email then withdraws an acceptance
+        already sent, rather than saying the PFA is not accepted.
+      - '<b>If the insured never pays again.</b> The draw sits in Modern Treasury with nothing to end it. Proposed
+        DEC-0015 (a person decides at day 10: chase or void) is the nearest rule. Nothing goes back to the warehouse
+        for now (S42).'
+      - <b>Reminders.</b> Whether the daily down payment reminders restart after a return is not stated.
+  - - ''
+    - Warehouse draw settles
+    - Money track; requested when the down payment is submitted; a condition of gate 4
+    - - - Counts toward gate 4
+        - draft
+    - - - Draw fails
+        - - Ops creates a new draw order
+        - draft
+    - - - E4
+        - The draw is returned after payouts went out
+        - - Not defined
+        - open
+    - []
+  - - ''
+    - OFAC screening clear
+    - 'Deferred (S56): defined, its switch off everywhere, nothing built until a lender asks'
+    - - - The insured and every payee count as screened toward gate 4 (a payee's screen is shared by every loan
+          that pays it)
+        - tripp
+    - - - Flagged
+        - - Payouts wait; compliance reviews and clears it
+        - draft
+      - - A true match
+        - - Report to OFAC; what happens to the loan and the money is not defined
+        - open
+    - []
+    - []
+  - - ''
+    - All documents collected
+    - Document track; a condition of gate 4. True when every policy has every document it needs
+    - []
+    - []
+    - []
+    - []
+  - - ''
+    - All policies confirmed
+    - 'Policy track; a condition of gate 4. True when every financed policy is confirmed: its number known and its
+      premium agreed'
+    - - - The policy counts toward gate 4
+        - draft
+      - - The NOPFAs wait for every payout to be paid, or day 25 (S41)
+        - tripp
+    - - - Binder not uploaded
+        - - Daily request email to the agency, then escalation
+          - With no waiver, nothing ends a binder that never comes
+        - open
+      - - Binder unreadable
+        - - Read again, ops types it in, or the agency uploads a new one
+        - draft
+      - - A financed policy missing from the binder
+        - - Ops accepts once it is shown bound, or the policy is removed and the insured credited
+        - draft
+      - - Premium lower than financed
+        - - 'Ops accepts: pay the bound figures, the shortfall stays in Modern Treasury, the insured is credited;
+            or the policy is removed'
+        - draft
+      - - Premium higher than financed
+        - - The agency pays the difference itself
+          - Financing it needs the add-on agreement flow (not built)
+        - open
+      - - Carrier differs
+        - - Ops accepts the binder's carrier, or the policy is removed; that insurer's NOPFA waits
+        - draft
+      - - Minimum earned premium higher
+        - - Ops accepts with a note, or the policy is removed
+        - draft
+      - - Dates outside the range
+        - - Ops accepts with a reason, or the policy is removed (what follows a real date difference is open, A11)
+        - draft
+      - - Insured name or policy number differs
+        - - Alert only; ops accepts or corrects it
+        - draft
+      - - Carrier insolvent
+        - - Not defined before funding
+        - open
+    - - - E5
+        - A binder arrives after the day-25 NOPFA and differs from it
+        - - A new NOPFA only if the policy number or carrier changed (S55)
+        - tripp
+      - - E6
+        - A policy is removed, or its amount cut, after its insurer's NOPFA was mailed
+        - - No new NOPFA (S55)
+        - tripp
+      - - E11
+        - The insured cancels a policy, or its carrier fails, before funding
+        - - Not defined before funding (meets the cancellation flow)
+        - open
+    - []
+  - - ''
+    - Payouts confirmed
+    - Payee track; a condition of gate 4. True when who is paid, and how much, is settled
+    - []
+    - []
+    - []
+    - []
+  - - ''
+    - Payee accounts verified
+    - Payee track; a condition of gate 4. Who is paid is settled on Payouts confirmed; this card is only whether
+      each account is safe to pay
+    - - - The payee counts toward gate 4
+        - draft
+    - - - 'Gross: no verified account for the retail agency'
+        - - The agency's account is verified, or ops picks a verified payee
+        - draft
+      - - Bank details changed (cooling-off)
+        - - Every loan's payouts to that payee wait; callback to a known number, ops verifies, the cooling-off ends
+        - draft
+      - - Payee inactive
+        - - Ops reactivates it, or rebuilds the plan to another payee
+        - draft
+    - - - E7
+        - An invoice or binder changes after the agency confirmed the payouts and a payout order exists
+        - - Not defined
+        - open
+    - []
+  - - '4'
+    - 'Gate 4: payout orders created'
+    - Milestone 4 is met when gate 4 opens. The cards below it are gate 4's conditions
+    - - - Each payout order is created the same business day
+        - draft
+      - - 'Slack: pending approval'
+        - draft
+    - - - Modern Treasury rejects an order
+        - - Retried; ops alerted
+        - draft
+    - - - E8
+        - A payee changes its bank details after its order was created, before it is paid
+        - - 'Not defined: the cooling-off holds new orders only'
+        - open
+    - []
+  - - '5'
+    - Payout orders approved
+    - 'Milestone 5: every order approved in Modern Treasury'
+    - - - Email the agency's disbursement contact
+        - draft
+      - - NLS status 24 once every payout is approved
+        - draft
+    - - - Not approved within a business day
+        - - Ops alerted, then escalated
+        - draft
+      - - An order fails or is denied
+        - - A new order
+        - draft
+      - - NLS will not take status 24
+        - - Retried daily; ops writes it by hand
+        - draft
+    - []
+    - []
+  - - '6'
+    - Payout orders paid
+    - 'Milestone 6: every payout paid; the loan is Funded after it'
+    - - - 'Activity ''disbursed''; Slack: completed'
+        - draft
+      - - The loan is Funded
+        - tripp
+    - - - A payout fails before it completes
+        - - A new order
+        - draft
+    - - - E9
+        - A payout is returned after it completed
+        - - Problem alert; ops sends a new order (nothing goes back to the warehouse, S42); the loan's Funded status
+            is not walked back
+        - open
+      - - E10
+        - A payout is paid twice, or above the accepted figure
+        - - Recovery requested from the payee; Tripp writes off what is not recovered
+        - draft
+    - []
+  - - N
+    - NOPFAs sent
+    - Every insurer's notice together, at the earlier of the loan becoming Funded and day 25 after countersignature
+      (S41, S43)
+    - []
+    - []
+    - []
+    - []
+  TREES:
+    NOPFAs sent:
+    - kind: q
+      t: Which comes first?
+      kids:
+      - kind: br
+        t: The loan becomes Funded
+        trig: the loan's status changes to Funded (milestone 6)
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - 'One NOPFA per insurer on the loan, all generated at once (S41). Every policy number is known: gate
+              4 waited for every binder (S30)'
+            - tripp+change
+          - - Each names who was actually paid (the premium payee on the completed orders)
+            - draft+change
+          - - Today the request is raised when the policy numbers are settled and NLS origination is complete (<code>requestNopfaMail</code>,
+              five hooks plus the hourly <code>nopfa-sweep</code>), insurer by insurer as they qualify
+            - draft+today
+          kids: []
+        cls: ''
+      - kind: br
+        t: Day 25 after countersignature
+        trig: 'a daily check: 25 days since countersignature and the loan not Funded (S43)'
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - 'Every NOPFA generated anyway, all at once, with what we have: TBD for a policy number no binder has
+              given, the expected payee'
+            - draft+change
+          - - Alerts to ops from day 20; escalation at day 27 if any is not sent
+            - tripp+change
+          - - 'If the loan looks dead at day 25: ops says send them, or the record closes'
+            - draft
+          - - 'Today there is no day-25 trigger: a loan whose policy numbers are not settled gets no NOPFA, and
+              the sweep stops looking after 60 days'
+            - draft+today
+          kids: []
+        cls: ''
+    - kind: q
+      t: 'For each NOPFA: can it be generated?'
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: the insurer is matched and every required field is present
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - Mailed certified to the insurer's TDI address of record (BR-0073), one notice per insurer covering
+              every policy it wrote on the loan
+            - draft+today
+          - - 'Emailed, PDF attached, to every unique party among: the billing company, the surplus lines agent,
+              and the MGA or wholesaler; a party in two roles gets one email (S54). Today the SOP emails the agency
+              with the MGA copied, by hand'
+            - tripp+change
+          - - Submitted to the mailing vendor (today LetterStream; a new vendor, probably Lob, is planned, O49)
+            - draft+change
+          kids: []
+        - kind: q
+          t: Has the mailing vendor confirmed it?
+          kids:
+          - kind: br
+            t: 'Yes'
+            trig: the mailing vendor's confirmation event for the piece (which event counts is O49)
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - That NOPFA marked sent, with the date, written once (today <code>mailed_at</code>, from LetterStream's
+                  mailed status)
+                - tripp+today
+              - - Activity <code>mailed</code> for the piece
+                - draft+today
+              kids: []
+            cls: 'yes'
+          - kind: br
+            t: Not yet
+            trig: submitted, in production or in transit
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - Waits; the tracking poll checks again
+                - draft+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Rejected or returned
+            trig: the mailing vendor rejects the piece, or it comes back undeliverable
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - A rejection we caused holds the piece and alerts; a funding or transient failure is retried
+                - draft+today
+              - - 'Returned undeliverable: nothing records it today (no producer for <code>returned</code>); what
+                  follows is open (O50)'
+                - open
+              kids: []
+            cls: 'no'
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: a required field or match is missing
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - The NOPFA holds and ops is alerted; nothing goes out with a gap in it
+            - draft+today
+          - - 'Insurer not matched to a carrier record: the matcher or ops matches it in Match review'
+            - draft+today
+          - - 'Lloyd''s: who receives the mailed notice is an open research question (O51); today ops picks the
+              service-of-suit agent when the binder names none'
+            - open
+          - - 'A required field missing (acceptance date, account number, premium financed, premium payee, insured
+              or carrier block): ops enters it and it runs again'
+            - draft+today
+          kids: []
+        cls: 'no'
+      - kind: br
+        t: Changed after it was sent (E5, E6)
+        trig: a policy number or carrier is confirmed that differs from the notice already sent
+        st: tripp+change
+        kids:
+        - kind: q
+          t: What changed?
+          kids:
+          - kind: br
+            t: The identifying information or the recipient
+            trig: (a) a policy number, e.g. the notice went with TBD and the binder now gives the number; or (b)
+              the carrier, so the notice must go to a different insurer
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - 'A new NOPFA for that insurer, sent the same way: mailed, emailed to the same parties, marked
+                  sent on the mailing vendor''s confirmation (S55)'
+                - tripp+change
+              - - Today no corrected notice exists
+                - draft+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Anything else
+            trig: amounts, dates, or a policy removed or its amount cut
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - No new NOPFA (S55)
+                - tripp+change
+              kids: []
+            cls: ''
+        cls: err
+    Down payment settles:
+      kind: q
+      t: Did the down payment settle?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: <code>payment_order.completed</code> on the down payment's order (today); or the countersignature,
+          if the down payment settled first (S12, a change)
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - 'Payment marked <code>succeeded</code>, <code>payment_settled_at</code> set; Slack: payment settled'
+            - draft+today
+          - - Condition <i>down payment settled</i> set to true. Today gate 4 reads the payment row directly
+            - tripp+restructure
+          - - 'PFA marked accepted: <code>agreements.accepted_at</code> set'
+            - tripp+change
+          - - Notice of Acceptance generated (today at countersignature)
+            - tripp+change
+          - - Acceptance email to the insured, agency copied, notice attached (today at countersignature)
+            - tripp+change
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: <code>payment_order.returned</code> or <code>payment_order.failed</code> (today); <code>cancelled</code>
+          / <code>reversed</code> only when no other down payment succeeded or is processing (S15, a change)
+        st: tripp+change
+        kids:
+        - kind: q
+          t: What had already happened?
+          kids:
+          - kind: br
+            t: Not accepted, no payout
+            trig: the return arrives before <code>accepted_at</code> is set
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - &id001
+                - Down payment marked failed (<code>payments.status</code> and <code>down_payment_status</code>)
+                - tripp+today
+              - &id002
+                - Condition <i>down payment settled</i> set to false
+                - tripp+restructure
+              - &id003
+                - 'Slack alert to ops: payment failed'
+                - draft+today
+              - &id004
+                - Failure email to the insured
+                - tripp+today
+              - - 'That email copies the agency and says the agreement is not accepted: pay again on the payment
+                  portal to resubmit it (O20)'
+                - open+change
+              - &id005
+                - 'NLS: down payment reversed (TC 503) and status back to 21'
+                - tripp+today
+              - &id006
+                - Warehouse draw stays in Modern Treasury; the new down payment uses it (S14). Today the record
+                  is closed and ops returns the draw
+                - tripp+change
+              - &id007
+                - Daily down payment reminders resume, within 14 days of the first notice (S13; window O14)
+                - tripp+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Accepted, no payout
+            trig: the return arrives after <code>accepted_at</code> was set
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - *id001
+              - *id002
+              - *id003
+              - *id004
+              - - That email copies the agency; its wording is open (O1)
+                - open+change
+              - *id005
+              - *id006
+              - *id007
+              kids: []
+            cls: ''
+          - kind: br
+            t: Accepted, payout went out (E3)
+            trig: the return arrives once any payout order exists
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - Urgent alert to ops (<code>notifyBounceAfterPayouts</code>)
+                - tripp+today
+              - - Everything else is open (G55)
+                - open
+              kids: []
+            cls: err
+        cls: 'no'
+    Warehouse draw settles:
+      kind: q
+      t: Did the warehouse draw settle?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: <code>payment_order.completed</code> on the draw order
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - 'Draw marked settled: <code>mt_debit_completed_at</code> set, record to <code>debit_completed</code>'
+            - draft+today
+          - - Condition <i>warehouse draw settled</i> set to true
+            - tripp+restructure
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: <code>payment_order.failed</code>, <code>returned</code>, <code>cancelled</code> or <code>reversed</code>
+          on the draw order
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - Urgent alert to ops (S25). Retries, returns and the rest are rethought with Third Coast
+            - tripp+today
+          kids: []
+        cls: 'no'
+    'Gate 4: payout orders created':
+      kind: q
+      t: Is gate 4 open?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: every gate 4 condition is true or waived. Checked whenever one of them changes, with the 5-minute
+          sweeper as a backstop
+        st: tripp+restructure
+        kids:
+        - kind: act
+          items:
+          - - 'Each payout order is claimed, the gate is read again under the claim, then the order is created in
+              Modern Treasury (gross: one credit; split: one per payee)'
+            - draft+today
+          - - Milestone 4 recorded on the loan, with the time
+            - tripp+restructure
+          - - 'Slack: payout pending approval'
+            - draft+today
+          - - 'If Modern Treasury rejects an order: the claim is released, ops is alerted, the sweeper tries again'
+            - draft+today
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: at least one gate 4 condition is false
+        st: tripp+restructure
+        kids:
+        - kind: q
+          t: Was milestone 4 already met?
+          kids:
+          - kind: br
+            t: 'No: resolution case'
+            trig: the gate has not opened yet
+            st: tripp+restructure
+            kids:
+            - kind: act
+              items:
+              - - Nothing is created; the loan waits
+                - draft+today
+              - - 'Ops alerts for false conditions: designed later, in the alerts schedule review (T4). Today only
+                  an unverified account, a missing countersignature or a split draw with no plan alert'
+                - open
+              kids: []
+            cls: ''
+          - kind: br
+            t: 'Yes: error case'
+            trig: a condition turned false after the payout orders were created
+            st: tripp+restructure
+            kids:
+            - kind: act
+              items:
+              - - Urgent alert to ops naming the condition that turned false
+                - draft+restructure
+              - - What else happens is decided on that condition's card (E3, E4, E7)
+                - open
+              kids: []
+            cls: err
+        cls: 'no'
+    All documents collected:
+    - kind: q
+      t: What was the policy financed off?
+      kids:
+      - kind: br
+        t: A quote
+        trig: a quote, or no usable policy number, at signing (in <code>missing_policy_details</code>)
+        st: draft+today
+        kids:
+        - kind: q
+          t: Gross or split?
+          kids:
+          - kind: br
+            t: Gross
+            trig: <code>payout_mode = 'gross'</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Needs: the binder'
+                - tripp+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Split
+            trig: <code>payout_mode = 'split'</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Needs: the binder and the billing company''s invoice'
+                - tripp+today
+              kids: []
+            cls: ''
+        cls: ''
+      - kind: br
+        t: A binder
+        trig: a binder or policy with a usable policy number at signing
+        st: draft+today
+        kids:
+        - kind: q
+          t: Gross or split?
+          kids:
+          - kind: br
+            t: Gross
+            trig: <code>payout_mode = 'gross'</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Needs: nothing. We already hold the binder; it is never asked for again'
+                - tripp+change
+              kids: []
+            cls: ''
+          - kind: br
+            t: Split
+            trig: <code>payout_mode = 'split'</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Needs: the billing company''s invoice'
+                - tripp+change
+              kids: []
+            cls: ''
+        cls: ''
+    - kind: q
+      t: Is every document it needs in?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: the last needed document is uploaded (a binder from signing counts)
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - Condition <i>all documents collected</i> true once every policy has everything
+            - tripp+restructure
+          - - The documents are read; whether they agree is <i>all policies confirmed</i>
+            - tripp+change
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: a needed document is missing
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - The payout documents request goes to the agent each weekday (collaborators copied), for every loan,
+              asking only for what is still missing (S29, S31)
+            - tripp+change
+          - - Condition stays false; the loan is waiting on the agency
+            - tripp+restructure
+          kids: []
+        cls: 'no'
+    All policies confirmed:
+      kind: q
+      t: Do the premium figures agree?
+      kids:
+      - kind: br
+        t: Only one figure
+        trig: 'financed off a binder, gross: nothing else to compare'
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - 'Confirmed at signing: the policy number is on the binder we financed'
+            - tripp+change
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: They agree
+        trig: financed, binder (if one came later) and invoice (if split) agree
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - Policy number and document type written; <code>reconciliation_status = 'verified'</code>
+            - draft+today
+          - - Its payouts shown to the agency to confirm, prefilled and editable (S36)
+            - tripp+change
+          - - Condition <i>all policies confirmed</i> true once every policy is
+            - tripp+restructure
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: They differ
+        trig: any two of financed, binder and invoice disagree on the premium
+        st: tripp+change
+        kids:
+        - kind: act
+          items:
+          - - The agency is shown, on the signed-loan panel, only the figures that exist (financed, binder, invoice)
+              and the payouts under each, and picks the right one (S34)
+            - tripp+change
+          - - Condition stays false until it picks; the loan is waiting on the agency
+            - tripp+restructure
+          kids: []
+        - kind: q
+          t: Which did the agency pick?
+          kids:
+          - kind: br
+            t: Financed premium
+            trig: the PFA's figure is right
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - Policy confirmed at the financed figure; its payouts shown to the agency to confirm (S36)
+                - tripp+change
+              kids: []
+            cls: 'yes'
+          - kind: br
+            t: A higher figure
+            trig: 'financed too low: more is owed to the billing company than was collected and drawn'
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - 'Amend the PFA by a memorandum of agreement, or the agency attests the insured pays the difference
+                  in full: to pressure test later (O31)'
+                - open
+              - - Policy stays unconfirmed until one of those is done
+                - open+change
+              kids: []
+            cls: 'no'
+          - kind: br
+            t: A lower figure
+            trig: 'financed too high: less is owed than was collected and drawn'
+            st: tripp+change
+            kids:
+            - kind: act
+              items:
+              - - The payouts use the lower figure. Nothing goes back to the warehouse for now; the difference is
+                  revisited with Third Coast (S42)
+                - tripp+change
+              - - 'The payment schedule is amended and the insured and agency told: to flesh out later (O32)'
+                - open+notbuilt
+              kids: []
+            cls: err
+        cls: ''
+    Payee accounts verified:
+    - kind: q
+      t: When is the account known?
+      kids:
+      - kind: br
+        t: Gross
+        trig: <code>payout_mode = 'gross'</code>
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - 'At countersignature: the frozen recipient''s account. Verification can start at once; if the agency
+              picks another account when it confirms the payout (S46), that one is verified instead'
+            - tripp+today
+          kids: []
+        cls: ''
+      - kind: br
+        t: Split
+        trig: <code>payout_mode = 'split'</code>
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - 'When the invoice is read: the billing company''s account is created then, unverified, and verification
+              can start before the agency confirms the payouts'
+            - draft+today
+          - - The agency's own commission account is known at countersignature
+            - draft+today
+          kids: []
+        cls: ''
+    - kind: q
+      t: Is every payee's account verified?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: 'each account the payouts go to is <code>verified</code> in <code>payee_accounts</code> (gross: the
+          frozen recipient''s; split: every planned payout''s)'
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - Today a Bridgeline super admin verifies it after a call to a number found independently; the verifier
+              is never the person who entered it. To be replaced by an automated check at scale (T9)
+            - draft+today
+          - - Condition <i>payee accounts verified</i> true
+            - tripp+restructure
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: 'at least one account is not verified: a new account, one matching another payee''s, one suspended,
+          or one not paid in a year'
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - Ops contacts the payee to confirm or reconfirm the account; the loan waits
+            - tripp+today
+          - - The resolution cases are designed later (O37)
+            - open
+          kids: []
+        cls: 'no'
+    Payout orders approved:
+      kind: q
+      t: Is every payout order approved in Modern Treasury?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: '<code>payment_order.approved</code> on the last order (gross: the one credit; split: each payout).
+          Ops approves under the Disbursement Review rule, the only approval of the money (S40)'
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - 'Each order marked approved (gross: <code>mt_credit_approved_at</code>, record <code>credit_approved</code>;
+              split: the payout <code>approved</code>)'
+            - draft+today
+          - - Milestone 5 recorded on the loan, with the time
+            - tripp+restructure
+          - - 'NLS status 2. PERFORMING (<code>ensureLoanPerforming</code>; split once every payout is approved).
+              If NLS refuses: Slack alert, retried nightly'
+            - draft+today
+          - - 'Slack: credit approved (gross only today)'
+            - draft+today
+          - - 'Each payee is emailed that its payment is on the way, at approval (S50). Gross: the agency''s disbursement
+              contact, as today. Split: each billing company (remittance advice) and the agency (commission statement),
+              sent by hand today'
+            - tripp+change
+          kids: []
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: at least one order is not approved
+        st: draft+today
+        kids:
+        - kind: q
+          t: Why not?
+          kids:
+          - kind: br
+            t: Waiting
+            trig: no decision yet in Modern Treasury
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - The loan waits; the orders keep their claim
+                - draft+today
+              - - 'Alert when an order waits more than a business day: designed in the alerts review (T4)'
+                - open
+              kids: []
+            cls: ''
+          - kind: br
+            t: Denied or cancelled
+            trig: <code>payment_order.denied</code>, or the order cancelled before approval (our own action)
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Gross: the record is marked failed and ops alerted (<code>handleDisbursementFailed</code>). Split:
+                  the payout <code>denied</code>, Problem alert ("Retry or return it on the Payouts card")'
+                - draft+today
+              - - Ops says why. If a gate 4 condition was wrong (amount, payee, account), that condition is set
+                  false and a new order follows once gate 4 opens again; otherwise a new order is sent (O44)
+                - draft+change
+              kids: []
+            cls: 'no'
+        cls: 'no'
+    Payout orders paid:
+      kind: q
+      t: Is every payout order completed?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: '<code>payment_order.completed</code> on the last open order (gross: the one credit; split: each payout).
+          A payout that failed and was replaced counts through its replacement'
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - 'Each order marked completed (gross: <code>mt_credit_completed_at</code>, record <code>completed</code>;
+              split: the payout <code>completed</code>)'
+            - draft+today
+          - - 'Milestone 6 recorded on the loan, with the time. Today nothing marks a split loan as fully paid:
+              its record stays <code>debit_completed</code>'
+            - tripp+restructure
+          - - The loan's status changes to Funded (S2, S51)
+            - tripp+restructure
+          - - 'Activity <code>disbursed</code> and Slack: completed, for every loan; today gross only (S53)'
+            - tripp+change
+          - - 'The NOPFAs are sent, every insurer at once, if day 25 has not already sent them (S41): the NOPFA
+              card'
+            - tripp+change
+          - - 'Nothing more to the payees: they were told at approval (S50)'
+            - draft+change
+          kids: []
+        - kind: q
+          t: Is a payout returned after it completed?
+          kids:
+          - kind: br
+            t: 'No'
+            trig: no return arrives
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - 'Nothing more: the loan is Funded'
+                - tripp+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Yes (E9)
+            trig: a return on an order already <code>completed</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - &id008
+                - Problem alert to ops
+                - draft+today
+              - - Milestone 6 stays met and the loan stays Funded (S49)
+                - tripp+today
+              - - What follows (contact the payee, a new order, the NOPFA already naming that payee) is deferred
+                  to the error-case drill-down (O46)
+                - open
+              kids: []
+            cls: err
+        cls: 'yes'
+      - kind: br
+        t: 'No'
+        trig: at least one payout is not completed
+        st: draft+today
+        kids:
+        - kind: q
+          t: Why not?
+          kids:
+          - kind: br
+            t: In flight
+            trig: approved; the ACH has not settled yet
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - The loan waits
+                - draft+today
+              kids: []
+            cls: ''
+          - kind: br
+            t: Failed or returned before completing
+            trig: <code>payment_order.failed</code> or <code>returned</code> before <code>completed</code>
+            st: draft+today
+            kids:
+            - kind: act
+              items:
+              - - That payout is marked failed, gross or split (S51). Today a split payout is marked <code>failed</code>
+                  on its own, but a gross failure marks the whole funding record failed
+                - tripp+change
+              - *id008
+              - - Ops contacts the payee if the account was the cause; a new order replaces the failed one, as after
+                  a denial (O44). The loan is Funded only once that replacement completes
+                - tripp+change
+              kids: []
+            cls: 'no'
+        cls: 'no'
+    Payouts confirmed:
+      kind: q
+      t: Gross or split?
+      kids:
+      - kind: br
+        t: Gross
+        trig: <code>payout_mode = 'gross'</code>
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - The payee is the retail agency (or the partner), resolved and frozen onto the payout record at countersignature
+              by the flow-of-funds resolver
+            - draft+today
+          - - Once the policies are confirmed, its one payout is shown to the agency to confirm, the same screen
+              as split (S39), with its default account and the option to pick another or add a new one (S46)
+            - tripp+change
+          - - A different or new account is flagged to ops, starts unverified, and becomes the frozen recipient
+              account (S46)
+            - tripp+change
+          - - 'Condition true once the agency confirms it. No fundable payee: the record is <code>held_no_payee</code>
+              and ops picks one'
+            - draft+today
+          kids: []
+        cls: ''
+      - kind: br
+        t: Split
+        trig: <code>payout_mode = 'split'</code>
+        st: draft+today
+        kids:
+        - kind: act
+          items:
+          - - As each policy's amount is confirmed, its payouts are shown to the agency prefilled, editable, and
+              the agency confirms them (S36). The prefill comes from the invoice; when the agency picked a figure
+              other than the invoice's, the split is left blank for the agency to enter
+            - tripp+change
+          - - 'Today: the agency confirms each invoice on the panel (billing company, payment details, commission
+              within 20%)'
+            - draft+today
+          - - The agency's confirmation writes the payouts; there is no separate release (S40). Today ops builds
+              and releases the plan on the Payouts card (<code>payouts_released_at</code>), then approves the orders
+              again in Modern Treasury
+            - tripp+change
+          - - The agency sees its default account for its commission, and can pick another on file or add a new
+              one; a different or new account is flagged to ops and starts unverified (S44)
+            - tripp+change
+          - - A payout the agency edited alerts ops; the only approval is in Modern Treasury (S40)
+            - tripp+change
+          - - Condition true once every payout is confirmed
+            - tripp+restructure
+          kids: []
+        cls: ''
+  TREE_NOTES:
+    NOPFAs sent:
+    - <b>Two triggers, one batch (S41).</b> Whichever comes first sends every insurer's notice; the other then does
+      nothing. On the Funded path the policy numbers are real; on the day-25 path a policy whose binder has not
+      come shows TBD.
+    - <b>Why day 25.</b> 28 TAC 25.64(a) gives 30 days from receipt of the PFA and Ins. Code 651.165(c) 31 days
+      from acceptance; counting from countersignature meets both (S43).
+    - <b>Sent means the mailing vendor said so (S52).</b> Submitting to the mailing vendor is not sending. A NOPFA
+      is marked sent only on its confirmation, and that date is the one we would argue from. Which event that is
+      depends on the vendor (O49).
+    - '<b>Recipients.</b> The insurer is the statutory addressee and gets it by mail: 25.64(b) says notice to an
+      agent or MGA is not notice to the insurer. The billing company, surplus lines agent and MGA or wholesaler
+      get it by email (S54). For Lloyd''s, who gets the mailed notice is open (O51).'
+    - <b>Resent only for who or what it identifies (S55).</b> A NOPFA is sent again only when what identifies the
+      policy (its number) or the party it must reach (the carrier) changes. Amounts, dates and removed policies
+      change nothing already sent.
+    All documents collected:
+    - '<b>Payouts wait for the documents (S30).</b> Today''s gate reads no binders or invoices: a loan with a TBD
+      policy can pay out before its binder arrives.'
+    - <b>Today's request asks again for what we hold.</b> ipf-servicing's payout documents request (<code>kindsFor</code>)
+      asks for a binder on every policy, gross or split, and counts only files uploaded on the payout panel, so
+      a binder we financed off at signing is asked for again. S31 fixes it. The request also runs only for agencies
+      on payout uploads (<code>features.payout_uploads</code>) and loans countersigned since 2026-12-14; every other
+      loan gets the older missing-policy email (T5).
+    - <b>Why it is its own condition (S33).</b> It says the loan is waiting on the agency to upload. Whether what
+      came in is right is <i>all policies confirmed</i>, which waits on the agency's pick or on ops.
+    All policies confirmed:
+    - '<b>The figures compared.</b> Up to three for each policy: the premium financed (the PFA), the binder''s (when
+      the policy was financed off a quote) and the invoice''s (on a split loan, through <code>loan_invoice_policies</code>,
+      which already maps each invoice to its policies). The invoice is compared on premium plus taxes and fees without
+      the agency fee line (S37), and every line accepts a $0.01 difference (S38).'
+    - <b>The agency already picks between two today.</b> On a split loan the panel asks the agency which total is
+      right when the invoice differs from what was financed (Phase 2 PR 3). S34 widens that to the binder and to
+      gross loans.
+    - '<b>Not only the premium.</b> A binder can also differ on carrier or dates; the agency''s pick covers amounts
+      only (O27). Today''s binder comparison (<code>comparison.ts</code>): carrier 85% similar, total premium within
+      5% or $500 (dropped, S38), dates exact.'
+    - '<b>One invoice, four conditions.</b> Its arrival counts toward <i>all documents collected</i>, its premium
+      toward <i>all policies confirmed</i>, its billing company and bank toward <i>payouts confirmed</i> and <i>payee
+      accounts verified</i>: four conditions in all. Its premium check lives here (S35).'
+    - <b>Refine before building (T6).</b> Review every active loan's financed, binder and invoice figures to tune
+      the extraction prompt and the reconciliation across the three documents.
+    - '<b>Error cases elsewhere.</b> A binder after the day-25 NOPFA that differs (E5), a policy removed after its
+      NOPFA (E6), a policy cancelled or a carrier failing before funding (E11): the NOPFA card and the cancellation
+      flow.'
+    Payee accounts verified:
+    - '<b>One model for every payee.</b> Agency, partner and billing-company accounts all live in <code>payee_accounts</code>
+      (statuses <code>creating</code>, <code>unverified</code>, <code>verified</code>, <code>suspended</code>) and
+      are verified the same way. No routing or account number is stored: only a keyed fingerprint and the last four
+      digits.'
+    - <b>No change after the order (S45).</b> A payout order is frozen to its account. Once an order exists, its
+      account cannot be changed in the portal; a payee that needs it changed contacts us and ops handles it by hand
+      (E8). A new account added in the meantime starts unverified and changes nothing already ordered.
+    - <b>Verification at scale (T9).</b> Calling every payee does not scale. What we want is a check that the name
+      on the account matches the payee. Plaid proves an account is open, not whose it is; account-owner name-match
+      services exist and need evaluating (spec 2 brief, D7).
+    - <b>Modern Treasury's own approval.</b> The spec 2 brief also requires the account to be approved in Modern
+      Treasury, read live and re-checked by the sweeper; not checked against the code here.
+    Payout orders approved:
+    - <b>One condition.</b> Milestone 5's gate reads one condition, every payout order approved in Modern Treasury.
+      A split loan is approved only when its last payout is.
+    - <b>NLS performing.</b> Status 24 marks the loan performing in NLS. Today it is written at approval, before
+      the money moves; what in servicing reads it is not checked here.
+    - <b>Emailed at approval, on purpose (S50).</b> The payee learns the money is on the way. Today <code>sendDisbursementConfirmationEmail</code>
+      does this for gross only, and its wording calls it a disbursement confirmation; on a split loan the remittance
+      advice and commission statement go by hand.
+    - '<b>A denial can be an error case of gate 4.</b> If ops denies an order because its amount, payee or account
+      is wrong, a condition gate 4 relied on was false after milestone 4: the gate 4 card''s error branch.'
+    Payout orders paid:
+    - '<b>One condition (S51).</b> Milestone 6''s gate reads one condition: every payout on the loan is completed.
+      A failed payout is marked failed on its own and replaced; it does not fail the loan. Its reaction is the status
+      change to Funded, which is also one of the two NOPFA triggers (S41).'
+    - <b>Split loans have no paid-in-full marker today.</b> Each payout is marked completed on its own, and the
+      record stays at <code>debit_completed</code>. Under S27 milestone 6 is recorded on the loan for both.
+    - <b>Overpaid or paid twice (E10).</b> Recovery is requested from the payee and Tripp writes off what is not
+      recovered; see the error-case table.
+    Payouts confirmed:
+    - <b>Payee accounts verified sits beside it, not after it.</b> On a split loan an account is known once its
+      invoice is read, before the agency confirms the payouts, so verification can run in parallel. Both must be
+      true for gate 4.
+    - <b>One approval of the money, in Modern Treasury.</b> Gate 4 opens, the orders are created, and ops approves
+      them in Modern Treasury (milestone 5, the existing Disbursement Review rule). The portal's Build and release
+      step goes (S40).
+    'Gate 4: payout orders created':
+    - <b>Today.</b> ipf-borrower's <code>evaluateReleaseGate</code> already reads gate 4 fresh from the database.
+      But three callers (the draw-settled webhook, the down-payment-settled webhook and the sweeper) each call it
+      and decide for themselves what to do. Under S21 each trigger only sets its own condition, and this card's
+      one reaction creates the payout orders.
+    - '<b>E8 is not an error case of gate 4.</b> A payee changing its bank details after its order exists turns
+      no condition false: the order is frozen to an account that is still verified. It is handled by hand (S45).'
+    Down payment settles:
+    - <b>Where the trigger lands.</b> Every webhook arrives in ipf-borrower (<code>handlePaymentOrderCompleted</code>,
+      which sets <code>payments.status = 'succeeded'</code> and <code>payment_settled_at</code>; returns run <code>failPaymentOrder</code>).
+      The notice and its emails are built in ipf-portal (<code>generateAndStoreNOA</code>, <code>agreements.noa_document_url</code>),
+      today at countersignature. Either the borrower side calls the portal, as <code>requestDrawQueue</code> already
+      does, or the portal picks up settled down payments on a schedule.
+    - '<b>Completed is not final.</b> An ACH return can arrive afterwards: within two banking days for most codes,
+      up to 60 days for an unauthorized consumer (WEB) debit. That is the Accepted, no payout branch.'
+    - '<b>Settled before countersignature</b> (4 of 43 measured): the PFA is accepted at countersignature, since
+      acceptance needs both (S12).'
+    - '<b>Cancelled and reversed</b> are our own actions in Modern Treasury, not returns from the bank: see S15.'
+    Warehouse draw settles:
+    - '<b>What the draw is.</b> One ACH debit, for the gross premium, from the warehouse account into Bridgeline''s
+      account in Modern Treasury. It is requested when the down payment is submitted, by the insured on the payment
+      portal or by an attestation, whether or not the agency has countersigned (ipf-portal <code>queueDisbursementForAgreement</code>;
+      a countersignature without a submitted down payment queues nothing). It does not wait for the down payment
+      to settle. ipf-borrower routes its webhooks by <code>bl_step = ''warehouse_draw''</code>: <code>handleDisbursementDebitCompleted</code>
+      for Yes, <code>handleDisbursementFailed</code> for No.'
+    - '<b>When no draw is created.</b> A gross record with no fundable payee (<code>held_no_payee</code>), or an
+      agency with no complete payment profile, never gets a draw: the record waits or is marked failed and ops is
+      alerted. That is a step before this one, deferred with the rest of the draw mechanics (S25).'
+    - <b>Returns on a warehouse draw are rare.</b> The account debited is our own lender's, so the usual return
+      reasons (insufficient funds, closed account) mean a problem with the facility, not with the insured.
+    - <b>Interplay with the down payment.</b> A down payment returned before any payout leaves the draw in Modern
+      Treasury, and the insured's new down payment uses it (S14). A draw that fails is independent of the down payment.
+  GATE_MATRIX:
+    'Gate 4: payout orders created':
+    - - Agency countersigned
+      - the loan
+      - nothing
+      - <code>broker_signed_at</code> (milestone 3)
+      - the agency
+      - tripp+today
+    - - Down payment settled
+      - the loan
+      - nothing
+      - a down payment <code>payments</code> row <code>succeeded</code>
+      - the insured
+      - tripp+today
+    - - Warehouse draw settled
+      - the loan
+      - nothing
+      - <code>mt_debit_completed_at</code> set, record not failed
+      - the lender
+      - tripp+today
+    - - All documents collected
+      - each policy
+      - both
+      - - the binder
+        - nothing
+        - the binder and the invoice
+        - the invoice
+      - the agency (uploads)
+      - tripp+change
+    - - All policies confirmed
+      - each policy
+      - 'both: on a split loan the invoice owns the premium (S35)'
+      - - binder read; figures agree or the agency picks
+        - confirmed at signing
+        - binder read; financed, binder and invoice agree or the agency picks
+        - invoice agrees or the agency picks
+      - the agency (its pick) or ops
+      - tripp+change
+    - - Payouts confirmed
+      - the loan
+      - gross or split
+      - - the payee frozen at countersignature, its payout confirmed by the agency (S39)
+        - each policy's payouts confirmed by the agency (S36); an edit alerts ops (S40)
+      - the agency
+      - tripp+change
+    - - Payee accounts verified
+      - each payee
+      - gross or split
+      - - the agency's (or partner's) account, known at countersignature, verified
+        - each billing company's account (known once its invoice is read) and the agency's, verified
+      - ops (verification)
+      - tripp+today
+    - - OFAC screening clear
+      - the insured and each payee
+      - nothing
+      - 'deferred: switch off everywhere (S28, S56); not built'
+      - a lender's requirement
+      - tripp+notbuilt

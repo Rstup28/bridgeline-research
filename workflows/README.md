@@ -13,3 +13,8 @@ One folder per servicing or operations workflow being automated, written by a pi
 Maps and audits summarize confidential mail and data; raw pulls never come into this repo. No heading in
 these files may start with a corpus record ID. The ranked workflows and their record anchors are in
 `todo/workstreams.md`.
+
+`signing-to-funded/` is shaped differently: it designs the flow from countersignature to funding as a state model
+(`model.yaml`), card-by-card decision trees (`cards.yaml`) and a decision log (`decisions.yaml`), with the page
+Tripp reviews generated from them (`page/`). Its decisions that change corpus records are proposed records
+(BR-0080 to BR-0082). Start from its `map.md`.

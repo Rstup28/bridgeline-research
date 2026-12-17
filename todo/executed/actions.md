@@ -105,3 +105,18 @@ prints it as one string. BR-0077 needs the payee per policy from the payout reco
 billing party, every one of them for an insurer billed through several; on a gross loan the retail agency. BR-0077 was
 decided 2026-12-15. Delivered by PR 9 of the post-signature origination program (planned in ipf-portal's
 plans; NOPFA data, payee by rule 8), in ipf-servicing. OQ-0025 answered 2026-12-15 (no counsel check).
+
+## TD-0048 Revise TX-I-0011 once acceptance moves to the down payment settling
+
+```yaml
+owner: Claude
+status: open
+for: [TX-I-0011, BR-0082]
+```
+
+TX-I-0011 counts the NOPFA's 30 days from countersignature on the premise that countersignature is when we
+receive, and accept, the agreement. The signing-to-funded workflow moves acceptance to the later of the down payment
+settling and countersignature (its S12), so countersignature is no longer acceptance. Tripp, 2026-12-17, kept the
+count from countersignature (its S43): 25.64(a) counts from receipt, which is countersignature and comes no later than
+acceptance, so day 25 meets both it and 651.165(c)'s 31 days from acceptance. When S12 is decided and built, write
+the reading that says which date each provision means, superseding TX-I-0011.

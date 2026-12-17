@@ -26,6 +26,7 @@ Open to-dos (`todo/`), by the loan state each changes, then work that spans stat
 - **TD-0015** Development: alerts after one business day of waiting, and a daily approval queue (development). For: BR-0072, DEC-0011, LA-0028, LA-0052.
 - **TD-0041** Development: a lower total pays the bound amount on a gross loan, and the insured's loan is repriced on both kinds (development). For: BR-0078, BR-0065, TD-0039.
 - **TD-0042** Development: the NOPFA names each policy's billing party on a split loan (development). For: BR-0077, BR-0073, BR-0074, OQ-0025.
+- **TD-0048** Revise TX-I-0011 once acceptance moves to the down payment settling (Claude). For: TX-I-0011, BR-0082.
 
 ## Funded
 

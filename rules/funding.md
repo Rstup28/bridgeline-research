@@ -297,3 +297,102 @@ written in either, so recorded here.
 
 **Built today.** No. ipf-servicing's NOPFA data (`_shared/notices/nopfa-data.ts`, `premiumPayee`) prints the
 retail agency's name on every notice, as one string (TD-0042).
+
+## BR-0080 The payouts wait on eight conditions read live at gate 4; each payout is paid, failed or replaced on its own, and the loan is Funded when every payout is completed
+
+```yaml
+requirements: {TX: [TX-Q-0024, TX-Q-0028]}
+trigger: financial_exposure
+priorities:
+  legal: The notice names the insurer and payee the documents show, so the documents must agree with what we financed before money leaves.
+  financial: Nothing is paid until the money is in, the contract is complete, the documents agree and every account is verified; a failed payout never fails the loan.
+  agency: The agency confirms its own figures and payouts on one screen, gross or split, instead of waiting on ops to build a plan.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-17, applies_to_loans: new}
+alternatives:
+  - One list of requirements with a released payout plan (BR-0065, decided). To be replaced; the plan release is dropped (S40) and the list becomes separate conditions.
+  - Fail the whole funding record when a gross payout fails (today). Rejected; the payout is marked failed and replaced (S51).
+```
+
+Designed 2026-12-16 and 2026-12-17 in the workflow `workflows/signing-to-funded/` (state model `model.yaml`,
+decisions `decisions.yaml`, ids S21 to S51). Stays proposed while the workflow is designed; once Tripp decides it,
+it replaces BR-0065's requirement list and refines BR-0072. BR-0065 and BR-0072 stay in force until then.
+- **Gate 4, eight conditions (S24, S33):** agency countersigned, down payment settled, warehouse draw settled, all
+  documents collected, all policies confirmed, payouts confirmed, payee accounts verified, and OFAC screening clear
+  (its switch off everywhere, nothing built: S56). Each is one function re-run on the facts it reads and by the
+  sweeper; the gate is read live; a milestone, once met, stays met (S21, S27, S49).
+- **Documents (S30, S31):** a binder for every policy and, on a split loan, the billing company's invoice. A binder
+  already held, or one the policy was financed off, counts; we never ask again for one we have.
+- **Policies (S34 to S38):** each policy's financed, binder and invoice figures are compared, accepting $0.01 per
+  line (S38). When they differ, the agency picks the figure (financed, binder or invoice). On a split loan the
+  invoice owns the split premium.
+- **Payouts (S36, S39, S40, S44 to S46):** as each policy is confirmed its payouts are shown to the agency
+  prefilled, gross and split alike; the agency's confirmation writes them, with no separate release; an edit, or a
+  new or different account, alerts ops and starts the account unverified. No account changes once an order exists.
+- **Approval (S40, S50):** only in Modern Treasury; at approval each payee is emailed that its payment is on the way.
+- **Paid (S51, S53):** a payout that fails or is returned before completing is marked failed on its own and a new
+  order replaces it. The loan becomes Funded when every payout is completed; activity and Slack follow for every
+  loan, gross or split.
+
+## BR-0081 A down payment returned after countersignature and before any payout keeps the funding record and the draw; the insured pays again to have the PFA accepted
+
+```yaml
+requirements: {TX: [TX-Q-0028]}
+trigger: financial_exposure
+priorities:
+  legal: Neutral.
+  financial: The draw stays in Modern Treasury rather than going back and out again; nothing goes back to the warehouse for now (S42).
+  agency: Doesn't countersign twice; the loan picks up where it was once the insured pays.
+  insured: Told the down payment was returned and the PFA is not accepted until they pay again on the payment site.
+constraints: []
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-17, applies_to_loans: new}
+alternatives:
+  - Close the record and return the draw on a bounce (BR-0070, decided; ipf-borrower closeDrawOnBounce). To be replaced once this is decided.
+```
+
+Designed 2026-12-16 in `workflows/signing-to-funded/` (S14, S42, S47). Stays proposed while the workflow is
+designed; once Tripp decides it, it replaces BR-0070's handling of a bounce before payout (BR-0070's NLS statuses
+are unchanged). BR-0070 stays in force until then. The down payment is marked failed when Modern Treasury's
+return arrives; the insured and the agency are emailed; NLS reverses the down payment and goes back to 21; the
+draw stays in Modern Treasury. What ends a record whose insured never pays again is open (the nearest rule is
+DEC-0015).
+
+## BR-0082 Every insurer's NOPFA is sent at once, at the earlier of the loan becoming Funded and day 25 after countersignature; sent means the mailing vendor confirmed it; it is resent only for a new policy number or carrier
+
+```yaml
+requirements: {TX: [TX-Q-0024, TX-Q-0025]}
+interpretations: [TX-I-0011]
+decisions: [DEC-0019]
+trigger: legal_deadline
+priorities:
+  legal: Day 25 from countersignature meets 25.64(a)'s 30 days from receipt and 651.165(c)'s 31 days from acceptance (S43); a notice counts as sent only when the vendor says it entered the mail.
+  financial: Funded means every payee is known and paid, so the notices name the parties actually paid.
+  agency: One batch per loan; the parties in the chain get the notice by email.
+  insured: Neutral.
+constraints: []
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-17, applies_to_loans: new}
+alternatives:
+  - One notice per insurer as its policies are verified and paid (BR-0073, decided). To be replaced; all at once (S41).
+  - No corrected notices (BR-0073). To be replaced; a new policy number or carrier sends a new one (S55).
+```
+
+Designed 2026-12-17 in `workflows/signing-to-funded/` (S41, S43, S52, S54, S55). Stays proposed while the
+workflow is designed; once Tripp decides it, it replaces BR-0073's timing, alert days and corrected-notice line,
+and DEC-0019's trigger (its 25 days are unchanged). BR-0073 and DEC-0019 stay in force until then.
+- **When:** the earlier of the loan's status changing to Funded and calendar day 25 after countersignature, for
+  every insurer on the loan at once. On the day-25 path a missing policy number prints TBD and an unpaid payee is
+  the expected one.
+- **Alerts:** to ops from day 20; escalation at day 27 (to confirm).
+- **Mail:** certified, to the insurer's TDI address of record (BR-0073, unchanged).
+- **Email:** to every unique party among the billing company, the surplus lines agent and the MGA or wholesaler.
+- **Sent:** only on the mailing vendor's confirmation of the piece, written once. The vendor is expected to move
+  from LetterStream (probably to Lob); which event counts is open in the workflow (O49).
+- **Resent:** only when the identifying information (a policy number, e.g. one sent as TBD) or the party it must
+  reach (the carrier) changes. Amounts, dates and removed policies send nothing.

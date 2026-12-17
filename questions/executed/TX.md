@@ -167,3 +167,17 @@ power-of-attorney reference when the retail agency was the only payee; it does n
 several payees per insurer. The question for counsel: is naming each policy's billing party, and not the agency
 paid its commission, "to whom the premium was paid" for 651.165, and is one notice naming several billing parties
 for one insurer sufficient.
+
+## OQ-0030 Lloyd's: who receives the NOPFA by mail?
+
+```yaml
+status: open
+meanwhile: 'As BR-0073: ops enters the service-of-suit agent, and the coverholder is emailed with the other parties.'
+who_can_answer: Tripp (research), then counsel if needed
+depends: [TX-Q-0025, BR-0073, BR-0082]
+```
+
+The insurer is the statutory addressee (25.64(b): notice to an agent or MGA is not notice to the insurer), but a
+Lloyd's policy is written by syndicates through a coverholder, and the service-of-suit agent is named on the
+binder. Tripp, 2026-12-17: still not sure of best practice in this domain. Raised as O51 in the signing-to-funded
+workflow.

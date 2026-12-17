@@ -1,0 +1,171 @@
+# The state model for Flow 1, signing to funded: every stage, milestone, gate, condition and status, and where
+# each non-happy state resolves. This is the skeleton later work fills in (map.md, "Phases"). The cards in
+# cards.yaml show the same model card by card, as decision trees; decisions.yaml holds the reasons (S, O, T ids).
+#
+# Status of an entry: tripp = decided by Tripp in the design; draft = proposed, to confirm; open = no answer;
+# tbd = not yet worked (named phase). A "today" note says how the code behaves now, when it differs.
+# Glossary (S49): a milestone is met when its gate opens, and stays met. The gate is read live and can close again
+# when a condition turns false; that is an error case, not a milestone walked back.
+
+workflow: signing-to-funded
+as_of: 2026-12-17
+scope:
+  worked: Executed stage (gate 4, its conditions, milestones 5 and 6, the NOPFAs)
+  not_worked: Signing stage (milestones 1 to 3) is Grant's domain and gets its own session; the cards hold what
+    the Executed work needed from it (down payment, countersignature, acceptance).
+  out_of_scope: Funded-stage servicing (installments, delinquency, cancellation, payoff) beyond the moment of
+    funding; returns to the warehouse (S42, revisited with Third Coast); OFAC (S56, deferred).
+
+objects:
+  stage: The loan's broad state, shown to people. Signing, Executed, Funded. "Accepted" is not a stage (S23).
+  milestone: A point in the loan's life, met once its gate opens, and recorded with the time (S27, S49).
+  gate: The set of conditions a milestone waits on. A view, read live (S21).
+  condition: One fact the gate reads, true, false or waived; one SQL function each, re-run by a trigger on the
+    facts it reads and by the sweeper (S21, S27).
+  status: true, false or waived, for a condition. Waived is an override recorded with who and why.
+  switch: Turns a condition on or off; while off its gate does not read it. Scope (global, agency, loan) is
+    phase 1 work; today only the binder check has an agency setting (BR-0065).
+  waiver: Lets one loan through a condition that is false. Waivers are left out of the proper-path cards.
+  trigger: The event that sets a condition or meets a milestone.
+  action: What the system or a person does when a trigger fires.
+  resolution_case: A condition that is false (or stalled) before its milestone; it has a resolution path.
+  error_case: A condition a met milestone relied on turns false afterwards (E1 to E11 proper, E12 to E19 under a
+    waiver); see cards.yaml flow.E.
+
+stages:
+  - id: signing
+    from: PFA sent for signature
+    until: milestone 3 met (agency countersigns)
+    status: tbd (Grant's session)
+  - id: executed
+    from: milestone 3 met
+    until: milestone 6 met
+    status: tripp
+  - id: funded
+    from: milestone 6 met (every payout completed, S51)
+    until: out of this flow (servicing)
+    status: tripp
+
+facts_outside_gates:
+  - id: accepted
+    what: The PFA is accepted (agreements.accepted_at), at the later of the down payment settling and
+      countersignature; Notice of Acceptance and agreement-complete email then (S4, S12)
+    status: tripp
+    today: at countersignature
+
+milestones:
+  - {id: 1, name: Insured signs, stage_after: signing, status: tbd}
+  - {id: 2, name: Down payment submitted, stage_after: signing, status: tbd}
+  - id: 3
+    name: Agency countersigns
+    stage_after: executed
+    reaction: Open the funding record, NLS status 23, freeze the gross payee, start the daily document request,
+      start the NOPFA day-25 clock (S43)
+    status: tripp
+  - id: 4
+    name: Payout orders created
+    gate: gate_4
+    reaction: One reaction, the payout orders created (S21); no separate plan release (S40)
+    status: tripp
+  - id: 5
+    name: Payout orders approved
+    gate: [every_order_approved]
+    reaction: NLS status 24; each payee emailed that its payment is on the way (S50)
+    approval: only in Modern Treasury (S40)
+    status: tripp
+  - id: 6
+    name: Payout orders paid
+    gate: [every_payout_completed]
+    reaction: Loan status to Funded; activity disbursed and Slack completed for every loan (S53); one of the two
+      NOPFA triggers (S41)
+    status: tripp
+
+gates:
+  gate_4:
+    conditions:   # S24, revised; S33 keeps the four document, policy, payout and account conditions separate
+      - id: agency_countersigned
+        read_for: loan
+        true_when: the agency countersigns (milestone 3)
+        status: tripp
+      - id: down_payment_settled
+        read_for: loan
+        true_when: the down payment's payment order completes in Modern Treasury
+        false_when: "returned before any payout (E2, a resolution case; the draw stays in Modern Treasury, S14)"
+        status: tripp
+      - id: warehouse_draw_settled
+        read_for: loan
+        true_when: the draw (requested at down payment submission) completes
+        status: draft
+      - id: all_documents_collected
+        read_for: each policy
+        true_when: a binder for every policy (financed off a quote or a binder already held counts, S31), and on
+          a split loan the billing company's invoice (S30)
+        today: the gate reads no binders or invoices
+        status: tripp
+      - id: all_policies_confirmed
+        read_for: each policy
+        true_when: financed, binder and invoice figures agree within $0.01 per line (S38), or the agency picks
+          the figure (S34); the invoice owns the split premium (S35)
+        status: tripp
+      - id: payouts_confirmed
+        read_for: each payee
+        true_when: the agency confirms the payouts, gross (S39) or split (S36), prefilled per policy; its
+          confirmation writes them (S40)
+        status: tripp
+      - id: payee_accounts_verified
+        read_for: each payee
+        true_when: every payee account verified by an independent call (verified_by differs from entered_by)
+        status: tripp
+      - id: ofac_screening_clear
+        read_for: the insured and each payee
+        switch: {default: off, scope: everywhere}
+        status: tripp (deferred, S56; nothing built)
+  every_order_approved:
+    conditions: [{id: every_payout_order_approved, read_for: each payout, status: tripp}]
+  every_payout_completed:
+    conditions:
+      - id: every_payout_completed
+        read_for: each payout
+        note: a failed payout is marked failed on its own and replaced; the replacement counts (S51)
+        status: tripp
+
+record_statuses:
+  payout: [planned, sent, approved, completed, failed, denied]   # gross today marks the whole record failed; S51 changes it
+  nopfa: [pending, held, submitted, sent, returned]               # sent only on the mailing vendor's confirmation (S52)
+  loan_stage: [signing, executed, funded]
+
+notices:
+  nopfa:
+    trigger: earlier of the loan becoming Funded and day 25 after countersignature (S41, S43)
+    unit: one per insurer, all generated at once
+    mail: certified, to the insurer's TDI address of record (BR-0073)
+    email: every unique party among the billing company, the surplus lines agent and the MGA or wholesaler (S54)
+    sent_when: the mailing vendor confirms the piece (S52; which event is O49; vendor probably Lob)
+    resend_when: a policy number or the carrier changes; nothing else (S55)
+    alerts: from day 20 (S54); escalation day 27 (draft)
+    holds: [insurer not matched, required field missing, Lloyd's recipient (O51)]
+
+# Every place the flow waits on a person. Phase 2 checks each has a resolution path, and that every ops hold has
+# a screen to act from (ui: exists | partial | none | tbd).
+holds:
+  - {where: all_policies_confirmed, who: agency, what: pick the figure when documents differ, ui: partial, note: the split invoice panel asks today; binder and gross are new}
+  - {where: payouts_confirmed, who: agency, what: confirm the payouts and the account, ui: partial}
+  - {where: payouts_confirmed, who: ops, what: no fundable payee (held_no_payee), ui: partial}
+  - {where: payee_accounts_verified, who: ops, what: verify an account by phone, ui: exists}
+  - {where: all_documents_collected, who: agency, what: upload a missing binder or invoice, ui: exists}
+  - {where: milestone 5, who: ops, what: approve orders in Modern Treasury, ui: exists (Modern Treasury)}
+  - {where: milestone 5, who: ops, what: new order after a denial, ui: partial, note: split has Retry; gross has no clean path (O44)}
+  - {where: milestone 6, who: ops, what: new order after a failure before completion, ui: partial, note: O44}
+  - {where: milestone 6, who: ops, what: payout returned after completion (E9), ui: none, note: O46}
+  - {where: nopfa, who: ops, what: match the insurer, ui: exists (Match review)}
+  - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
+  - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
+  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead, ui: tbd, note: O48}
+
+phases:
+  - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: next}
+  - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
+  - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
+  - {id: 4, name: Alert schedule and communications copy, status: not started}
+  - {id: 5, name: Build (update ipf-portal PR 606, then spec, review, plan, ship per PR), status: not started}

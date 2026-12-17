@@ -14,6 +14,7 @@ By the loan state each bears on (`questions/`), then questions that span states,
 
 - **OQ-0001** County mutuals: is one blanket written authorization per county mutual enough under 651.165(b)? Meanwhile: Fund and notify directly unless authorized in writing
 - **OQ-0024** When we paid out more premium than was bound and the agency or billing party never returns it, who bears it, and is the insured credited anyway? Meanwhile: Assume the overpayment is collected: the insured is credited under BR-0078 effective the day the money is received back, and ops chases the agency or billing party for the refund. An overpayment still unreturned 60 days after ops first asks for it goes to Tripp.
+- **OQ-0030** Lloyd's: who receives the NOPFA by mail? Meanwhile: As BR-0073: ops enters the service-of-suit agent, and the coverholder is emailed with the other parties.
 
 ## Funded
 
@@ -27,3 +28,4 @@ By the loan state each bears on (`questions/`), then questions that span states,
 - **OQ-0002** Does 651.109 import only ch. 342's rate and charge ceilings, or also its conduct rules (342.451-.454, 342.501-.507)? Meanwhile: Ceilings, default charge, refund credit only
 - **OQ-0004** Computation method required for the 18% route; does the default charge count toward the ceiling? Meanwhile: Pending NLS accrual read
 - **OQ-0011** Per-program notice requirements (surplus lines, TWIA, TAIPA, TMLIUA). Being researched by the underwriting agent. Meanwhile: Surplus lines and TWIA policies get the general notices (LA-0022, LA-0005); a surplus lines agent's return of unearned premium follows TX-Q-0013. TAIPA and TMLIUA policies are not financed (BR-0056, BR-0041).
+- **OQ-0029** Must we screen insureds and payees against OFAC's lists, and when? Meanwhile: No screening. Tripp, 2026-12-17: deferred until a lender or partner tells us what it needs. The workflow keeps OFAC screening as a gate 4 condition with its switch off everywhere (BR-0080), so nothing has to be redesigned to turn it on.
