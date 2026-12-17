@@ -141,14 +141,14 @@ record_statuses:
 
 notices:
   nopfa:
-    trigger: earlier of the loan becoming Funded and day 25 after countersignature (S41, S43)
+    trigger: earlier of the loan becoming Funded and day 25 after countersignature with the PFA accepted (S41, S43, S60)
     unit: one per insurer, all generated at once
     mail: certified, to the insurer's TDI address of record (BR-0073)
     email: every unique party among the billing company, the surplus lines agent and the MGA or wholesaler (S54)
     sent_when: the mailing vendor confirms the piece (S52; which event is O49; vendor probably Lob)
     resend_when: a policy number or the carrier changes; nothing else (S55)
     alerts: from day 20 (S54); escalation day 27 (draft)
-    holds: [carrier match unconfirmed (S59), required field missing, Lloyd's recipient (O51), PFA not accepted at day 25 (O53)]
+    holds: [carrier match unconfirmed (S59), required field missing, Lloyd's recipient (O51)]
 
 # Every place the flow waits on a person. Phase 2 checks each has a resolution path, and that every ops hold has
 # a screen to act from (ui: exists | partial | none | tbd).
@@ -165,7 +165,7 @@ holds:
   - {where: nopfa, who: ops, what: confirm an unconfirmed carrier match, review and edit the NOPFA fields, approve it, ui: none, note: S59; Match review exists for the match only}
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
-  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead or whose PFA is not accepted, ui: tbd, note: O48 and O53}
+  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead, ui: tbd, note: O48}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}

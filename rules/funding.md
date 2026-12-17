@@ -389,8 +389,9 @@ alternatives:
 Designed 2026-12-17 in `workflows/signing-to-funded/` (S41, S43, S52, S54, S55). Stays proposed while the
 workflow is designed; once Tripp decides it, it replaces BR-0073's timing, alert days and corrected-notice line,
 and DEC-0019's trigger (its 25 days are unchanged). BR-0073 and DEC-0019 stay in force until then.
-- **When:** the earlier of the loan's status changing to Funded and calendar day 25 after countersignature, for
-  every insurer on the loan at once. On the day-25 path a missing policy number prints TBD and an unpaid payee is
+- **When:** the earlier of the loan's status changing to Funded and calendar day 25 after countersignature with
+  the PFA accepted (S60; a PFA accepted after day 25 sends its notices that day), for every insurer on the loan at
+  once. On the day-25 path a missing policy number prints TBD and an unpaid payee is
   the expected one.
 - **Alerts:** to ops from day 20; escalation at day 27 (to confirm).
 - **Mail:** certified, to the insurer's TDI address of record (BR-0073, unchanged).

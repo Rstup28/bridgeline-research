@@ -462,7 +462,7 @@ cards:
         cls: ''
       - kind: br
         t: Day 25 after countersignature
-        trig: 'a daily check: 25 days since countersignature and the loan not Funded (S43)'
+        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set) (S43, S60). A PFA accepted after day 25 sends its notices the day it is accepted'
         st: tripp+change
         kids:
         - kind: act

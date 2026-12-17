@@ -302,6 +302,12 @@ settled:
     (audit A3).
   - NOPFAs sent
   - Tripp, 2026-12-17
+- - S60
+  - The day-25 trigger also requires the PFA to be accepted (agreements.accepted_at set). A loan whose down payment
+    came back after countersignature and was not paid again sends no NOPFA at day 25; if the PFA is accepted later,
+    the trigger fires that day. Answers audit A5.
+  - NOPFAs sent
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -423,11 +429,6 @@ open:
   - Gate 4
   - 'Phase 1. Recommend: loan scope, default on, turned by a super admin with a reason, as BR-0065''s waivers;
     one mechanism instead of a switch and a waiver.'
-- - O53
-  - Day 25 on a PFA that is not accepted (audit A5) - the down payment came back after countersignature and the
-    insured has not paid again, so the loan is live but the PFA was never accepted.
-  - NOPFAs sent
-  - 'Recommend: hold every NOPFA for ops; ops sends them if the insured pays, or the record is closed.'
 todo:
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
@@ -475,3 +476,4 @@ todo:
 retired:
 - [E2, 'A resolution case of down payment settled, not an error case (S47); the cards keep the label']
 - [O47, Settled as S53]
+- [O53, Settled as S60]
