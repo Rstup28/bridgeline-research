@@ -454,7 +454,7 @@ cards:
     - []
   - - ''
     - Ending a loan
-    - 'Void and delete at each point of the loan''s life, and the field that marks a loan ended (S61; O56 to O61, draft)'
+    - 'Void and delete at each point of the loan''s life, and the field that marks a loan ended, by the last milestone met (S62; S61, O56 to O63)'
     - []
     - []
     - []
@@ -540,45 +540,63 @@ cards:
           kids: []
     Ending a loan:
     - kind: q
-      t: Where is the loan?
+      t: Last milestone met?
       kids:
       - kind: br
-        t: Signing, nobody has signed
-        trig: no agreement on the application carries the insured's signature
-        st: draft+today
+        t: None
+        trig: before milestone 1; nobody has signed
+        st: tripp+today
         cls: 'yes'
         kids:
         - kind: act
           items:
-          - - 'Delete: allowed, for the agent''s own, an agency admin or a super admin (today)'
-            - draft+today
-          - - 'Void the PFA and send a new one: the agent''s Withdraw PFA, back to pricing (BR-0040,
-              <code>void_agreement_to_ready</code>); this does not end the loan'
-            - draft+today
-          - - An application at pricing can be ended (<code>end_application</code>, a lapsed API price; today)
-            - draft+today
+          - - 'Delete: the agent on the loan, an agency admin or a Bridgeline super admin (S63)'
+            - tripp+today
+          - - The delete always voids the PFA in SignWell; today it tries once and deletes even if that fails
+            - tripp+change
+          - - The rows are removed; one activity row (<code>deleted</code>) records it
+            - tripp+today
+          - - 'Void the PFA: Withdraw PFA, back to pricing (S64)'
+            - tripp+today
           kids: []
       - kind: br
-        t: Signing, the insured signed
-        trig: the insured signed; the agency has not countersigned. An NLS loan exists from the insured's signature
-        st: draft+change
+        t: 1 Insured signs
+        trig: the insured signed; no down payment submitted. An NLS loan exists from the signature
+        st: tripp+change
         cls: ''
         kids:
         - kind: act
           items:
-          - - 'Delete: never (BR-0032). Today a super admin can override while no money moved (BRI-359); retired
-              (O61)'
-            - draft+change
-          - - 'Void: a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the PFA is
-              replaced, the down payment never comes (DEC-0015), BR-0046''s 30 days'
-            - draft+notbuilt
-          - - 'The same actions as a void in Executed, plus: the SignWell document cancelled. Signing is Grant''s
-              session; this row records what the design assumes'
+          - - 'Delete: the same people, after a popup that says the insured has signed and asks them to confirm (S65).
+              Today refused to all but a super admin, by override (BRI-359)'
+            - tripp+change
+          - - The PFA voided in SignWell, always
+            - tripp+change
+          - - The NLS loan closed; how is the NLS research pass with the PR (T11). Today by hand
+            - tripp+notbuilt
+          - - The rows removed, or kept with the loan marked ended so BR-0032 holds (O62)
+            - open
+          - - 'Withdraw PFA: back to pricing to send a corrected PFA, same popup, the NLS loan closed (O63)'
             - draft+notbuilt
           kids: []
       - kind: br
-        t: Executed, no payout order
-        trig: countersigned; gate 4 has not opened (milestone 4 not met)
+        t: 2 Down payment submitted
+        trig: the down payment submitted and the draw requested; not countersigned
+        st: draft+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - 'Delete: never; money is moving'
+            - draft
+          - - 'Void: a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the down payment
+              never settles (DEC-0015), BR-0046''s 30 days. The actions of a void after milestone 3, plus the SignWell
+              document cancelled. Grant''s session'
+            - draft+notbuilt
+          kids: []
+      - kind: br
+        t: 3 Agency countersigns
+        trig: countersigned; gate 4 has not opened
         st: draft+notbuilt
         cls: ''
         kids:
@@ -599,7 +617,7 @@ cards:
             - draft+notbuilt
           - - The draw stays in Modern Treasury, with an urgent alert (S42, O59)
             - draft
-          - - 'NLS: ops voids the loan by hand'
+          - - The NLS loan closed (T11)
             - draft+today
           - - No NOPFA if none was sent (S61); if one was, O60
             - tripp+change
@@ -607,22 +625,22 @@ cards:
             - draft+notbuilt
           kids: []
       - kind: br
-        t: Executed, orders created, none approved
-        trig: milestone 4 met, milestone 5 not
+        t: 4 Payout orders created
+        trig: orders exist, none approved
         st: draft+notbuilt
         cls: ''
         kids:
         - kind: act
           items:
           - - Ops cancels every order in Modern Treasury (payout status <code>cancelled</code>), then the void runs as
-              above (O57)
+              after milestone 3 (O57)
             - draft+notbuilt
           - - An order that can no longer be cancelled moves the loan to the next branch
             - draft
           kids: []
       - kind: br
-        t: Executed, an order approved or paid
-        trig: any payout order approved (milestone 5 met for that payout) or completed
+        t: 5 Payout orders approved
+        trig: any payout order approved or completed
         st: draft
         cls: err
         kids:
@@ -633,8 +651,8 @@ cards:
             - draft
           kids: []
       - kind: br
-        t: Funded
-        trig: milestone 6 met
+        t: 6 Payout orders paid (Funded)
+        trig: every payout completed
         st: draft
         cls: err
         kids:
@@ -1485,133 +1503,21 @@ cards:
       drafts <code>record_gate_override</code> (the binder waiver on the loan, the down payment and draw waivers on
       the live funding record) and seeds the agency setting.
     Ending a loan:
-    - <b>Three words.</b> <i>Delete</i> removes the rows, and is allowed only while nobody has signed. <i>Void</i>
-      ends a signed loan before any premium leaves; every record stays (BR-0032). <i>Void the PFA</i>, for one nobody
-      signed, withdraws it so a new one can be sent, and does not end the loan.
-    - <b>The cut-off is the first approved payout order (O57, O58).</b> Until then nothing has left Modern
-      Treasury that ops cannot cancel. After it, the loan funds and ends the way any funded loan ends.
-    - <b>Ended is a fact, not a stage (O56).</b> As with acceptance (S23), the stages stay Signing, Executed and
-      Funded. Every gate, clock and request reads <i>not ended</i> first, which answers O24 and gives S61 its field.
-    - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the
-      insurer. A void before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an
-      insurer that already has our NOPFA is O60.
-    - <b>Today.</b> After the insured signs there is no void, only delete with a super admin override (BRI-359),
-      and the NLS loan is voided by hand. The funding record can be closed from the Payouts card
-      (<code>close_disbursement_outbox</code>), which is the piece a void reuses.
-    NOPFAs sent:
-    - <b>Two triggers, one batch (S41).</b> Whichever comes first sends every insurer's notice; the other then does
-      nothing. On the Funded path the policy numbers are real; on the day-25 path a policy whose binder has not
-      come shows TBD.
-    - <b>Why day 25.</b> 28 TAC 25.64(a) gives 30 days from receipt of the PFA and Ins. Code 651.165(c) 31 days
-      from acceptance; counting from countersignature meets both (S43).
-    - <b>Sent means the mailing vendor said so (S52).</b> Submitting to the mailing vendor is not sending. A NOPFA
-      is marked sent only on its confirmation, and that date is the one we would argue from. Which event that is
-      depends on the vendor (O49).
-    - '<b>Recipients.</b> The insurer is the statutory addressee and gets it by mail: 25.64(b) says notice to an
-      agent or MGA is not notice to the insurer. The billing company, surplus lines agent and MGA or wholesaler
-      get it by email (S54). For Lloyd''s, who gets the mailed notice is open (O51).'
-    - <b>Resent only for who or what it identifies (S55).</b> A NOPFA is sent again only when what identifies the
-      policy (its number) or the party it must reach (the carrier) changes. Amounts, dates and removed policies
-      change nothing already sent.
-    All documents collected:
-    - '<b>Payouts wait for the documents (S30).</b> Today''s gate reads no binders or invoices: a loan with a TBD
-      policy can pay out before its binder arrives.'
-    - <b>Today's request asks again for what we hold.</b> ipf-servicing's payout documents request (<code>kindsFor</code>)
-      asks for a binder on every policy, gross or split, and counts only files uploaded on the payout panel, so
-      a binder we financed off at signing is asked for again. S31 fixes it. The request also runs only for agencies
-      on payout uploads (<code>features.payout_uploads</code>) and loans countersigned since 2026-12-14; every other
-      loan gets the older missing-policy email (T5).
-    - <b>Why it is its own condition (S33).</b> It says the loan is waiting on the agency to upload. Whether what
-      came in is right is <i>all policies confirmed</i>, which waits on the agency's pick or on ops.
-    All policies confirmed:
-    - '<b>The figures compared.</b> Up to three for each policy: the premium financed (the PFA), the binder''s (when
-      the policy was financed off a quote) and the invoice''s (on a split loan, through <code>loan_invoice_policies</code>,
-      which already maps each invoice to its policies). The invoice is compared on premium plus taxes and fees without
-      the agency fee line (S37), and every comparison accepts $1 on the base premium and $0.01 on each tax and fee (S38).'
-    - <b>The agency already picks between two today.</b> On a split loan the panel asks the agency which total is
-      right when the invoice differs from what was financed (Phase 2 PR 3). S34 widens that to the binder and to
-      gross loans.
-    - '<b>Not only the premium.</b> A binder can also differ on carrier or dates; the agency''s pick covers amounts
-      only (O27). Today''s binder comparison (<code>comparison.ts</code>): carrier 85% similar, total premium within
-      5% or $500 (dropped, S38), dates exact.'
-    - '<b>One invoice, four conditions.</b> Its arrival counts toward <i>all documents collected</i>, its premium
-      toward <i>all policies confirmed</i>, its billing company and bank toward <i>payouts confirmed</i> and <i>payee
-      accounts verified</i>: four conditions in all. Its premium check lives here (S35).'
-    - <b>Refine before building (T6).</b> Review every active loan's financed, binder and invoice figures to tune
-      the extraction prompt and the reconciliation across the three documents.
-    - '<b>Error cases elsewhere.</b> A binder after the day-25 NOPFA that differs (E5), a policy removed after its
-      NOPFA (E6), a policy cancelled or a carrier failing before funding (E11): the NOPFA card and the cancellation
-      flow.'
-    Payee accounts verified:
-    - '<b>One model for every payee.</b> Agency, partner and billing-company accounts all live in <code>payee_accounts</code>
-      (statuses <code>creating</code>, <code>unverified</code>, <code>verified</code>, <code>suspended</code>) and
-      are verified the same way. No routing or account number is stored: only a keyed fingerprint and the last four
-      digits.'
-    - <b>No change after the order (S45).</b> A payout order is frozen to its account. Once an order exists, its
-      account cannot be changed in the portal; a payee that needs it changed contacts us and ops handles it by hand
-      (E8). A new account added in the meantime starts unverified and changes nothing already ordered.
-    - <b>Verification at scale (T9).</b> Calling every payee does not scale. What we want is a check that the name
-      on the account matches the payee. Plaid proves an account is open, not whose it is; account-owner name-match
-      services exist and need evaluating (spec 2 brief, D7).
-    - <b>Modern Treasury's own approval.</b> The spec 2 brief also requires the account to be approved in Modern
-      Treasury, read live and re-checked by the sweeper; not checked against the code here.
-    Payout orders approved:
-    - <b>One condition.</b> Milestone 5's gate reads one condition, every payout order approved in Modern Treasury.
-      A split loan is approved only when its last payout is.
-    - <b>NLS performing.</b> Status 24 marks the loan performing in NLS. Today it is written at approval, before
-      the money moves; what in servicing reads it is not checked here.
-    - <b>Emailed at approval, on purpose (S50).</b> The payee learns the money is on the way. Today <code>sendDisbursementConfirmationEmail</code>
-      does this for gross only, and its wording calls it a disbursement confirmation; on a split loan the remittance
-      advice and commission statement go by hand.
-    - '<b>A denial can be an error case of gate 4.</b> If ops denies an order because its amount, payee or account
-      is wrong, a condition gate 4 relied on was false after milestone 4: the gate 4 card''s error branch.'
-    Payout orders paid:
-    - '<b>One condition (S51).</b> Milestone 6''s gate reads one condition: every payout on the loan is completed.
-      A failed payout is marked failed on its own and replaced; it does not fail the loan. Its reaction is the status
-      change to Funded, which is also one of the two NOPFA triggers (S41).'
-    - <b>Split loans have no paid-in-full marker today.</b> Each payout is marked completed on its own, and the
-      record stays at <code>debit_completed</code>. Under S27 milestone 6 is recorded on the loan for both.
-    - <b>Overpaid or paid twice (E10).</b> Recovery is requested from the payee and Tripp writes off what is not
-      recovered; see the error-case table.
-    Payouts confirmed:
-    - <b>Payee accounts verified sits beside it, not after it.</b> On a split loan an account is known once its
-      invoice is read, before the agency confirms the payouts, so verification can run in parallel. Both must be
-      true for gate 4.
-    - <b>One approval of the money, in Modern Treasury.</b> Gate 4 opens, the orders are created, and ops approves
-      them in Modern Treasury (milestone 5, the existing Disbursement Review rule). The portal's Build and release
-      step goes (S40).
-    'Gate 4: payout orders created':
-    - <b>Today.</b> ipf-borrower's <code>evaluateReleaseGate</code> already reads gate 4 fresh from the database.
-      But three callers (the draw-settled webhook, the down-payment-settled webhook and the sweeper) each call it
-      and decide for themselves what to do. Under S21 each trigger only sets its own condition, and this card's
-      one reaction creates the payout orders.
-    - '<b>E8 is not an error case of gate 4.</b> A payee changing its bank details after its order exists turns
-      no condition false: the order is frozen to an account that is still verified. It is handled by hand (S45).'
-    Down payment settles:
-    - <b>Where the trigger lands.</b> Every webhook arrives in ipf-borrower (<code>handlePaymentOrderCompleted</code>,
-      which sets <code>payments.status = 'succeeded'</code> and <code>payment_settled_at</code>; returns run <code>failPaymentOrder</code>).
-      The notice and its emails are built in ipf-portal (<code>generateAndStoreNOA</code>, <code>agreements.noa_document_url</code>),
-      today at countersignature. Either the borrower side calls the portal, as <code>requestDrawQueue</code> already
-      does, or the portal picks up settled down payments on a schedule.
-    - '<b>Completed is not final.</b> An ACH return can arrive afterwards: within two banking days for most codes,
-      up to 60 days for an unauthorized consumer (WEB) debit. That is the Accepted, no payout branch.'
-    - '<b>Settled before countersignature</b> (4 of 43 measured): the PFA is accepted at countersignature, since
-      acceptance needs both (S12).'
-    - '<b>Cancelled and reversed</b> are our own actions in Modern Treasury, not returns from the bank: see S15.'
-    Warehouse draw settles:
-    - '<b>What the draw is.</b> One ACH debit, for the gross premium, from the warehouse account into Bridgeline''s
-      account in Modern Treasury. It is requested when the down payment is submitted, by the insured on the payment
-      portal or by an attestation, whether or not the agency has countersigned (ipf-portal <code>queueDisbursementForAgreement</code>;
-      a countersignature without a submitted down payment queues nothing). It does not wait for the down payment
-      to settle. ipf-borrower routes its webhooks by <code>bl_step = ''warehouse_draw''</code>: <code>handleDisbursementDebitCompleted</code>
-      for Yes, <code>handleDisbursementFailed</code> for No.'
-    - '<b>When no draw is created.</b> A gross record with no fundable payee (<code>held_no_payee</code>), or an
-      agency with no complete payment profile, never gets a draw: the record waits or is marked failed and ops is
-      alerted. That is a step before this one, deferred with the rest of the draw mechanics (S25).'
-    - <b>Returns on a warehouse draw are rare.</b> The account debited is our own lender's, so the usual return
-      reasons (insufficient funds, closed account) mean a problem with the facility, not with the insured.
-    - <b>Interplay with the down payment.</b> A down payment returned before any payout leaves the draw in Modern
-      Treasury, and the insured's new down payment uses it (S14). A draw that fails is independent of the down payment.
+    - <b>By milestone (S62).</b> What can be done depends on the last milestone met. Up to milestone 2 the agency
+      can delete; from milestone 2 money is moving, and only Bridgeline can end the loan, by a void.
+    - '<b>Who.</b> The agent on the loan (owner or collaborator), an agency admin (role <code>broker_admin</code>),
+      or a Bridgeline super admin: a Bridgeline staff account (<code>brokers.is_admin</code>). An agency admin is never
+      a super admin.'
+    - '<b>Delete, void, end.</b> <i>Delete</i> removes the loan today: its rows go, and one activity row records it.
+      <i>Withdraw PFA</i> voids the PFA and sends the loan back to pricing; the loan goes on. <i>end_application</i>
+      keeps the row and marks it ended (status <code>cancelled</code>, <code>ended_at</code>, <code>ended_reason</code>);
+      today it is used only for an API application at pricing whose price lapsed. The ended marker drafted in O56 is
+      that same field, widened.'
+    - <b>After the insured signs, BR-0032 applies (O62).</b> It keeps everything about a live loan, the signed PFA
+      included, for four years. A delete there should keep the rows and mark the loan ended, or BR-0032 changes.
+    - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the insurer.
+      A void before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an insurer
+      that already has our NOPFA is O60.
   GATE_MATRIX:
     'Gate 4: payout orders created':
     - - Agency countersigned

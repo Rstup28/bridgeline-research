@@ -35,7 +35,8 @@ objects:
   ended: A loan that will not fund. A fact on the loan, like acceptance, not a stage (draft, O56); see `endings`.
   void: To end a loan that has been signed, before any premium leaves; the records stay. Also, for a PFA nobody
     has signed, to withdraw it and send a new one (BR-0040), which does not end the loan.
-  delete: To remove a loan's rows. Only before the insured signs (draft, O61; BR-0032).
+  delete: To end a loan the agency no longer wants, before the down payment is submitted (S63, S65). Before the
+    insured signs the rows go; after, whether they stay is O62 (BR-0032).
 
 stages:
   - id: signing
@@ -206,43 +207,47 @@ switches:
     default: off
     status: tripp (deferred)
 
-# Void and delete at each point of the loan's life (draft, O56 to O61). Signing is Grant's domain; its rows record
-# today and what this design assumes from it.
+# Void and delete, by the last milestone met (S62). Who may delete: the agent on the loan (owner or collaborator),
+# an agency admin, a Bridgeline super admin (brokers.is_admin; an agency admin is role broker_admin and never one).
 endings:
-  - at: Signing, no insured signature on any agreement
-    delete: allowed (the agent for its own, an agency admin, a super admin; today)
-    void: void the PFA and send a new one (agent's Withdraw PFA, void_agreement_to_ready; BR-0040), back to pricing,
-      not an ending. An application can also be ended at pricing (end_application, price_lapsed; today)
-    status: draft+today (Grant's session)
-  - at: Signing, the insured signed, not countersigned
-    delete: never (an NLS loan exists from the insured's signature; BR-0032). Today a super admin can override
-      while no money moved (BRI-359); O61 retires it
-    void: a super admin, with a reason. Why it happens - the agency declines to countersign (E1), the PFA is
-      replaced (a missed policy), the down payment is not paid (DEC-0015's day-10 decision), BR-0046's 30 days
-    actions: SignWell document cancelled; the loan marked ended; the funding record (if a draw was requested)
-      closed; a settled down payment refunded (O59); NLS loan voided by hand; reminders stop
+  - after: nothing (before milestone 1, the insured signs)
+    delete: "the agent, an agency admin or a super admin; the PFA voided in SignWell; the rows removed, one activity
+      row (deleted) records it (S63; today, except the SignWell cancel is best effort)"
+    void: Withdraw PFA, back to pricing (S64; today)
+    other: end_application ends an API application at pricing whose price lapsed; the row stays, status cancelled,
+      ended_at and ended_reason price_lapsed (today; nothing else calls it)
+    status: tripp
+  - after: milestone 1 (the insured signed; no down payment submitted)
+    delete: "the same people; a popup says the insured has signed and asks to confirm; the PFA voided in SignWell; the
+      NLS loan closed (T11) (S65). Rows removed or kept: O62"
+    void: Withdraw PFA back to pricing with the same popup, the NLS loan closed (draft, O63)
+    status: tripp (delete); draft (void, rows)
+  - after: milestone 2 (down payment submitted; the draw requested; not countersigned)
+    delete: never (money is moving; draft)
+    void: "a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the down payment never
+      settles (DEC-0015), BR-0046's 30 days. As a void after milestone 3, plus the SignWell document cancelled"
     status: draft (Grant's session)
-  - at: Executed, no payout order (milestone 4 not met)
+  - after: milestone 3 (countersigned; gate 4 not open)
     delete: never
-    void: a super admin, with a reason (O57). Why it happens - a policy not bound or cancelled before funding (E11),
-      the down payment returned and not paid again (O7), the PFA found unacceptable within 3 working days of
+    void: a super admin, with a reason (O57). Why - a policy not bound or cancelled before funding (E11), the down
+      payment returned and not paid again (O7), the PFA found unacceptable within 3 working days of
       countersignature (BR-0040, DEC-0018), the loan replaced by a new application
     actions: the loan marked ended (O56); planned payouts voided and the funding record closed with the matching
       reason; a settled down payment refunded in full (O59); the draw stays in Modern Treasury with an urgent alert
-      (S42, O59); NLS loan voided by hand; no NOPFA if none was sent (S61), and O60 if one was; the insured and the
+      (S42, O59); NLS loan closed (T11); no NOPFA if none was sent (S61), and O60 if one was; the insured and the
       agency told (copy, phase 4); acceptance stays recorded (S5)
     status: draft
-  - at: Executed, payout orders created, none approved (milestone 4 met, 5 not)
+  - after: milestone 4 (payout orders created, none approved)
     delete: never
-    void: as above, once ops has cancelled every order in Modern Treasury (payout status cancelled); an order that
-      cannot be cancelled moves the loan to the next row (O57)
+    void: as after milestone 3, once ops has cancelled every order in Modern Treasury (payout status cancelled); an
+      order that cannot be cancelled moves the loan to the next row (O57)
     status: draft
-  - at: Executed, any payout order approved or completed
+  - after: milestone 5 for any payout (an order approved or completed)
     delete: never
     void: never; premium has left or is leaving. The loan goes on to Funded and ends through the cancellation flow
       (O58)
     status: draft
-  - at: Funded
+  - after: milestone 6 (Funded)
     delete: never
     void: never; it ends through servicing (payoff, the cancellation flow), which does not set the ended marker (O58)
     status: draft
@@ -251,7 +256,7 @@ endings:
 transitions:
   - {from: signing, to: executed, by: milestone 3, status: tripp}
   - {from: executed, to: funded, by: milestone 6, status: tripp}
-  - {from: signing, to: ended, by: delete or end before the insured signs (today), or void after (super admin), status: draft}
+  - {from: signing, to: ended, by: delete before milestone 2 (S63, S65), void after it (super admin), status: draft}
   - {from: executed, to: ended, by: void while no payout order is approved (O57), status: draft}
   - {from: funded, to: servicing, by: out of this flow, status: tripp}
   - {from: ended, to: nothing, by: "terminal: nothing leaves it (as end_application today); a new application is the way back", status: draft}
@@ -272,14 +277,15 @@ holds:
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
   - {where: switches, who: ops, what: set an agency's setting or waive one loan's condition, with a reason, ui: none, note: O52; PR 606 drafts record_gate_override}
-  - {where: endings, who: ops, what: void a signed loan, with a reason, ui: none, note: "O57; today only delete exists, with a signed override (BRI-359)"}
+  - {where: endings, who: agency, what: delete a loan the insured signed, after a confirm popup, ui: none, note: "S65; today refused for the agency (BRI-359)"}
+  - {where: endings, who: ops, what: void a loan after milestone 2, with a reason, ui: none, note: O57}
   - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury before a void, ui: exists (Modern Treasury)}
-  - {where: endings, who: ops, what: void the loan in NLS, ui: none, note: by hand in NLS today}
+  - {where: endings, who: ops, what: close the loan in NLS, ui: none, note: by hand in NLS today; T11}
   - {where: endings, who: ops, what: refund a settled down payment on an ended loan, ui: none, note: O59}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
-  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O61)}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O60, O62, O63); ending revisited by milestone (S62 to S65)}
   - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
   - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}

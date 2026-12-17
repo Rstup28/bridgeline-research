@@ -315,6 +315,27 @@ settled:
     to ops".
   - NOPFAs sent
   - Tripp, 2026-12-17
+- - S62
+  - Ending a loan is designed milestone by milestone, by the last milestone met, not by stage.
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S63
+  - 'Before milestone 1 (the insured signs): the agent on the loan (owner or collaborator), an agency admin or a
+    Bridgeline super admin may delete it. A delete always voids the PFA in SignWell. Today the agent''s and the
+    agency admin''s delete cancels the SignWell document best effort and deletes even if that fails; only the super
+    admin''s signed override insists on the cancel.'
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S64
+  - Before milestone 1, voiding the PFA is the agent's Withdraw PFA (today), which sends the loan back to pricing.
+  - Ending a loan
+  - Tripp, 2026-12-17 (as today)
+- - S65
+  - 'Between milestones 1 and 2 (the insured signed; no down payment submitted): the same people may delete it. The
+    delete popup says the insured has signed and asks them to confirm. A delete always voids the PFA in SignWell
+    and closes the loan in NLS (how, T11). Today only a super admin can, by override (BRI-359). Replaces O61.'
+  - Ending a loan
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -464,7 +485,7 @@ open:
 - - O57
   - Who may void a signed loan, and up to when?
   - Ending a loan
-  - 'Draft: a Bridgeline super admin, with a reason, from the insured''s signature until the first payout order is
+  - 'Draft, from milestone 2 on (S65 and O63 cover milestones 1 to 2): a Bridgeline super admin, with a reason, until the first payout order is
     approved. With orders created but none approved, ops first cancels every order in Modern Treasury. The agency
     and the insured ask; they never void. Today there is no void after the insured signs, only delete with a super
     admin override (BRI-359).'
@@ -487,13 +508,22 @@ open:
   - 'Open, legal: for counsel. Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
-- - O61
-  - Delete after the insured signs. BR-0032 keeps everything about a live loan; today a super admin can still
-    delete a signed application while no money moved (BRI-359, Grant's missed-policy case).
+- - O62
+  - 'BR-0032 (decided) keeps everything about a live loan for four years, the signed PFA included, and today''s
+    delete removes the rows (one activity row records it). S65 deletes a loan the insured has signed. Is a delete
+    after milestone 1 a real delete, or does it keep the rows?'
   - Ending a loan
-  - 'Draft: retire the override. Delete only while no agreement on the application carries the insured''s
-    signature; after that, void (O57) with reason replaced, which also stops the reminders the override was built
-    to stop. Grant''s call, since the override is his.'
+  - 'Recommend: to the agency it is a delete (gone from every list, the insured''s link dead); underneath, the
+    rows stay and the loan is marked ended with reason deleted (O56), so BR-0032 holds. Before milestone 1 rows go,
+    as today. The alternative is to revise BR-0032.'
+- - O63
+  - 'Between milestones 1 and 2, should there be a void besides delete: withdraw the signed PFA and go back to
+    pricing, to correct it and send a new one?'
+  - Ending a loan
+  - 'Recommend yes, as the same Withdraw PFA used before milestone 1, with the same popup. Delete is for a deal that
+    is dead; withdraw is for one that needs a corrected PFA (Grant''s missed-policy case, where today the agency
+    starts a new application). It closes the NLS loan too; the next signature originates a new one, with a new loan
+    number. The signed PFA stays as history on the superseded agreement, as a declined one does today.'
 todo:
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
@@ -533,6 +563,10 @@ todo:
   - Write the copy ops sends the insured (agency copied) when ops reverses a down payment that already went through
     (S15).
   - 'Down payment settles: No'
+- - T11
+  - 'NLS research pass, with the PR that builds S65: how a loan originated at the insured''s signature is closed in
+    NLS (which status or transaction, by API), and what happens to its loan number.'
+  - Ending a loan
 - - T10
   - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
     missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
@@ -543,3 +577,4 @@ retired:
 - [O47, Settled as S53]
 - [O53, Settled as S60]
 - [O48, Settled as S61]
+- [O61, 'Replaced by S65: delete stays allowed after the insured signs; how its rows are kept is O62']
