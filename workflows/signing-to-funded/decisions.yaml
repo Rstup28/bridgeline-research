@@ -336,6 +336,13 @@ settled:
     and closes the loan in NLS (how, T11). Today only a super admin can, by override (BRI-359). Replaces O61.'
   - Ending a loan
   - Tripp, 2026-12-17
+- - S66
+  - 'One way to end a loan, not two: end_application replaces delete everywhere. An ended loan stays in the
+    database (BR-0032 holds), shows in no portal view, ours or the agency''s, and gets no communication or
+    notification: every sender and view reads the loan as live only while it is not ended. S63 and S65 still say
+    who may end a loan and when; "delete" there now means this. Answers O62.'
+  - Ending a loan
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -481,7 +488,8 @@ open:
     fourth stage: the loan keeps the stage it reached and shows "Ended". Reasons: price_lapsed (today),
     agency_declined, insured_withdrew, down_payment_not_repaid, policy_not_bound, pfa_unacceptable, replaced, ops;
     each maps to one funding-record closed_reason. Funded loans never set it (O58). Alternative: a terminal Ended
-    stage.'
+    stage. Under S66 it is also what the agency''s delete writes (reason agency_ended, with the reason they pick),
+    so it is the one marker every view and sender reads.'
 - - O57
   - Who may void a signed loan, and up to when?
   - Ending a loan
@@ -508,14 +516,6 @@ open:
   - 'Open, legal: for counsel. Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
-- - O62
-  - 'BR-0032 (decided) keeps everything about a live loan for four years, the signed PFA included, and today''s
-    delete removes the rows (one activity row records it). S65 deletes a loan the insured has signed. Is a delete
-    after milestone 1 a real delete, or does it keep the rows?'
-  - Ending a loan
-  - 'Recommend: to the agency it is a delete (gone from every list, the insured''s link dead); underneath, the
-    rows stay and the loan is marked ended with reason deleted (O56), so BR-0032 holds. Before milestone 1 rows go,
-    as today. The alternative is to revise BR-0032.'
 - - O63
   - 'Between milestones 1 and 2, should there be a void besides delete: withdraw the signed PFA and go back to
     pricing, to correct it and send a new one?'
@@ -567,6 +567,12 @@ todo:
   - 'NLS research pass, with the PR that builds S65: how a loan originated at the insured''s signature is closed in
     NLS (which status or transaction, by API), and what happens to its loan number.'
   - Ending a loan
+- - T12
+  - 'List every portal view, count, digest, API read and sender (portal emails, ipf-servicing schedulers,
+    ipf-borrower emails, Slack, NOPFA) and make each read the loan as live only while it is not ended (S66). Decide
+    whether super admins get a "show ended" filter for audits, and what the public API returns for an ended
+    application (today it reads canceled).'
+  - Ending a loan
 - - T10
   - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
     missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
@@ -577,4 +583,5 @@ retired:
 - [O47, Settled as S53]
 - [O53, Settled as S60]
 - [O48, Settled as S61]
+- [O62, Settled as S66]
 - [O61, 'Replaced by S65: delete stays allowed after the insured signs; how its rows are kept is O62']

@@ -35,8 +35,8 @@ objects:
   ended: A loan that will not fund. A fact on the loan, like acceptance, not a stage (draft, O56); see `endings`.
   void: To end a loan that has been signed, before any premium leaves; the records stay. Also, for a PFA nobody
     has signed, to withdraw it and send a new one (BR-0040), which does not end the loan.
-  delete: To end a loan the agency no longer wants, before the down payment is submitted (S63, S65). Before the
-    insured signs the rows go; after, whether they stay is O62 (BR-0032).
+  delete: The agency's word for ending a loan before the down payment is submitted (S63, S65). It is
+    end_application, not a removal; no live loan's rows are removed (S66, BR-0032).
 
 stages:
   - id: signing
@@ -207,21 +207,22 @@ switches:
     default: off
     status: tripp (deferred)
 
-# Void and delete, by the last milestone met (S62). Who may delete: the agent on the loan (owner or collaborator),
+# Void and delete, by the last milestone met (S62). Both are end_application (S66): the loan is marked ended, never
+# removed, and leaves every view and every communication. Who may delete: the agent on the loan (owner or collaborator),
 # an agency admin, a Bridgeline super admin (brokers.is_admin; an agency admin is role broker_admin and never one).
 endings:
   - after: nothing (before milestone 1, the insured signs)
-    delete: "the agent, an agency admin or a super admin; the PFA voided in SignWell; the rows removed, one activity
-      row (deleted) records it (S63; today, except the SignWell cancel is best effort)"
+    delete: "the agent, an agency admin or a super admin; the PFA voided in SignWell; the loan ended, not removed
+      (S63, S66; today the rows are removed and the SignWell cancel is best effort)"
     void: Withdraw PFA, back to pricing (S64; today)
     other: end_application ends an API application at pricing whose price lapsed; the row stays, status cancelled,
       ended_at and ended_reason price_lapsed (today; nothing else calls it)
     status: tripp
   - after: milestone 1 (the insured signed; no down payment submitted)
     delete: "the same people; a popup says the insured has signed and asks to confirm; the PFA voided in SignWell; the
-      NLS loan closed (T11) (S65). Rows removed or kept: O62"
+      NLS loan closed (T11); the loan ended, not removed (S65, S66)"
     void: Withdraw PFA back to pricing with the same popup, the NLS loan closed (draft, O63)
-    status: tripp (delete); draft (void, rows)
+    status: tripp (delete); draft (withdraw)
   - after: milestone 2 (down payment submitted; the draw requested; not countersigned)
     delete: never (money is moving; draft)
     void: "a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the down payment never
@@ -256,7 +257,7 @@ endings:
 transitions:
   - {from: signing, to: executed, by: milestone 3, status: tripp}
   - {from: executed, to: funded, by: milestone 6, status: tripp}
-  - {from: signing, to: ended, by: delete before milestone 2 (S63, S65), void after it (super admin), status: draft}
+  - {from: signing, to: ended, by: end_application - the agency's delete before milestone 2 (S63, S65, S66), a super admin's void after it, status: tripp (delete); draft (void)}
   - {from: executed, to: ended, by: void while no payout order is approved (O57), status: draft}
   - {from: funded, to: servicing, by: out of this flow, status: tripp}
   - {from: ended, to: nothing, by: "terminal: nothing leaves it (as end_application today); a new application is the way back", status: draft}
@@ -285,7 +286,7 @@ holds:
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
-  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O60, O62, O63); ending revisited by milestone (S62 to S65)}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O60, O63); ending revisited (S62 to S66)}
   - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
   - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}
