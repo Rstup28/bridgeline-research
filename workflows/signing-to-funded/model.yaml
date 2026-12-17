@@ -494,15 +494,15 @@ holds:
     screen: funding_queue
     ui: exists (Modern Treasury)
   - id: H13
-    status: draft
+    status: tripp
     where: milestone 5
     who: ops
     what: new order after a denial
     resolution: ops records why on the Payouts card. A wrong amount, payee or account sets that condition false and
-      the new order comes when gate 4 opens again; any other reason gets Send again, which re-reads gate 4 (O44). Gross and split alike
+      the new order comes when gate 4 opens again; any other reason gets Send again, which re-reads gate 4 (S100). Gross and split alike
     screen: payouts_card
     ui: partial
-    note: split has Retry; gross has no clean path (O44)
+    note: today split has Retry and gross has no clean path; the card's layout is revisited in T17
   - id: H14
     status: draft
     where: milestone 5
@@ -514,7 +514,7 @@ holds:
     ui: none
     note: Slack only today
   - id: H15
-    status: draft
+    status: tripp
     where: milestone 6
     who: ops
     what: new order after a failure before completion
@@ -522,7 +522,7 @@ holds:
       Send again or record a payment outside Modern Treasury (M1)
     screen: payouts_card
     ui: partial
-    note: O44; gross has neither today
+    note: S100; gross has neither today
   # Error cases that wait on ops (the full paths under error_cases)
   - {id: H16, where: E3, who: ops, status: tripp, what: down payment returned after a payout went out, resolution: "escalated at once; ops calls the insured and the agency the same day; the insured pays again on the payment portal, or it is collected like a missed installment (S87)", screen: funding_queue, ui: none}
   - {id: H17, where: E4, who: ops, status: tripp, what: draw returned after a payout went out, resolution: "ops raises it with the lender the same day and draws again by hand (M4) (S88)", screen: funding_queue, ui: none}
@@ -693,7 +693,7 @@ error_cases:
     what: An invoice or binder changes after the agency confirmed the payouts and a payout order exists
     resolution: "The new document is read and compared. Figures that still agree change nothing. If they differ and
       no order is approved: ops cancels the affected orders in Modern Treasury, the condition the document feeds
-      turns false, the agency picks or re-confirms, and gate 4 opening again creates new orders (as O44). If an order
+      turns false, the agency picks or re-confirms, and gate 4 opening again creates new orders (as S100). If an order
       is approved or paid: a lower figure is an overpayment (E10); a higher one is paid as a top-up payout to that
       payee for the difference, after the agency confirms it (S91). Self-serve handling for the agency comes later"
     hold: H18

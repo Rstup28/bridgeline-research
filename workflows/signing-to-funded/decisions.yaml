@@ -540,6 +540,14 @@ settled:
     Whether an agency sees the request option at all is an agency setting a super admin turns on or off. Answers O76.'
   - Ops holds and their screens
   - 'Tripp, 2026-12-17 (the setting''s default: draft, off)'
+- - S100
+  - 'After ops denies a payout order, ops records why. A wrong amount, payee or account sets that gate 4 condition false,
+    and the corrected order is created when gate 4 opens again; any other reason gets Send again, which re-reads gate 4
+    before creating the same order. Gross and split alike. The same path follows a failure before completion (H15).
+    Answers O44. The Payouts card layout itself is revisited in the experience review (T17).'
+  - 'Payout orders approved: Denied'
+  - 'Tripp, 2026-12-17: "agreed. I really don''t like the current payout cards layout / functionality, so I''ll want to
+    revisit this as part of the experience-mapping skill work"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -605,12 +613,6 @@ open:
     Each comes down to contacting the payee to confirm or reconfirm.'
   - 'Payee accounts verified: No'
   - To design later.
-- - O44
-  - 'After a denial, how is a new order created? Today split has Retry on the Payouts card; gross has no clean path.
-    Proposed: ops records why; a wrong amount, payee or account sets that gate 4 condition false, so the new order
-    comes when gate 4 opens again; any other reason gets a Send again that re-reads gate 4 first.'
-  - 'Payout orders approved: Denied'
-  - 'Draft: confirm.'
 - - O45
   - NLS status 24 (performing) is written at approval today, before the money moves. Keep it at approval, or move
     it to paid (milestone 6)?
@@ -672,7 +674,7 @@ todo:
   - 'Build the experience-review skill in ipf-portal, one method for two audiences (ops, agency): an action inventory
     from today''s code plus the planned changes in model.yaml and decisions.yaml, each row tagged Today, Change, New or
     Removed; grouping by job; two or three layouts as /dev/ui stories judged by bridgeline-standard, then reviewed on a
-    Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75). Re-run as each PR merges.'
+    Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75); start with the Payouts card, which Tripp wants rethought (S100). Re-run as each PR merges.'
   - Ops holds and their screens
 - - T15
   - 'Flag the PFA expiry rule (S82, S83) to Grant in the PR that builds it, and in the signing-session
@@ -742,6 +744,7 @@ todo:
   - All policies confirmed
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
+- [O44, Settled as S100]
 - [O67, Settled as S97]
 - [O68, Settled as S96]
 - [O75, Settled as S98]

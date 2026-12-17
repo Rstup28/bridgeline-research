@@ -1381,8 +1381,8 @@ cards:
                   the payout <code>denied</code>, Problem alert ("Retry or return it on the Payouts card")'
                 - draft+today
               - - Ops says why. If a gate 4 condition was wrong (amount, payee, account), that condition is set
-                  false and a new order follows once gate 4 opens again; otherwise a new order is sent (O44)
-                - draft+change
+                  false and a new order follows once gate 4 opens again; otherwise Send again re-reads gate 4 and sends it (S100)
+                - tripp+change
               kids: []
             cls: 'no'
         cls: 'no'
@@ -1477,7 +1477,7 @@ cards:
                 - tripp+change
               - *id008
               - - Ops contacts the payee if the account was the cause; a new order replaces the failed one, as after
-                  a denial (O44). The loan is Funded only once that replacement completes
+                  a denial (S100). The loan is Funded only once that replacement completes
                 - tripp+change
               kids: []
             cls: 'no'

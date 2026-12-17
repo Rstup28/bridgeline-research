@@ -62,7 +62,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   `error_cases` (E1, E3 to E11, each naming its hold) and `manual_paths` M1 to M9 (work done outside the system and
   how it is recorded). The page draws the three cards Error cases, Ops holds and their screens, and Manual paths
   from `model.yaml`. `check.py` fails on a hold with no resolution or no listed screen, an error case with no path,
-  or an undefined H or M id. Settled since: S87 to S99 (error cases, O67, O68, O75, O76); O71 deferred (S95); O44 still open. Screens designed in T14.
+  or an undefined H or M id. Settled since: S87 to S100 (error cases, O44, O67, O68, O75, O76); O71 deferred (S95). Screens designed in T14.
 - **PFA expiry (2026-12-17, S79 to S82):** TX-I-0011 confirmed; acceptance at the earlier of the down payment settling
   and 3 working days after countersignature (per state); milestone 2 is the whole amount due at signing; every PFA
   expires at the later of the earliest effective date + 10 days and sent + 7 days. Proposed BR-0083 and DEC-0020
