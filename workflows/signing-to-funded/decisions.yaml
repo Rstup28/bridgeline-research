@@ -343,6 +343,36 @@ settled:
     who may end a loan and when; "delete" there now means this. Answers O62.'
   - Ending a loan
   - Tripp, 2026-12-17
+- - S67
+  - Ending a loan through the portal always requires a reason, free text of at least 10 characters, recorded with
+    who ended it and when.
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S68
+  - 'After milestone 2 and before milestone 3 (down payment submitted; not countersigned): the agent on the loan,
+    an agency admin or a Bridgeline super admin may cancel the application. A popup says the insured has signed the
+    PFA and submitted the down payment, and that if they proceed the application is cancelled and the down payment
+    refunded to the insured, to the account it came from; they confirm on two screens. The SignWell document is
+    cancelled and the NLS loan closed. The insured is emailed, the agency copied, that the application was
+    cancelled and the down payment will be returned.'
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S69
+  - After milestone 3 and before milestone 4 (countersigned; no payout order), the same as S68.
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S70
+  - After milestone 4 and before milestone 5 (payout orders created, not approved), the same as S68, and the
+    payout orders in Modern Treasury are cancelled.
+  - Ending a loan
+  - Tripp, 2026-12-17
+- - S71
+  - 'After milestone 5 (payout orders approved), and so once Funded, a loan is never cancelled or deleted through
+    the portal. The principle: the agency and Bridgeline can cancel as late as possible before money is sent out;
+    once it is out, getting the cash back is a mess, so the loan goes on and ends the way any funded loan ends.
+    Answers O57 and O58.'
+  - Ending a loan
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -369,7 +399,7 @@ open:
   - If the insured never pays again, what ends the loan? (The idle draw is revisited with Third Coast, S42.)
   - 'Down payment settles: No'
   - 'Proposed DEC-0015 (a person decides at day 10: chase or void) is the nearest rule. Phase 1 drafts the void
-    itself (O56, O57): reason down_payment_not_repaid. When to void stays here.'
+    itself (S68, S69): the agency or Bridgeline can cancel. When to cancel, if nobody does, stays here.'
 - - O14
   - When the reminders resume (S13), does the 14-day reminder window restart from the return, and what does the
     reminder say?
@@ -485,30 +515,37 @@ open:
   - 'Draft: today''s applications.ended_at and ended_reason (migration 0286), with ended_by and a note, and status
     cancelled; end_application stays the one writer, widened from pricing to a signed loan with no approved payout
     order. Set once, never cleared; nothing leaves it. Ended is a fact on the loan, like acceptance (S23), not a
-    fourth stage: the loan keeps the stage it reached and shows "Ended". Reasons: price_lapsed (today),
-    agency_declined, insured_withdrew, down_payment_not_repaid, policy_not_bound, pfa_unacceptable, replaced, ops;
-    each maps to one funding-record closed_reason. Funded loans never set it (O58). Alternative: a terminal Ended
-    stage. Under S66 it is also what the agency''s delete writes (reason agency_ended, with the reason they pick),
-    so it is the one marker every view and sender reads.'
-- - O57
-  - Who may void a signed loan, and up to when?
-  - Ending a loan
-  - 'Draft, from milestone 2 on (S65 and O63 cover milestones 1 to 2): a Bridgeline super admin, with a reason, until the first payout order is
-    approved. With orders created but none approved, ops first cancels every order in Modern Treasury. The agency
-    and the insured ask; they never void. Today there is no void after the insured signs, only delete with a super
-    admin override (BRI-359).'
-- - O58
-  - Can a loan be voided once any payout order is approved, or once it is Funded?
-  - Ending a loan
-  - 'Draft: never. Premium has left or is leaving, so the loan goes on to Funded and ends through servicing (payoff,
-    or the cancellation flow, which recovers unearned premium). Those closures do not set the ended marker.'
+    fourth stage: the loan keeps the stage it reached and shows "Ended". The reason is the
+    free text S67 requires (price_lapsed stays for the API''s own ending), with who and at which milestone; the
+    funding record is closed with reason ops, the text carried over. Funded loans never set it (S71). Alternative: a terminal Ended
+    stage. Under S66 it is what every ending writes, so it is the one marker every view and sender reads.'
 - - O59
-  - The money on a loan voided before funding. A settled down payment; the warehouse draw; the NLS loan.
+  - 'The warehouse draw on a loan cancelled after milestone 2: it was requested when the down payment was submitted
+    (S26), and nothing goes back to the warehouse for now (S42).'
   - Ending a loan
-  - 'Draft: the down payment is refunded in full by ACH to the account it came from, within DEC-0005''s 20 days
-    (an agency-collected one is the agency''s to refund). The draw stays in Modern Treasury with an urgent alert,
-    since nothing goes back to the warehouse for now (S42); this is the case most likely to force S42''s return
-    path. NLS: ops voids the loan by hand (NLS changes are ask-first).'
+  - 'Draft: the draw stays in Modern Treasury with an urgent alert until S42''s return path exists; a cancellation is
+    the case most likely to force it. If the draw is still processing, ask Modern Treasury whether it can be
+    cancelled instead. (The down payment refund is settled by S68; the NLS close is T11.)'
+- - O64
+  - 'Milestone 5 is met when every payout order is approved. On a split loan, once some orders are approved and
+    others are not, money is already leaving. Can the loan still be cancelled?'
+  - Ending a loan
+  - 'Recommend no: cancelling stops at the first approved order, since that money is out (S71''s principle). The
+    cancel also has to win a race with an approval in Modern Treasury: cancel every unapproved order first, and if
+    any cancel is refused because it was approved, stop and tell the user.'
+- - O65
+  - 'A down payment still processing at the moment of cancellation (submitted, not settled): refund it, or cancel
+    the payment order?'
+  - Ending a loan
+  - 'Recommend: cancel the order in Modern Treasury if it has not gone to the bank; otherwise refund it once it
+    settles, to the account it came from. If it is returned instead, nothing is refunded. An agency-collected
+    down payment (attested) is the agency''s to refund; the email says so.'
+- - O66
+  - 'After milestone 3 the PFA can be accepted (S12) and the Notice of Acceptance sent. S69 lets the agency cancel an
+    accepted PFA without the insured asking. Is that within our rights, given the insured signed and paid?'
+  - Ending a loan
+  - 'Open, legal: for counsel. No premium has been paid and the down payment comes back in full, so the insured
+    is out nothing but the financing; the email tells them. Recommend asking counsel alongside O60.'
 - - O60
   - A loan voided before funding after its NOPFAs went (day 25 passed). The insurer was told we finance a policy we
     will never pay. Do we tell the insurer the PFA is void, and how?
@@ -568,10 +605,15 @@ todo:
     NLS (which status or transaction, by API), and what happens to its loan number.'
   - Ending a loan
 - - T12
-  - 'List every portal view, count, digest, API read and sender (portal emails, ipf-servicing schedulers,
-    ipf-borrower emails, Slack, NOPFA) and make each read the loan as live only while it is not ended (S66). Decide
-    whether super admins get a "show ended" filter for audits, and what the public API returns for an ended
-    application (today it reads canceled).'
+  - 'Make every portal view, count, digest and API read, and every sender (portal emails, ipf-servicing schedulers,
+    ipf-borrower emails, Slack, NOPFA), read the loan as live only while it is not ended (S66). No new sweeper:
+    each reader reads the loan''s status directly when it is rebuilt, which most of them are anyway. Also decide on
+    a super admin "show ended" filter, and what the public API returns for an ended application (today canceled).'
+  - Ending a loan
+- - T13
+  - 'Write the cancellation copy: the two confirmation screens (before milestone 1, after milestone 1, after
+    milestone 2) and the email to the insured, agency copied, saying the application was cancelled and the down
+    payment will be returned (S68). Phase 4.'
   - Ending a loan
 - - T10
   - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
@@ -584,4 +626,6 @@ retired:
 - [O53, Settled as S60]
 - [O48, Settled as S61]
 - [O62, Settled as S66]
+- [O57, Settled as S68 to S70 (who may cancel, and up to when)]
+- [O58, Settled as S71]
 - [O61, 'Replaced by S65: delete stays allowed after the insured signs; how its rows are kept is O62']

@@ -50,10 +50,10 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 - **Executed stage:** gate 4 and its eight conditions, milestones 4 to 6 and the NOPFAs are drawn as trees. The
   OFAC condition is deferred (S56): defined, its switch off, nothing built.
 - **Decisions:** see `decisions.yaml`; the open ones are also listed on the page, under each card and in its summary.
-- **Audit:** seventeen findings for Tripp in `audit-2026-12-17.md` (A13 to A17 from phase 1).
+- **Audit:** eighteen findings for Tripp in `audit-2026-12-17.md` (A13 to A18 from phase 1).
 - **Phase 1 (drafted, waiting on Tripp):** `model.yaml` gains `switches` (O52: an agency setting on all policies
   confirmed only, one-loan waivers W1 to W3, set by a super admin with a reason; OFAC global), `endings` (void and
-  delete by the last milestone met, S62 to S66, O56 to O63; delete is end_application, S66) and `transitions`, and the `ended` fact (S61's field: `applications.ended_at`
+  cancel by the last milestone met, settled as S62 to S71: one end_application with a reason, the agency and Bridgeline can cancel until the first payout order is approved) and `transitions`, and the `ended` fact (S61's field: `applications.ended_at`
   and `ended_reason`, widened). The page has two new cards, "Switches and waivers" and "Ending a loan".
 
 ## Phases
@@ -61,7 +61,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 | # | Phase | Status |
 |---|---|---|
 | 0 | Consolidate into the corpus: this folder, BR-0080 to BR-0082, OQ-0029, OQ-0030, TD-0048, the audit | Done 2026-12-17 |
-| 1 | Complete the skeleton for Executed and Funded: every state and transition, void and delete at each stage, each condition's switch scope (global, agency, loan) and default | Drafted 2026-12-17; waiting on Tripp (O52, O54 to O60, O63); ending revisited (S62 to S66) |
+| 1 | Complete the skeleton for Executed and Funded: every state and transition, void and delete at each stage, each condition's switch scope (global, agency, loan) and default | Drafted 2026-12-17; waiting on Tripp (O52, O54 to O56, O59, O60, O63 to O66); ending settled (S62 to S71) |
 | 2 | A resolution path for every non-happy state (E1 to E11, and every hold), the manual paths (e.g. a payout made outside Modern Treasury), and a screen for every ops hold | |
 | 3 | The open decisions: research subagents for the researchable ones, counsel for the legal ones, then one grill-me pass | |
 | 4 | The alert schedule and the communications copy, derived from the finished model | |

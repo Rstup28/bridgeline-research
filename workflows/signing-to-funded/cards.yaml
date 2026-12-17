@@ -89,12 +89,13 @@ flow:
     - lang
     - A condition is false and its gate has not opened, so the loan waits. Nothing past the gate has happened, so
       nothing has to be undone.
-  - - Void and delete
+  - - Delete and cancel
     - 0
     - lang
-    - 'Two words for one act (S66): the loan is ended with end_application, kept in the database, and drops out of
-      every view and every communication. The agency deletes, up to milestone 2; Bridgeline voids, after it. Ended
-      is a fact on the loan, like acceptance, not a stage (O56).'
+    - 'One act under two names (S66): the loan is ended with end_application, kept in the database, and drops out
+      of every view and every communication. Before the down payment is submitted it is a delete; after, a cancel,
+      possible until the first payout order is approved (S71). A reason is always required (S67). Ended is a fact
+      on the loan, like acceptance, not a stage (O56).'
   - - Error case
     - 0
     - lang
@@ -583,92 +584,88 @@ cards:
       - kind: br
         t: 2 Down payment submitted
         trig: the down payment submitted and the draw requested; not countersigned
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
           items:
-          - - 'Delete: never; money is moving'
+          - - 'Cancel: the agent on the loan, an agency admin or a Bridgeline super admin, with a reason of at least 10
+              characters (S67, S68)'
+            - tripp+notbuilt
+          - - A popup says the insured has signed the PFA and submitted the down payment, and that the application
+              will be cancelled and the down payment refunded; two screens to confirm (S68; copy T13)
+            - tripp+notbuilt
+          - - The loan ended (S66); the SignWell document cancelled; the NLS loan closed (T11)
+            - tripp+notbuilt
+          - - The down payment refunded to the insured, to the account it came from (S68); one still processing, O65
+            - tripp+notbuilt
+          - - 'Email to the insured, the agency copied: the application was cancelled and the down payment will be
+              returned (S68; copy T13)'
+            - tripp+notbuilt
+          - - The draw stays in Modern Treasury with an urgent alert (S42, O59)
             - draft
-          - - 'Void: a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the down payment
-              never settles (DEC-0015), BR-0046''s 30 days. The actions of a void after milestone 3, plus the SignWell
-              document cancelled. Grant''s session'
-            - draft+notbuilt
           kids: []
       - kind: br
         t: 3 Agency countersigns
         trig: countersigned; gate 4 has not opened
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
           items:
-          - - 'Delete: never'
-            - draft
-          - - 'Void: a super admin, with a reason (O57). Why: a policy not bound or cancelled before funding (E11),
-              the down payment returned and not paid again (O7), the PFA found unacceptable within 3 working days
-              (BR-0040, DEC-0018), the loan replaced by a new application'
-            - draft+notbuilt
-          - - The loan marked ended, once, by one writer (O56); gate 4, the day-25 NOPFA trigger, the document
-              request and the down payment reminders all stop reading it
-            - draft+change
-          - - Planned payouts voided; the funding record closed with the matching reason
-            - draft+today
-          - - A settled down payment refunded in full, within 20 days (O59)
-            - draft+notbuilt
-          - - The draw stays in Modern Treasury, with an urgent alert (S42, O59)
-            - draft
-          - - The NLS loan closed (T11)
+          - - Cancel, the same as after milestone 2 (S69)
+            - tripp+notbuilt
+          - - Planned payouts voided; the funding record closed
             - draft+today
           - - No NOPFA if none was sent (S61); if one was, O60
             - tripp+change
-          - - The insured and the agency told the loan is void (copy in phase 4); the acceptance stays recorded (S5)
-            - draft+notbuilt
+          - - An accepted PFA stays recorded as accepted (S5); whether the agency may cancel it unasked is O66
+            - open
           kids: []
       - kind: br
         t: 4 Payout orders created
         trig: orders exist, none approved
-        st: draft+notbuilt
+        st: tripp+notbuilt
         cls: ''
         kids:
         - kind: act
           items:
-          - - Ops cancels every order in Modern Treasury (payout status <code>cancelled</code>), then the void runs as
-              after milestone 3 (O57)
+          - - Cancel, the same as after milestone 3, and every payout order cancelled in Modern Treasury (payout
+              status <code>cancelled</code>) (S70)
+            - tripp+notbuilt
+          - - The orders are cancelled first; if one was approved meanwhile, the cancel stops and says so (O64)
             - draft+notbuilt
-          - - An order that can no longer be cancelled moves the loan to the next branch
-            - draft
           kids: []
       - kind: br
         t: 5 Payout orders approved
-        trig: any payout order approved or completed
-        st: draft
+        trig: every payout order approved; and, if O64 holds, any one
+        st: tripp
         cls: err
         kids:
         - kind: act
           items:
-          - - 'Never voided or deleted: premium has left or is leaving. The loan goes on to Funded and ends through
-              the cancellation flow, which recovers unearned premium (O58)'
-            - draft
+          - - 'Never cancelled or deleted: the money is out (S71). The loan goes on to Funded and ends through the
+              cancellation flow, which recovers unearned premium'
+            - tripp
           kids: []
       - kind: br
         t: 6 Payout orders paid (Funded)
         trig: every payout completed
-        st: draft
+        st: tripp
         cls: err
         kids:
         - kind: act
           items:
-          - - Never voided or deleted. It ends through servicing (payoff, the cancellation flow), which does not set
-              the ended marker (O58)
-            - draft
+          - - Never cancelled or deleted (S71). It ends through servicing (payoff, the cancellation flow), which does
+              not set the ended marker
+            - tripp
           kids: []
     - kind: q
       t: The ended marker (S61)
       kids:
       - kind: br
         t: Set
-        trig: <code>end_application</code>, from the agency's delete or Bridgeline's void (S66)
+        trig: <code>end_application</code>, from a delete or a cancel (S66), with the reason (S67)
         st: draft+change
         cls: ''
         kids:
@@ -677,10 +674,9 @@ cards:
           - - '<code>applications.ended_at</code>, <code>ended_reason</code>, who and a note, with status
               <code>cancelled</code>: today''s columns (0286), widened to signed loans (O56)'
             - draft+change
-          - - 'Reasons: <code>price_lapsed</code> (today), <code>agency_declined</code>, <code>insured_withdrew</code>,
-              <code>down_payment_not_repaid</code>, <code>policy_not_bound</code>, <code>pfa_unacceptable</code>,
-              <code>replaced</code>, <code>ops</code>; each maps to one funding-record closed reason'
-            - draft+change
+          - - 'The reason: free text, at least 10 characters (S67), with who and at which milestone. <code>price_lapsed</code>
+              stays for the API''s own ending'
+            - tripp+change
           - - Written once, never cleared, nothing leaves it; the loan keeps the stage it reached and shows "Ended"
             - draft
           kids: []
@@ -718,7 +714,7 @@ cards:
           - - Alerts to ops from day 20; escalation at day 27 if any is not sent
             - tripp+change
           - - 'An ended loan (voided, or cancelled before funding, E11) sends no NOPFA; a notice already sent stays sent and
-              the cancellation flow decides what follows (S61). Which field marks a loan ended is set by phase 1 (void and delete)'
+              the cancellation flow decides what follows (S61). Which field marks a loan ended is applications.ended_at (O56)'
             - tripp+change
           - - 'Today there is no day-25 trigger: a loan whose policy numbers are not settled gets no NOPFA, and
               the sweep stops looking after 60 days'
@@ -1504,22 +1500,23 @@ cards:
       drafts <code>record_gate_override</code> (the binder waiver on the loan, the down payment and draw waivers on
       the live funding record) and seeds the agency setting.
     Ending a loan:
-    - <b>By milestone (S62).</b> What can be done depends on the last milestone met. Up to milestone 2 the agency
-      can delete; from milestone 2 money is moving, and only Bridgeline can end the loan, by a void.
+    - <b>By milestone (S62), as late as possible (S71).</b> The agency and Bridgeline can end a loan at any point
+      until the first payout order is approved, by a delete before the down payment is submitted, a cancel after it.
+      Once money is sent out, getting it back is a mess, so the loan goes on.
     - '<b>Who.</b> The agent on the loan (owner or collaborator), an agency admin (role <code>broker_admin</code>),
       or a Bridgeline super admin: a Bridgeline staff account (<code>brokers.is_admin</code>). An agency admin is never
       a super admin.'
-    - '<b>One way to end (S66).</b> The agency''s delete and Bridgeline''s void both call <i>end_application</i>.
+    - '<b>One way to end (S66).</b> A delete and a cancel both call <i>end_application</i>.
       Today, by contrast, <i>delete</i> removes the rows (one activity row records it).
       <i>Withdraw PFA</i> voids the PFA and sends the loan back to pricing; the loan goes on. <i>end_application</i>
       keeps the row and marks it ended (status <code>cancelled</code>, <code>ended_at</code>, <code>ended_reason</code>);
       today it is used only for an API application at pricing whose price lapsed. The ended marker drafted in O56 is
       that same field, widened.'
     - <b>What ended turns off (S66, T12).</b> Every view, count, digest and sender reads the loan as live only while
-      it is not ended, so nothing about an ended loan reaches the agency, the insured or our own lists. BR-0032
-      holds, because nothing is removed.
+      it is not ended, read directly from the loan, with no sweeper. Nothing about an ended loan reaches the agency,
+      the insured or our own lists. BR-0032 holds, because nothing is removed.
     - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the insurer.
-      A void before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an insurer
+      A cancel before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an insurer
       that already has our NOPFA is O60.
   GATE_MATRIX:
     'Gate 4: payout orders created':

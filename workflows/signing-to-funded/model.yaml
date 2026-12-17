@@ -33,8 +33,9 @@ objects:
   error_case: A condition a met milestone relied on turns false afterwards (E1 to E11 proper, E12 to E19 under a
     waiver); see cards.yaml flow.E.
   ended: A loan that will not fund. A fact on the loan, like acceptance, not a stage (draft, O56); see `endings`.
-  void: To end a loan that has been signed, before any premium leaves; the records stay. Also, for a PFA nobody
-    has signed, to withdraw it and send a new one (BR-0040), which does not end the loan.
+  cancel: To end a loan after the down payment is submitted and before any payout order is approved (S68 to
+    S70). The agency or Bridgeline can; it is end_application, with a reason (S66, S67).
+  withdraw: Withdraw PFA, for a PFA not yet past milestone 1, sends the loan back to pricing; it does not end it.
   delete: The agency's word for ending a loan before the down payment is submitted (S63, S65). It is
     end_application, not a removal; no live loan's rows are removed (S66, BR-0032).
 
@@ -52,7 +53,7 @@ stages:
     until: out of this flow (servicing)
     in_this_flow: milestone 6's reaction (status Funded, activity, Slack, the NOPFA trigger), a payout returned
       after completion (E9), a payout paid twice or high (E10); everything after is servicing
-    ends_by: servicing only (payoff, the cancellation flow); never voided or deleted (draft, O58)
+    ends_by: servicing only (payoff, the cancellation flow); never cancelled or deleted (S71)
     status: tripp
 
 facts_outside_gates:
@@ -150,7 +151,7 @@ gates:
 
 record_statuses:
   # The full list today's table allows (0284). voided: a planned payout dropped (no order); cancelled: ops cancelled
-  # an order in Modern Treasury before approval (how a void clears orders, O57); returned or reversed after
+  # an order in Modern Treasury before approval (how a cancellation clears orders, S70); returned or reversed after
   # completion is E9. Gross today marks the whole record failed; S51 changes it.
   payout: [planned, sent, approved, completed, voided, denied, failed, cancelled, returned, reversed]
   funding_record_closed_reason: [down_payment_returned, not_countersigned, agreement_declined, agreement_resent, policy_cancelled, ops]   # today (0284); each ended_reason maps to one (O56)
@@ -207,58 +208,46 @@ switches:
     default: off
     status: tripp (deferred)
 
-# Void and delete, by the last milestone met (S62). Both are end_application (S66): the loan is marked ended, never
-# removed, and leaves every view and every communication. Who may delete: the agent on the loan (owner or collaborator),
-# an agency admin, a Bridgeline super admin (brokers.is_admin; an agency admin is role broker_admin and never one).
+# Ending a loan, by the last milestone met (S62). Every ending is end_application (S66): the loan is marked ended,
+# never removed, and leaves every view and every communication. Through the portal it always needs a reason, free
+# text of at least 10 characters (S67). Who: the agent on the loan (owner or collaborator), an agency admin, or a
+# Bridgeline super admin (brokers.is_admin; an agency admin is role broker_admin and never one). The principle
+# (S71): cancel as late as possible before money is sent out; never after.
 endings:
   - after: nothing (before milestone 1, the insured signs)
-    delete: "the agent, an agency admin or a super admin; the PFA voided in SignWell; the loan ended, not removed
-      (S63, S66; today the rows are removed and the SignWell cancel is best effort)"
-    void: Withdraw PFA, back to pricing (S64; today)
-    other: end_application ends an API application at pricing whose price lapsed; the row stays, status cancelled,
-      ended_at and ended_reason price_lapsed (today; nothing else calls it)
+    action: delete (S63); the PFA voided in SignWell; the loan ended, not removed (S66)
+    withdraw: Withdraw PFA, back to pricing (S64; today)
     status: tripp
   - after: milestone 1 (the insured signed; no down payment submitted)
-    delete: "the same people; a popup says the insured has signed and asks to confirm; the PFA voided in SignWell; the
-      NLS loan closed (T11); the loan ended, not removed (S65, S66)"
-    void: Withdraw PFA back to pricing with the same popup, the NLS loan closed (draft, O63)
+    action: delete, after a popup that the insured has signed (S65); SignWell voided; the NLS loan closed (T11)
+    withdraw: Withdraw PFA back to pricing, same popup, NLS loan closed (draft, O63)
     status: tripp (delete); draft (withdraw)
-  - after: milestone 2 (down payment submitted; the draw requested; not countersigned)
-    delete: never (money is moving; draft)
-    void: "a super admin, with a reason (O57). Why: the agency declines to countersign (E1), the down payment never
-      settles (DEC-0015), BR-0046's 30 days. As a void after milestone 3, plus the SignWell document cancelled"
-    status: draft (Grant's session)
-  - after: milestone 3 (countersigned; gate 4 not open)
-    delete: never
-    void: a super admin, with a reason (O57). Why - a policy not bound or cancelled before funding (E11), the down
-      payment returned and not paid again (O7), the PFA found unacceptable within 3 working days of
-      countersignature (BR-0040, DEC-0018), the loan replaced by a new application
-    actions: the loan marked ended (O56); planned payouts voided and the funding record closed with the matching
-      reason; a settled down payment refunded in full (O59); the draw stays in Modern Treasury with an urgent alert
-      (S42, O59); NLS loan closed (T11); no NOPFA if none was sent (S61), and O60 if one was; the insured and the
-      agency told (copy, phase 4); acceptance stays recorded (S5)
-    status: draft
+  - after: milestone 2 (down payment submitted; not countersigned)
+    action: "cancel (S68): a popup that the insured signed and paid the down payment, two confirmation screens;
+      SignWell cancelled; NLS loan closed (T11); the down payment refunded to the account it came from (still
+      processing, O65); the insured emailed, agency copied (T13); the draw (O59)"
+    status: tripp
+  - after: milestone 3 (countersigned; no payout order)
+    action: cancel, as after milestone 2 (S69); also planned payouts voided and the funding record closed; no NOPFA
+      if none was sent (S61), and O60 if one was; an accepted PFA stays recorded as accepted (S5; O66)
+    status: tripp
   - after: milestone 4 (payout orders created, none approved)
-    delete: never
-    void: as after milestone 3, once ops has cancelled every order in Modern Treasury (payout status cancelled); an
-      order that cannot be cancelled moves the loan to the next row (O57)
-    status: draft
-  - after: milestone 5 for any payout (an order approved or completed)
-    delete: never
-    void: never; premium has left or is leaving. The loan goes on to Funded and ends through the cancellation flow
-      (O58)
-    status: draft
+    action: cancel, as after milestone 3, and every payout order cancelled in Modern Treasury (S70); one already
+      approved stops the cancel (O64)
+    status: tripp
+  - after: milestone 5 (payout orders approved)
+    action: never (S71); the loan goes on to Funded and ends through the cancellation flow
+    status: tripp
   - after: milestone 6 (Funded)
-    delete: never
-    void: never; it ends through servicing (payoff, the cancellation flow), which does not set the ended marker (O58)
-    status: draft
+    action: never (S71); it ends through servicing (payoff, the cancellation flow), which does not set the ended marker
+    status: tripp
 
 # Every move between stages, and the terminal states.
 transitions:
   - {from: signing, to: executed, by: milestone 3, status: tripp}
   - {from: executed, to: funded, by: milestone 6, status: tripp}
-  - {from: signing, to: ended, by: end_application - the agency's delete before milestone 2 (S63, S65, S66), a super admin's void after it, status: tripp (delete); draft (void)}
-  - {from: executed, to: ended, by: void while no payout order is approved (O57), status: draft}
+  - {from: signing, to: ended, by: end_application - delete before milestone 2, cancel after (S63, S65, S66, S68), status: tripp}
+  - {from: executed, to: ended, by: cancel while no payout order is approved (S69, S70), status: tripp}
   - {from: funded, to: servicing, by: out of this flow, status: tripp}
   - {from: ended, to: nothing, by: "terminal: nothing leaves it (as end_application today); a new application is the way back", status: draft}
 
@@ -278,15 +267,14 @@ holds:
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
   - {where: switches, who: ops, what: set an agency's setting or waive one loan's condition, with a reason, ui: none, note: O52; PR 606 drafts record_gate_override}
-  - {where: endings, who: agency, what: delete a loan the insured signed, after a confirm popup, ui: none, note: "S65; today refused for the agency (BRI-359)"}
-  - {where: endings, who: ops, what: void a loan after milestone 2, with a reason, ui: none, note: O57}
-  - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury before a void, ui: exists (Modern Treasury)}
+  - {where: endings, who: agency, what: delete or cancel a loan, with a reason and the confirm screens, ui: none, note: "S65, S67, S68; today the agency can delete only before the insured signs"}
+  - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury on a cancellation, ui: exists (Modern Treasury), note: S70; by API from the cancel is the draft (O64)}
   - {where: endings, who: ops, what: close the loan in NLS, ui: none, note: by hand in NLS today; T11}
-  - {where: endings, who: ops, what: refund a settled down payment on an ended loan, ui: none, note: O59}
+  - {where: endings, who: ops, what: refund the down payment on a cancelled loan, ui: none, note: "S68; by hand or by API, O65"}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
-  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O60, O63); ending revisited (S62 to S66)}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O56, O59, O60, O63 to O66); ending settled by milestone (S62 to S71)}
   - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
   - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}
