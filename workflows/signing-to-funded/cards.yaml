@@ -539,7 +539,7 @@ cards:
             - draft+notbuilt
           - - The agency enters every payout amount, since no confirmed figure exists (S58)
             - tripp+notbuilt
-          - - On its own this skips only the comparison; to pay before the binder, documents are turned off too (S76, O67)
+          - - On its own this skips only the comparison; to pay before the binder, documents are turned off too (S76, S97)
             - tripp
           kids: []
       - kind: br
@@ -553,8 +553,8 @@ cards:
           - - An agency that won't send binders before payment can be paid; this revises S30's "in every case" (S76)
             - tripp+notbuilt
           - - Turning it off also turns off the comparison for policies whose documents are missing; a document that
-              did arrive is still compared (O67)
-            - draft+notbuilt
+              did arrive is still compared (S97)
+            - tripp+notbuilt
           kids: []
       - kind: br
         t: The other three
@@ -1675,7 +1675,7 @@ cards:
     - '<b>The principle that decides most of them (S71).</b> Before any payout order is approved, a problem is fixed
       by holding or cancelling; once money is out, the loan goes on and the problem is collected, recovered or
       written off, never unwound through the portal.'
-    - '<b>Two of the eleven are not error cases.</b> E2 (S47) and, recommended, E1 (O68): no milestone relied on them.'
+    - '<b>Two of the eleven are not error cases.</b> E2 (S47) and, E1 (S96): no milestone relied on them.'
     Ops holds and their screens:
     - '<b>One queue, one card (draft).</b> Every ops hold appears on the funding queue, a new admin page, oldest first;
       each row opens the loan''s Payouts card at that hold, where its action is. Slack alerts link to the queue. The

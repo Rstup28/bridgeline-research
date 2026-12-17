@@ -517,6 +517,29 @@ settled:
     question (O71) goes with it.'
   - Error cases
   - Tripp, 2026-12-17
+- - S96
+  - 'E1 is a resolution case of milestone 3, not an error case: no milestone relied on it (as S47 did for E2; the label
+    stays). A decline in SignWell by the agency after milestone 2 is a cancel (S68) with the reason "The agency
+    declined to countersign", and runs the cancel''s tasks (refund, NLS closed, the insured''s email). Answers O68.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S97
+  - 'Turning all documents collected off (agency setting or waiver) also turns off the comparison for any policy whose
+    documents are missing; a policy whose documents arrived is still compared. Answers O67.'
+  - Switches and waivers
+  - Tripp, 2026-12-17
+- - S98
+  - 'The gate 4 checklist is one component for the agency and for ops, each seeing only what it may. It is the frame of
+    the agency''s signed-loan page, replacing the Confirm your payout panel (its upload, pick and confirm actions become
+    rows), and the centre of the admin Payouts card. Answers O75.'
+  - Ops holds and their screens
+  - Tripp, 2026-12-17
+- - S99
+  - 'From the checklist an agency can request a waiver on all documents collected or all policies confirmed only, with a
+    reason; a super admin decides it (S75), and the agency is told either way. Not the down payment or the draw.
+    Whether an agency sees the request option at all is an agency setting a super admin turns on or off. Answers O76.'
+  - Ops holds and their screens
+  - 'Tripp, 2026-12-17 (the setting''s default: draft, off)'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -628,14 +651,6 @@ open:
     insured asked for, or agreed to, this cancellation"), recorded as an attestation with the reason (as the
     missing-policy attestation is today); a Bridgeline admin cancelling records the same. Before acceptance, no
     attestation.'
-- - O67
-  - 'With all documents collected off but all policies confirmed on, a policy financed off a quote still cannot be
-    confirmed without its binder, so the payouts still wait. Should turning documents off also turn off the
-    comparison for the policies whose documents are missing?'
-  - Switches and waivers
-  - 'Recommend: yes, they go together. Turning documents off (setting or waiver) also turns policies off for any
-    policy with a missing document; a policy whose documents did arrive is still compared. That is BR-0065''s one
-    binder check, in the new conditions.'
 - - O60
   - A loan voided before funding after its NOPFAs went (day 25 passed). The insurer was told we finance a policy we
     will never pay. Do we tell the insurer the PFA is void, and how?
@@ -643,27 +658,6 @@ open:
   - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
-- - O75
-  - 'A gate 4 checklist for the agency and for ops: one row per condition with its status, what it waits on, the plain
-    reason and the action, read from loan_conditions. Does it become the frame of the agency''s signed-loan page,
-    replacing the Confirm your payout panel (its upload, pick and confirm actions becoming rows), and the centre of the
-    admin Payouts card?'
-  - Ops holds and their screens
-  - 'Recommend: yes, one component for both audiences, each seeing only what it may; designed with the
-    experience-review skill (T17) and judged on a Vercel preview.'
-- - O76
-  - 'Which waivers can an agency request from the checklist? S75 keeps the waiver itself with a Bridgeline super admin.'
-  - Ops holds and their screens
-  - 'Recommend: all documents collected and all policies confirmed only (W3), with a reason; the request is an ops
-    hold (H34) and the agency is told the answer. Not the down payment or the draw (W1, W2): a credit decision we would
-    always refuse.'
-- - O68
-  - 'E1 (the agency declines to countersign after the insured paid) is, like E2, a resolution case of milestone 3, not an
-    error case: no milestone relied on it. Drop the E1 marker as S47 dropped E2, and treat a decline in SignWell after
-    milestone 2 as a cancel (S68) with the reason "The agency declined to countersign"?'
-  - Error cases
-  - 'Recommend: yes to both. The decline then runs the cancel''s tasks (refund, NLS closed, the insured''s email)
-    instead of only closing the funding record, as today.'
 - - O71
   - 'A carrier found insolvent before funding (E11): the policy holds until the insured replaces the cover or the policy
     is removed. Who tells the insured and the agency, and is the loan cancelled if it was the only policy?'
@@ -748,6 +742,10 @@ todo:
   - All policies confirmed
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
+- [O67, Settled as S97]
+- [O68, Settled as S96]
+- [O75, Settled as S98]
+- [O76, Settled as S99]
 - [O2, Settled as S87]
 - [O46, Settled as S93]
 - [O69, Settled as S91]

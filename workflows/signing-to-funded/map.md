@@ -55,22 +55,22 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   collected and all policies confirmed, one-loan waivers on those and the down payment and draw, all set by a
   Bridgeline super admin with a reason; OFAC global), `endings` (by the last milestone met, S62 to S74: one
   `end_application` with a reason; delete or Generate new PFA before milestone 2 (S78); cancel until any payout
-  order is approved; never after), `transitions`, and the `ended` fact (S77). Counsel: O60, O66. To confirm: O67.
+  order is approved; never after), `transitions`, and the `ended` fact (S77). Counsel: O60, O66. O67 settled as S97.
 - **Phase 2 (drafted 2026-12-17, to confirm):** `model.yaml` has `screens` (eight: a new funding queue, the Payouts
   card, payee verification, NOPFA review, switches and waivers, the end-loan dialog, cancellation tasks, and the
   agency's and insured's screens), `holds` H0 to H34 (each with a resolution path and the screen it is worked from),
   `error_cases` (E1, E3 to E11, each naming its hold) and `manual_paths` M1 to M9 (work done outside the system and
   how it is recorded). The page draws the three cards Error cases, Ops holds and their screens, and Manual paths
   from `model.yaml`. `check.py` fails on a hold with no resolution or no listed screen, an error case with no path,
-  or an undefined H or M id. For Tripp: O68 to O71, and the drafts answering O2 and O46. Screens designed in T14.
+  or an undefined H or M id. Settled since: S87 to S99 (error cases, O67, O68, O75, O76); O71 deferred (S95); O44 still open. Screens designed in T14.
 - **PFA expiry (2026-12-17, S79 to S82):** TX-I-0011 confirmed; acceptance at the earlier of the down payment settling
   and 3 working days after countersignature (per state); milestone 2 is the whole amount due at signing; every PFA
   expires at the later of the earliest effective date + 10 days and sent + 7 days. Proposed BR-0083 and DEC-0020
   (to replace BR-0046 and DEC-0013). Then S83 to S86: expiry sends the loan back to pricing, DEC-0013's
   price window retired, installments due before funding payable in the portal, day 25 also needs the down payment
   settled (ops alert, H32).
-- **Screens to refine later (2026-12-17):** a gate 4 checklist for both audiences (O75), agency waiver requests on
-  documents and policies only (O76, H33, H34), per-condition fields for PR 606 (T16), and the experience-review skill
+- **Screens to refine later (2026-12-17):** a gate 4 checklist for both audiences (S98), agency waiver requests on
+  documents and policies only (S99, H33, H34), per-condition fields for PR 606 (T16), and the experience-review skill
   that inventories every action from today's code plus the planned changes (T17). Flag the rule to Grant in the PRs (T15). Audit A23 to A27.
 
 ## Phases
