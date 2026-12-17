@@ -19,7 +19,7 @@ source; the page Tripp reviews is generated from it.
 
 S, O, T and E ids are local to this workflow, not corpus record ids. Where a decision changes a corpus record, a
 proposed corpus record cites the S ids: BR-0080 (gate 4 and payouts), BR-0081 (a bounce keeps the draw), BR-0082
-(the NOPFA). They stay `proposed` while the workflow is designed and are revised in place; the decided records they
+(the NOPFA), BR-0083 and DEC-0020 (PFA expiry). They stay `proposed` while the workflow is designed and are revised in place; the decided records they
 will replace (BR-0065, BR-0070, BR-0072's detail, BR-0073, DEC-0019) stay in force until Tripp decides them.
 
 ## Commands
@@ -63,6 +63,10 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   how it is recorded). The page draws the three cards Error cases, Ops holds and their screens, and Manual paths
   from `model.yaml`. `check.py` fails on a hold with no resolution or no listed screen, an error case with no path,
   or an undefined H or M id. For Tripp: O68 to O71, and the drafts answering O2 and O46. Screens designed in T14.
+- **PFA expiry (2026-12-17, S79 to S82):** TX-I-0011 confirmed; acceptance at the earlier of the down payment settling
+  and 3 working days after countersignature (per state); milestone 2 is the whole amount due at signing; every PFA
+  expires at the later of the earliest effective date + 10 days and sent + 7 days. Proposed BR-0083 and DEC-0020
+  (to replace BR-0046 and DEC-0013). Open: O72 to O74. Flag the rule to Grant in the PRs (T15). Audit A23 to A27.
 
 ## Phases
 

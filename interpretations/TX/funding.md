@@ -29,6 +29,8 @@ status: working
 Our reading, not counsel's. It replaces the reading in TX-Q-0025's prose and TX-P-0053's note (settled T1,
 "received is the insured's signature"). The lag between the two signatures has been 0 to 36 days, so the
 notice deadline moves by up to that much. Brief: `ipf-portal/docs/plans/2026-12-13-post-signature-origination-brief.md`.
+Tripp confirmed the receipt half again on 2026-12-17 (signing-to-funded S79): before countersignature the insured's
+signed PFA has not reached us. The acceptance half is TD-0048 (acceptance now follows S80).
 
 ## TX-I-0012 TAC 25.44's five working days cover processing, which ends at countersignature; paying amounts due is a separate duty
 

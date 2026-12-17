@@ -53,7 +53,7 @@ settled:
   - 'Down payment settles: No'
   - Tripp, 2026-12-16 (as today)
 - - S12
-  - 'The PFA is accepted when both hold: the down payment settled and the agency countersigned. Whichever happens
+  - '(Revised by S80.) The PFA is accepted when both hold: the down payment settled and the agency countersigned. Whichever happens
     last triggers the acceptance.'
   - Down payment settles
   - Tripp, 2026-12-16
@@ -416,6 +416,32 @@ settled:
     (S63, S65). Generate new PFA replaces the name Withdraw PFA before milestone 1 too. Answers O63.'
   - Ending a loan
   - Tripp, 2026-12-17
+- - S79
+  - 'TX-I-0011 is confirmed: the agreement is received when the agency countersigns. Until then the insured''s signed
+    PFA has not reached us, so ending it is not a return under 28 TAC 25.43 and its three working days do not run.'
+  - PFA expiry
+  - Tripp, 2026-12-17
+- - S80
+  - 'The PFA is accepted after countersignature, at the earlier of the down payment settling and a set number of working
+    days after countersignature; if the down payment settled first, at countersignature. The number is a per-state
+    setting: Texas 3, 25.43''s limit for returning an unacceptable agreement. Revises S12 (acceptance no longer waits
+    on the down payment past that limit).'
+  - Down payment settles
+  - 'Tripp, 2026-12-17 ("min(down payment settled at date, 3 BD after countersignature)"; read as from countersignature
+    on, since the down payment is submitted before it)'
+- - S81
+  - 'Milestone 2 is met only when the whole amount due at signing is submitted: the down payment plus every installment
+    already due by the day it is paid. The agency cannot countersign until then. This is how a policy already well into
+    its term is financed: the earned installments are collected up front.'
+  - Flow 1
+  - Tripp, 2026-12-17
+- - S82
+  - 'Every PFA has an expiry: expires_at = the later of (the earliest policy effective date + 10 days) and (the day it is
+    sent + 7 days). A PFA sent well ahead has until 10 days after the policy starts; one sent after the policy started
+    has 7 days. Replaces the 30-day window counted from sending (DEC-0013) as the loan''s clock; the price is not the
+    concern.'
+  - PFA expiry
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -532,7 +558,7 @@ open:
   - Payment processing
   - Logged as TD-0046 and TD-0047; confirm with Modern Treasury first.
 - - O66
-  - 'After milestone 3 the PFA can be accepted (S12) and the Notice of Acceptance sent. S69 lets the agency cancel an
+  - 'After milestone 3 the PFA can be accepted (S80) and the Notice of Acceptance sent. S69 lets the agency cancel an
     accepted PFA without the insured asking. Is that within our rights, given the insured signed and paid?'
   - Ending a loan
   - 'Open, legal: for counsel, with O60. Tripp: we may need an attestation from the agency that the insured has
@@ -555,6 +581,27 @@ open:
   - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
+- - O72
+  - 'What happens at expiry (S82), and what must be done by then? Recommend: milestone 2 (signed and the amount due
+    submitted) must be met by expires_at, since the agency cannot countersign without it (S81). At expiry the PFA is
+    voided in SignWell (and the NLS loan closed if the insured signed) and the loan goes back to pricing for a new PFA,
+    as Generate new PFA does (S78), not ended: the deal is usually still alive. The agent is told at expiry; a warning
+    to the agent and the insured 3 days before.'
+  - PFA expiry
+  - 'Draft: confirm. BR-0046 said "voided and repriced", which this matches.'
+- - O73
+  - 'Does S82 retire DEC-0013''s 30-day price window entirely? A PFA sent 60 days before the policy starts would stay
+    open 70 days on its original price.'
+  - PFA expiry
+  - 'Recommend: yes for the portal PFA; the API keeps its own price guarantee (168 hours, day 30) and finance links
+    their 7 days, which are price checks before a PFA exists, not PFA expiry.'
+- - O74
+  - 'An installment that falls due after milestone 2 and before the loan is performing: the payment portal shows no
+    payment due while NLS is at status 22 or 23 (deriveCurrentDuePayment), so the insured cannot pay it, and the loan
+    funds already past due. Show it as due in the portal (recommended), or collect it as a gate 4 condition?'
+  - PFA expiry
+  - 'Recommend: show it as due at any status, with the usual reminders; no gate 4 condition (it is an installment,
+    collected like any other, TX-I-0003).'
 - - O68
   - 'E1 (the agency declines to countersign after the insured paid) is, like E2, a resolution case of milestone 3, not an
     error case: no milestone relied on it. Drop the E1 marker as S47 dropped E2, and treat a decline in SignWell after
@@ -581,6 +628,11 @@ open:
   - 'Recommend: ops tells the agency, which places the cover elsewhere; a replacement policy comes in as a new
     document; if none within the cancel window, the loan is cancelled (S69, S70). Never pay an insolvent carrier.'
 todo:
+- - T15
+  - 'Flag the PFA expiry rule (S82, and O72 once answered) to Grant in the PR that builds it, and in the signing-session
+    hand-off: today''s code has other clocks (finance links expire 7 days after pricing; the API price check stops at
+    168 hours or day 30; DEC-0013''s 30 days from sending is not built; nothing voids a sent PFA).'
+  - PFA expiry
 - - T14
   - 'Design the ops screens with bridgeline-ui-design: the funding queue, the Payouts card''s condition list and hold
     panels, NOPFA review, switches and waivers, cancellation tasks (model.yaml screens). Before phase 5.'

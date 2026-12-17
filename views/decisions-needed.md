@@ -9,6 +9,8 @@ Drafted records waiting for Tripp (`status: proposed`), then open questions. Eac
 - **BR-0080** The payouts wait on eight conditions read live at gate 4; each payout is paid, failed or replaced on its own, and the loan is Funded when every payout is completed. Stages: no action yet. `rules/funding.md`
 - **BR-0081** A down payment returned after countersignature and before any payout keeps the funding record and the draw; the insured pays again to have the PFA accepted. Stages: no action yet. `rules/funding.md`
 - **BR-0082** Every insurer's NOPFA is sent at once, at the earlier of the loan becoming Funded and day 25 after countersignature; sent means the mailing vendor confirmed it; it is resent only for a new policy number or carrier. Stages: no action yet. `rules/funding.md`
+- **BR-0083** Every PFA expires at the later of 10 days after the earliest policy starts and 7 days after it is sent; the whole amount due at signing must be submitted by then. Stages: no action yet. `rules/origination.md`
+- **DEC-0020** A PFA expires 10 days after the earliest policy effective date, and never sooner than 7 days after it is sent (value [10, 7]). Stages: no action yet. `decisions/origination.md`
 
 ## Deferred to other workstreams
 

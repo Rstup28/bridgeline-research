@@ -461,6 +461,13 @@ cards:
     - []
     - []
   - - ''
+    - PFA expiry
+    - 'How long a PFA stays open before milestone 2, and when it is accepted after milestone 3 (S79 to S82)'
+    - []
+    - []
+    - []
+    - []
+  - - ''
     - Error cases
     - 'How each error case on the proper path resolves (E1 to E11; E2 is a resolution case, S47), and the hold it is worked from'
     - []
@@ -882,7 +889,7 @@ cards:
       - kind: br
         t: 'Yes'
         trig: <code>payment_order.completed</code> on the down payment's order (today); or the countersignature,
-          if the down payment settled first (S12, a change)
+          if the down payment settled first (S80, a change)
         st: tripp+change
         kids:
         - kind: act
@@ -891,7 +898,9 @@ cards:
             - draft+today
           - - Condition <i>down payment settled</i> set to true. Today gate 4 reads the payment row directly
             - tripp+restructure
-          - - 'PFA marked accepted: <code>agreements.accepted_at</code> set'
+          - - 'PFA marked accepted, if it is not already: <code>agreements.accepted_at</code> set. It is accepted at the
+              latest 3 working days after countersignature (Texas; a per-state setting), whether or not the down
+              payment has settled (S80)'
             - tripp+change
           - - Notice of Acceptance generated (today at countersignature)
             - tripp+change
@@ -1522,6 +1531,92 @@ cards:
             - tripp+restructure
           kids: []
         cls: ''
+    PFA expiry:
+    - kind: q
+      t: Milestone 2 met by expires_at?
+      kids:
+      - kind: br
+        t: 'Yes'
+        trig: signed, and the whole amount due at signing submitted (S81) before <code>expires_at</code>
+        st: tripp+notbuilt
+        cls: 'yes'
+        kids:
+        - kind: act
+          items:
+          - - Expiry no longer applies; the agency can countersign
+            - tripp
+          kids: []
+      - kind: br
+        t: Not yet
+        trig: before <code>expires_at</code> = the later of the earliest policy effective date + 10 days and sent + 7
+          days (S82)
+        st: tripp+notbuilt
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - The date shown to the agent on the loan and to the insured on the signing and payment pages
+            - draft+notbuilt
+          - - Warning to the agent and the insured 3 days before (O72; schedule in T4)
+            - draft+notbuilt
+          - - 'The amount due grows as installments come due: the down payment plus every installment due by the day
+              it is paid (S81; today <code>amountDueAtSigning</code>)'
+            - tripp+today
+          kids: []
+      - kind: br
+        t: Expired
+        trig: <code>expires_at</code> passes without milestone 2
+        st: draft+notbuilt
+        cls: 'no'
+        kids:
+        - kind: act
+          items:
+          - - 'The PFA voided in SignWell; the NLS loan closed if the insured signed (T11); the loan back to pricing
+              for a new PFA, as Generate new PFA (S78), not ended (O72)'
+            - draft+notbuilt
+          - - The agent emailed that the PFA expired and a new one can be sent
+            - draft+notbuilt
+          - - 'Ending it needs no 25.43 return: nothing was received before countersignature (S79)'
+            - tripp
+          kids: []
+    - kind: q
+      t: When is it accepted? (after milestone 3)
+      kids:
+      - kind: br
+        t: Down payment settled first
+        trig: countersignature, with the down payment already settled
+        st: tripp+change
+        cls: 'yes'
+        kids:
+        - kind: act
+          items:
+          - - Accepted at countersignature (S80)
+            - tripp+today
+          kids: []
+      - kind: br
+        t: Settles within the limit
+        trig: the down payment settles within 3 working days of countersignature (Texas)
+        st: tripp+change
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - Accepted when it settles (S80)
+            - tripp+change
+          kids: []
+      - kind: br
+        t: Not settled by the limit
+        trig: 3 working days after countersignature pass (a per-state setting)
+        st: tripp+change
+        cls: ''
+        kids:
+        - kind: act
+          items:
+          - - Accepted anyway, within 25.43's three working days (S80). Gate 4 still waits for the down payment
+            - tripp+change
+          - - A later return is handled as after acceptance (S7, O1); the loan is not ended
+            - tripp
+          kids: []
   TREE_NOTES:
     Switches and waivers:
     - '<b>Two layers (S75).</b> An agency setting turns a condition off for every loan of one agency; a waiver lets
@@ -1553,6 +1648,18 @@ cards:
     - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the insurer.
       A cancel before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an insurer
       that already has our NOPFA is O60.
+    PFA expiry:
+    - '<b>Why the policy date, not the price (S82).</b> The risk of a late PFA is a policy in force with nobody paying for
+      it, which a carrier can cancel for non-payment. Ten days after the policy starts is the latest a PFA sent ahead
+      stays open; seven days is the least anyone gets.'
+    - '<b>Policies already well into their term (S81).</b> The schedule is dated from the policy start
+      (<code>daily-cashflow.ts</code>), so the installments already due are collected with the down payment, before
+      the agency can countersign.'
+    - '<b>Today.</b> A sent PFA never expires. Finance links expire 7 days after pricing and the API''s price check stops
+      at 168 hours or day 30; DEC-0013''s 30 days from sending is decided but not built. Grant''s signing work may hold
+      other logic: the PR flags this rule to him (T15).'
+    - '<b>After milestone 2 nothing expires.</b> Ending then is a cancel with a refund (S68), not automatic; an agency
+      that never countersigns is hold H3.'
     Error cases:
     - '<b>Drawn from model.yaml (error_cases).</b> Each path names the hold ops works it from, and that hold names its
       screen (Ops holds and their screens).'

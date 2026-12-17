@@ -120,3 +120,6 @@ settling and countersignature (its S12), so countersignature is no longer accept
 count from countersignature (its S43): 25.64(a) counts from receipt, which is countersignature and comes no later than
 acceptance, so day 25 meets both it and 651.165(c)'s 31 days from acceptance. When S12 is decided and built, write
 the reading that says which date each provision means, superseding TX-I-0011.
+
+2026-12-17: acceptance is now at the earlier of the down payment settling and 3 working days after
+countersignature (signing-to-funded S80), so it is never more than 3 working days after receipt.

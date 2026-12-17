@@ -260,6 +260,36 @@ decided: 2026-12-13
 Decided by Tripp 2026-12-13 (DEC-0013): a 30-day eligibility window from the day the PFA is sent. The
 warning points and the tie to the policy start date are deferred (BR-0047, OQ-0020).
 
+## BR-0083 Every PFA expires at the later of 10 days after the earliest policy starts and 7 days after it is sent; the whole amount due at signing must be submitted by then
+
+```yaml
+requirements:
+  TX: [TX-Q-0040]
+interpretations: [TX-I-0011]
+decisions: [DEC-0020]
+trigger: financial_exposure
+priorities: {legal: 'No law sets how long a PFA stays open; until the agency countersigns nothing has reached us (TX-I-0011), so expiring it is not a return under 25.43.', financial: 'A policy in force with nobody paying can be cancelled by the carrier for non-payment; the installments already due are collected before the agency countersigns.', agency: 'One date on every loan, shown up front; an expired PFA goes back to pricing rather than ending the deal.', insured: 'At least 7 days to sign and pay; a policy already started is financed with the earned installments paid up front.'}
+constraints: []
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-17, applies_to_loans: new}
+alternatives:
+  - 30 days from sending, signed and down-paid (BR-0046, DEC-0013, decided, not built). To be replaced; it measures the price, and voiding after the down payment is what counsel advised against (BR-0047).
+  - Measure from the invoice's due date. Not taken; not known for every policy.
+```
+
+Designed 2026-12-17 in `workflows/signing-to-funded/` (S79 to S82). Stays proposed while the workflow is
+designed; once Tripp decides it, it replaces BR-0046 and DEC-0013 and answers OQ-0020. BR-0046 and DEC-0013 stay
+in force until then.
+- **The date:** `expires_at` = the later of the earliest policy effective date + 10 days and the day the PFA is
+  sent + 7 days (S82). Shown to the agent and the insured.
+- **What must happen by then:** the insured signs and submits the whole amount due at signing: the down payment
+  plus every installment already due by the day it is paid. The agency cannot countersign before it (S81).
+- **At expiry (draft, workflow O72):** the PFA is voided, the NLS loan closed if the insured signed, and the loan
+  goes back to pricing for a new PFA.
+- **Acceptance after countersignature (S80):** at the earlier of the down payment settling and 3 working days
+  after countersignature (a per-state setting; Texas 3, 25.43), at countersignature if it settled first.
+
 ## BR-0047 Warnings for an unsigned PFA or an uncleared down payment, tied to the policy start date
 
 ```yaml

@@ -65,14 +65,28 @@ facts_outside_gates:
       0286, written only by end_application, widened to signed loans"
     status: tripp
   - id: accepted
-    what: The PFA is accepted (agreements.accepted_at), at the later of the down payment settling and
-      countersignature; Notice of Acceptance and agreement-complete email then (S4, S12)
+    what: The PFA is accepted (agreements.accepted_at) after countersignature, at the earlier of the down payment
+      settling and N working days after countersignature (N per state, Texas 3; at countersignature if the down payment
+      already settled); Notice of Acceptance and agreement-complete email then (S4, S80, revising S12)
     status: tripp
     today: at countersignature
+  - id: expires_at
+    what: "The PFA's expiry: the later of the earliest policy effective date + 10 days and the day it is sent + 7
+      days (S82). Milestone 2 must be met by then (O72, draft); at expiry the PFA is voided and the loan goes back to
+      pricing (O72, draft). Read before milestone 2 only"
+    status: tripp
+    today: "none: a sent PFA never expires; finance links 7 days from pricing; DEC-0013's 30 days not built (T15)"
 
 milestones:
   - {id: 1, name: Insured signs, stage_after: signing, status: tbd}
-  - {id: 2, name: Down payment submitted, stage_after: signing, status: tbd}
+  - id: 2
+    name: Amount due at signing submitted
+    stage_after: signing
+    true_when: the down payment plus every installment already due by the day it is paid is submitted (S81); the agency
+      cannot countersign before it
+    today: the payment portal asks for this amount (amountDueAtSigning, ipf-borrower) and countersignature waits for the
+      down payment to read as received (countersignUnlocked)
+    status: tripp
   - id: 3
     name: Agency countersigns
     stage_after: executed
@@ -247,6 +261,7 @@ endings:
 # Every move between stages, and the terminal states.
 transitions:
   - {from: signing, to: executed, by: milestone 3, status: tripp}
+  - {from: signing, to: pricing, by: "expiry before milestone 2 (S82): PFA voided, a new one priced (O72)", status: draft}
   - {from: executed, to: funded, by: milestone 6, status: tripp}
   - {from: signing, to: ended, by: end_application - delete before milestone 2, cancel after (S63, S65, S66, S68), status: tripp}
   - {from: executed, to: ended, by: cancel while no payout order is approved (S69, S70), status: tripp}

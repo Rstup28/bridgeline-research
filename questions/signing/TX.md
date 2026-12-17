@@ -60,3 +60,6 @@ Most PFAs are signed before coverage is bound, so the clock rarely matters. When
 in force, the carrier can cancel for non-payment while we wait for a signature or a down payment, and a
 30-day window counted from sending is too long. Decide the deadlines and warnings measured from the
 policy start date, and how to handle a deal gracefully when the date has already passed.
+
+Proposed answer, 2026-12-17: BR-0083 and DEC-0020 (signing-to-funded S79 to S82). It stays open until Tripp
+decides them.

@@ -62,6 +62,22 @@ effective: {from: 2026-12-13, applies_to_loans: all}
 deferred_to: PFA eligibility and policy start date workstream
 ```
 
+## DEC-0020 A PFA expires 10 days after the earliest policy effective date, and never sooner than 7 days after it is sent
+
+```yaml
+value: [10, 7]
+unit: calendar days (after the earliest policy effective date; after the PFA is sent)
+recommendation: [10, 7]
+choice: [10, 7]
+decider: Tripp
+status: proposed
+effective: {from: 2026-12-17, applies_to_loans: new}
+```
+
+Tripp, 2026-12-17: "expiry_at = max(policy effective date + 10 days, sent + 7 days). That way if the policy has
+already started, they only have 7 days to sign; if the application was sent well in advance, they have until 10
+days after the policy effective date." Set point for BR-0083; replaces DEC-0013 once decided (workflow S82).
+
 ## DEC-0015 A person decides on a PFA whose down payment has not cleared 10 days after the insured signs
 
 ```yaml
