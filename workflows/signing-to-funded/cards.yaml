@@ -460,6 +460,27 @@ cards:
     - []
     - []
     - []
+  - - ''
+    - Error cases
+    - 'How each error case on the proper path resolves (E1 to E11; E2 is a resolution case, S47), and the hold it is worked from'
+    - []
+    - []
+    - []
+    - []
+  - - ''
+    - Ops holds and their screens
+    - 'Every place the flow waits on a person, grouped by who resolves it and the screen they act from (holds H1 to H31)'
+    - []
+    - []
+    - []
+    - []
+  - - ''
+    - Manual paths
+    - 'Work done outside the system, and how each is recorded so the loan''s record stays true (BR-0065; M1 to M9)'
+    - []
+    - []
+    - []
+    - []
   TREES:
     Switches and waivers:
       kind: q
@@ -1532,6 +1553,23 @@ cards:
     - <b>Not a cancellation.</b> Cancellation is for a missed installment (TX-I-0003) and runs through the insurer.
       A cancel before funding pays no premium, so there is nothing to cancel with the insurer; what to tell an insurer
       that already has our NOPFA is O60.
+    Error cases:
+    - '<b>Drawn from model.yaml (error_cases).</b> Each path names the hold ops works it from, and that hold names its
+      screen (Ops holds and their screens).'
+    - '<b>The principle that decides most of them (S71).</b> Before any payout order is approved, a problem is fixed
+      by holding or cancelling; once money is out, the loan goes on and the problem is collected, recovered or
+      written off, never unwound through the portal.'
+    - '<b>Two of the eleven are not error cases.</b> E2 (S47) and, recommended, E1 (O68): no milestone relied on them.'
+    Ops holds and their screens:
+    - '<b>One queue, one card (draft).</b> Every ops hold appears on the funding queue, a new admin page, oldest first;
+      each row opens the loan''s Payouts card at that hold, where its action is. Slack alerts link to the queue. The
+      screens are designed with bridgeline-ui-design before the build (T14).'
+    - '<b>Tags on each hold.</b> <span class="sp cd">Today</span> the screen does it now; <span class="sp ch">Change</span>
+      it does part of it; <span class="sp nb">Not built</span> nothing does. check.py fails on a hold with no screen.'
+    Manual paths:
+    - '<b>Recorded as done (BR-0065).</b> A payout or notice done outside the system is recorded on the loan, so the
+      gate, the milestones and the reconciliation read the truth. A manual path never runs beside a live Modern
+      Treasury order (M1), which keeps W5''s error case (E19) off the proper path.'
   GATE_MATRIX:
     'Gate 4: payout orders created':
     - - Agency countersigned

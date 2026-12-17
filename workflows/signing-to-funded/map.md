@@ -9,13 +9,13 @@ source; the page Tripp reviews is generated from it.
 
 | File | What it holds | Edit it when |
 |---|---|---|
-| `model.yaml` | The state model: stages, milestones, gates, conditions, record statuses, the NOPFA, every hold and whether a screen exists for it, the phases | A stage, milestone, condition, status or hold is added or changes |
+| `model.yaml` | The state model: stages, milestones, gates, conditions, record statuses, the NOPFA, switches, endings, the screens, every hold (H) with its resolution and screen, the error-case paths, the manual paths (M), the phases | A stage, milestone, condition, status or hold is added or changes |
 | `cards.yaml` | The page's content: the flow summary (`flow`: purpose, glossary, error cases E1 to E19, waivers W1 to W5) and the Executed cards (`cards`: each card's decision tree in `TREES`, its notes, the gate 4 matrix) | A card or tree changes |
 | `decisions.yaml` | The decision log: `settled` (S ids), `open` (O ids), `todo` (T ids), `retired` | Tripp decides, or a question is raised |
 | `audit-2026-12-17.md` | The consistency audit against the decided corpus records, with recommendations for Tripp | Each time decisions are written into the corpus |
 | `notes/ofac-research.md` | The OFAC research memo (deferred, OQ-0029) | |
 | `page/build.py`, `page/chart.py` | Build the page; `chart.py` draws the flowchart | The page's layout changes (the layout and look are locked) |
-| `page/check.py` | Checks the files agree: every cited S, O, T and E id exists, and every hold says whether it has a screen | |
+| `page/check.py` | Checks the files agree: every cited S, O, T, E, H and M id exists; every hold has a resolution and a listed screen; every proper-path error case has a path | |
 
 S, O, T and E ids are local to this workflow, not corpus record ids. Where a decision changes a corpus record, a
 proposed corpus record cites the S ids: BR-0080 (gate 4 and payouts), BR-0081 (a bounce keeps the draw), BR-0082
@@ -45,7 +45,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   included. No schema or code changes in this work. Counsel is cited by issue id only.
 - **Ask before querying production.** List the data needed as a gap instead (Tripp, 2026-12-17).
 
-## Where it stands (2026-12-17, phase 1 done)
+## Where it stands (2026-12-17, phase 2 drafted)
 
 - **Executed stage:** gate 4 and its eight conditions, milestones 4 to 6 and the NOPFAs are drawn as trees. The
   OFAC condition is deferred (S56): defined, its switch off, nothing built.
@@ -56,6 +56,13 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   Bridgeline super admin with a reason; OFAC global), `endings` (by the last milestone met, S62 to S74: one
   `end_application` with a reason; delete or Generate new PFA before milestone 2 (S78); cancel until any payout
   order is approved; never after), `transitions`, and the `ended` fact (S77). Counsel: O60, O66. To confirm: O67.
+- **Phase 2 (drafted 2026-12-17, to confirm):** `model.yaml` has `screens` (eight: a new funding queue, the Payouts
+  card, payee verification, NOPFA review, switches and waivers, the end-loan dialog, cancellation tasks, and the
+  agency's and insured's screens), `holds` H1 to H31 (each with a resolution path and the screen it is worked from),
+  `error_cases` (E1, E3 to E11, each naming its hold) and `manual_paths` M1 to M9 (work done outside the system and
+  how it is recorded). The page draws the three cards Error cases, Ops holds and their screens, and Manual paths
+  from `model.yaml`. `check.py` fails on a hold with no resolution or no listed screen, an error case with no path,
+  or an undefined H or M id. For Tripp: O68 to O71, and the drafts answering O2 and O46. Screens designed in T14.
 
 ## Phases
 
@@ -63,7 +70,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 |---|---|---|
 | 0 | Consolidate into the corpus: this folder, BR-0080 to BR-0082, OQ-0029, OQ-0030, TD-0048, the audit | Done 2026-12-17 |
 | 1 | Complete the skeleton for Executed and Funded: every state and transition, void and delete at each stage, each condition's switch scope (global, agency, loan) and default | Done 2026-12-17 (S62 to S78) |
-| 2 | A resolution path for every non-happy state (E1 to E11, and every hold), the manual paths (e.g. a payout made outside Modern Treasury), and a screen for every ops hold | Next |
+| 2 | A resolution path for every non-happy state (E1 to E11, and every hold), the manual paths (e.g. a payout made outside Modern Treasury), and a screen for every ops hold | Drafted 2026-12-17: Tripp to confirm (O68 to O71) |
 | 3 | The open decisions: research subagents for the researchable ones, counsel for the legal ones, then one grill-me pass | |
 | 4 | The alert schedule and the communications copy, derived from the finished model | |
 | 5 | Build: update ipf-portal PR 606 (schema) against the final model, then each PR through write spec, review spec, write plan and ship | |

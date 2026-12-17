@@ -7,6 +7,40 @@ HERE=os.path.dirname(os.path.abspath(__file__)); ROOT=os.path.dirname(HERE); sys
 _c=yaml.safe_load(open(os.path.join(ROOT,'cards.yaml'))); _d=yaml.safe_load(open(os.path.join(ROOT,'decisions.yaml')))
 flow=NS(**_c['flow']); exec1=NS(**_c['cards']); decisions1=NS(SETTLED=_d['settled'],OPEN=_d['open'],TODO=_d['todo'])
 import chart as chartmod
+# Phase 2: the error-case, hold and manual-path cards are drawn from model.yaml, so they have one source.
+_m=yaml.safe_load(open(os.path.join(ROOT,'model.yaml')))
+def _st(status,ui=None):
+    a='tripp' if str(status).startswith('tripp') else 'draft'
+    b={'exists':'today','partial':'change'}.get(str(ui).split()[0],'notbuilt') if ui else None
+    return a+('+'+b if b else '')
+def _act(items): return {'kind':'act','items':items,'kids':[]}
+_scr={x['id']:x for x in _m['screens']}; _hold={h['id']:h for h in _m['holds']}
+_ec=[]
+for e in _m['error_cases']:
+    h=_hold[e['hold']]; it=[[E(e['resolution']),_st(e['status'])]]
+    if e.get('today'): it.append(['Today: '+E(e['today']),'today'])
+    it.append([f"Worked from {h['id']} on the {E(_scr[h['screen']]['name'])} screen",_st(e['status'],h['ui'])])
+    _ec.append({'kind':'br','t':e['id'],'trig':E(e['what']),'st':_st(e['status']),'cls':'err','kids':[_act(it)]})
+_who=[]
+for who,label in (('ops','Ops'),('agency','The agency'),('insured','The insured')):
+    hs=[h for h in _m['holds'] if h['who']==who]
+    if not hs: continue
+    order=[];[order.append(h['screen']) for h in hs if h['screen'] not in order]
+    sb=[]
+    for sid in order:
+        sc=_scr[sid]; it=[]
+        for h in hs:
+            if h['screen']!=sid: continue
+            tail=f" <span class=\"k\">({E(str(h['note']))})</span>" if h.get('note') else ''
+            it.append([f"<b>{h['id']}</b> {E(h['what'])}: {E(h['resolution'])}{tail}",'draft+'+{'exists':'today','partial':'change'}.get(str(h['ui']).split()[0],'notbuilt')])
+        trig=E(sc['where'])+('. Today: '+E(sc['today']) if sc.get('today') else '')
+        sb.append({'kind':'br','t':sc['name'],'trig':trig,'st':'draft+'+{'exists':'today','partial':'change'}.get(sc['status'],'notbuilt'),'cls':'','kids':[_act(it)]})
+    _who.append({'kind':'br','t':label,'trig':f"{len(hs)} hold{'s' if len(hs)>1 else ''}",'st':'draft','cls':'','kids':[{'kind':'q','t':'Which screen?','kids':sb}]})
+_mp=[{'kind':'br','t':f"{x['id']} {x['what']}",'trig':E(x.get('when','') or ('Today: '+x['today'])),'st':_st(x['status']),'cls':'',
+      'kids':[_act([[E(x['how']),_st(x['status'])],['Today: '+E(x['today']),'today'],[f"Recorded on the {E(_scr[x['screen']]['name'])} screen",_st(x['status'],'partial' if _scr[x['screen']]['status']=='partial' else _scr[x['screen']]['status'])]])]} for x in _m['manual_paths']]
+exec1.TREES['Error cases']={'kind':'q','t':'Which error case?','kids':_ec}
+exec1.TREES['Ops holds and their screens']={'kind':'q','t':'Who resolves it?','kids':_who}
+exec1.TREES['Manual paths']={'kind':'q','t':'Done outside the system','kids':_mp}
 out=sys.argv[1]
 ST={"known":("Handled","ok"),"partial":("Partly handled","pt"),"none":("No handling","no")}
 pe=[e for e in flow.E if e[3]=="proper"]

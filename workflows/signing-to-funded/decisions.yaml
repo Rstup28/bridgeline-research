@@ -426,7 +426,8 @@ open:
 - - O2
   - What happens beyond the alert when a down payment is returned after a payout went out (E3)? Is the loan cancelled?
   - 'Down payment settles: No, payout'
-  - Open (G55).
+  - 'Draft (phase 2, model.yaml error_cases E3): not cancelled (S71, S72). The return is handled as before a payout
+    (S6, S11); unpaid, it is collected like a missed installment, through delinquency and the cancellation flow.'
 - - O3
   - 'Keep the down payment triggers as they are today: <code>payment_order.completed</code> for Yes; <code>payment_order.returned</code>
     and <code>payment_order.failed</code> for No?'
@@ -442,7 +443,8 @@ open:
   - If the insured never pays again, what ends the loan? (The idle draw is revisited with Third Coast, S42.)
   - 'Down payment settles: No'
   - 'Proposed DEC-0015 (a person decides at day 10: chase or void) is the nearest rule. Phase 1 drafts the void
-    itself (S68, S69): the agency or Bridgeline can cancel. When to cancel, if nobody does, stays here.'
+    itself (S68, S69): the agency or Bridgeline can cancel. When to cancel, if nobody does, stays here; so does an
+    agency that never countersigns (H3).'
 - - O14
   - When the reminders resume (S13), does the 14-day reminder window restart from the return, and what does the
     reminder say?
@@ -501,7 +503,9 @@ open:
     hand (nothing goes back to the warehouse, S42). The loan stays Funded (S49). If the payee or account changes,
     the NOPFA may already name the old payee.'
   - Payout orders paid
-  - Deferred to the error-case drill-down (Tripp, 2026-12-17).
+  - 'Draft (phase 2, model.yaml error_cases E9): the payout marked returned, the loan stays Funded, ops contacts the
+    payee, a wrong account is replaced and verified, then Send again or a payment outside Modern Treasury (M1); no
+    new NOPFA. Gross and split alike.'
 - - O49
   - 'The mailing vendor and its sent event. Today LetterStream, and mailed_at comes from its mailed status. The
     new vendor is probably Lob: which of its events marks a NOPFA sent (for certified mail, the mailing or the USPS
@@ -551,7 +555,36 @@ open:
   - 'Open, legal: for counsel, with O66 (Tripp, 2026-12-17). Not a cancellation (TX-I-0003: cancellation is for a missed installment), and no
     premium was paid, so no NOC. Recommend a short withdrawal letter to each insurer, mailed the same way, and an
     email to the same parties (S54).'
+- - O68
+  - 'E1 (the agency declines to countersign after the insured paid) is, like E2, a resolution case of milestone 3, not an
+    error case: no milestone relied on it. Drop the E1 marker as S47 dropped E2, and treat a decline in SignWell after
+    milestone 2 as a cancel (S68) with the reason "The agency declined to countersign"?'
+  - Error cases
+  - 'Recommend: yes to both. The decline then runs the cancel''s tasks (refund, NLS closed, the insured''s email)
+    instead of only closing the funding record, as today.'
+- - O69
+  - 'A document that changes after an order was approved or paid and shows a higher figure (E7): pay the difference
+    as a top-up payout to that payee once the agency confirms it, or refuse and treat it as the agency''s to settle?'
+  - Error cases
+  - 'Recommend: a top-up payout, agency-confirmed, through gate 4''s own conditions for that one payout. Who funds the
+    difference (financed too low, O31) is the same question as O31.'
+- - O70
+  - 'An overpayment to the agency (E10): recover it by an adjustment on its next agency comp statement, or ask it to
+    send the money back?'
+  - Error cases
+  - 'Recommend: the adjustment, with the agency told first; the ledger already records adjustments (docs/agency-comp-ledger.md).
+    A billing company is asked for a refund; Tripp writes off what is not recovered.'
+- - O71
+  - 'A carrier found insolvent before funding (E11): the policy holds until the insured replaces the cover or the policy
+    is removed. Who tells the insured and the agency, and is the loan cancelled if it was the only policy?'
+  - Error cases
+  - 'Recommend: ops tells the agency, which places the cover elsewhere; a replacement policy comes in as a new
+    document; if none within the cancel window, the loan is cancelled (S69, S70). Never pay an insolvent carrier.'
 todo:
+- - T14
+  - 'Design the ops screens with bridgeline-ui-design: the funding queue, the Payouts card''s condition list and hold
+    panels, NOPFA review, switches and waivers, cancellation tasks (model.yaml screens). Before phase 5.'
+  - Ops holds and their screens
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
     the payee (account-owner name-match services, Plaid and others). Evaluate the tools; replace the phone call.'
