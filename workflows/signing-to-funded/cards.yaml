@@ -597,13 +597,13 @@ cards:
             - tripp+notbuilt
           - - The loan ended (S66); the SignWell document cancelled; the NLS loan closed (T11)
             - tripp+notbuilt
-          - - The down payment refunded to the insured, to the account it came from (S68); one still processing, O65
+          - - The down payment refunded to the insured, to the account it came from (S68); one still processing is cancelled in Modern Treasury or refunded once it settles (S73)
             - tripp+notbuilt
           - - 'Email to the insured, the agency copied: the application was cancelled and the down payment will be
               returned (S68; copy T13)'
             - tripp+notbuilt
-          - - The draw stays in Modern Treasury with an urgent alert (S42, O59)
-            - draft
+          - - The draw stays in Modern Treasury, no alert (S74)
+            - tripp
           kids: []
       - kind: br
         t: 3 Agency countersigns
@@ -619,8 +619,9 @@ cards:
             - draft+today
           - - No NOPFA if none was sent (S61); if one was, O60
             - tripp+change
-          - - An accepted PFA stays recorded as accepted (S5); whether the agency may cancel it unasked is O66
-            - open
+          - - 'An accepted PFA stays recorded as accepted (S5). The agency attests the insured approved the cancellation
+              (draft); whether that is enough is for counsel (O66)'
+            - draft+notbuilt
           kids: []
       - kind: br
         t: 4 Payout orders created
@@ -633,12 +634,12 @@ cards:
           - - Cancel, the same as after milestone 3, and every payout order cancelled in Modern Treasury (payout
               status <code>cancelled</code>) (S70)
             - tripp+notbuilt
-          - - The orders are cancelled first; if one was approved meanwhile, the cancel stops and says so (O64)
-            - draft+notbuilt
+          - - The orders are cancelled first; if one was approved meanwhile, the cancel stops and says so (S72)
+            - tripp+notbuilt
           kids: []
       - kind: br
-        t: 5 Payout orders approved
-        trig: every payout order approved; and, if O64 holds, any one
+        t: 5 Any payout order approved
+        trig: any payout order approved or completed (S72)
         st: tripp
         cls: err
         kids:

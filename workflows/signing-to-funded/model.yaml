@@ -225,18 +225,18 @@ endings:
   - after: milestone 2 (down payment submitted; not countersigned)
     action: "cancel (S68): a popup that the insured signed and paid the down payment, two confirmation screens;
       SignWell cancelled; NLS loan closed (T11); the down payment refunded to the account it came from (still
-      processing, O65); the insured emailed, agency copied (T13); the draw (O59)"
+      processing, S73); the insured emailed, agency copied (T13); the draw stays in Modern Treasury, no alert (S74)"
     status: tripp
   - after: milestone 3 (countersigned; no payout order)
     action: cancel, as after milestone 2 (S69); also planned payouts voided and the funding record closed; no NOPFA
-      if none was sent (S61), and O60 if one was; an accepted PFA stays recorded as accepted (S5; O66)
+      if none was sent (S61), and O60 if one was; an accepted PFA stays recorded as accepted (S5), and the agency attests the insured approved (draft, O66)
     status: tripp
   - after: milestone 4 (payout orders created, none approved)
     action: cancel, as after milestone 3, and every payout order cancelled in Modern Treasury (S70); one already
-      approved stops the cancel (O64)
+      approved stops the cancel (S72)
     status: tripp
-  - after: milestone 5 (payout orders approved)
-    action: never (S71); the loan goes on to Funded and ends through the cancellation flow
+  - after: any payout order approved (S72; milestone 5 for a gross loan)
+    action: never (S71, S72); the loan goes on to Funded and ends through the cancellation flow
     status: tripp
   - after: milestone 6 (Funded)
     action: never (S71); it ends through servicing (payoff, the cancellation flow), which does not set the ended marker
@@ -268,13 +268,13 @@ holds:
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
   - {where: switches, who: ops, what: set an agency's setting or waive one loan's condition, with a reason, ui: none, note: O52; PR 606 drafts record_gate_override}
   - {where: endings, who: agency, what: delete or cancel a loan, with a reason and the confirm screens, ui: none, note: "S65, S67, S68; today the agency can delete only before the insured signs"}
-  - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury on a cancellation, ui: exists (Modern Treasury), note: S70; by API from the cancel is the draft (O64)}
+  - {where: endings, who: ops, what: cancel unapproved payout orders in Modern Treasury on a cancellation, ui: exists (Modern Treasury), note: S70, S72}
   - {where: endings, who: ops, what: close the loan in NLS, ui: none, note: by hand in NLS today; T11}
-  - {where: endings, who: ops, what: refund the down payment on a cancelled loan, ui: none, note: "S68; by hand or by API, O65"}
+  - {where: endings, who: ops, what: refund the down payment on a cancelled loan, ui: none, note: "S68, S73"}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
-  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O56, O59, O60, O63 to O66); ending settled by milestone (S62 to S71)}
+  - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: drafted 2026-12-17, waiting on Tripp (O52, O54 to O56, O60, O63, O66); ending settled (S62 to S74)}
   - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: not started}
   - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}

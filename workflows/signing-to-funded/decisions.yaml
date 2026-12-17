@@ -373,6 +373,24 @@ settled:
     Answers O57 and O58.'
   - Ending a loan
   - Tripp, 2026-12-17
+- - S72
+  - If any money has moved on the payouts (any payout order approved or completed), the loan cannot be cancelled in
+    the portal. On a split loan that is the first approved order, not milestone 5. The cancel cancels every
+    unapproved order first; if one was approved meanwhile, it stops and says so.
+  - Ending a loan
+  - Tripp, 2026-12-17 (O64)
+- - S73
+  - 'A down payment still processing when the loan is cancelled: its order is cancelled in Modern Treasury if it has
+    not gone to the bank; otherwise it is refunded once it settles, to the account it came from; if it is returned
+    instead, nothing is refunded. An agency-collected down payment is the agency''s to refund, and the email says
+    so.'
+  - Ending a loan
+  - Tripp, 2026-12-17 (O65)
+- - S74
+  - 'The warehouse draw on a cancelled loan stays in Modern Treasury, with no alert: cash sitting in Modern
+    Treasury is fine for now. It goes back with the rest of S42''s returns, once Third Coast closes.'
+  - Ending a loan
+  - Tripp, 2026-12-17 (O59)
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -519,33 +537,15 @@ open:
     free text S67 requires (price_lapsed stays for the API''s own ending), with who and at which milestone; the
     funding record is closed with reason ops, the text carried over. Funded loans never set it (S71). Alternative: a terminal Ended
     stage. Under S66 it is what every ending writes, so it is the one marker every view and sender reads.'
-- - O59
-  - 'The warehouse draw on a loan cancelled after milestone 2: it was requested when the down payment was submitted
-    (S26), and nothing goes back to the warehouse for now (S42).'
-  - Ending a loan
-  - 'Draft: the draw stays in Modern Treasury with an urgent alert until S42''s return path exists; a cancellation is
-    the case most likely to force it. If the draw is still processing, ask Modern Treasury whether it can be
-    cancelled instead. (The down payment refund is settled by S68; the NLS close is T11.)'
-- - O64
-  - 'Milestone 5 is met when every payout order is approved. On a split loan, once some orders are approved and
-    others are not, money is already leaving. Can the loan still be cancelled?'
-  - Ending a loan
-  - 'Recommend no: cancelling stops at the first approved order, since that money is out (S71''s principle). The
-    cancel also has to win a race with an approval in Modern Treasury: cancel every unapproved order first, and if
-    any cancel is refused because it was approved, stop and tell the user.'
-- - O65
-  - 'A down payment still processing at the moment of cancellation (submitted, not settled): refund it, or cancel
-    the payment order?'
-  - Ending a loan
-  - 'Recommend: cancel the order in Modern Treasury if it has not gone to the bank; otherwise refund it once it
-    settles, to the account it came from. If it is returned instead, nothing is refunded. An agency-collected
-    down payment (attested) is the agency''s to refund; the email says so.'
 - - O66
   - 'After milestone 3 the PFA can be accepted (S12) and the Notice of Acceptance sent. S69 lets the agency cancel an
     accepted PFA without the insured asking. Is that within our rights, given the insured signed and paid?'
   - Ending a loan
-  - 'Open, legal: for counsel. No premium has been paid and the down payment comes back in full, so the insured
-    is out nothing but the financing; the email tells them. Recommend asking counsel alongside O60.'
+  - 'Open, legal: for counsel, with O60. Tripp: we may need an attestation from the agency that the insured has
+    approved the cancellation. Draft: once the PFA is accepted, the confirm screens add a box the agency ticks ("The
+    insured asked for, or agreed to, this cancellation"), recorded as an attestation with the reason (as the
+    missing-policy attestation is today); a Bridgeline admin cancelling records the same. Before acceptance, no
+    attestation.'
 - - O60
   - A loan voided before funding after its NOPFAs went (day 25 passed). The insurer was told we finance a policy we
     will never pay. Do we tell the insurer the PFA is void, and how?
@@ -628,4 +628,7 @@ retired:
 - [O62, Settled as S66]
 - [O57, Settled as S68 to S70 (who may cancel, and up to when)]
 - [O58, Settled as S71]
+- [O59, Settled as S74]
+- [O64, Settled as S72]
+- [O65, Settled as S73]
 - [O61, 'Replaced by S65: delete stays allowed after the insured signs; how its rows are kept is O62']
