@@ -13,6 +13,7 @@ source; the page Tripp reviews is generated from it.
 | `cards.yaml` | The page's content: the flow summary (`flow`: purpose, glossary, error cases E1 to E19, waivers W1 to W5) and the Executed cards (`cards`: each card's decision tree in `TREES`, its notes, the gate 4 matrix) | A card or tree changes |
 | `decisions.yaml` | The decision log: `settled` (S ids), `open` (O ids), `todo` (T ids), `retired` | Tripp decides, or a question is raised |
 | `audit-2026-12-17.md` | The consistency audit against the decided corpus records, with recommendations for Tripp | Each time decisions are written into the corpus |
+| `pr606-gap-2026-12-17.md` | ipf-portal PR 606 (the schema) compared with the final model: what matches, G1 to G6 for Tripp, G7 to G15 from decisions already made | PR 606 is revised, or a decision it depends on changes |
 | `notes/ofac-research.md` | The OFAC research memo (deferred, OQ-0029) | |
 | `page/build.py`, `page/chart.py` | Build the page; `chart.py` draws the flowchart | The page's layout changes (the layout and look are locked) |
 | `page/check.py` | Checks the files agree: every cited S, O, T, E, H and M id exists; every hold has a resolution and a listed screen; every proper-path error case has a path | |
