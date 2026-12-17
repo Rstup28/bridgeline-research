@@ -45,7 +45,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   included. No schema or code changes in this work. Counsel is cited by issue id only.
 - **Ask before querying production.** List the data needed as a gap instead (Tripp, 2026-12-17).
 
-## Where it stands (2026-12-17, phase 2 drafted)
+## Where it stands (2026-12-17, phase 2 done)
 
 - **Executed stage:** gate 4 and its eight conditions, milestones 4 to 6 and the NOPFAs are drawn as trees. The
   OFAC condition is deferred (S56): defined, its switch off, nothing built.
@@ -79,10 +79,11 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 |---|---|---|
 | 0 | Consolidate into the corpus: this folder, BR-0080 to BR-0082, OQ-0029, OQ-0030, TD-0048, the audit | Done 2026-12-17 |
 | 1 | Complete the skeleton for Executed and Funded: every state and transition, void and delete at each stage, each condition's switch scope (global, agency, loan) and default | Done 2026-12-17 (S62 to S78) |
-| 2 | A resolution path for every non-happy state (E1 to E11, and every hold), the manual paths (e.g. a payout made outside Modern Treasury), and a screen for every ops hold | Drafted 2026-12-17: Tripp to confirm (O68 to O71) |
-| 3 | The open decisions: research subagents for the researchable ones, counsel for the legal ones, then one grill-me pass | |
+| 2 | A resolution path for every non-happy state (E1 to E11, and every hold), the manual paths (e.g. a payout made outside Modern Treasury), and a screen for every ops hold | Done 2026-12-17 (S79 to S100); screens refined in the experience review (T17) |
+| 3 | The open decisions: counsel for the legal ones (O60, O66), then one grill-me pass | |
 | 4 | The alert schedule and the communications copy, derived from the finished model | |
-| 5 | Build: update ipf-portal PR 606 (schema) against the final model, then each PR through write spec, review spec, write plan and ship | |
+| 5 | Build: update ipf-portal PR 606 (schema) against the final model, then each PR through write spec, review spec, write plan and ship. Every NLS change goes through the `nls-pressure-test` skill first (T18) | |
+| 6 | Research for later PRs, not needed on day 1: Lob events (O49, O50), Lloyd's (O51), name-match services (T9), NLS close by API (T11) | |
 
 ## Starting a new session
 

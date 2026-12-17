@@ -802,7 +802,8 @@ manual_paths:
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
   - {id: 1, name: Complete the skeleton (Executed and Funded; void and delete; switch scope per condition), status: done 2026-12-17 (S62 to S78); O60 and O66 with counsel, O67 to confirm}
-  - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: drafted 2026-12-17 (holds H1 to H31, error_cases, manual_paths M1 to M9, screens); O68 to O71 for Tripp}
-  - {id: 3, name: Open decisions (research subagents, counsel, grill-me), status: not started}
+  - {id: 2, name: A resolution path for every non-happy state, manual paths, ops UI for every hold, status: done 2026-12-17 (holds H0 to H34, error_cases, manual_paths M1 to M9, screens; S79 to S100); the waiver setting's default to confirm; screens refined in T17}
+  - {id: 3, name: Open decisions (counsel bundle for O60 and O66, then one grill-me pass), status: not started}
   - {id: 4, name: Alert schedule and communications copy, status: not started}
-  - {id: 5, name: Build (update ipf-portal PR 606, then spec, review, plan, ship per PR), status: not started}
+  - {id: 5, name: Build (update ipf-portal PR 606, then spec, review, plan, ship per PR; every NLS change through nls-pressure-test first), status: not started}
+  - {id: 6, name: 'Research for later PRs, not needed on day 1: Lob events (O49, O50), Lloyd''s (O51), name-match services (T9), NLS close by API (T11)', status: not started}

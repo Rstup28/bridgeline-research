@@ -738,6 +738,11 @@ todo:
     milestone 2) and the email to the insured, agency copied, saying the application was cancelled and the down
     payment will be returned (S68). Phase 4.'
   - Ending a loan
+- - T18
+  - 'Every NLS change in the build (NLS status 24 at approval (O45), the close on a cancel (T11), any reversal or
+    posting) is run through the nls-pressure-test skill before its PR merges; the report must say PASS. The skill is
+    on ipf-portal branch claude/charming-maxwell-t5uwth (commits 60d5d03, 01e00f5) and is not on main yet.'
+  - Build
 - - T10
   - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
     missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
