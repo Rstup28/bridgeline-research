@@ -466,6 +466,57 @@ settled:
     go the day it settles. Answers audit A24.'
   - NOPFAs sent
   - Tripp, 2026-12-17
+- - S87
+  - 'E3, a down payment returned after a payout went out: the loan goes on (S71, S72). The return is handled as before a
+    payout (S6, S11): the down payment marked failed, reversed in NLS, the insured emailed to pay again on the payment
+    portal, reminders restart. It is escalated to ops at once: ops calls the insured and the agency the same day. The
+    insured can pay, so there is a live path; unpaid, it is collected like a missed installment. Answers O2.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S88
+  - 'E4, a draw returned after payouts went out: urgent alert; ops raises it with the lender the same day and draws
+    again by hand (M4); nothing is recalled from payees. Rethought with Third Coast (S25, S42).'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S89
+  - 'E5, a binder after the day-25 NOPFA that differs: compared as any binder; a new notice through NOPFA review only
+    for a new policy number or carrier (S55, S59).'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S90
+  - 'E6, a policy removed or cut after its NOPFA: nothing is done about the notice. A policy that was genuinely
+    cancelled or never in force is collected through a different workflow.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S91
+  - 'E7, a document that changes after an order exists: as drafted. Before approval, ops cancels the affected orders,
+    the condition turns false and the agency re-confirms; after approval, a lower figure is E10 and a higher one is a
+    top-up payout the agency confirms. Self-serve handling for the agency comes later. Answers O69.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S92
+  - 'E8, a payee''s new bank details after its order exists: it arrives by email or phone, so ops handles it by hand
+    (cancel the order if it has not gone to the bank, enter and verify the new account, send again).'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S93
+  - 'E9, a payout returned after it completed: the payout marked returned, the loan stays Funded, ops contacts the
+    payee, a wrong account is replaced and verified, then Send again or a payment outside Modern Treasury (M1); no new
+    NOPFA. Gross and split alike. Answers O46.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S94
+  - 'E10, a payout paid twice or high: found by a check as well as by people; the agency''s excess recovered by an
+    adjustment on its next agency comp statement, a billing company''s by refund (M6); Tripp writes off what is not
+    recovered. Answers O70.'
+  - Error cases
+  - Tripp, 2026-12-17
+- - S95
+  - 'E11, a policy cancelled or its carrier failed before funding: handled by the endorsement and return premium flow,
+    to be built later; this flow draws on it once it exists. Until then ops handles it by hand. The insolvent carrier
+    question (O71) goes with it.'
+  - Error cases
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -473,11 +524,6 @@ open:
   - 'Down payment settles: No, accepted'
   - 'Recommended: "your down payment was returned; please pay it again on the payment portal", with no mention of
     acceptance.'
-- - O2
-  - What happens beyond the alert when a down payment is returned after a payout went out (E3)? Is the loan cancelled?
-  - 'Down payment settles: No, payout'
-  - 'Draft (phase 2, model.yaml error_cases E3): not cancelled (S71, S72). The return is handled as before a payout
-    (S6, S11); unpaid, it is collected like a missed installment, through delinquency and the cancellation flow.'
 - - O3
   - 'Keep the down payment triggers as they are today: <code>payment_order.completed</code> for Yes; <code>payment_order.returned</code>
     and <code>payment_order.failed</code> for No?'
@@ -548,14 +594,6 @@ open:
   - Payout orders approved
   - 'Recommended: keep at approval for now and decide with O11 (where servicing starts), after checking what in
     servicing reads status 24.'
-- - O46
-  - 'A payout returned after it completed (E9): what follows? Today a Problem alert, and ops sends a new order by
-    hand (nothing goes back to the warehouse, S42). The loan stays Funded (S49). If the payee or account changes,
-    the NOPFA may already name the old payee.'
-  - Payout orders paid
-  - 'Draft (phase 2, model.yaml error_cases E9): the payout marked returned, the loan stays Funded, ops contacts the
-    payee, a wrong account is replaced and verified, then Send again or a payment outside Modern Treasury (M1); no
-    new NOPFA. Gross and split alike.'
 - - O49
   - 'The mailing vendor and its sent event. Today LetterStream, and mailed_at comes from its mailed status. The
     new vendor is probably Lob: which of its events marks a NOPFA sent (for certified mail, the mailing or the USPS
@@ -612,24 +650,11 @@ open:
   - Error cases
   - 'Recommend: yes to both. The decline then runs the cancel''s tasks (refund, NLS closed, the insured''s email)
     instead of only closing the funding record, as today.'
-- - O69
-  - 'A document that changes after an order was approved or paid and shows a higher figure (E7): pay the difference
-    as a top-up payout to that payee once the agency confirms it, or refuse and treat it as the agency''s to settle?'
-  - Error cases
-  - 'Recommend: a top-up payout, agency-confirmed, through gate 4''s own conditions for that one payout. Who funds the
-    difference (financed too low, O31) is the same question as O31.'
-- - O70
-  - 'An overpayment to the agency (E10): recover it by an adjustment on its next agency comp statement, or ask it to
-    send the money back?'
-  - Error cases
-  - 'Recommend: the adjustment, with the agency told first; the ledger already records adjustments (docs/agency-comp-ledger.md).
-    A billing company is asked for a refund; Tripp writes off what is not recovered.'
 - - O71
   - 'A carrier found insolvent before funding (E11): the policy holds until the insured replaces the cover or the policy
     is removed. Who tells the insured and the agency, and is the loan cancelled if it was the only policy?'
   - Error cases
-  - 'Recommend: ops tells the agency, which places the cover elsewhere; a replacement policy comes in as a new
-    document; if none within the cancel window, the loan is cancelled (S69, S70). Never pay an insolvent carrier.'
+  - 'Deferred to the endorsement and return premium flow (S95). Never pay an insolvent carrier meanwhile.'
 todo:
 - - T15
   - 'Flag the PFA expiry rule (S82, S83) to Grant in the PR that builds it, and in the signing-session
@@ -699,6 +724,10 @@ todo:
   - All policies confirmed
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
+- [O2, Settled as S87]
+- [O46, Settled as S93]
+- [O69, Settled as S91]
+- [O70, Settled as S94]
 - [O72, Settled as S83]
 - [O73, Settled as S84]
 - [O74, Settled as S85]

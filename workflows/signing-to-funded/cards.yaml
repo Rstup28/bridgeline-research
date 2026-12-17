@@ -112,7 +112,7 @@ flow:
     - The down payment is returned after a payout went out
     - Payouts sent; an ACH debit can come back after it settles (an unauthorized return, up to 60 days)
     - proper
-    - Urgent alert; nothing undone. Whether the loan is cancelled is open (G55)
+    - 'Urgent alert; nothing undone (designed in S87)'
     - none
   - - E4
     - The warehouse draw is returned after payouts went out
@@ -256,8 +256,9 @@ cards:
         - tripp
       - - E3
         - Returned after a payout went out
-        - - Urgent alert to ops; nothing is undone. Whether the loan is cancelled is open (G55)
-        - open
+        - - 'Escalated to ops at once; the loan goes on and the insured pays again, or it is collected like a missed
+            installment (S87)'
+        - tripp
     - - <b>E2 differs from what is decided and built.</b> BR-0070 (decided 2026-12-14) and ipf-borrower's <code>closeDrawOnBounce</code>
         close the funding record on a bounce, void any planned payouts and have ops return the draw; a new down
         payment then opens a new record with a new draw. Keeping the draw in Modern Treasury means the record stays
@@ -476,7 +477,7 @@ cards:
     - []
   - - ''
     - Ops holds and their screens
-    - 'Every place the flow waits on a person, grouped by who resolves it and the screen they act from (holds H1 to H31)'
+    - 'Every place the flow waits on a person, grouped by who resolves it and the screen they act from (holds H0 to H32)'
     - []
     - []
     - []
@@ -981,8 +982,10 @@ cards:
               items:
               - - Urgent alert to ops (<code>notifyBounceAfterPayouts</code>)
                 - tripp+today
-              - - Everything else is open (G55)
-                - open
+              - - 'Escalated to ops at once: ops calls the insured and the agency the same day. The loan goes on (S71);
+                  the down payment marked failed and reversed in NLS, the insured emailed to pay again, reminders
+                  restart; unpaid, collected like a missed installment (S87)'
+                - tripp+change
               kids: []
             cls: err
         cls: 'no'
@@ -1437,9 +1440,9 @@ cards:
                 - draft+today
               - - Milestone 6 stays met and the loan stays Funded (S49)
                 - tripp+today
-              - - What follows (contact the payee, a new order, the NOPFA already naming that payee) is deferred
-                  to the error-case drill-down (O46)
-                - open
+              - - 'Ops contacts the payee; a wrong account is replaced and verified; then Send again or a payment outside
+                  Modern Treasury (M1). No new NOPFA: it names the insurer, not the payee (S93)'
+                - tripp+change
               kids: []
             cls: err
         cls: 'yes'

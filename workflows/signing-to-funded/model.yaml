@@ -344,17 +344,32 @@ screens:
 # Every place the flow waits on a person, with its resolution path. who: agency | ops | insured | lender.
 # ui: exists | partial | none | tbd (whether the screen named does it today); screen: one of `screens` above.
 holds:
+  # Before milestone 2: the PFA's expiry (S81 to S83)
+  - id: H0
+    where: milestone 2
+    who: insured
+    status: tripp
+    what: sign the PFA and submit the whole amount due at signing (the down payment and every installment already due) before expires_at
+    resolution: "the insured signs in SignWell and pays on the payment portal; the agent and the insured are warned 3
+      days before expiry. At expiry the PFA is voided and the loan goes back to pricing; the agent can send a new PFA
+      (S82, S83). Nobody has to act for expiry: it is automatic"
+    screen: payment_portal
+    ui: partial
+    note: the amount due is today's amountDueAtSigning; the expiry and its warnings are not built
   # Down payment and draw
   - id: H1
+    status: tripp
     where: down_payment_settled
     who: insured
     what: pay the down payment again after a return (S6)
-    resolution: the insured pays on the payment portal; the new payment settles and the condition turns true; the
-      record stays live and keeps its draw (S14). Reminders restart (S13, O14). If it never comes, the agency or ops
+    resolution: the insured pays on the payment portal, including any installment that has come due since (S85); the
+      new payment settles and the condition turns true; the record stays live and keeps its draw (S14). Reminders
+      restart (S13, O14). If it never comes, the agency or ops
       cancels (S68, S69) from end_loan_dialog; when nobody does is O7
     screen: payment_portal
     ui: partial
   - id: H2
+    status: tripp
     where: warehouse_draw_settled
     who: ops
     what: a draw that failed, was returned, cancelled or reversed before any payout (S25)
@@ -365,15 +380,18 @@ holds:
     note: today an alert only (notifyDisbursementFailed); nothing records the new draw against the record
   # Signing
   - id: H3
+    status: draft
     where: milestone 3
     who: agency
-    what: countersign after the insured signed and paid
+    what: countersign once milestone 2 is met (the insured signed and submitted the whole amount due, S81)
     resolution: daily reminder to the agent; ops alerted once after 3 business days (countersign-reminder-scheduler,
-      as today); ops calls the agency. The agency countersigns, or cancels (S68). If neither, see E1 and O7
+      as today); ops calls the agency. The agency countersigns, or cancels (S68). The PFA no longer expires once
+      milestone 2 is met (S83), so if neither happens it is E1 and O7
     screen: end_loan_dialog
     ui: partial
   # Documents and policies
   - id: H4
+    status: tripp
     where: all_documents_collected
     who: agency
     what: upload a missing binder or invoice
@@ -382,6 +400,7 @@ holds:
     screen: agency_payout_panel
     ui: exists
   - id: H5
+    status: draft
     where: all_documents_collected
     who: ops
     what: a document that cannot be read, or a reading that cannot be entered (not an invoice, a duplicate, changed bank details)
@@ -391,6 +410,7 @@ holds:
     ui: partial
     note: invoices only today (readings that can't be entered are listed on the Payouts card); a binder typed in by ops is new
   - id: H6
+    status: tripp
     where: all_policies_confirmed
     who: agency
     what: pick the figure when documents differ on the premium (S34)
@@ -399,6 +419,7 @@ holds:
     ui: partial
     note: the split invoice panel asks today; binder and gross are new
   - id: H7
+    status: draft
     where: all_policies_confirmed
     who: ops
     what: a difference other than the amount (carrier, a higher MEP, dates, a financed policy missing from the binder)
@@ -410,6 +431,7 @@ holds:
     note: admin confirm-policy exists for policy numbers; no outcome panel for the other holds
   # Payees and payouts
   - id: H8
+    status: tripp
     where: payouts_confirmed
     who: agency
     what: confirm the payouts and the account (S36, S39, S44, S46)
@@ -417,6 +439,7 @@ holds:
     screen: agency_payout_panel
     ui: partial
   - id: H9
+    status: draft
     where: payouts_confirmed
     who: ops
     what: no fundable payee at countersignature (held_no_payee)
@@ -424,6 +447,7 @@ holds:
     screen: payouts_card
     ui: partial
   - id: H10
+    status: draft
     where: payee_accounts_verified
     who: ops
     what: verify an account by phone
@@ -433,6 +457,7 @@ holds:
     screen: payee_verification
     ui: exists
   - id: H11
+    status: draft
     where: milestone 4
     who: ops
     what: Modern Treasury refuses to create an order
@@ -441,6 +466,7 @@ holds:
     screen: payouts_card
     ui: partial
   - id: H12
+    status: tripp
     where: milestone 5
     who: ops
     what: approve orders in Modern Treasury
@@ -449,6 +475,7 @@ holds:
     screen: funding_queue
     ui: exists (Modern Treasury)
   - id: H13
+    status: draft
     where: milestone 5
     who: ops
     what: new order after a denial
@@ -458,6 +485,7 @@ holds:
     ui: partial
     note: split has Retry; gross has no clean path (O44)
   - id: H14
+    status: draft
     where: milestone 5
     who: ops
     what: NLS refuses status 24
@@ -467,6 +495,7 @@ holds:
     ui: none
     note: Slack only today
   - id: H15
+    status: draft
     where: milestone 6
     who: ops
     what: new order after a failure before completion
@@ -475,16 +504,17 @@ holds:
     screen: payouts_card
     ui: partial
     note: O44; gross has neither today
-  # Error cases that wait on ops (paths under error_cases)
-  - {id: H16, where: E3, who: ops, what: down payment returned after a payout went out, resolution: see error_cases E3, screen: funding_queue, ui: none}
-  - {id: H17, where: E4, who: ops, what: draw returned after a payout went out, resolution: see error_cases E4, screen: funding_queue, ui: none}
-  - {id: H18, where: E7, who: ops, what: a document changed after an order exists, resolution: see error_cases E7, screen: payouts_card, ui: none}
-  - {id: H19, where: E8, who: ops, what: a payee's bank details changed after its order was created, resolution: see error_cases E8, screen: payouts_card, ui: partial}
-  - {id: H20, where: E9, who: ops, what: payout returned after completion, resolution: see error_cases E9, screen: payouts_card, ui: none, note: O46}
-  - {id: H21, where: E10, who: ops, what: a payout paid twice or above the confirmed figure, resolution: see error_cases E10, screen: payouts_card, ui: none}
-  - {id: H22, where: E11, who: ops, what: a policy cancelled or its carrier failed before funding, resolution: see error_cases E11, screen: payouts_card, ui: none}
+  # Error cases that wait on ops (the full paths under error_cases)
+  - {id: H16, where: E3, who: ops, status: tripp, what: down payment returned after a payout went out, resolution: "escalated at once; ops calls the insured and the agency the same day; the insured pays again on the payment portal, or it is collected like a missed installment (S87)", screen: funding_queue, ui: none}
+  - {id: H17, where: E4, who: ops, status: tripp, what: draw returned after a payout went out, resolution: "ops raises it with the lender the same day and draws again by hand (M4) (S88)", screen: funding_queue, ui: none}
+  - {id: H18, where: E7, who: ops, status: tripp, what: a document changed after an order exists, resolution: "before approval, cancel the orders and the agency re-confirms; after, an overpayment (H21) or an agency-confirmed top-up payout (S91)", screen: payouts_card, ui: none}
+  - {id: H19, where: E8, who: ops, status: tripp, what: a payee's bank details changed after its order was created, resolution: "by email or phone, by hand: cancel the order if not yet at the bank, enter and verify the new account (H10), send again (S92)", screen: payouts_card, ui: partial}
+  - {id: H20, where: E9, who: ops, status: tripp, what: payout returned after completion, resolution: "contact the payee, replace and verify a wrong account, then Send again or a payment outside Modern Treasury (M1) (S93)", screen: payouts_card, ui: none, note: gross has no Send again today}
+  - {id: H21, where: E10, who: ops, status: tripp, what: a payout paid twice or above the confirmed figure, resolution: "record the excess, recover it (agency comp adjustment, or the billing company's refund, M6), Tripp writes off the rest (S94)", screen: payouts_card, ui: none}
+  - {id: H22, where: E11, who: ops, status: tripp, what: a policy cancelled or its carrier failed before funding, resolution: "by hand until the endorsement and return premium flow exists (S95)", screen: payouts_card, ui: none}
   # NOPFAs
   - id: H23
+    status: tripp
     where: nopfa
     who: ops
     what: confirm an unconfirmed carrier match, review and edit the NOPFA fields, approve it
@@ -494,6 +524,7 @@ holds:
     ui: none
     note: Match review exists for the match only
   - id: H32
+    status: tripp
     where: nopfa
     who: ops
     what: day 25 reached with the PFA accepted and the down payment not settled (S86)
@@ -502,6 +533,7 @@ holds:
     screen: funding_queue
     ui: none
   - id: H24
+    status: draft
     where: nopfa
     who: ops
     what: enter a missing required field
@@ -509,6 +541,7 @@ holds:
     screen: nopfa_review
     ui: tbd
   - id: H25
+    status: draft
     where: nopfa
     who: ops
     what: pick the Lloyd's recipient
@@ -517,6 +550,7 @@ holds:
     ui: tbd
     note: O51
   - id: H26
+    status: draft
     where: nopfa
     who: ops
     what: a notice returned undeliverable
@@ -525,6 +559,7 @@ holds:
     ui: tbd
   # Switches and endings
   - id: H27
+    status: tripp
     where: switches
     who: ops
     what: set an agency's setting or waive one loan's condition, with a reason
@@ -533,6 +568,7 @@ holds:
     ui: none
     note: S75; PR 606 drafts record_gate_override
   - id: H28
+    status: tripp
     where: endings
     who: agency
     what: delete or cancel a loan, with a reason and the confirm screens
@@ -541,6 +577,7 @@ holds:
     ui: partial
     note: "S65, S67, S68; today the agency can delete only before the insured signs"
   - id: H29
+    status: tripp
     where: endings
     who: ops
     what: cancel unapproved payout orders in Modern Treasury on a cancellation
@@ -550,6 +587,7 @@ holds:
     ui: partial
     note: the cancelling itself is in Modern Treasury; nothing lists what is left
   - id: H30
+    status: draft
     where: endings
     who: ops
     what: close the loan in NLS
@@ -558,6 +596,7 @@ holds:
     ui: none
     note: T11
   - id: H31
+    status: tripp
     where: endings
     who: ops
     what: refund the down payment on a cancelled loan
@@ -583,11 +622,11 @@ error_cases:
   - id: E3
     what: The down payment is returned after a payout went out
     resolution: "The loan cannot be cancelled (S71, S72): it goes on. The return is handled as after countersignature
-      (S6, S11): the down payment marked failed, reversed in NLS, the insured emailed to pay again, reminders restart.
-      Unpaid, it is collected like a missed installment, through delinquency and the cancellation flow, which
-      recovers unearned premium. Urgent alert to ops as today (S8). Recommended answer to O2"
+      (S6, S11): the down payment marked failed, reversed in NLS, the insured emailed to pay again on the payment
+      portal, reminders restart. Escalated to ops at once (S8): ops calls the insured and the agency the same day.
+      Unpaid, it is collected like a missed installment (S87)"
     hold: H16
-    status: draft
+    status: tripp
     today: urgent alert (notifyBounceAfterPayouts); nothing else
   - id: E4
     what: The warehouse draw is returned after payouts went out
@@ -606,54 +645,53 @@ error_cases:
     status: tripp
   - id: E6
     what: A policy is removed, or its financed amount cut, after its insurer's NOPFA was sent
-    resolution: "A cut sends nothing (S55). A policy removed entirely leaves an insurer told we finance a policy we
-      will not pay: it follows O60's answer (the withdrawal letter, for counsel) for that insurer alone"
+    resolution: "Nothing is done about the notice (S55, S90). A policy that was genuinely cancelled or never in force is
+      collected through a different workflow"
     hold: H23
-    status: draft
+    status: tripp
   - id: E7
     what: An invoice or binder changes after the agency confirmed the payouts and a payout order exists
     resolution: "The new document is read and compared. Figures that still agree change nothing. If they differ and
       no order is approved: ops cancels the affected orders in Modern Treasury, the condition the document feeds
       turns false, the agency picks or re-confirms, and gate 4 opening again creates new orders (as O44). If an order
       is approved or paid: a lower figure is an overpayment (E10); a higher one is paid as a top-up payout to that
-      payee for the difference, after the agency confirms it (O69)"
+      payee for the difference, after the agency confirms it (S91). Self-serve handling for the agency comes later"
     hold: H18
-    status: draft
+    status: tripp
     today: not defined
   - id: E8
     what: A payee changes its bank details after its order was created, before it is paid
-    resolution: "Not in the portal (S45). The payee contacts us; ops cancels the order in Modern Treasury if it has
+    resolution: "Not in the portal (S45): it arrives by email or phone and ops handles it by hand (S92). Ops cancels the order in Modern Treasury if it has
       not gone to the bank, the new account is entered and starts unverified (H10), and once verified the payout is
       sent again. If it already went to the bank, ops waits: it completes (the payee confirms receipt) or is returned
       (E9)"
     hold: H19
-    status: draft
+    status: tripp
   - id: E9
     what: A payout is returned after it completed
     resolution: "The payout is marked returned; the loan stays Funded and milestone 6 stays met (S49). Ops contacts the
       payee; a wrong account is replaced and verified (H10); then Send again, or a payment outside Modern Treasury (M1).
-      The NOPFA names the insurer, not the payee, so it is not re-sent (S55). Gross and split alike. Recommended answer to O46"
+      The NOPFA names the insurer, not the payee, so it is not re-sent (S55). Gross and split alike (S93)"
     hold: H20
-    status: draft
+    status: tripp
     today: Problem alert; split has Retry, gross has none
   - id: E10
     what: A payout is paid twice, or above the confirmed figure
     resolution: "Found by a check on every loan (paid per payee against confirmed) as well as by people. Ops records
       the excess on the Payouts card and asks the payee to return it: the agency's share by an adjustment on its next
-      agency comp statement (O70), a billing company's by its refund, recorded when it lands (M6). Tripp writes off
+      agency comp statement (S94), a billing company's by its refund, recorded when it lands (M6). Tripp writes off
       what is not recovered, recorded with his reason"
     hold: H21
-    status: draft
+    status: tripp
     today: "by hand; nothing records it"
   - id: E11
     what: The insured cancels a policy, or its carrier fails, after countersignature and before funding
-    resolution: "Before any payout order is approved: the policy is removed (its payouts voided, the insured
-      credited, the schedule amended, as a lower figure, O32), and if it was the only policy the loan is cancelled
-      (S69, S70). An insolvent carrier is never paid: its policy holds (H7) until the insured replaces the cover or
-      the policy is removed (O71). Once any order is approved the loan goes on and the cancellation flow recovers the
-      unearned premium (S71)"
+    resolution: "Handled by the endorsement and return premium flow, to be built; this flow draws on it once it exists
+      (S95). Until then ops handles it by hand: before any order is approved the policy is held (H7) and removed or the
+      loan cancelled (S69, S70); once an order is approved the loan goes on (S71). An insolvent carrier is never paid
+      (O71, deferred with it)"
     hold: H22
-    status: draft
+    status: tripp
     today: not defined before funding
 
 # Phase 2. Work done outside the system, and how each is recorded so the record stays true (BR-0065: "a payout or

@@ -32,10 +32,10 @@ for who,label in (('ops','Ops'),('agency','The agency'),('insured','The insured'
         for h in hs:
             if h['screen']!=sid: continue
             tail=f" <span class=\"k\">({E(str(h['note']))})</span>" if h.get('note') else ''
-            it.append([f"<b>{h['id']}</b> {E(h['what'])}: {E(h['resolution'])}{tail}",'draft+'+{'exists':'today','partial':'change'}.get(str(h['ui']).split()[0],'notbuilt')])
+            it.append([f"<b>{h['id']}</b> {E(h['what'])}: {E(h['resolution'])}{tail}",_st(h.get('status','draft'))+'+'+{'exists':'today','partial':'change'}.get(str(h['ui']).split()[0],'notbuilt')])
         trig=E(sc['where'])+('. Today: '+E(sc['today']) if sc.get('today') else '')
         sb.append({'kind':'br','t':sc['name'],'trig':trig,'st':'draft+'+{'exists':'today','partial':'change'}.get(sc['status'],'notbuilt'),'cls':'','kids':[_act(it)]})
-    _who.append({'kind':'br','t':label,'trig':f"{len(hs)} hold{'s' if len(hs)>1 else ''}",'st':'draft','cls':'','kids':[{'kind':'q','t':'Which screen?','kids':sb}]})
+    _who.append({'kind':'br','t':label,'trig':f"{len(hs)} hold{'s' if len(hs)>1 else ''}",'st':'tripp' if all(h.get('status')=='tripp' for h in hs) else 'draft','cls':'','kids':[{'kind':'q','t':'Which screen?','kids':sb}]})
 _mp=[{'kind':'br','t':f"{x['id']} {x['what']}",'trig':E(x.get('when','') or ('Today: '+x['today'])),'st':_st(x['status']),'cls':'',
       'kids':[_act([[E(x['how']),_st(x['status'])],['Today: '+E(x['today']),'today'],[f"Recorded on the {E(_scr[x['screen']]['name'])} screen",_st(x['status'],'partial' if _scr[x['screen']]['status']=='partial' else _scr[x['screen']]['status'])]])]} for x in _m['manual_paths']]
 exec1.TREES['Error cases']={'kind':'q','t':'Which error case?','kids':_ec}

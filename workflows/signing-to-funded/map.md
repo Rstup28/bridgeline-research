@@ -58,7 +58,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   order is approved; never after), `transitions`, and the `ended` fact (S77). Counsel: O60, O66. To confirm: O67.
 - **Phase 2 (drafted 2026-12-17, to confirm):** `model.yaml` has `screens` (eight: a new funding queue, the Payouts
   card, payee verification, NOPFA review, switches and waivers, the end-loan dialog, cancellation tasks, and the
-  agency's and insured's screens), `holds` H1 to H31 (each with a resolution path and the screen it is worked from),
+  agency's and insured's screens), `holds` H0 to H32 (each with a resolution path and the screen it is worked from),
   `error_cases` (E1, E3 to E11, each naming its hold) and `manual_paths` M1 to M9 (work done outside the system and
   how it is recorded). The page draws the three cards Error cases, Ops holds and their screens, and Manual paths
   from `model.yaml`. `check.py` fails on a hold with no resolution or no listed screen, an error case with no path,
