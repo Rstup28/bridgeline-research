@@ -326,12 +326,15 @@ it replaces BR-0065's requirement list and refines BR-0072. BR-0065 and BR-0072 
   sweeper; the gate is read live; a milestone, once met, stays met (S21, S27, S49).
 - **Documents (S30, S31):** a binder for every policy and, on a split loan, the billing company's invoice. A binder
   already held, or one the policy was financed off, counts; we never ask again for one we have.
-- **Policies (S34 to S38):** each policy's financed, binder and invoice figures are compared, accepting $0.01 per
-  line (S38). When they differ, the agency picks the figure (financed, binder or invoice). On a split loan the
+- **Policies (S34 to S38):** each policy's financed, binder and invoice figures are compared, accepting $1 on the
+  base premium (as BR-0065) and $0.01 on each tax and fee (S38). When they differ, the agency picks the figure (financed, binder or invoice). On a split loan the
   invoice owns the split premium.
 - **Payouts (S36, S39, S40, S44 to S46):** as each policy is confirmed its payouts are shown to the agency
   prefilled, gross and split alike; the agency's confirmation writes them, with no separate release; an edit, or a
   new or different account, alerts ops and starts the account unverified. No account changes once an order exists.
+- **Switches (S57, S58):** down payment settled, warehouse draw settled and all policies confirmed each have a
+  switch, so payouts can go early on an agency's request; it replaces BR-0065's agency binder-check setting. With
+  all policies confirmed off, the agency still confirms the payouts and enters every amount.
 - **Approval (S40, S50):** only in Modern Treasury; at approval each payee is emailed that its payment is on the way.
 - **Paid (S51, S53):** a payout that fails or is returned before completing is marked failed on its own and a new
   order replaces it. The loan becomes Funded when every payout is completed; activity and Slack follow for every
@@ -391,6 +394,8 @@ and DEC-0019's trigger (its 25 days are unchanged). BR-0073 and DEC-0019 stay in
   the expected one.
 - **Alerts:** to ops from day 20; escalation at day 27 (to confirm).
 - **Mail:** certified, to the insurer's TDI address of record (BR-0073, unchanged).
+- **Carrier in doubt (S59):** a carrier match that is not confirmed holds that insurer's notice, on either path,
+  until ops confirms the match, reviews and if needed edits the notice's fields, and approves it.
 - **Email:** to every unique party among the billing company, the surplus lines agent and the MGA or wholesaler.
 - **Sent:** only on the mailing vendor's confirmation of the piece, written once. The vendor is expected to move
   from LetterStream (probably to Lob); which event counts is open in the workflow (O49).

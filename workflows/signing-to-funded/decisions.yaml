@@ -173,10 +173,10 @@ settled:
   - Tripp, 2026-12-17 (as the spec 2 brief, section 3)
 - - S38
   - Today's binder tolerance (premium within 5% or $500) is dropped. Every comparison, binder or invoice, accepts
-    a difference of $0.01 on each line item. Today the invoice check is exact to the cent (spec 2 brief, section
-    3), so a one-cent difference goes to ops.
+    $1 on the base premium (as decided BR-0065) and $0.01 on each tax and fee. Today the invoice check is exact
+    to the cent (spec 2 brief, section 3), so a one-cent difference goes to ops.
   - All policies confirmed
-  - Tripp, 2026-12-17
+  - Tripp, 2026-12-17 ($1 on the base premium, audit A1)
 - - S39
   - 'S36''s payout confirmation applies to gross loans too: the same screen, with one line.'
   - Payouts confirmed
@@ -284,6 +284,24 @@ settled:
     draw.
   - Flow 1
   - Tripp, 2026-12-16
+- - S57
+  - Three gate 4 conditions get switches, so payouts can go early on an agency's request - down payment settled,
+    warehouse draw settled and all policies confirmed. This replaces BR-0065's agency binder-check setting (audit
+    A2). Each switch's scope (global, agency, loan), its default and who may turn it are phase 1 (O52).
+  - Gate 4
+  - Tripp, 2026-12-17
+- - S58
+  - With all policies confirmed switched off for a loan, the agency still confirms the payouts, entering every
+    amount; the prefill leaves them blank because no confirmed figure exists.
+  - Payouts confirmed
+  - Tripp, 2026-12-17
+- - S59
+  - A carrier in doubt means a carrier match that is not confirmed. The NOPFA for that insurer holds for ops, who
+    confirm the match, review and if needed edit the NOPFA's fields, and approve it before it goes. This needs a
+    screen to review and edit a NOPFA. A carrier the binder shows as different is an all policies confirmed hold
+    (audit A3).
+  - NOPFAs sent
+  - Tripp, 2026-12-17
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -388,7 +406,7 @@ open:
   - 'Open: depends on what the new vendor reports (O49).'
 - - O51
   - 'Lloyd''s: who receives the NOPFA by mail? Today ops picks the service-of-suit agent when the binder names none.
-    Best practice is not settled.'
+    Best practice is not settled. Include the coverholder (a firm a Lloyd''s managing agent authorizes to bind cover for its syndicates, much like an MGA) and whether it should get the notice.'
   - NOPFAs sent
   - 'Open: research question.'
 - - O11
@@ -399,6 +417,17 @@ open:
   - Same-day ACH and CCD for borrower debits.
   - Payment processing
   - Logged as TD-0046 and TD-0047; confirm with Modern Treasury first.
+- - O52
+  - For each switch (S57) - global, agency or loan scope, its default, who may turn it, and whether it replaces the
+    matching waiver in BR-0065 (down payment, draw, binder) or sits beside it.
+  - Gate 4
+  - 'Phase 1. Recommend: loan scope, default on, turned by a super admin with a reason, as BR-0065''s waivers;
+    one mechanism instead of a switch and a waiver.'
+- - O53
+  - Day 25 on a PFA that is not accepted (audit A5) - the down payment came back after countersignature and the
+    insured has not paid again, so the loan is live but the PFA was never accepted.
+  - NOPFAs sent
+  - 'Recommend: hold every NOPFA for ops; ops sends them if the insured pays, or the record is closed.'
 todo:
 - - T9
   - 'Find a way to verify payee accounts at scale without calling: a check that the name on the account matches
@@ -438,6 +467,10 @@ todo:
   - Write the copy ops sends the insured (agency copied) when ops reverses a down payment that already went through
     (S15).
   - 'Down payment settles: No'
+- - T10
+  - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
+    missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
+  - All policies confirmed
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
 - [E2, 'A resolution case of down payment settled, not an error case (S47); the cards keep the label']

@@ -551,10 +551,12 @@ cards:
           items:
           - - The NOPFA holds and ops is alerted; nothing goes out with a gap in it
             - draft+today
-          - - 'Insurer not matched to a carrier record: the matcher or ops matches it in Match review'
-            - draft+today
+          - - 'Carrier match unconfirmed (the carrier in doubt): ops confirms the match, reviews and, if needed, edits
+              the NOPFA fields, and approves the NOPFA before it goes (S59). Today the matcher or ops matches it in
+              Match review, and there is no screen to review or edit a NOPFA'
+            - tripp+change
           - - 'Lloyd''s: who receives the mailed notice is an open research question (O51); today ops picks the
-              service-of-suit agent when the binder names none'
+              service-of-suit agent when the binder names none; the coverholder is part of the research'
             - open
           - - 'A required field missing (acceptance date, account number, premium financed, premium payee, insured
               or carrier block): ops enters it and it runs again'
@@ -1224,6 +1226,9 @@ cards:
               the agency confirms them (S36). The prefill comes from the invoice; when the agency picked a figure
               other than the invoice's, the split is left blank for the agency to enter
             - tripp+change
+          - - When <i>all policies confirmed</i> is switched off for the loan, no confirmed figure exists to prefill
+              from, so the payouts are left blank and the agency enters every amount before confirming (S58)
+            - tripp+change
           - - 'Today: the agency confirms each invoice on the panel (billing company, payment details, commission
               within 20%)'
             - draft+today
@@ -1270,7 +1275,7 @@ cards:
     - '<b>The figures compared.</b> Up to three for each policy: the premium financed (the PFA), the binder''s (when
       the policy was financed off a quote) and the invoice''s (on a split loan, through <code>loan_invoice_policies</code>,
       which already maps each invoice to its policies). The invoice is compared on premium plus taxes and fees without
-      the agency fee line (S37), and every line accepts a $0.01 difference (S38).'
+      the agency fee line (S37), and every comparison accepts $1 on the base premium and $0.01 on each tax and fee (S38).'
     - <b>The agency already picks between two today.</b> On a split loan the panel asks the agency which total is
       right when the invoice differs from what was financed (Phase 2 PR 3). S34 widens that to the binder and to
       gross loans.

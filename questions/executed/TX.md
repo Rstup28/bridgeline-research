@@ -179,5 +179,7 @@ depends: [TX-Q-0025, BR-0073, BR-0082]
 
 The insurer is the statutory addressee (25.64(b): notice to an agent or MGA is not notice to the insurer), but a
 Lloyd's policy is written by syndicates through a coverholder, and the service-of-suit agent is named on the
-binder. Tripp, 2026-12-17: still not sure of best practice in this domain. Raised as O51 in the signing-to-funded
+binder. Part of the question is the coverholder: a firm a Lloyd's managing agent authorizes to bind cover for
+its syndicates, much like an MGA, and whether it should get the notice (BR-0073 emails it today). Tripp,
+2026-12-17: still not sure of best practice in this domain. Raised as O51 in the signing-to-funded
 workflow.

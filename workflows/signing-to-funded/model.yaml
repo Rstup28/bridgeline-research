@@ -24,7 +24,8 @@ objects:
     facts it reads and by the sweeper (S21, S27).
   status: true, false or waived, for a condition. Waived is an override recorded with who and why.
   switch: Turns a condition on or off; while off its gate does not read it. Scope (global, agency, loan) is
-    phase 1 work; today only the binder check has an agency setting (BR-0065).
+    phase 1 work (O52). Three gate 4 conditions get one (S57); today only the binder check has an agency setting
+    (BR-0065), which S57 replaces.
   waiver: Lets one loan through a condition that is false. Waivers are left out of the proper-path cards.
   trigger: The event that sets a condition or meets a milestone.
   action: What the system or a person does when a trigger fires.
@@ -91,10 +92,12 @@ gates:
         read_for: loan
         true_when: the down payment's payment order completes in Modern Treasury
         false_when: "returned before any payout (E2, a resolution case; the draw stays in Modern Treasury, S14)"
+        switch: {status: tripp, decision: S57, scope: O52}
         status: tripp
       - id: warehouse_draw_settled
         read_for: loan
         true_when: the draw (requested at down payment submission) completes
+        switch: {status: tripp, decision: S57, scope: O52}
         status: draft
       - id: all_documents_collected
         read_for: each policy
@@ -104,8 +107,10 @@ gates:
         status: tripp
       - id: all_policies_confirmed
         read_for: each policy
-        true_when: financed, binder and invoice figures agree within $0.01 per line (S38), or the agency picks
+        true_when: financed, binder and invoice figures agree within $1 on the base premium and $0.01 on each tax and fee (S38), or the agency picks
           the figure (S34); the invoice owns the split premium (S35)
+        switch: {status: tripp, decision: S57, scope: O52, when_off: "the agency enters every payout amount (S58)"}
+        non_amount_holds: carrier, MEP, dates, a policy missing; criteria and resolutions to refine (T10)
         status: tripp
       - id: payouts_confirmed
         read_for: each payee
@@ -143,7 +148,7 @@ notices:
     sent_when: the mailing vendor confirms the piece (S52; which event is O49; vendor probably Lob)
     resend_when: a policy number or the carrier changes; nothing else (S55)
     alerts: from day 20 (S54); escalation day 27 (draft)
-    holds: [insurer not matched, required field missing, Lloyd's recipient (O51)]
+    holds: [carrier match unconfirmed (S59), required field missing, Lloyd's recipient (O51), PFA not accepted at day 25 (O53)]
 
 # Every place the flow waits on a person. Phase 2 checks each has a resolution path, and that every ops hold has
 # a screen to act from (ui: exists | partial | none | tbd).
@@ -157,10 +162,10 @@ holds:
   - {where: milestone 5, who: ops, what: new order after a denial, ui: partial, note: split has Retry; gross has no clean path (O44)}
   - {where: milestone 6, who: ops, what: new order after a failure before completion, ui: partial, note: O44}
   - {where: milestone 6, who: ops, what: payout returned after completion (E9), ui: none, note: O46}
-  - {where: nopfa, who: ops, what: match the insurer, ui: exists (Match review)}
+  - {where: nopfa, who: ops, what: confirm an unconfirmed carrier match, review and edit the NOPFA fields, approve it, ui: none, note: S59; Match review exists for the match only}
   - {where: nopfa, who: ops, what: enter a missing required field, ui: tbd}
   - {where: nopfa, who: ops, what: pick the Lloyd's recipient, ui: tbd, note: O51}
-  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead, ui: tbd, note: O48}
+  - {where: nopfa, who: ops, what: send or hold at day 25 on a loan that looks dead or whose PFA is not accepted, ui: tbd, note: O48 and O53}
 
 phases:
   - {id: 0, name: Consolidate into the corpus, status: done 2026-12-17}
