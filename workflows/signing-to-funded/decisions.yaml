@@ -556,6 +556,15 @@ settled:
     the payout, the binder check and the account). Answers G1 of pr606-gap-2026-12-17.md.'
   - Flow 1
   - Tripp, 2026-12-18 ("Agree")
+- - S102
+  - 'The payout reads the S24 conditions as S33 keeps them, not PR 606''s merged check. Each policy has two rows:
+    documents collected (the binder, and on a split loan the billing company''s invoice) and policy confirmed (the
+    figures agree, or the agency picked one). Payouts confirmed applies to gross and split loans, written by the
+    agency''s confirmation (S39, S40), not by ops'' plan release. PR 606''s record_live stays as a precondition, not a
+    checklist line, and its notice_mailed stays as the NOPFA line, holding up nothing. Answers G2 of
+    pr606-gap-2026-12-17.md.'
+  - 'Gate 4: payout orders created'
+  - Tripp, 2026-12-18 ("Agreed")
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
