@@ -592,6 +592,16 @@ settled:
     milestone that met a gate stays met when the gate closes (S49). Answers G5 of pr606-gap-2026-12-17.md.'
   - Flow 1
   - Tripp, 2026-12-18 ("Option 1")
+- - S106
+  - 'Direction, pending Grant''s review: a gross payout becomes one disbursement_payouts row (the agency, for the full
+    premium), so claiming, Send again, the denial reason (S100), a payment outside Modern Treasury (M1) and a failure
+    on its own (S51) follow one path for gross and split, and the funding record never fails because of a payout.
+    New loans only; gross records already funded or in flight stay as they are. PR 606''s gross-only pieces
+    (mt_credit_failed_at, record_gross_credit_outside, refreeze_gross_recipient) are reworked to act on the payout
+    row. The revised PR 606 carries a callout for Grant with this rationale (T20). Answers G6 of
+    pr606-gap-2026-12-17.md.'
+  - Payout orders paid
+  - 'Tripp, 2026-12-18: "Agreed. Just include this as a callout in the PR for Grant, with the rationale."'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -720,6 +730,14 @@ todo:
     Removed; grouping by job; two or three layouts as /dev/ui stories judged by bridgeline-standard, then reviewed on a
     Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75); start with the Payouts card, which Tripp wants rethought (S100). Re-run as each PR merges.'
   - Ops holds and their screens
+- - T20
+  - 'The revised PR 606 opens with a callout for Grant on S106 (gross as one payout row), in plain English: today a
+    failed or denied gross credit fails the whole funding record and has no Send again, which is where the stuck gross
+    loans came from (BPF-6336208, the 12 gross credits Modern Treasury refused); one payout row gives gross and split one
+    path for S51, S100 and M1, so nothing is built twice; the cost is in ipf-borrower (createCreditPO, the gross webhook
+    branches, the sweeper, the release gate) and the Payouts card; new loans only. Ask him to confirm or redirect before
+    the gross pieces are built.'
+  - Build
 - - T15
   - 'Flag the PFA expiry rule (S82, S83) to Grant in the PR that builds it, and in the signing-session
     hand-off: today''s code has other clocks (finance links expire 7 days after pricing; the API price check stops at

@@ -110,6 +110,10 @@ The corpus says what must happen and why; the product repos (`ipf-portal`, `ipf-
 4. If the design changes an action, a rule or a set point, update the corpus in the same piece of work:
    a superseding record, a new decision, or a new action, with the action's `where` pointing at the
    new code.
+5. **Every pull request opens with a plain English rationale: why this work is needed**, written so someone outside
+   the code follows it (what is wrong or missing today, what it costs, what the change makes possible). If the reason
+   can't be put plainly, the work shouldn't be done (Tripp, 2026-12-18). Calls a reviewer must make (for Grant: schema,
+   money path) are callouts at the top, each with its own rationale.
 
 ## Mistakes to avoid
 
