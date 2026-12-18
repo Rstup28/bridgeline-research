@@ -585,6 +585,13 @@ settled:
     sets; a new agency starts on. The end state is S75: on for every agency. Answers G4 of pr606-gap-2026-12-17.md.'
   - Ops holds and their screens
   - Tripp, 2026-12-18 ("Yes", option 2)
+- - S105
+  - 'Milestones are recorded in a loan_milestones table: one row per milestone met (the loan, milestone 1 to 6, met
+    at, and what met it), written once by the reaction that meets it (gate 4 opening writes milestone 4 as it creates
+    the orders), never changed or deleted. Stage, "was it ever Funded", the error cases and reporting read it. A
+    milestone that met a gate stays met when the gate closes (S49). Answers G5 of pr606-gap-2026-12-17.md.'
+  - Flow 1
+  - Tripp, 2026-12-18 ("Option 1")
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),

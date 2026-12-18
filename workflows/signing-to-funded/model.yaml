@@ -18,7 +18,7 @@ scope:
 
 objects:
   stage: The loan's broad state, shown to people. Signing, Executed, Funded. "Accepted" is not a stage (S23).
-  milestone: A point in the loan's life, met once its gate opens, and recorded once with the time (S49, S101).
+  milestone: A point in the loan's life, met once its gate opens, and recorded once with the time in loan_milestones, never changed (S49, S101, S105).
   gate: The set of conditions a milestone waits on. A view, read live (S21).
   condition: One fact the gate reads, true, false or waived; one SQL function each, computed from its facts
     every time it is read, never stored (S21, S101; PR 606's loan_requirements). Each row also carries waiting_on (agency, ops, insured, lender),
