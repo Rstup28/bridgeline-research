@@ -18,10 +18,10 @@ scope:
 
 objects:
   stage: The loan's broad state, shown to people. Signing, Executed, Funded. "Accepted" is not a stage (S23).
-  milestone: A point in the loan's life, met once its gate opens, and recorded with the time (S27, S49).
+  milestone: A point in the loan's life, met once its gate opens, and recorded once with the time (S49, S101).
   gate: The set of conditions a milestone waits on. A view, read live (S21).
-  condition: One fact the gate reads, true, false or waived; one SQL function each, re-run by a trigger on the
-    facts it reads and by the sweeper (S21, S27). Each row also carries waiting_on (agency, ops, insured, lender),
+  condition: One fact the gate reads, true, false or waived; one SQL function each, computed from its facts
+    every time it is read, never stored (S21, S101; PR 606's loan_requirements). Each row also carries waiting_on (agency, ops, insured, lender),
     detail (the plain reason, per policy or payee), action (the key of what resolves it) and whether the agency may
     see it, so every screen reads one source (T16, draft).
   status: true, false or waived, for a condition. Waived is an override recorded with who and why.
@@ -348,7 +348,7 @@ screens:
     shows: "One row per gate 4 condition (per policy or payee where it applies): its status, what it waits on, the
       plain reason, and the action from the row - the agency uploads, picks a figure, confirms payouts or requests a
       waiver; ops verifies, records an outcome or waives. Each audience sees only what it may (the draw and OFAC are
-      hidden or summarised for the agency). Read from loan_conditions (T16). Recommended to replace Confirm your
+      hidden or summarised for the agency). Read from loan_requirements (T16, S101). Recommended to replace Confirm your
       payout as the frame, its actions becoming rows (S98)"
     today: none
     status: new

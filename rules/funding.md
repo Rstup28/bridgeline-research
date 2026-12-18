@@ -322,8 +322,9 @@ decisions `decisions.yaml`, ids S21 to S51). Stays proposed while the workflow i
 it replaces BR-0065's requirement list and refines BR-0072. BR-0065 and BR-0072 stay in force until then.
 - **Gate 4, eight conditions (S24, S33):** agency countersigned, down payment settled, warehouse draw settled, all
   documents collected, all policies confirmed, payouts confirmed, payee accounts verified, and OFAC screening clear
-  (its switch off everywhere, nothing built: S56). Each is one function re-run on the facts it reads and by the
-  sweeper; the gate is read live; a milestone, once met, stays met (S21, S27, S49).
+  (its switch off everywhere, nothing built: S56). Each is one function that computes it from its facts whenever it
+  is read, never stored; the gate is read live; a milestone, once met, stays met and is recorded with its time (S21,
+  S49, S101).
 - **Documents (S30, S31):** a binder for every policy and, on a split loan, the billing company's invoice. A binder
   already held, or one the policy was financed off, counts; we never ask again for one we have.
 - **Policies (S34 to S38):** each policy's financed, binder and invoice figures are compared, accepting $1 on the

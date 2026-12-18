@@ -109,7 +109,7 @@ settled:
   - Warehouse draw settles
   - Tripp, 2026-12-16 (as today)
 - - S27
-  - 'Conditions are stored, and the database keeps them current: a <code>loan_conditions</code> table (status, set
+  - '(Revised by S101.) Conditions are stored, and the database keeps them current: a <code>loan_conditions</code> table (status, set
     at, set by, waived by and why); one SQL function per condition computes true or false from its facts; a trigger
     on the fact tables re-runs it and writes the row only when the value changes; waived is an override the function
     never clears; the gate is a view over the rows; the sweeper re-derives every condition and flags any that disagree.'
@@ -548,6 +548,14 @@ settled:
   - 'Payout orders approved: Denied'
   - 'Tripp, 2026-12-17: "agreed. I really don''t like the current payout cards layout / functionality, so I''ll want to
     revisit this as part of the experience-mapping skill work"'
+- - S101
+  - 'Conditions are computed when read, not stored (revises S27). One SQL function per rule works out each condition
+    fresh from its facts every time anyone asks (ipf-portal PR 606''s loan_requirements), so a payout can never go out
+    on a stale status, and no triggers or sweeper are needed to keep rows current. What must be remembered is stored
+    as events: waivers (attestations), the milestones met with their times (G5), and who confirmed what (the rows of
+    the payout, the binder check and the account). Answers G1 of pr606-gap-2026-12-17.md.'
+  - Flow 1
+  - Tripp, 2026-12-18 ("Agree")
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -667,8 +675,8 @@ open:
   - 'Deferred to the endorsement and return premium flow (S95). Never pay an insolvent carrier meanwhile.'
 todo:
 - - T16
-  - 'Update ipf-portal PR 606''s loan_conditions so each row carries waiting_on, detail (per policy or payee), action
-    and agency visibility, computed by the condition functions, not re-derived by each screen. Phase 5.'
+  - 'Update ipf-portal PR 606''s loan_requirements so each row it returns carries waiting_on, detail (per policy or payee), action
+    and agency visibility, computed by the same functions (S101), not re-derived by each screen. Phase 5.'
   - Ops holds and their screens
 - - T17
   - 'Build the experience-review skill in ipf-portal, one method for two audiences (ops, agency): an action inventory
