@@ -207,13 +207,13 @@ switches:
     agency_setting: "yes: replaces BR-0065's reconciliation setting (PR 606 drafts it as features.recon_gates_payout).
       While off, binders and invoices are still read and compared and holds still go to ops (BR-0065); only the
       payout stops waiting, and the agency enters every amount (S58)"
-    loan_waiver: W3, super admin with a reason
+    loan_waiver: none of its own; W3 (the documents waiver) also covers each policy whose documents are missing; a policy whose figures don't match is never waived (S107)
     default: on for every agency, existing ones included (S75), reached in waves, always together with the agency's upload panel and documents request (S104)
     status: tripp
   - condition: all_documents_collected
     agency_setting: yes (S76, revising S30); turning it off also turns off the comparison for policies whose
       documents are missing (S97)
-    loan_waiver: W3 covers it too, super admin with a reason (S76)
+    loan_waiver: W3, super admin with a reason (S76); also covers the comparison for policies whose documents are missing (S107)
     default: on for every agency, reached in waves with the upload panel (S104)
     status: tripp
   - {condition: agency_countersigned, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
@@ -221,7 +221,7 @@ switches:
   - {condition: payee_accounts_verified, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
   - condition: waiver_requests
     what: "not a gate 4 condition: whether the agency sees the option to request a waiver on all documents collected
-      or all policies confirmed from the checklist (S99)"
+      from the checklist (S99, narrowed to documents by S107)"
     agency_setting: yes, a super admin turns it on or off, logged
     default: off (draft)
     status: tripp
@@ -581,7 +581,7 @@ holds:
     where: switches
     who: agency
     status: tripp
-    what: request a waiver on all documents collected or all policies confirmed, for one loan, with a reason
+    what: request a waiver on all documents collected (S107), for one loan, with a reason
     resolution: "the agency writes why on the checklist row; the request becomes ops hold H34. The down payment and
       the draw cannot be requested: those waivers are Bridgeline's credit decision (S99). Shown only when a super
       admin has turned waiver requests on for the agency"

@@ -42,29 +42,22 @@ This revision fixes those before anything calls PR 606, so nothing is built on t
 | S105 | `loan_milestones`: one row per milestone met, written once, never changed |
 | S106 | Gross as one payout row: **not built here**. A callout for Grant in the PR description (T20) |
 | G7 | A second agency setting for documents (S76); off also skips the comparison for missing documents (S97) |
-| G9 | Waiver requests from the agency, on documents and policies only, behind an agency setting, default off (S99) |
+| G9 | Waiver requests from the agency, on documents only, behind an agency setting, default off (S99, S107) |
 | G10 | `agreements.accepted_at`, `agreements.expires_at`, and the per-state acceptance working days (S80, S82, DEC-0020) |
 | G13 | Each requirement row carries `waiting_on`, an `action` key, `agency_visible` and a detail code (T16, S98) |
 
-## Points for Tripp to confirm before code (each is a recommendation)
+## Points Tripp confirmed (2026-12-18)
 
-- **P1. Two waivers or one.** S102 gives documents and policies their own waivers. BR-0065's W3 was one waiver for
-  both. **Recommended:** two (`documents_collected`, `policy_confirmed`) replacing `policies_verified`, so a super
-  admin can waive "no binder yet" without also waiving "the figures don't match".
-- **P2. Gross payouts confirmed follows S104.** Nothing writes a gross confirmation today, so requiring it for every
-  agency would stop every gross payout. **Recommended:** `payees_confirmed` holds up a gross payout only for an agency
-  that is on (its upload panel carries the confirmation); split stays as today.
-- **P3. New agencies start on (S104).** `payout_uploads` is off by default today. **Recommended:** the brokerage
-  settings row created for a new agency sets `payout_uploads` true (the `create_brokerage_settings` trigger), in this
-  PR, so the rule "a new agency starts on" is true from the day it ships.
-- **P4. The detail words.** **Recommended:** SQL returns a detail code and its parameters (for example
-  `binder_missing`, `figures_differ` with the policy); the screens turn them into words, so copy changes never need
-  a migration.
-- **P5. Milestones for loans already signed.** **Recommended:** backfill milestones 1 and 3 from facts we hold
-  (`agreements.borrower_signed_at`, `broker_signed_at`); leave 2, 4, 5 and 6 for writers in later PRs. No guessed times.
-- **P6. Migration files.** Nothing in 0322 to 0326 is applied. **Recommended:** fold the changes into those five files
-  (main skipped those numbers for this PR), so the apply set stays five files and the reviewers' notes still point at
-  the right file.
+- **P1 (S107): one waiver, W3, for documents.** Waiving documents collected also waives policy confirmed for each
+  policy whose documents are missing (its figures can't be confirmed yet). A policy whose documents arrived and
+  whose figures don't match is never waived: the agency's pick or ops' hold answers it. There is no separate policies
+  waiver, and a waiver request is on documents only.
+- **P2 (S108): gross payouts confirmed only for agencies that are on.** The agency confirms each policy's payout as it
+  sends that policy's documents, then one quick final "confirm payouts" before gate 4 opens; the condition reads that
+  final confirmation. Split is unchanged. The agency flow is designed in the experience review (T17).
+- **P3 to P6 (S109), as recommended:** a new agency's settings turn its upload panel on; SQL returns a detail code and
+  the screens write the words; milestones 1 and 3 are backfilled from `agreements.borrower_signed_at` and
+  `broker_signed_at`, nothing guessed; the changes go into the unapplied 0322 to 0326.
 
 ---
 
@@ -83,11 +76,11 @@ Expected: main's highest is 0329, and 0322 to 0326 are free.
 
 **Step 4:** Commit the merge.
 
-### Task 1: Waivable requirements split in two (P1)
+### Task 1: The documents waiver (S107)
 
 **Files:**
 - Modify: `supabase/migrations/0323_origination_columns.sql` (attestations `waived_requirement` CHECK, the key-shape CHECK)
-- Modify: `supabase/migrations/0324_loan_requirements.sql` (`_counting_waiver`)
+- Modify: `supabase/migrations/0324_loan_requirements.sql` (`_counting_waiver`, the waiver's reach in `_loan_requirement_rows`)
 - Modify: `supabase/migrations/0326_origination_actions.sql` (`record_gate_override`, `withdraw_gate_override`)
 - Modify: `src/lib/origination/contract.ts` (`WAIVABLE_REQUIREMENTS`)
 - Test: `scripts/test-origination-schema.sql`, `scripts/test-origination-actions.sql`, `src/lib/origination/__tests__/contract-sql-drift.test.ts`
@@ -95,19 +88,25 @@ Expected: main's highest is 0329, and 0322 to 0326 are free.
 **Contracts:**
 
 ```ts
-export const WAIVABLE_REQUIREMENTS = ['down_payment_cleared', 'draw_settled', 'documents_collected', 'policy_confirmed'] as const
+export const WAIVABLE_REQUIREMENTS = ['down_payment_cleared', 'draw_settled', 'documents_collected'] as const
+// 'policies_verified' is renamed 'documents_collected'; there is no policy_confirmed waiver
 ```
 
-- Both new waivers are stored on the agreement (as `policies_verified` was): they carry across a bounce, never to
-  another agreement.
-- Each keeps `policies_verified`'s rules: it covers the state it judged, a binder check finished after it reopens that
-  policy, and no waiver covers an open lower-total hold.
-- `already_done` is judged per requirement: documents all collected, or every policy confirmed.
+- Stored on the agreement, as `policies_verified` was: it carries across a bounce, never to another agreement.
+- Its reach, per policy:
+  - its `documents_collected` row reads waived;
+  - its `policy_confirmed` row reads waived only while its documents are missing;
+  - a policy whose documents arrived is compared as usual, and a held policy is never covered, whatever the reason
+    (narrower than PR 606 today, which covers held policies except a lower total);
+  - a document that arrives after the waiver ends the waiver's reach for that policy (PR 606's L8 rule, kept).
+- `already_done`: every policy's documents are collected.
+- `refused_total_lower` goes: no held policy is ever covered, so the waiver can't pay past a lower total.
 
 **Step 1:** Add rows to the SQL tests:
-- each waiver turns only its own rows to waived;
-- a documents waiver leaves a figures-differ row held;
-- a policies waiver leaves a missing invoice waiting.
+- the waiver turns a missing-documents policy's two rows to waived;
+- a policy with documents and a figures-differ hold stays held;
+- a binder arriving after the waiver is compared;
+- `policies_verified` is refused as a requirement name.
 
 Run: `psql -f scripts/test-origination-actions.sql` against the local stack. Expected: FAIL.
 
@@ -180,8 +179,9 @@ export type LoanRequirement = {
   an open hold reads held, lower total always holds up), plus the agency's pick (Task 4).
   - Waiting while its documents are missing, unless documents are off (S97).
   - Holds up the payout while `_recon_gates_payout`, and always for an open lower-total hold.
-- **`payees_confirmed`:** split as today. Gross reads `payouts_released_at` as the agency's confirmation and holds up
-  the payout only while `_recon_gates_payout` for the deal's agency (P2).
+- **`payees_confirmed`:** split as today. Gross reads `payouts_released_at` as the agency's final "confirm payouts"
+  and holds up the payout only while the deal's agency is on (`features.payout_uploads`, S108). The per-policy
+  confirmations the agency gives with its documents are the panel's; the condition reads only the final one.
 - **`record_live`:** no longer a row. `loan_requirements` returns `live`, and `_record_payout_ready` keeps refusing a
   record that is not live.
 - `waiting_on`, `action`, `agency_visible` and `detail` are computed in this one function, per key (S101: no screen
@@ -331,12 +331,12 @@ CREATE TABLE public.jurisdiction_settings (state text PRIMARY KEY CHECK (state ~
 ```sql
 CREATE TABLE public.waiver_requests (
   id uuid PRIMARY KEY, agreement_id uuid NOT NULL REFERENCES agreements ON DELETE RESTRICT,
-  requirement text NOT NULL CHECK (requirement IN ('documents_collected','policy_confirmed')),
+  requirement text NOT NULL CHECK (requirement = 'documents_collected'),   -- S107
   reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 10 AND 2000),
   requested_by uuid NOT NULL, requested_at timestamptz NOT NULL,
   decision text CHECK (decision IN ('approved','declined')), decided_by uuid, decided_at timestamptz,
   decision_reason text, attestation_id uuid REFERENCES attestations ON DELETE RESTRICT
-);  -- one open request per (agreement_id, requirement); service role only
+);  -- one open request per agreement; service role only
 
 request_waiver(p_agreement_id uuid, p_requirement text, p_reason text, p_broker uuid) RETURNS jsonb
   -- not_enabled (the deal's agency has features.waiver_requests not literally true) | not_live | not_signed |

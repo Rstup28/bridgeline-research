@@ -72,7 +72,7 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
   price window retired, installments due before funding payable in the portal, day 25 also needs the down payment
   settled (ops alert, H32).
 - **Screens to refine later (2026-12-17):** a gate 4 checklist for both audiences (S98), agency waiver requests on
-  documents and policies only (S99, H33, H34), per-condition fields for PR 606 (T16), and the experience-review skill
+  documents only (S99, S107, H33, H34), per-condition fields for PR 606 (T16), and the experience-review skill
   that inventories every action from today's code plus the planned changes (T17). Flag the rule to Grant in the PRs (T15). Audit A23 to A27.
 
 ## Phases

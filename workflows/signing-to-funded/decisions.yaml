@@ -535,7 +535,7 @@ settled:
   - Ops holds and their screens
   - Tripp, 2026-12-17
 - - S99
-  - 'From the checklist an agency can request a waiver on all documents collected or all policies confirmed only, with a
+  - '(Revised by S107: the request is on documents only.) From the checklist an agency can request a waiver on all documents collected or all policies confirmed only, with a
     reason; a super admin decides it (S75), and the agency is told either way. Not the down payment or the draw.
     Whether an agency sees the request option at all is an agency setting a super admin turns on or off. Answers O76.'
   - Ops holds and their screens
@@ -602,6 +602,31 @@ settled:
     pr606-gap-2026-12-17.md.'
   - Payout orders paid
   - 'Tripp, 2026-12-18: "Agreed. Just include this as a callout in the PR for Grant, with the rationale."'
+- - S107
+  - 'One waiver, W3, covers documents and the comparison that depends on them: waiving all documents collected also
+    waives all policies confirmed for each policy whose documents are missing, since its figures can''t be confirmed
+    yet. A policy whose documents arrived and whose figures don''t match is never waived: it is answered by the
+    agency''s pick (S103) or ops'' hold. So there is no separate waiver of all policies confirmed, and a waiver request
+    (S99) is on documents only. A document that arrives after the waiver is compared as usual. PR 606''s
+    policies_verified waiver narrows to this: it no longer covers a policy that is held (P1 of the revision plan;
+    revises S75''s W3 for policies and S99).'
+  - Ops holds and their screens
+  - 'Tripp, 2026-12-18: "one waiver covering both. If documents aren''t provided, we can''t have confirmed the figures
+    yet. If documents are provided and the figures don''t match, we won''t waive it."'
+- - S108
+  - 'Payouts confirmed holds up a gross payout only for an agency that is turned on (S104); split is unchanged. The
+    agency confirms the payout for each policy as it provides that policy''s documents, then one quick final "confirm
+    payouts" before gate 4 opens catches any last-minute change; that final confirmation is what the condition reads.
+    The agency flow is designed in the experience review (T17). P2 of the revision plan.'
+  - Ops holds and their screens
+  - Tripp, 2026-12-18
+- - S109
+  - 'PR 606 revision plan, P3 to P6 as recommended: a new agency''s settings turn its upload panel on, so it starts on
+    (S104); the database returns a detail code and the screens write the words; milestones 1 and 3 are filled in for
+    loans already signed from times we hold, nothing guessed; the changes go into the unapplied migrations 0322 to
+    0326, no new files.'
+  - Build
+  - Tripp, 2026-12-18 ("agreed")
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),

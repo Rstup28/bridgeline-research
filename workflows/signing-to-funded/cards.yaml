@@ -525,7 +525,7 @@ cards:
           kids: []
       - kind: br
         t: All policies confirmed
-        trig: 'agency setting: yes, default on for every agency (S75). One-loan waiver: W3'
+        trig: 'agency setting: yes, default on for every agency (S75). No waiver of its own: W3 covers only policies whose documents are missing (S107)'
         st: tripp+notbuilt
         cls: ''
         kids:
