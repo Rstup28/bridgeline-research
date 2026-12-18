@@ -208,13 +208,13 @@ switches:
       While off, binders and invoices are still read and compared and holds still go to ops (BR-0065); only the
       payout stops waiting, and the agency enters every amount (S58)"
     loan_waiver: W3, super admin with a reason
-    default: on for every agency, existing ones included (S75)
+    default: on for every agency, existing ones included (S75), reached in waves, always together with the agency's upload panel and documents request (S104)
     status: tripp
   - condition: all_documents_collected
     agency_setting: yes (S76, revising S30); turning it off also turns off the comparison for policies whose
       documents are missing (S97)
     loan_waiver: W3 covers it too, super admin with a reason (S76)
-    default: on for every agency
+    default: on for every agency, reached in waves with the upload panel (S104)
     status: tripp
   - {condition: agency_countersigned, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}
   - {condition: payouts_confirmed, agency_setting: none, loan_waiver: none, default: on, status: tripp, note: BR-0065 allows no waiver}

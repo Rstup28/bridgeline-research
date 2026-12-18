@@ -577,6 +577,14 @@ settled:
   - 'All policies confirmed: They differ'
   - 'Tripp, 2026-12-18: "Agreed. I want to surface options for the agency to pick, not just allow them free form
     text"'
+- - S104
+  - 'S75 and S76 are reached agency by agency. An agency''s policies and documents checks are on only while its upload
+    panel and the daily documents request are on (features.payout_uploads), so a payout never waits on documents
+    nobody asked for: the two always move together for an agency. PR 606 keeps its seed (on for Insurance Partner
+    Group and the Internal Demo Brokerage); the other existing agencies are turned on in waves on a schedule Tripp
+    sets; a new agency starts on. The end state is S75: on for every agency. Answers G4 of pr606-gap-2026-12-17.md.'
+  - Ops holds and their screens
+  - Tripp, 2026-12-18 ("Yes", option 2)
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
