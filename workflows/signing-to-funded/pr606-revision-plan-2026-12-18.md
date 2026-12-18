@@ -6,8 +6,7 @@ G10 and G13 in `bridgeline-research/workflows/signing-to-funded/pr606-gap-2026-1
 
 **Architecture:** Keep PR 606's shape: requirements computed when read (S101), money claimed under one lock,
 append-only waivers and holds, actions that each write their activity row in their own transaction. Change what is
-computed (two rows per policy, gross payouts confirmed), add four small stores (milestones, the agency's figure pick,
-waiver requests, acceptance and expiry), and build nothing for gross as a payout row until Grant answers (S106).
+computed (two rows per policy), store the agency's figure pick on the hold, and build nothing for gross as a payout row until Grant answers (S106).
 
 **Tech Stack:** Postgres 17 (plpgsql, SECURITY DEFINER, `search_path ''`), Supabase migrations, TypeScript contract
 (`src/lib/origination/contract.ts`) with its SQL drift test, Vitest, the `scripts/test-origination-*.sql` and
@@ -25,8 +24,6 @@ agencies. Shipping PR 606 as written would mean:
 - policies and documents tracked as one check, so an agency told "waiting on your policy" couldn't tell whether we
   need a document or an answer;
 - ops typing every figure decision, when the agency is the one who knows which figure is right;
-- no record of when a loan was countersigned, paid out or funded as milestones, which the stage, the error cases
-  and reporting need;
 - an agency setting that turns the binder check on for agencies with no way to send a binder.
 
 This revision fixes those before anything calls PR 606, so nothing is built on the old shape.
@@ -39,12 +36,12 @@ This revision fixes those before anything calls PR 606, so nothing is built on t
 | S102 | Each policy gets two rows, `documents_collected` and `policy_confirmed`; the invoice counts as a document on a split loan; `payees_confirmed` applies to gross too; `record_live` becomes a precondition, `notice_mailed` stays and holds up nothing |
 | S103 | The agency (or a super admin) answers an amount difference by picking one of the figures that exist, never free text; picking the financed figure clears it; a higher or lower pick stays on hold for ops; `pay_bound_return_shortfall` can no longer be chosen (S42) |
 | S104 | An agency's policies and documents checks are on only while its upload panel and documents request are on (`features.payout_uploads`); the seed stays; new agencies start on |
-| S105 | `loan_milestones`: one row per milestone met, written once, never changed |
+| S105 | `loan_milestones`: deferred to ipf-borrower PR 5b (S110) |
 | S106 | Gross as one payout row: **not built here**. A callout for Grant in the PR description (T20) |
 | G7 | A second agency setting for documents (S76); off also skips the comparison for missing documents (S97) |
-| G9 | Waiver requests from the agency, on documents only, behind an agency setting, default off (S99, S107) |
-| G10 | `agreements.accepted_at`, `agreements.expires_at`, and the per-state acceptance working days (S80, S82, DEC-0020) |
-| G13 | Each requirement row carries `waiting_on`, an `action` key, `agency_visible` and a detail code (T16, S98) |
+| G9 | Waiver requests: deferred to the agency's request screen (S110) |
+| G10 | Acceptance and expiry: deferred to the expiry flow (S110) |
+| G13 | Each requirement row carries `waiting_on` and `agency_visible`; the `action` and `detail` codes come with T17 (S110) |
 
 ## Points Tripp confirmed (2026-12-18)
 
@@ -58,6 +55,56 @@ This revision fixes those before anything calls PR 606, so nothing is built on t
 - **P3 to P6 (S109), as recommended:** a new agency's settings turn its upload panel on; SQL returns a detail code and
   the screens write the words; milestones 1 and 3 are backfilled from `agreements.borrower_signed_at` and
   `broker_signed_at`, nothing guessed; the changes go into the unapplied 0322 to 0326.
+
+## Plan review outcomes (S110, Tripp 2026-12-18)
+
+Three reviewers (flows, simplicity, migrations) read this plan before code. What changed:
+
+1. **Gross payouts confirmed is not built here.** Nothing can record a gross confirmation yet, so every gross loan at
+   an agency that is on would wait forever. It ships with the agency's confirm action (T17). Gross keeps today's rows.
+2. **Loans countersigned before `PAYOUT_DOCS_REQUEST_START`** (the documents request's start date) don't wait on the
+   documents check: nobody asks them for documents.
+3. **The agency's pick lives on the hold record** (`reconciliation_records`), not a new table, and replaces the panel's
+   `loan_invoices.total_answer`, so the panel and the gate can't disagree. Until O31 and O32 are designed, ops may
+   close any hold with `settled_outside` and the amount, recorded. This is temporary.
+4. **Out of PR 606, each to the PR that first uses it:** `loan_milestones` (with ipf-borrower PR 5b), `accepted_at`,
+   `expires_at` and the per-state days (with the expiry flow), waiver requests (with the agency's request screen), and
+   the screen-facing `action` and `detail` codes (with T17). `waiting_on` and `agency_visible` stay. Tasks 5, 6 and 7
+   are removed below.
+5. **A split loan whose invoice is waived:** the agency enters the split by hand, as S58.
+6. **A new agency's upload panel** is turned on as its own step at rollout, never by this migration. P3 is dropped
+   from this PR.
+
+Mechanical fixes from the review, applied in the tasks:
+- **No binder-check seed.** The 0323 seed writes `false` for most agencies, and that stored `false` would block S104's
+  waves. A missing key reads on, `features.payout_uploads` is the only rollout switch, and the per-agency keys only
+  ever turn a check off.
+- **One helper,** `_gate_on(p_brokerage_id uuid, p_key text) RETURNS boolean`, replacing two near-copies.
+- **Rename `policies_verified` to `documents_collected` everywhere.** The CHECK (0323), the key-shape CASE, the
+  comments, `_counting_waiver`, `record_gate_override` and `contract.ts` all change. Gate on
+  `grep -rn policies_verified supabase/migrations/032* src scripts` returning nothing. No rows exist (0323 is
+  unapplied), so the CHECK is added plainly.
+- **Any new activity action is added to 0323's `valid_action` list,** or its insert fails with 23514.
+- **Pre-flight additions:**
+  - `select version from supabase_migrations.schema_migrations where version between '0322' and '0326'` returns 0
+    rows;
+  - `to_regprocedure('public.loan_requirements(uuid)')` is NULL;
+  - 0328 is held by no open PR;
+  - refresh 0322's MIGRATION NUMBER CHECK.
+- **Locally,** files numbered below the stack's highest need `supabase migration up --include-all`. The local stack is
+  shared across worktrees: one agent at a time.
+- **Ordering:** any `agreements` ALTER goes last in 0323's transaction (none remains after item 4).
+- **A test** that `_record_payout_ready` still refuses a closed record once the `record_live` row is gone.
+
+### Considered alternatives
+
+| Choice | Alternative | Why this one |
+|---|---|---|
+| Computed requirements (S101) | Stored `loan_conditions` with triggers | Can't drift; already built and race-tested |
+| Pick on the hold record | A `policy_figure_picks` table | One hold per policy already; a new binder makes a new record; no second store beside `total_answer` |
+| `payout_uploads` as the only rollout switch | Seeding per-agency keys | One flip per agency per wave; keys stay opt-outs (S76) |
+| Defer milestones, acceptance, expiry, waiver requests | Ship them now | No caller yet; fewer lines on a PR with 50 review rounds; backfill would block force delete today |
+| No gross confirm row now | Read `payouts_released_at` | No writer for gross, and it is ops' release column (S102) |
 
 ---
 
@@ -116,7 +163,6 @@ Run: `psql -f scripts/test-origination-actions.sql` against the local stack. Exp
 
 **Files:**
 - Modify: `0323_origination_columns.sql` (seed), `0324_loan_requirements.sql` (`_recon_gates_payout`, new `_docs_gate_payout`)
-- Modify: the `create_brokerage_settings` trigger function (restated in 0323) for P3
 - Modify: `src/lib/origination/contract.ts` (`RECON_GATES_PAYOUT_FEATURE`, new `DOCS_GATE_PAYOUT_FEATURE = 'docs_gate_payout'`)
 - Reference: `src/lib/flexible-pricing-status.ts` (how admin screens read a paired setting)
 
@@ -124,17 +170,18 @@ Run: `psql -f scripts/test-origination-actions.sql` against the local stack. Exp
 
 ```sql
 -- true only when the agency's own setting is not literally false AND features.payout_uploads is literally true (S104)
-public._recon_gates_payout(p_brokerage_id uuid) RETURNS boolean   -- policies (S75)
-public._docs_gate_payout(p_brokerage_id uuid)  RETURNS boolean    -- documents (S76)
+public._gate_on(p_brokerage_id uuid, p_key text) RETURNS boolean
+-- p_key 'recon_gates_payout' (policies, S75) or 'docs_gate_payout' (documents, S76)
 ```
 
-- Seed: both keys go where `payout_uploads` is true (IPG, Internal Demo Brokerage), as today's seed does.
-- A new agency's settings row gets `payout_uploads: true`, so both checks start on (P3).
+- No seed (S110): remove 0323's `recon_gates_payout` seed; a missing key reads on, `payout_uploads` does the gating.
+- Not here: turning a new agency's upload panel on (S110 item 6).
+- Loans countersigned before `PAYOUT_DOCS_REQUEST_START` don't wait on `documents_collected` (S110 item 2); the date is a
+  constant in the function, matching ipf-servicing's, with a test.
 - S97: with documents off, a policy whose documents are missing reads `policy_confirmed` done with release basis
   `agency_gate_off`; once its documents arrive, it is compared.
 
-**Step 1:** Add tests: setting on + uploads off reads off; setting missing + uploads on reads on; a new brokerage gets
-`payout_uploads` true; documents off skips the comparison for missing documents only. Expected: FAIL.
+**Step 1:** Add tests: setting on + uploads off reads off; setting missing + uploads on reads on; a loan countersigned before the start date doesn't wait on documents; documents off skips the comparison for missing documents only. Expected: FAIL.
 
 **Steps 2 to 4:** Implement, run, commit.
 
@@ -162,9 +209,8 @@ export type LoanRequirement = {
   waiver_attestation_id: string | null
   hold_reasons: HoldReason[] | null
   waiting_on: 'agency' | 'ops' | 'insured' | 'lender' | null   // null when done or waived
-  action: RequirementAction | null     // the key of what resolves it, e.g. 'upload_binder', 'pick_figure'
   agency_visible: boolean
-  detail: { code: DetailCode; params: Record<string, string | number> } | null
+  // action and detail codes: later, with T17 (S110 item 4)
 }
 
 // loan_requirements gains: live: boolean (was the record_live row); outbox_id stays
@@ -179,20 +225,18 @@ export type LoanRequirement = {
   an open hold reads held, lower total always holds up), plus the agency's pick (Task 4).
   - Waiting while its documents are missing, unless documents are off (S97).
   - Holds up the payout while `_recon_gates_payout`, and always for an open lower-total hold.
-- **`payees_confirmed`:** split as today. Gross reads `payouts_released_at` as the agency's final "confirm payouts"
-  and holds up the payout only while the deal's agency is on (`features.payout_uploads`, S108). The per-policy
-  confirmations the agency gives with its documents are the panel's; the condition reads only the final one.
+- **`payees_confirmed`:** unchanged (split only). The gross row waits for the agency's confirm action (S110 item 1).
 - **`record_live`:** no longer a row. `loan_requirements` returns `live`, and `_record_payout_ready` keeps refusing a
   record that is not live.
-- `waiting_on`, `action`, `agency_visible` and `detail` are computed in this one function, per key (S101: no screen
+- `waiting_on` and `agency_visible` are computed in this one function, per key (S101: no screen
   re-derives them). Ops-only facts (hold reasons the agency doesn't answer, the draw) are `agency_visible = false`.
 
 **Step 1:** Add `it.each`-style rows to `scripts/test-loan-requirements.sql`:
 - a split loan missing only its invoice: documents waiting, policy waiting;
 - a binder-financed gross policy: both done;
-- a gross loan at an agency that is off: `payees_confirmed` holds up nothing;
+- a split loan whose invoice is waived reads documents waived (the agency enters the split by hand, S58);
 - an open lower total at an off agency still holds up;
-- `waiting_on` and `action` for each state.
+- `waiting_on` for each state, including a hold the agency has answered (ops) and one it hasn't (agency).
 
 Expected: FAIL.
 
@@ -200,163 +244,72 @@ Expected: FAIL.
 tests (`npx tsx scripts/test-origination-claims-race.ts`, `npx tsx scripts/test-origination-actions-race.ts`).
 Expected: PASS. Commit.
 
-### Task 4: The agency's figure pick (S103)
+### Task 4: The agency's figure pick (S103, S110 item 3)
 
 **Files:**
-- Modify: `0323_origination_columns.sql` (new table), `0326_origination_actions.sql` (two functions;
-  `resolve_reconciliation_hold`)
+- Modify: `0323_origination_columns.sql` (columns on `reconciliation_records`; `valid_action` adds `figure_picked`),
+  `0326_origination_actions.sql` (`pick_policy_figure`, `_policy_figure_options`, `resolve_reconciliation_hold`)
 - Modify: `src/lib/origination/contract.ts` (outcomes, `FigureChoice`)
-- Reference: `src/lib/services/payouts/agency/agency-actions.ts` `answerTotal` (the panel's existing "which total" answer
-  and its `STALE` check: follow its expected-figures pattern)
-- Test: `scripts/test-origination-actions.sql`, `scripts/test-origination-actions-race.ts` (a pick racing a claim)
+- Modify: `src/lib/services/payouts/agency/agency-actions.ts` `answerTotal` and `panel-model.ts`: write and read the pick
+  through `pick_policy_figure` in place of `loan_invoices.total_answer` (the column stays, unread, until a later
+  migration drops it)
+- Test: `scripts/test-origination-actions.sql`, `scripts/test-origination-actions-race.ts` (a pick racing a claim), the
+  agency-actions tests
 
 **Contracts:**
 
 ```sql
--- service role only, append-only (a new pick supersedes, never updates)
-CREATE TABLE public.policy_figure_picks (
-  id uuid PRIMARY KEY, agreement_id uuid NOT NULL REFERENCES agreements ON DELETE RESTRICT,
-  extraction_id uuid NOT NULL REFERENCES extractions ON DELETE RESTRICT,
-  choice text NOT NULL CHECK (choice IN ('financed','binder','invoice')),
-  amount_cents bigint NOT NULL, source_document_id uuid,       -- the binder or invoice the figure came from
-  outcome text NOT NULL CHECK (outcome IN ('confirmed','higher','lower')),
-  actor_type text NOT NULL CHECK (actor_type IN ('broker','super_admin')), actor_id uuid NOT NULL,
-  picked_at timestamptz NOT NULL, superseded_at timestamptz
-);  -- one live pick per (agreement_id, extraction_id)
+ALTER TABLE public.reconciliation_records
+  ADD COLUMN agency_pick text CHECK (agency_pick IN ('financed','binder','invoice')),
+  ADD COLUMN agency_pick_cents bigint, ADD COLUMN agency_pick_document_id uuid,
+  ADD COLUMN agency_pick_by uuid, ADD COLUMN agency_pick_actor_type text CHECK (agency_pick_actor_type IN ('broker','super_admin')),
+  ADD COLUMN agency_pick_at timestamptz;
+-- all set together or all NULL (CHECK); set only on a 'held' record carrying total_higher or total_lower;
+-- the held guard (0326) allows exactly this NULL -> value write, once, and nothing else on an open hold
 
-policy_figure_options(p_agreement_id uuid, p_extraction_id uuid)
-  RETURNS TABLE (choice text, amount_cents bigint, source_document_id uuid)
-  -- one row per figure that exists; never a row for a figure we don't hold
+_policy_figure_options(p_record_id uuid) RETURNS TABLE (choice text, amount_cents bigint, document_id uuid)  -- internal
 
-pick_policy_figure(p_agreement_id uuid, p_extraction_id uuid, p_choice text, p_expected_amount_cents bigint,
-                   p_actor_type text, p_actor uuid) RETURNS jsonb
-  -- outcomes: not_live | no_difference | stale (the expected amount no longer matches the option) |
-  --           not_an_option | confirmed | on_hold_higher | on_hold_lower
+pick_policy_figure(p_record_id uuid, p_choice text, p_expected_amount_cents bigint, p_actor_type text, p_actor uuid)
+  RETURNS jsonb
+  -- not_held | no_amount_reason | already_picked | stale | not_an_option | confirmed | on_hold_higher | on_hold_lower
 ```
 
-- **Options only, never free text:** the pick must equal one row of `policy_figure_options`, matched by choice and
-  amount.
-- A broker actor must belong to the deal's agency; a super admin goes through `_require_super_admin`.
-- **`confirmed`** (picking the financed figure) answers the hold's amount reasons (`total_higher`, `total_lower`). If
-  they were the hold's only reasons, the hold is resolved exactly as `resolve_reconciliation_hold` resolves it (one
-  shared internal routine, same activity row, `actor_type` of the picker). If other reasons remain, the hold stays
-  open for ops on those.
-- **`on_hold_higher` / `on_hold_lower`:** the hold stays open, and the pick is recorded and shown to ops, who handle
-  it by hand until O31 and O32 are designed.
-- `resolve_reconciliation_hold`:
-  - It no longer accepts an answer to `total_higher` or `total_lower` from ops unless a live pick is `confirmed`.
-  - It no longer accepts `pay_bound_return_shortfall` (S42): that value stays in the code, but the function answers
-    `not_an_option` for it.
-  - `settled_outside` stays for a gross credit recorded outside.
-- Takes the same locks as `resolve_reconciliation_hold` (agreement, outbox, record).
+- **Options only, never free text:** the pick must equal one of `_policy_figure_options`, by choice and amount.
+- **Who:** a broker at the deal's agency, or a super admin.
+- **Scope:** the pick belongs to that hold record. A new binder makes a new record, so an old pick never resolves new
+  figures.
+- **`confirmed`** (the financed figure) answers the amount reasons. With no other reason, the hold is resolved through
+  the same internal routine as `resolve_reconciliation_hold`. Otherwise it stays open for ops, and `waiting_on` reads
+  ops.
+- **`on_hold_higher` / `on_hold_lower`:** the hold stays open, the pick is shown to ops, and `waiting_on` reads ops.
+- **`resolve_reconciliation_hold`:**
+  - Refuses an ops answer to an amount reason unless the pick is `confirmed`, or the answer is `settled_outside`.
+  - `settled_outside` (amount required) is allowed on any record. This is temporary, until O31 and O32 (S110 item 3).
+  - `pay_bound_return_shortfall` answers `not_an_option` (S42).
+  - The lower-total hold-up reads the hold as resolved once it is reviewed, as today.
+- **Locks:** as `resolve_reconciliation_hold` (agreement, outbox, record).
 
 **Step 1:** Add tests:
-- the options list only figures that exist;
-- a pick off the list is `not_an_option`;
-- a stale amount is `stale`;
+- a pick off the options is `not_an_option`, and a stale amount is `stale`;
 - `confirmed` on an amount-only hold resolves it;
-- `confirmed` on a hold with a carrier reason leaves it open;
-- higher and lower stay held;
-- ops can't answer an amount reason without a confirmed pick;
+- `confirmed` on a hold with a carrier reason stays open, with `waiting_on` ops;
+- higher and lower stay held, with `waiting_on` ops;
+- ops' `settled_outside` closes a split lower-total hold;
 - `pay_bound_return_shortfall` is refused;
-- a pick racing a claim: the claim sees it, or the pick waits.
+- a second pick is `already_picked`;
+- the panel's total answer now reads the pick;
+- a pick racing a claim.
 
 Expected: FAIL.
 
 **Steps 2 to 4:** Implement, run, commit.
 
-### Task 5: `loan_milestones` (S105, P5)
-
-**Files:**
-- Modify: `0323_origination_columns.sql` (table, guard, backfill), `0326_origination_actions.sql` (writer)
-- Modify: `src/lib/origination/contract.ts` (`MILESTONES`)
-- Test: `scripts/test-origination-schema.sql`, `scripts/test-origination-actions.sql`
-
-**Contracts:**
-
-```sql
-CREATE TABLE public.loan_milestones (
-  agreement_id uuid NOT NULL REFERENCES agreements ON DELETE RESTRICT,
-  milestone smallint NOT NULL CHECK (milestone BETWEEN 1 AND 6),
-  met_at timestamptz NOT NULL,
-  met_by text NOT NULL,          -- what met it: 'insured_signed', 'gate_4_opened', ... (closed set in contract.ts)
-  source_id uuid,                -- the row that met it (payment, outbox, payout), when there is one
-  PRIMARY KEY (agreement_id, milestone)
-);  -- service role only; BEFORE UPDATE OR DELETE trigger raises (written once, never changed)
-
-record_milestone(p_agreement_id uuid, p_milestone smallint, p_met_by text, p_source_id uuid, p_met_at timestamptz)
-  RETURNS jsonb   -- outcomes: recorded | already_met (the first time stands)
-```
-
-- Backfill (P5): milestone 1 from `agreements.borrower_signed_at`, milestone 3 from `broker_signed_at`, for every live,
-  non-test agreement. Nothing else is backfilled.
-- No caller in this PR: ipf-borrower PR 5b writes 2, 4, 5 and 6, and the portal writes 1 and 3.
-
-**Step 1:** Tests: written once; a second call is `already_met` and keeps the first time; update and delete raise;
-the backfill writes only 1 and 3. Expected: FAIL. **Steps 2 to 4:** Implement, run, commit.
-
-### Task 6: Acceptance and expiry columns (G10)
-
-**Files:**
-- Modify: `0323_origination_columns.sql`
-- Modify: `src/lib/origination/contract.ts`
-- Test: `scripts/test-origination-schema.sql`
-
-**Contracts:**
-
-```sql
-ALTER TABLE public.agreements ADD COLUMN accepted_at timestamptz, ADD COLUMN expires_at timestamptz;
--- accepted_at: written once (a guard refuses clearing or changing it: S5)
-CREATE TABLE public.jurisdiction_settings (state text PRIMARY KEY CHECK (state ~ '^[A-Z]{2}$'),
-  acceptance_working_days smallint NOT NULL CHECK (acceptance_working_days BETWEEN 0 AND 30));
--- seed: ('TX', 3). Service role only.
-```
-
-- Nothing writes `accepted_at` or `expires_at` in this PR. Their writers (acceptance at the earlier of the down payment
-  settling and N working days after countersignature, S80; expiry at the later of the earliest policy effective date
-  plus 10 days and sent plus 7 days, S82) come with the PRs that build those flows.
-
-**Steps 1 to 4:** Test the shape and the write-once guard, implement, run, commit.
-
-### Task 7: Waiver requests (G9, S99)
-
-**Files:**
-- Modify: `0323_origination_columns.sql` (table, the `waiver_requests` feature key: no seed, absent reads off),
-  `0326_origination_actions.sql` (two functions)
-- Modify: `src/lib/origination/contract.ts`
-- Test: `scripts/test-origination-actions.sql`
-
-**Contracts:**
-
-```sql
-CREATE TABLE public.waiver_requests (
-  id uuid PRIMARY KEY, agreement_id uuid NOT NULL REFERENCES agreements ON DELETE RESTRICT,
-  requirement text NOT NULL CHECK (requirement = 'documents_collected'),   -- S107
-  reason text NOT NULL CHECK (char_length(btrim(reason)) BETWEEN 10 AND 2000),
-  requested_by uuid NOT NULL, requested_at timestamptz NOT NULL,
-  decision text CHECK (decision IN ('approved','declined')), decided_by uuid, decided_at timestamptz,
-  decision_reason text, attestation_id uuid REFERENCES attestations ON DELETE RESTRICT
-);  -- one open request per agreement; service role only
-
-request_waiver(p_agreement_id uuid, p_requirement text, p_reason text, p_broker uuid) RETURNS jsonb
-  -- not_enabled (the deal's agency has features.waiver_requests not literally true) | not_live | not_signed |
-  -- already_done | already_open | requested
-decide_waiver_request(p_request_id uuid, p_decision text, p_reason text, p_actor uuid) RETURNS jsonb
-  -- not_found | already_decided | approved (calls record_gate_override's routine; stores attestation_id) | declined
-```
-
-- The broker must belong to the deal's agency. Deciding needs `_require_super_admin`.
-- Telling the agency the outcome is a later PR (an email); this PR writes the activity row only.
-
-**Steps 1 to 4:** Test each outcome, implement, run, commit.
-
-### Task 8: Contract, drift test and the full gate
+### Task 5: Contract, drift test and the full gate
 
 **Files:**
 - Modify: `src/lib/origination/contract.ts`, `src/lib/origination/__tests__/contract-sql-drift.test.ts`,
   `src/lib/origination/__tests__/internal-activity.test.ts` (new activity rows carry `metadata.internal`)
-- Modify: `docs/activity-log-contract.md` (new actions: figure picked, waiver requested, waiver request decided,
-  milestone met if logged)
+- Modify: `docs/activity-log-contract.md` (new action: `figure_picked`)
 
 **Step 1:** Run `npm run test:run -- src/lib/origination` and every `scripts/test-origination-*.sql`,
 `scripts/test-loan-requirements.sql` and both race scripts against a fresh local stack (`supabase db reset`, then
@@ -369,7 +322,7 @@ re-runnable today; keep them so).
 
 **Step 4:** Update each migration header (WHAT THIS DOES, PRE-FLIGHT, POST-APPLY) for what changed. Commit.
 
-### Task 9: The PR description
+### Task 6: The PR description
 
 **Files:** the PR body (`gh api -X PATCH repos/crosstimbers-capital/ipf-portal/pulls/606 -f body=...`)
 
@@ -393,6 +346,12 @@ Then push to `orig-1-schema` (Tripp approved revising PR 606 in place, 2026-12-1
 
 - `bridgeline-research`: point each action's `where` at the new functions, and mark G7, G9, G10 and G13 done in
   `pr606-gap-2026-12-17.md`.
-- Out of this PR, each in its own: G11 (ending a signed loan), G15 (the cancel paths, with `nls-pressure-test` for the
-  NLS close, T18), the writers of `accepted_at`, `expires_at` and the milestones, the agency's pick screen, and S106 once
-  Grant answers.
+- Out of this PR, each in its own:
+  - G11 (ending a signed loan);
+  - G15 (the cancel paths, with `nls-pressure-test` for the NLS close, T18);
+  - `loan_milestones` with ipf-borrower PR 5b;
+  - acceptance and expiry with the expiry flow;
+  - waiver requests with the agency's request screen;
+  - the gross payouts confirmed row and the `action` and `detail` codes with T17;
+  - turning on new agencies' upload panels at rollout;
+  - S106, once Grant answers.

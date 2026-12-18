@@ -614,19 +614,33 @@ settled:
   - 'Tripp, 2026-12-18: "one waiver covering both. If documents aren''t provided, we can''t have confirmed the figures
     yet. If documents are provided and the figures don''t match, we won''t waive it."'
 - - S108
-  - 'Payouts confirmed holds up a gross payout only for an agency that is turned on (S104); split is unchanged. The
+  - '(Timing by S110: ships with the agency''s confirm action, not in PR 606.) Payouts confirmed holds up a gross payout only for an agency that is turned on (S104); split is unchanged. The
     agency confirms the payout for each policy as it provides that policy''s documents, then one quick final "confirm
     payouts" before gate 4 opens catches any last-minute change; that final confirmation is what the condition reads.
     The agency flow is designed in the experience review (T17). P2 of the revision plan.'
   - Ops holds and their screens
   - Tripp, 2026-12-18
 - - S109
-  - 'PR 606 revision plan, P3 to P6 as recommended: a new agency''s settings turn its upload panel on, so it starts on
+  - '(Revised by S110: milestones, acceptance and expiry, and waiver requests leave PR 606; the new-agency switch is its own rollout step.) PR 606 revision plan, P3 to P6 as recommended: a new agency''s settings turn its upload panel on, so it starts on
     (S104); the database returns a detail code and the screens write the words; milestones 1 and 3 are filled in for
     loans already signed from times we hold, nothing guessed; the changes go into the unapplied migrations 0322 to
     0326, no new files.'
   - Build
   - Tripp, 2026-12-18 ("agreed")
+- - S110
+  - 'From the plan review of the PR 606 revision. (1) The gross payouts confirmed row ships with the agency''s confirm
+    action (T17), not in PR 606: nothing can record a gross confirmation yet, and every gross loan at an agency that is
+    on would wait forever. (2) Loans countersigned before the documents request''s start date (PAYOUT_DOCS_REQUEST_START)
+    don''t wait on the documents check, since nobody asks them for documents. (3) The agency''s pick is stored on the hold
+    record and replaces the panel''s total_answer, so the panel and the gate can''t disagree; until O31 and O32 are
+    designed, ops may close any hold with settled outside and the amount, recorded (temporary). (4) Milestones (S105),
+    acceptance and expiry (G10) and waiver requests (G9) leave PR 606 for the PR that first uses each: ipf-borrower PR
+    5b, the expiry flow, the agency''s request screen; the screen-facing action and detail codes wait for T17;
+    waiting_on and agency_visible stay. (5) A split loan whose invoice is waived has its split entered by hand by the
+    agency, as S58. (6) A new agency''s upload panel is turned on as its own step at rollout, not by the migration.'
+  - Build
+  - 'Tripp, 2026-12-18: "1. Okay 2. Okay 3. Okay. This is temporary, I just haven''t designed the two resolution paths
+    yet 4. Okay 5. Yes 6. Okay"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
