@@ -565,6 +565,18 @@ settled:
     pr606-gap-2026-12-17.md.'
   - 'Gate 4: payout orders created'
   - Tripp, 2026-12-18 ("Agreed")
+- - S103
+  - 'An amount difference is answered by the agency (or a super admin), never by ops (S34), through a new action in
+    PR 606. The agency picks from options, never free text: one option per figure that exists for the policy
+    (financed, binder, invoice), each with its amount and source document, plus the payouts under it. Picking the
+    financed figure clears the difference and the payout goes ahead. A higher or lower pick stays on hold for ops,
+    named with the figure picked, and ops handles it by hand until O31 and O32 are designed (phase 3).
+    PR 606''s return-to-warehouse answer (pay_bound_return_shortfall) stays in the code but cannot be chosen (S42).
+    A lower total still stops the payout whatever the setting. Carrier, dates, MEP, a missing policy and needs-review
+    stay ops'' holds. Answers G3 of pr606-gap-2026-12-17.md.'
+  - 'All policies confirmed: They differ'
+  - 'Tripp, 2026-12-18: "Agreed. I want to surface options for the agency to pick, not just allow them free form
+    text"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
