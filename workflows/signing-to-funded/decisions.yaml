@@ -700,14 +700,22 @@ settled:
     risk of down payments being returned"; and "most of this just ties to alerts / communications. That''s a final
     exercise to make sure we''re communicating clearly to all parties"'
 - - S118
-  - 'A binder and an invoice can each cover several policies, and every check handles that. Proposed (to confirm): the
-    binder reader lists each policy on the document with its own figures and matches each to one financed policy (the
-    policy number when usable, else coverage line, effective date and closest premium); an invoice is compared at the
-    finest level it itemizes, and a total covering several policies is compared with their financed sum, a difference
-    holding all of them together and answered once; a lumped figure is never apportioned. Today the binder reader
-    merges every policy on a binder into one set of fields, first value wins (reconcile-pfa-details index.ts:205).'
+  - 'A binder and an invoice can each cover several policies, and every check handles that. Decided 2026-12-19 from
+    the document survey: (1) the binder reader makes one entry per policy the document binds (a package policy is one
+    policy), each with its own number, insurers, dates, premium, fees, taxes and MEP; (2) each entry is matched to one
+    financed policy by the normalized policy number when the financed number is usable, else by the same coverage line
+    and the closest premium, accepted only if unique (otherwise needs review); dates are never used to match (S135,
+    S147 compare them afterwards); (3) a policy the document only references (a schedule of underlying insurance, a
+    prior number) is never matched; (4) a figure stated once for several policies (a fee, an invoice total) is never
+    apportioned: it is compared with the financed sum of exactly those policies, and a difference holds them together;
+    (5) the agency or a super admin answers a held group once, one figure pick (S103) for the group, which the pick
+    screen (T17) must support; (6) the financed policy''s own binder or issued policy with a usable number counts as
+    its coverage document. Today the reader merges every policy on a binder into one set of fields, first value wins
+    (reconcile-pfa-details index.ts:205): fixed in PR 1. Points 1 to 4 and 6 in PR 14, point 5 in PR 17 and T17.
+    Revisit if BPF-2962810 (the one known multi-policy binder) breaks it when re-read after ipf-portal#625.'
   - All policies confirmed
-  - 'Tripp, 2026-12-19: "both a binder and an invoice can include multiple policies. The system needs to handle that"'
+  - 'Tripp, 2026-12-19: "both a binder and an invoice can include multiple policies. The system needs to handle that";
+    the method: "Agreed"'
 - - S119
   - 'The person who entered a payee account may also verify it, as the shipped route allows (plan P13). Verification
     is the call to a known number, not a second person. Revisit when ops grows.'
