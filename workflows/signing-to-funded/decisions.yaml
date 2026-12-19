@@ -740,6 +740,48 @@ settled:
     changes.'
   - 'Down payment settles: No'
   - 'Tripp, 2026-12-19: "Agreed"'
+- - S125
+  - 'A warehouse draw that fails before any payout: ops draws again by hand and records the new draw on the funding
+    queue; the system writes the new order onto the funding record and clears failed. Revises S25 (alert only) and
+    settles manual path M4. Today a hand-made draw is never tied to its loan (disbursementHandlers.ts:329).'
+  - 'Warehouse draw settles: No'
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S126
+  - 'On a NOPFA only the policy number prints TBD (S55). Every other field (insured, insurer and its address, dates,
+    amount financed, payee) holds the notice for ops until filled (H24).'
+  - NOPFAs sent
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S127
+  - 'Carrier match unconfirmed (S59) means the carrier matcher''s status: a policy whose carrier_match_status is not
+    matched. A binder showing a different carrier is caught earlier, as a binder hold (H7).'
+  - NOPFAs sent
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S128
+  - 'An insured cannot decline in SignWell after signing (signing is how they finish), so a signed decline is always
+    the agency''s (S96). An insured who asks to back out goes through the ordinary ending, recorded by the agency: a
+    delete before the down payment, a cancel after it, reason "insured withdrew".'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "An insured can''t decline in SignWell after signing; that''s how they sign"'
+- - S129
+  - 'The agency''s payout confirmation writes disbursement_outbox.payouts_released_at, which now means "confirmed by the
+    agency" (a comment on the column says so); no reader moves. Ops'' Build and release is removed (S40).'
+  - Payouts confirmed
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S130
+  - 'Each NOPFA is emailed once the mail vendor confirms it was mailed: one email per party (billing company, surplus
+    lines agent, MGA or wholesaler, coverholder, Lloyd''s agent) listing every role it plays; the agency is not copied.
+    Wording in the communications review.'
+  - NOPFAs sent
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S131
+  - The agency's commission statement goes to its disbursement contact, as the gross payout email does.
+  - Payout orders approved
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S132
+  - 'The financing statement owed with each payout (LA-0029, BR-0024, 28 TAC 25.63(b)) is part of the payee emails
+    sent when a payout is approved (S50). Wording in the communications review.'
+  - Payout orders approved
+  - 'Tripp, 2026-12-19: "Agreed"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
