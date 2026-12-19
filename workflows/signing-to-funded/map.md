@@ -91,7 +91,8 @@ The artifact is claude.ai slug `9f8a3a37-08af-401b-ac75-9193618927a2`: republish
 
 Attach `bridgeline-research` and `ipf-portal` (plus `ipf-borrower` and `ipf-servicing` for code reads), then:
 
-> Read `bridgeline-research/CLAUDE.md`, then `workflows/signing-to-funded/map.md`, `model.yaml`,
-> `decisions.yaml` and `audit-2026-12-17.md`. We are on phase N of the signing-to-funded workflow. [The task.]
+> Read `bridgeline-research/CLAUDE.md`, then `workflows/signing-to-funded/map.md`, the latest `handoff-*.md`,
+> `build-map-2026-12-19.md`, `model.yaml` and `decisions.yaml`. We are on phase N of the signing-to-funded
+> workflow. [The task.]
 > Work in that folder, keep `page/check.py` and `tools/corpus.py check` at 0 errors, rebuild the page and update
 > the artifact after each change, and commit to the session branch.
