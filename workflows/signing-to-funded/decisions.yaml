@@ -708,6 +708,38 @@ settled:
     merges every policy on a binder into one set of fields, first value wins (reconcile-pfa-details index.ts:205).'
   - All policies confirmed
   - 'Tripp, 2026-12-19: "both a binder and an invoice can include multiple policies. The system needs to handle that"'
+- - S119
+  - 'The person who entered a payee account may also verify it, as the shipped route allows (plan P13). Verification
+    is the call to a known number, not a second person. Revisit when ops grows.'
+  - Payee accounts verified
+  - 'Tripp, 2026-12-19: "Yes, the same person can enter and verify. It''s all me right now"'
+- - S120
+  - 'An insured who logs in to the payment site after the loan ended sees a read-only page: cancelled on the date,
+    whether a refund is coming and when, and the support email; no payment, autopay or bank account actions.'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S121
+  - 'Bulk delete is kept for demo agencies and test data only. A real agency''s loans are ended one at a time, each with
+    its own reason (S114).'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S122
+  - 'A payout recorded as paid outside Modern Treasury counts toward Funded (milestone 6) from the moment ops records
+    it; recording it requires the payment date and the wire or bank reference.'
+  - Payout orders paid
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S123
+  - 'The milestone backfill (S109) also fills milestone 2 for loans already signed: from the first down payment
+    submitted on the payment site, or the agency''s attestation time. A loan with neither (confirmed by hand) keeps it
+    blank, with a note; nothing is guessed.'
+  - Flow 1
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S124
+  - 'A down payment returned after a payout went out posts only the reversal (TC 503) in NLS; the loan keeps its status.
+    Today''s reversal also resets the loan to 1. DOWN PAYMENT PENDING. Proved in the NLS test database (T18) before it
+    changes.'
+  - 'Down payment settles: No'
+  - 'Tripp, 2026-12-19: "Agreed"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),

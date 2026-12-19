@@ -150,7 +150,7 @@ gates:
         status: tripp
       - id: payee_accounts_verified
         read_for: each payee
-        true_when: every payee account verified by an independent call (verified_by differs from entered_by)
+        true_when: every payee account verified by a call to a known number (the person who entered it may verify it, S119)
         status: tripp
       - id: ofac_screening_clear
         read_for: the insured and each payee
@@ -469,8 +469,8 @@ holds:
     where: payee_accounts_verified
     who: ops
     what: verify an account by phone
-    resolution: ops calls a known number, confirms the details, and records verified_by (not the person who entered
-      it); the condition turns true on every loan waiting on that account. The other unverified cases (an account
+    resolution: ops calls a known number, confirms the details, and records verified_by (who may be the person who
+      entered it, S119); the condition turns true on every loan waiting on that account. The other unverified cases (an account
       matching another payee's, suspended after a return, idle 12 months) all come down to the same call (O37)
     screen: payee_verification
     ui: exists
