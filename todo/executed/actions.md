@@ -110,7 +110,8 @@ plans; NOPFA data, payee by rule 8), in ipf-servicing. OQ-0025 answered 2026-12-
 
 ```yaml
 owner: Claude
-status: open
+status: done
+done: 2026-12-19
 for: [TX-I-0011, BR-0082]
 ```
 
@@ -123,3 +124,6 @@ the reading that says which date each provision means, superseding TX-I-0011.
 
 2026-12-17: acceptance is now at the earlier of the down payment settling and 3 working days after
 countersignature (signing-to-funded S80), so it is never more than 3 working days after receipt.
+
+2026-12-19: done. S117 puts acceptance back at countersignature (no `accepted_at`), so TX-I-0011's reading
+holds as written; only its note was updated (signing-to-funded `notes/pr13-research-2026-12-19.md`, section 6).
