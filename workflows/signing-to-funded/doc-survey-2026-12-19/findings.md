@@ -203,3 +203,23 @@ Result: 28 pass, 16 hold, 1 not testable. With a typed agency fee, BPF-4232738 a
 9. Earned versus unearned on fees and taxes: should it be set by rule (fees earned, taxes as the home state treats them) instead of read from documents, given the financed data is inconsistent?
 10. BPF-7410346: the financed policy was cancelled effective 11/24/2026 per the credit memo. Is servicing aware?
 11. BPF-5310503: the ops-entered GL net due (3,675.94) is 0.13 above the documents (3,675.81). Correct the entry?
+
+## 6. Tripp's answers (2026-12-19)
+
+Recorded as S133 to S146 in `decisions.yaml`, with O77 and T21 to T23. The rule in section 4 changes as follows.
+
+| # | Answer | Change to the rule |
+|---|---|---|
+| 1 | S133, S134 | The agency fee is read from the typed `agency_fee` line; ops types it once for older loans; no line holds. An agency fee on a wholesaler invoice is paid to the agency directly and added back only to compare gross |
+| 2 | S135 | Carrier-document dates within 7 days and the same length: no hold, the carrier's dates become the verified dates. Over 7 days or a different length: "dates differ". Wholesaler documents over 3 days off the carrier's: "needs review" |
+| 3 | S136, S137, S138, S139 | MEP rounded up to the next 5% for pricing and compared rounded. Up to 5 points higher: no hold, verified MEP recorded. Over 5: hold. Conditional MEPs go to the pricing exercise (T21) and hold meanwhile. The 24% figures were agency-typed |
+| 4 | S139 | No MEP on any document: the financed MEP stands, marked "MEP not stated", no hold |
+| 5 | S140 | Unchanged: a different legal entity holds, aliases are spellings only; ops confirms the insurers and eligibility is re-run |
+| 6 | S141, O77 | Credits are never netted by rule: every credit holds for ops review |
+| 7 | S142 | Lower by $100 or less: ops pays the invoice figure and credits the insured's loan in NLS by hand. Over $100: held until O32 |
+| 8 | S143 | A total-only document passes within $1 (not to the cent). The 22 storage-only loans are re-read after #625 |
+| 9 | S144 | Earned flags set by rule (T21, T22); never a reconciliation hold |
+| 10 | S145 | BPF-7410346 is handled by hand as the first voluntary cancellation |
+| 11 | S146 | Typed invoices compared like any other; BPF-5310503 passes on amount and is corrected in its credit review |
+
+Effect on the test table: BPF-5720574 and 8996381 now pass with corrected dates; BPF-2104022's MEP no longer holds (its carrier and the SiriusPoint fees still do); BPF-8862274 passes (0.30 within $1); BPF-5310503 holds for ops review (credit). BPF-4232738 and 9510040 pass once ops types the agency fee.

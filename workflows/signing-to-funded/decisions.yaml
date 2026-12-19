@@ -782,6 +782,62 @@ settled:
     sent when a payout is approved (S50). Wording in the communications review.'
   - Payout orders approved
   - 'Tripp, 2026-12-19: "Agreed"'
+- - S133
+  - 'Document survey Q1a. Reconciliation reads the agency fee from the policy''s typed agency fee line (category agency_fee, written by field confirmation since spec 1 and by the API accept), never from a label. For a loan signed before that line existed (BPF-4232738, BPF-9510040), ops types the agency fee once on the hold panel (PR 12); a typed 0 means none. A policy with no agency fee line holds; it never passes by guess. The expected amount on a third-party document is the financed total less the agency fee.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Yes agreed with both"'
+- - S134
+  - 'Document survey Q1b. An agency fee billed on the wholesaler''s invoice and commissioned back to the agency (BPF-7737063''s producer fee) is paid to the agency directly, as on every other loan: the billing company is paid its net due, which already leaves the fee out. The fee is added back only to compare the invoice''s gross with the financed total.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Yes agreed with both"'
+- - S135
+  - 'Document survey Q2. The effective date on the carrier''s binder or policy governs. If it differs from the financed date by 7 days or less and the policy''s length (expiration minus effective) is unchanged, nothing holds: the carrier''s dates become the policy''s verified dates (stored like a confirmed policy number, with the source document and a log entry; T23), which the NOPFA, cancellation, the unearned refund and the MEP''s earned share read before the financed dates. The signed PFA, the payment schedule and the financed amount are not changed. Over 7 days, or a different length: hold "dates differ". A wholesaler confirmation or invoice within 3 days of the carrier document is noted; beyond 3 days, "needs review". Differs from decided BR-0065''s date holds (see the audit of 2026-12-19).'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Agree with 7 days"; on auto-correcting as described: "Yes agreed"'
+- - S136
+  - 'Document survey Q3. For pricing, each policy''s MEP is rounded up to the next 5% (24% becomes 25%; a dollar MEP is converted to a percent first). Reconciliation compares the rounded figures. A pricing change: built in the pricing exercise (T21), reviewed by Grant.'
+  - 'Pricing'
+  - 'Tripp, 2026-12-19: "For pricing purposes, I think we should round the MEP on each policy to the nearest 5%"; then "Yes, round up"'
+- - S137
+  - 'Document survey Q3a. A document MEP (after rounding, S136) up to 5 points above the financed MEP does not hold: it is recorded as the policy''s verified MEP (T23). More than 5 points above holds as "MEP higher". Equal, lower or absent passes (S139). Differs from decided BR-0065, which holds any higher MEP.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S138
+  - 'Document survey Q3b. A conditional MEP (BPF-8793232: 35%, or 80% with 50 or more days of wind-season cover) is handled in a separate pricing exercise on how such provisions work in practice (T21). Until then the reconciliation rule judges it at its highest value, which holds it for ops.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "This needs to be a separate exercise around pricing. We need to identify and handle provisions like this, which hinges on understanding how they work in practice"'
+- - S139
+  - 'Document survey Q3c and Q4. The 24% MEPs on financed policies were typed by the agency. A binder that states no MEP: the loan''s other documents are checked first (issued policy, quote, invoice); if none states one, the financed MEP is the working figure, the policy is marked "MEP not stated", and nothing holds. The issued policy''s MEP is compared under S137 when it arrives.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "I assume agency entered"; Q4: "Agreed"'
+- - S140
+  - 'Document survey Q5. A different legal entity on the binder or policy from the one financed holds as "carrier differs", even within one group (Hamilton Select for Hamilton Insurance DAC, Mt. Hawley and RenRe for RLI, Newhall for Admiral). The carriers table''s alias list holds spellings of the same entity only, never a sibling company. Ops resolves the hold by confirming the insurer or insurers, which become the verified carrier (T23); the AM Best minimum and the non-financeable list are re-run on them, and the hold clears only if every insurer passes. Every NOPFA and later notice goes to the verified insurers, each insurer with a share getting its own.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S141
+  - 'Document survey Q6. A credit from a cancelled prior policy netted into a new loan''s premium (BPF-5310503) always holds for ops review; the rule never nets it on its own. Revisit once ops has handled more cases (O77).'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "I think this gets flagged for ops review. Need more reps on this first"'
+- - S142
+  - 'Document survey Q7. Until O32 is designed, an invoice lower than financed by $100 or less is handled by ops by hand: the billing company is paid the invoice''s figure and the difference is posted to the insured''s loan in NLS as a principal credit (the posting proved through nls-pressure-test before first use, T18); the extra cash drawn stays and is settled when warehouse returns are revisited (S42). Over $100: held until O32 is designed.'
+  - 'All policies confirmed: They differ'
+  - 'Tripp, 2026-12-19: "Yes" (with the $100 limit)'
+- - S143
+  - 'Document survey Q8. A document that shows only a total passes when that total is within $1 of the expected amount (financed total less any agency fee, S133), and the policy is noted "total only"; a breakdown arriving later (the issued policy) is compared then. Itemized taxes and fees stay at $0.01 (S38). The 22 loans held only in Supabase storage are re-read line by line once ipf-portal#625 merges, not settled on the old reader''s totals.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Agreed, but I don''t want to hold for $0.30. The $1 tolerance is fine"'
+- - S144
+  - 'Document survey Q9. The earned flag on fees and taxes is set by rule, never read from documents or reconciled: fees are earned unless a document of the loan says a fee is refundable; taxes and stamping fees follow the insured''s home state (per state, L14), counted as earned until the Texas rule is researched (T22). Applied in pricing (T21). Never a reconciliation hold.'
+  - 'Pricing'
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S145
+  - 'Document survey Q10. BPF-7410346 (financed policy cancelled effective 2026-11-24 per the credit memo) is the first voluntary cancellation and is handled by hand by ops to learn the process; out of this workflow. The rule stands: a credit or cancellation on a financed policy itself is never a payout document; it holds and goes to servicing.'
+  - 'Ending a loan'
+  - 'Tripp, 2026-12-19: "Ignore. This is our first voluntary cancellation, we need to handle this one by hand to understand the process"'
+- - S146
+  - 'Document survey Q11. An invoice ops types by hand is compared with its document like any other, at the same tolerances; BPF-5310503s GL net due (3,675.94 typed, 3,675.81 on the documents) passes on amount, and ops corrects it during that loan''s credit review (S141) if the payout has not gone; if paid, the 0.13 is noted and not chased.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "This should go away right? But agreed"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -899,6 +955,10 @@ open:
     is removed. Who tells the insured and the agency, and is the loan cancelled if it was the only policy?'
   - Error cases
   - 'Deferred to the endorsement and return premium flow (S95). Never pay an insolvent carrier meanwhile.'
+- - O77
+  - 'Credits from a cancelled prior policy netted into a new loan (S141): once ops has handled more cases, decide whether the rule may net a credit memo ops linked to the invoice, and with what conditions (same billing company; the agency confirming the prior policy was not financed by another premium finance company, whose refund would belong to that lender).'
+  - 'All policies confirmed'
+  - 'Open: ops reviews every case by hand until then (S141).'
 todo:
 - - T16
   - 'Update ipf-portal PR 606''s loan_requirements so each row it returns carries waiting_on, detail (per policy or payee), action
@@ -996,6 +1056,15 @@ todo:
   - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
     missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
   - All policies confirmed
+- - T21
+  - 'Pricing exercise (Grant reviews): round each policy''s MEP up to the next 5% (S136); identify conditional and other unusual MEP provisions and how they work in practice, and how each is priced and set on the loan (S138); set the earned flag on fees and taxes by rule (S144).'
+  - 'Pricing'
+- - T22
+  - 'Research, per state: is surplus lines tax, and the stamping fee, refunded on a cancelled policy (Texas first)? Sets the earned flag for taxes (S144); a corpus requirement and provision per state (L14).'
+  - 'Research'
+- - T23
+  - 'Design the verified figures of a policy (dates S135, MEP S137, carrier S140, the filled policy number): where they are stored with their source document and log, and which readers (NOPFA, cancellation, refund, MEP earned share) read them before the financed snapshot. A schema change for Grant; with PR 14.'
+  - 'All policies confirmed'
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:
 - [O44, Settled as S100]
