@@ -791,7 +791,7 @@ settled:
   - 'All policies confirmed'
   - 'Tripp, 2026-12-19: "Yes agreed with both"'
 - - S135
-  - 'Document survey Q2. The effective date on the carrier''s binder or policy governs. If it differs from the financed date by 7 days or less and the policy''s length (expiration minus effective) is unchanged, nothing holds: the carrier''s dates become the policy''s verified dates (stored like a confirmed policy number, with the source document and a log entry; T23), which the NOPFA, cancellation, the unearned refund and the MEP''s earned share read before the financed dates. The signed PFA, the payment schedule and the financed amount are not changed. Over 7 days, or a different length: hold "dates differ". A wholesaler confirmation or invoice within 3 days of the carrier document is noted; beyond 3 days, "needs review". Differs from decided BR-0065''s date holds (see the audit of 2026-12-19).'
+  - '(Revised by S147.) Document survey Q2. The effective date on the carrier''s binder or policy governs. If it differs from the financed date by 7 days or less and the policy''s length (expiration minus effective) is unchanged, nothing holds: the carrier''s dates become the policy''s verified dates (stored like a confirmed policy number, with the source document and a log entry; T23), which the NOPFA, cancellation, the unearned refund and the MEP''s earned share read before the financed dates. The signed PFA, the payment schedule and the financed amount are not changed. Over 7 days, or a different length: hold "dates differ". A wholesaler confirmation or invoice within 3 days of the carrier document is noted; beyond 3 days, "needs review". Differs from decided BR-0065''s date holds (see the audit of 2026-12-19).'
   - 'All policies confirmed'
   - 'Tripp, 2026-12-19: "Agree with 7 days"; on auto-correcting as described: "Yes agreed"'
 - - S136
@@ -838,6 +838,13 @@ settled:
   - 'Document survey Q11. An invoice ops types by hand is compared with its document like any other, at the same tolerances; BPF-5310503s GL net due (3,675.94 typed, 3,675.81 on the documents) passes on amount, and ops corrects it during that loan''s credit review (S141) if the payout has not gone; if paid, the 0.13 is noted and not chased.'
   - 'All policies confirmed'
   - 'Tripp, 2026-12-19: "This should go away right? But agreed"'
+- - S147
+  - 'Revises S135. Dates also hold when BR-0065''s schedule test fails: the policy (by its verified dates) ends before the
+    loan''s last installment, or started so early that an installment was already due. So dates hold on any of: more than
+    7 days off, a different length, or that test. Inputs are the carrier document''s dates and the loan''s installment
+    dates, three comparisons.'
+  - 'All policies confirmed'
+  - 'Tripp, 2026-12-19: "Is that logic easy to implement? If so, agreed"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -1053,8 +1060,8 @@ todo:
     phase 5.'
   - Build
 - - T10
-  - Refine the conditions, other than amounts, that make a policy unacceptable (carrier, MEP, dates, a policy
-    missing; BR-0065's holds), and the resolution path for each (audit A3, O27).
+  - 'Narrowed 2026-12-19: carrier, MEP and dates are settled (S135, S137, S139, S140, S147). Refine what remains: a
+    financed policy missing from the documents and "needs review", and the resolution path for each (audit A3, O27).'
   - All policies confirmed
 - - T21
   - 'Pricing exercise (Grant reviews): round each policy''s MEP up to the next 5% (S136); identify conditional and other unusual MEP provisions and how they work in practice, and how each is priced and set on the loan (S138); set the earned flag on fees and taxes by rule (S144).'
@@ -1064,6 +1071,15 @@ todo:
   - 'Research'
 - - T23
   - 'Design the verified figures of a policy (dates S135, MEP S137, carrier S140, the filled policy number): where they are stored with their source document and log, and which readers (NOPFA, cancellation, refund, MEP earned share) read them before the financed snapshot. A schema change for Grant; with PR 14.'
+  - 'All policies confirmed'
+- - T24
+  - 'Carrier check, from the live test of 2026-12-19 (PR 14): (1) the binder reader is given the financed carrier, dates
+    and premium in its prompt (reconcile-pfa-details buildExpectedHints) and can echo them back: BPF-2104022''s record
+    reads Hamilton Insurance DAC, matching the financed name, where the binder says Hamilton Select; read the document
+    blind, then compare. (2) Clean the carriers alias list: Lloyd''s carries a two-insurer name (Lloyd''s and Palms) and a
+    seven-insurer "Multiple" string as aliases, which would fold those insurers into Lloyd''s and drop their notices;
+    Hamilton Insurance DAC and Hamilton Insurance Designated Activity Company are two rows for one entity. (3) Replace
+    the 85% name similarity with normalization plus the alias list (S140).'
   - 'All policies confirmed'
 # Ids no longer in use, kept so a citation to them still resolves: [id, what became of it].
 retired:

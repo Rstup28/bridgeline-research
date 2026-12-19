@@ -329,7 +329,12 @@ it replaces BR-0065's requirement list and refines BR-0072. BR-0065 and BR-0072 
   already held, or one the policy was financed off, counts; we never ask again for one we have.
 - **Policies (S34 to S38):** each policy's financed, binder and invoice figures are compared, accepting $1 on the
   base premium (as BR-0065) and $0.01 on each tax and fee (S38). When they differ, the agency picks the figure (financed, binder or invoice). On a split loan the
-  invoice owns the split premium.
+  invoice owns the split premium. Holds other than amounts (S133 to S147, 2026-12-19), which replace BR-0065's when
+  this rule is decided: dates hold when the carrier's effective date is more than 7 days off, the policy's length
+  differs, or the policy ends before the last installment or starts so early an installment was already due; within
+  that, the carrier's dates become the verified dates. A document MEP (rounded up to 5%) more than 5 points above the
+  financed MEP holds; less is recorded. A different legal entity holds, even in the same group. A document that shows
+  only a total passes within $1.
 - **Payouts (S36, S39, S40, S44 to S46):** as each policy is confirmed its payouts are shown to the agency
   prefilled, gross and split alike; the agency's confirmation writes them, with no separate release; an edit, or a
   new or different account, alerts ops and starts the account unverified. No account changes once an order exists.

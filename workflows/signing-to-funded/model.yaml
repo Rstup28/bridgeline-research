@@ -141,7 +141,7 @@ gates:
         true_when: financed, binder and invoice figures agree within $1 on the base premium and $0.01 on each tax and fee (S38), or the agency picks
           the figure (S34); the invoice owns the split premium (S35)
         switch: {status: tripp, decision: S57, scope: S75, when_off: "the agency enters every payout amount (S58)"}
-        non_amount_holds: carrier, MEP, dates, a policy missing; criteria and resolutions to refine (T10)
+        non_amount_holds: carrier differs (S140), MEP more than 5 points higher (S137), dates (S135, S147), a policy missing and needs review (T10)
         status: tripp
       - id: payouts_confirmed
         read_for: each payee
@@ -442,7 +442,7 @@ holds:
     who: ops
     what: a difference other than the amount (carrier, a higher MEP, dates, a financed policy missing from the binder)
     resolution: "ops records an outcome on the policy: accept (with a reason), or remove the policy (the insured
-      credited) - BR-0065's holds; the criteria and outcomes are T10 and O27. A carrier change also reopens that
+      credited) - the criteria are S135 to S147; the outcomes, and a missing policy, are T10 and O27. A carrier change also reopens that
       insurer's NOPFA (nopfa_review)"
     screen: payouts_card
     ui: partial
