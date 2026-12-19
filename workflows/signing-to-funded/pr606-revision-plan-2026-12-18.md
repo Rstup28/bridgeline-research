@@ -246,6 +246,11 @@ Expected: PASS. Commit.
 
 ### Task 4: The agency's figure pick (S103, S110 item 3)
 
+> **Deferred to T17 (S111, Tripp 2026-12-19, option B).** The pick lives on a binder hold (one policy), but the panel's
+> answer (`loan_invoices.total_answer`) is per invoice, an invoice can cover several policies, and an invoice total
+> that differs doesn't always open a hold. The pick, `figure_picked`, settled outside on any hold and removing
+> `pay_bound_return_shortfall` (S42) move to T17. PR 606 shipped without them.
+
 **Files:**
 - Modify: `0323_origination_columns.sql` (columns on `reconciliation_records`; `valid_action` adds `figure_picked`),
   `0326_origination_actions.sql` (`pick_policy_figure`, `_policy_figure_options`, `resolve_reconciliation_hold`)

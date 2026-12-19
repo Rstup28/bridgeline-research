@@ -566,8 +566,8 @@ settled:
   - 'Gate 4: payout orders created'
   - Tripp, 2026-12-18 ("Agreed")
 - - S103
-  - 'An amount difference is answered by the agency (or a super admin), never by ops (S34), through a new action in
-    PR 606. The agency picks from options, never free text: one option per figure that exists for the policy
+  - '(Timing by S111: built with the agency''s answer screen, T17, not in PR 606.) An amount difference is answered by
+    the agency (or a super admin), never by ops (S34), through a new action. The agency picks from options, never free text: one option per figure that exists for the policy
     (financed, binder, invoice), each with its amount and source document, plus the payouts under it. Picking the
     financed figure clears the difference and the payout goes ahead. A higher or lower pick stays on hold for ops,
     named with the figure picked, and ops handles it by hand until O31 and O32 are designed (phase 3).
@@ -628,7 +628,8 @@ settled:
   - Build
   - Tripp, 2026-12-18 ("agreed")
 - - S110
-  - 'From the plan review of the PR 606 revision. (1) The gross payouts confirmed row ships with the agency''s confirm
+  - '(Item 3 revised by S111: the pick and the temporary settled outside move to T17.) From the plan review of the
+    PR 606 revision. (1) The gross payouts confirmed row ships with the agency''s confirm
     action (T17), not in PR 606: nothing can record a gross confirmation yet, and every gross loan at an agency that is
     on would wait forever. (2) Loans countersigned before the documents request''s start date (PAYOUT_DOCS_REQUEST_START)
     don''t wait on the documents check, since nobody asks them for documents. (3) The agency''s pick is stored on the hold
@@ -641,6 +642,17 @@ settled:
   - Build
   - 'Tripp, 2026-12-18: "1. Okay 2. Okay 3. Okay. This is temporary, I just haven''t designed the two resolution paths
     yet 4. Okay 5. Yes 6. Okay"'
+- - S111
+  - 'The agency''s figure pick (S103) is not built in PR 606; it ships with the agency''s answer screen (T17), together
+    with ops closing any hold as settled outside (S110 item 3) and removing pay_bound_return_shortfall (S42). Building it
+    showed a mismatch: the pick sits on a binder hold, which is about one policy, but the payout panel''s answer
+    (loan_invoices.total_answer) is per invoice, an invoice can cover several policies, and an invoice total that
+    differs doesn''t always open a hold. T17 designs both answer paths together. Until then the revised PR 606 reads a
+    held amount difference as waiting on the agency, resolve_reconciliation_hold is unchanged, and
+    pay_bound_return_shortfall can still be chosen.'
+  - Build
+  - 'Tripp, 2026-12-19: "Yes B" (option B of three: build the pick now with two stores, defer it to T17, or have an
+    invoice difference open a hold).'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),
@@ -767,10 +779,12 @@ todo:
   - 'Build the experience-review skill in ipf-portal, one method for two audiences (ops, agency): an action inventory
     from today''s code plus the planned changes in model.yaml and decisions.yaml, each row tagged Today, Change, New or
     Removed; grouping by job; two or three layouts as /dev/ui stories judged by bridgeline-standard, then reviewed on a
-    Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75); start with the Payouts card, which Tripp wants rethought (S100). Re-run as each PR merges.'
+    Vercel preview. Inputs: holds, manual_paths, screens, the gate 4 checklist (O75); start with the Payouts card, which Tripp wants rethought (S100). It also builds the agency''s figure pick
+    (S103, S111), designing the binder-hold and invoice-total answers together. Re-run as each PR merges.'
   - Ops holds and their screens
 - - T20
-  - 'The revised PR 606 opens with a callout for Grant on S106 (gross as one payout row), in plain English: today a
+  - '(Done 2026-12-19: the callout is in PR 606''s description; waiting on Grant''s answer.) The revised PR 606 opens
+    with a callout for Grant on S106 (gross as one payout row), in plain English: today a
     failed or denied gross credit fails the whole funding record and has no Send again, which is where the stuck gross
     loans came from (BPF-6336208, the 12 gross credits Modern Treasury refused); one payout row gives gross and split one
     path for S51, S100 and M1, so nothing is built twice; the cost is in ipf-borrower (createCreditPO, the gross webhook

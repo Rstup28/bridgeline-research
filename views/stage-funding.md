@@ -36,7 +36,7 @@
 - **To whom:** agent
 - **When:** From the first weekday run at least 12 hours after countersignature, until everything is in.
 - **Applies to:** every Texas loan
-- **Built:** partial (ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7))
+- **Built:** partial (ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7). In review, not applied: ipf-portal PR 606's loan_requirements gives each policy a documents_collected row (binder where needed, invoice on a split loan) with waiting_on and agency_visible, for the email to read)
 - **Proof:** ipf-portal DB / communication_outbox / sent_at
 
 **Rule BR-0066 Every agency is asked for its documents from countersignature, in one daily email per loan, worded by what they hold up**
@@ -48,7 +48,7 @@
 - **To whom:** ops
 - **When:** When the binder is uploaded.
 - **Applies to:** every Texas loan with a policy financed off a quote
-- **Built:** differs (ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4))
+- **Built:** differs (ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4). In review, not applied: ipf-portal PR 606 adds binder holds (0322 held, 0323 hold reasons), the policy_confirmed row (holds the payout only where the agency's payout uploads are on, a lower total always), resolve_reconciliation_hold (0326); the agency's pick waits for T17 (S111))
 - **Proof:** ipf-portal DB / reconciliation_records / status
 
 **Rule BR-0065 Each loan's payout waits on one list of requirements; the binder check is on it unless the agency's setting is off, and three can be waived per loan**
@@ -63,7 +63,7 @@
 - **To whom:** agency, billing parties
 - **When:** The business day the gate opens; ops alerted after one business day waiting (LA-0028).
 - **Applies to:** every Texas loan
-- **Built:** partial (ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p))
+- **Built:** partial (ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p). In review, not applied: ipf-portal PR 606 writes the gate once in the database (loan_requirements, payout_ready_records, claim_release with release_basis verified, agency_gate_off or gate_override; migrations 0324, 0325))
 - **Proof:** ipf-portal DB / disbursement_outbox / mt_credit_sent_at
 
 **Rule BR-0072 Premium is paid the business day the release gate opens; ops is alerted after one business day of waiting; no delay notice**
@@ -91,7 +91,7 @@
 - **To whom:** insurer
 - **When:** Once every policy with that insurer is verified and its payout approved; never later than day 25 after countersignature (DEC-0019).
 - **Applies to:** every Texas loan whose payout record isn't closed with no premium sent
-- **Built:** differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9))
+- **Built:** differs (ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9). In review, not applied: ipf-portal PR 606 adds one NOPFA request per insurer (0323 mail_requests_dedup_carrier), policy_notice_parties and loan_notice_groups (0324), and notice_mailed per insurer in loan_requirements)
 - **Proof:** ipf-portal DB / mail_outbox / mailed_at
 
 **Rule BR-0073 Each insurer gets its NOPFA by mail at its TDI address of record, once its policies are verified and paid, or by day 25, unless its carrier is in doubt**

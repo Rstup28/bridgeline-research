@@ -48,7 +48,7 @@ when: The business day the gate opens; ops alerted after one business day waitin
 applies_to: every Texas loan
 rules: [BR-0072, BR-0074, BR-0065, BR-0070]
 build: partial
-where: 'ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p)'
+where: 'ipf-borrower: release gate, payouts sweeper, createCreditPO, Modern Treasury approval. Planned: the binder condition, the release reason and the gross payee change (origination master plan 2026-12-13, PRs 5b, 5g, 5p). In review, not applied: ipf-portal PR 606 writes the gate once in the database (loan_requirements, payout_ready_records, claim_release with release_basis verified, agency_gate_off or gate_override; migrations 0324, 0325)'
 proof: {system: ipf-portal DB, table: disbursement_outbox, field: mt_credit_sent_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
@@ -67,7 +67,7 @@ when: Once every policy with that insurer is verified and its payout approved; n
 applies_to: every Texas loan whose payout record isn't closed with no premium sent
 rules: [BR-0073]
 build: differs
-where: "ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9)"
+where: "ipf-portal: requestNopfaMail (src/lib/services/mail/request-nopfa.ts) and the hourly nopfa-sweep; ipf-servicing: mail-dispatch, notices/nopfa-data.ts. Planned: per insurer, day 25, TDI address, payee from the payout record, ops review (brief 2026-12-13, PRs 1, 2, 8, 9). In review, not applied: ipf-portal PR 606 adds one NOPFA request per insurer (0323 mail_requests_dedup_carrier), policy_notice_parties and loan_notice_groups (0324), and notice_mailed per insurer in loan_requirements"
 channel: mail
 proof: {system: ipf-portal DB, table: mail_outbox, field: mailed_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
@@ -86,7 +86,7 @@ when: From the first weekday run at least 12 hours after countersignature, until
 applies_to: every Texas loan
 rules: [BR-0066]
 build: partial
-where: "ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7)"
+where: "ipf-servicing: payout-docs-request-scheduler (flag-on agencies, binder for every policy); planned: outstanding documents only, wording from loan_requirements, finance contact, every agency, missing-policy reminder retired (brief 2026-12-13 round 6, PR 7). In review, not applied: ipf-portal PR 606's loan_requirements gives each policy a documents_collected row (binder where needed, invoice on a split loan) with waiting_on and agency_visible, for the email to read"
 channel: email
 proof: {system: ipf-portal DB, table: communication_outbox, field: sent_at}
 effective: {from: 2026-12-13, applies_to_loans: all}
@@ -102,7 +102,7 @@ when: When the binder is uploaded.
 applies_to: every Texas loan with a policy financed off a quote
 rules: [BR-0065]
 build: differs
-where: "ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4)"
+where: "ipf-portal: reconcile-pfa-details (total premium within 5% or $500, TBD policies only, holds only the NOPFA). Planned: line by line, every quote-financed policy, holds the payout (brief 2026-12-13, PRs 3, 4). In review, not applied: ipf-portal PR 606 adds binder holds (0322 held, 0323 hold reasons), the policy_confirmed row (holds the payout only where the agency's payout uploads are on, a lower total always), resolve_reconciliation_hold (0326); the agency's pick waits for T17 (S111)"
 proof: {system: ipf-portal DB, table: reconciliation_records, field: status}
 effective: {from: 2026-12-13, applies_to_loans: all}
 ```
