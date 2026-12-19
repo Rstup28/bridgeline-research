@@ -67,9 +67,8 @@ facts_outside_gates:
       0286, written only by end_application, widened to signed loans"
     status: tripp
   - id: accepted
-    what: The PFA is accepted (agreements.accepted_at) after countersignature, at the earlier of the down payment
-      settling and N working days after countersignature (N per state, Texas 3; at countersignature if the down payment
-      already settled); Notice of Acceptance and agreement-complete email then (S4, S80, revising S12)
+    what: The PFA is accepted at countersignature (agreements.broker_signed_at); no separate timestamp. The Notice of
+      Acceptance and agreement-complete email go then (S117, revising S4, S80 and S12)
     status: tripp
     today: at countersignature
   - id: expires_at
@@ -171,13 +170,13 @@ record_statuses:
   # an order in Modern Treasury before approval (how a cancellation clears orders, S70); returned or reversed after
   # completion is E9. Gross today marks the whole record failed; S51 changes it.
   payout: [planned, sent, approved, completed, voided, denied, failed, cancelled, returned, reversed]
-  funding_record_closed_reason: [down_payment_returned, not_countersigned, agreement_declined, agreement_resent, policy_cancelled, ops]   # today (0284); each ended_reason maps to one (O56)
+  funding_record_closed_reason: [down_payment_returned, not_countersigned, agreement_declined, agreement_resent, policy_cancelled, ops]   # today (0284); an ending adds application_ended (S115)
   nopfa: [pending, held, submitted, sent, returned]               # sent only on the mailing vendor's confirmation (S52)
   loan_stage: [signing, executed, funded]
 
 notices:
   nopfa:
-    trigger: earlier of the loan becoming Funded and day 25 after countersignature with the PFA accepted, the down payment settled and the loan not ended (S41, S43, S60, S61, S86)
+    trigger: earlier of the loan becoming Funded and day 25 after countersignature with the down payment settled and the loan not ended (S41, S43, S60, S61, S86)
     unit: one per insurer, all generated at once
     mail: certified, to the insurer's TDI address of record (BR-0073)
     email: every unique party among the billing company, the surplus lines agent and the MGA or wholesaler (S54)
@@ -546,7 +545,7 @@ holds:
     status: tripp
     where: nopfa
     who: ops
-    what: day 25 reached with the PFA accepted and the down payment not settled (S86)
+    what: day 25 reached with the down payment not settled (S86)
     resolution: "no NOPFA goes; ops is alerted and chases the down payment, or cancels the loan (S69); the notices go
       the day it settles. The 30 days of 25.64(a) still run from countersignature, so this is a hold to clear before day 30"
     screen: funding_queue

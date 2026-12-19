@@ -15,13 +15,13 @@ settled:
   - Flow 1
   - Tripp, 2026-12-16
 - - S3
-  - 'The Notice of Acceptance and the acceptance email go at acceptance (S12: the later of the down payment settling
+  - '(Revised by S117.) The Notice of Acceptance and the acceptance email go at acceptance (S12: the later of the down payment settling
     and countersignature), not at countersignature.'
   - Down payment settles
   - Tripp, 2026-12-16
 - - S4
-  - The PFA's acceptance is recorded as a timestamp, <code>agreements.accepted_at</code>, not as a new agreement
-    status.
+  - '(Revised by S117.) The PFA''s acceptance is recorded as a timestamp, <code>agreements.accepted_at</code>, not as a new agreement
+    status.'
   - Down payment settles
   - Tripp, 2026-12-16
 - - S5
@@ -53,7 +53,7 @@ settled:
   - 'Down payment settles: No'
   - Tripp, 2026-12-16 (as today)
 - - S12
-  - '(Revised by S80.) The PFA is accepted when both hold: the down payment settled and the agency countersigned. Whichever happens
+  - '(Revised by S80, then S117.) The PFA is accepted when both hold: the down payment settled and the agency countersigned. Whichever happens
     last triggers the acceptance.'
   - Down payment settles
   - Tripp, 2026-12-16
@@ -303,9 +303,9 @@ settled:
   - NOPFAs sent
   - Tripp, 2026-12-17
 - - S60
-  - The day-25 trigger also requires the PFA to be accepted (agreements.accepted_at set). A loan whose down payment
+  - '(Revised by S117.) The day-25 trigger also requires the PFA to be accepted (agreements.accepted_at set). A loan whose down payment
     came back after countersignature and was not paid again sends no NOPFA at day 25; if the PFA is accepted later,
-    the trigger fires that day. Answers audit A5.
+    the trigger fires that day. Answers audit A5.'
   - NOPFAs sent
   - Tripp, 2026-12-17
 - - S61
@@ -422,7 +422,7 @@ settled:
   - PFA expiry
   - Tripp, 2026-12-17
 - - S80
-  - 'The PFA is accepted after countersignature, at the earlier of the down payment settling and a set number of working
+  - '(Revised by S117.) The PFA is accepted after countersignature, at the earlier of the down payment settling and a set number of working
     days after countersignature; if the down payment settled first, at countersignature. The number is a per-state
     setting: Texas 3, 25.43''s limit for returning an unacceptable agreement. Revises S12 (acceptance no longer waits
     on the down payment past that limit).'
@@ -653,6 +653,61 @@ settled:
   - Build
   - 'Tripp, 2026-12-19: "Yes B" (option B of three: build the pick now with two stores, defer it to T17, or have an
     invoice difference open a hold).'
+- - S112
+  - 'applications.status stays active from countersignature, as today: the agency can countersign only once the down
+    payment is submitted (paid, attested by the agency, or confirmed by hand), and activation runs in the same step.
+    Every notification that starts at activation keeps starting then (the Notice of Acceptance, agreement-complete,
+    missing policy and payout documents requests). The NOPFA request comes off activation once the day-25 trigger
+    exists (S86).'
+  - Flow 1
+  - 'Tripp, 2026-12-19: "I think we need to leave active as countersigned. If there''s no down payment, it''s because we
+    waived it. But we still want all the notifications to start going out then."'
+- - S113
+  - 'The funding record opens, the warehouse draw is requested and the gross payee is frozen when the down payment is
+    submitted (milestone 2), as the code does today; the payee is re-frozen at countersignature (5g) and set by the
+    agency''s payout confirmation. Corrects the model, which said countersignature.'
+  - Down payment settles
+  - 'Tripp, 2026-12-19: "Agreed. Once a down payment is submitted, I think it will be very rare that the PFA isn''t
+    countersigned. And getting funds out ASAP is an advantage"'
+- - S114
+  - 'An ending carries a reason code and a note. Codes: deleted, cancelled, agency_declined, price_lapsed (today''s).
+    An ending a person makes needs a note of at least 10 characters; one the system makes needs none. The public API
+    shows the code only; the note never leaves the portal. Refines S67 (free text).'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "Agreed"'
+- - S115
+  - 'An ending closes the funding record with one new closed_reason, application_ended; why it ended is on the
+    application. Refines S77''s mapping of each ended reason to a closed_reason.'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "Okay"'
+- - S116
+  - 'A loan ended after the insured signed keeps its agreement row exactly as it is, linked to the application (a
+    signed PFA stays signed, an accepted one accepted); the ending is recorded on the application only. Voiding and
+    detaching it would break the payment site''s lookup and the refund, and would say a PFA we accepted never took
+    effect.'
+  - Ending a loan
+  - 'Tripp, 2026-12-19: "Okay agreed"'
+- - S117
+  - 'The PFA is accepted at countersignature, knowing a down payment can still be returned afterwards. Acceptance is
+    the countersignature (agreements.broker_signed_at): no separate accepted_at, no working-day clock, no per-state day
+    setting. Revises S80 (and S12), S4 (no accepted_at), S3 (the Notice of Acceptance goes at countersignature, as today)
+    and S60 (always met after countersignature, so the day-25 trigger waits only on S86). A returned down payment
+    still holds every payout (gate 4) and the NOPFA (S86). How a return after acceptance is told to each party (the
+    Notice of Acceptance''s clause making acceptance conditional on the down payment, O1, O20) is settled in the final
+    communications review (T1, T2), not here.'
+  - Down payment settles
+  - 'Tripp, 2026-12-19: "I think we should just treat a loan as accepted at countersignature, knowing that we run the
+    risk of down payments being returned"; and "most of this just ties to alerts / communications. That''s a final
+    exercise to make sure we''re communicating clearly to all parties"'
+- - S118
+  - 'A binder and an invoice can each cover several policies, and every check handles that. Proposed (to confirm): the
+    binder reader lists each policy on the document with its own figures and matches each to one financed policy (the
+    policy number when usable, else coverage line, effective date and closest premium); an invoice is compared at the
+    finest level it itemizes, and a total covering several policies is compared with their financed sum, a difference
+    holding all of them together and answered once; a lumped figure is never apportioned. Today the binder reader
+    merges every policy on a binder into one set of fields, first value wins (reconcile-pfa-details index.ts:205).'
+  - All policies confirmed
+  - 'Tripp, 2026-12-19: "both a binder and an invoice can include multiple policies. The system needs to handle that"'
 open:
 - - O1
   - What does the email say when the down payment is returned after acceptance? The PFA is accepted and locked (S5),

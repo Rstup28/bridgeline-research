@@ -237,7 +237,7 @@ cards:
   - - ''
     - Down payment settles
     - Money track; a condition of gate 4
-    - - - 'The PFA is accepted: Notice of Acceptance and agreement-complete email to the insured, the agency copied'
+    - - - 'Nothing on acceptance: the PFA was accepted at countersignature, with its Notice of Acceptance (S117)'
         - tripp
       - - Counts toward gate 4 (payout orders created)
         - draft
@@ -249,8 +249,8 @@ cards:
     - - - E2
         - Returned after countersignature, before any payout
         - - The down payment is marked failed when Modern Treasury's return (or failure) webhook arrives
-          - 'Email the insured and the agency: the down payment was returned and the PFA is not accepted; to resubmit
-            the PFA for acceptance, the insured pays the down payment again on the payment portal'
+          - 'Email the insured and the agency: the down payment was returned; pay it again on the payment portal. The
+            wording is settled in the communications review (S117, O1)'
           - 'NLS: the down payment is reversed and the status goes back to 21'
           - 'Nothing happens to the warehouse draw: it stays in Modern Treasury'
         - tripp
@@ -264,9 +264,9 @@ cards:
         payment then opens a new record with a new draw. Keeping the draw in Modern Treasury means the record stays
         live and waits for the new down payment. Proposed BR-0081 records this; it replaces BR-0070's bounce handling
         once the design is decided, and changes <code>bounce.ts</code>.
-      - <b>If the Notice of Acceptance already went.</b> A return can arrive after Modern Treasury reports the payment
-        completed (one monthly payment's R29 arrived with its completion). The email then withdraws an acceptance
-        already sent, rather than saying the PFA is not accepted.
+      - <b>The PFA is already accepted.</b> Since S117 a return after countersignature always follows acceptance and
+        the Notice of Acceptance. How that is told to each party (including the notice's clause making acceptance
+        conditional on the down payment) is settled in the communications review (O1, O20).
       - '<b>If the insured never pays again.</b> The draw sits in Modern Treasury with nothing to end it. Proposed
         DEC-0015 (a person decides at day 10: chase or void) is the nearest rule. Nothing goes back to the warehouse
         for now (S42).'
@@ -463,7 +463,7 @@ cards:
     - []
   - - ''
     - PFA expiry
-    - 'How long a PFA stays open before milestone 2, and when it is accepted after milestone 3 (S79 to S82)'
+    - 'How long a PFA stays open before milestone 2 (S79, S81, S82); it is accepted at countersignature (S117)'
     - []
     - []
     - []
@@ -746,7 +746,7 @@ cards:
         cls: ''
       - kind: br
         t: Day 25 after countersignature
-        trig: 'a daily check: 25 days since countersignature, the loan not Funded, and the PFA accepted (<code>agreements.accepted_at</code> set), the down payment settled (S86), and the loan not ended, voided or cancelled (S43, S60, S61). A PFA accepted, or a down payment settled, after day 25 sends its notices that day'
+        trig: 'a daily check: 25 days since countersignature, the loan not Funded, the down payment settled (S86), and the loan not ended, voided or cancelled (S43, S60, S61). A down payment settled after day 25 sends its notices that day'
         st: tripp+change
         kids:
         - kind: act
@@ -756,7 +756,7 @@ cards:
             - draft+change
           - - Alerts to ops from day 20; escalation at day 27 if any is not sent
             - tripp+change
-          - - 'Accepted but the down payment not settled at day 25: no NOPFA, an ops alert (hold H32); ops chases it or
+          - - 'The down payment not settled at day 25: no NOPFA, an ops alert (hold H32); ops chases it or
               cancels before day 30 (S86)'
             - tripp+change
           - - 'An ended loan (voided, or cancelled before funding, E11) sends no NOPFA; a notice already sent stays sent and
@@ -892,8 +892,7 @@ cards:
       kids:
       - kind: br
         t: 'Yes'
-        trig: <code>payment_order.completed</code> on the down payment's order (today); or the countersignature,
-          if the down payment settled first (S80, a change)
+        trig: <code>payment_order.completed</code> on the down payment's order (today)
         st: tripp+change
         kids:
         - kind: act
@@ -902,14 +901,8 @@ cards:
             - draft+today
           - - Condition <i>down payment settled</i> set to true. Today gate 4 reads the payment row directly
             - tripp+restructure
-          - - 'PFA marked accepted, if it is not already: <code>agreements.accepted_at</code> set. It is accepted at the
-              latest 3 working days after countersignature (Texas; a per-state setting), whether or not the down
-              payment has settled (S80)'
-            - tripp+change
-          - - Notice of Acceptance generated (today at countersignature)
-            - tripp+change
-          - - Acceptance email to the insured, agency copied, notice attached (today at countersignature)
-            - tripp+change
+          - - 'Nothing on acceptance: the PFA was accepted at countersignature (S117)'
+            - tripp
           kids: []
         cls: 'yes'
       - kind: br
@@ -923,7 +916,7 @@ cards:
           kids:
           - kind: br
             t: Not accepted, no payout
-            trig: the return arrives before <code>accepted_at</code> is set
+            trig: the return arrives before countersignature
             st: tripp+change
             kids:
             - kind: act
@@ -957,7 +950,7 @@ cards:
             cls: ''
           - kind: br
             t: Accepted, no payout
-            trig: the return arrives after <code>accepted_at</code> was set
+            trig: the return arrives after countersignature
             st: tripp+change
             kids:
             - kind: act
@@ -1592,37 +1585,16 @@ cards:
       t: When is it accepted? (after milestone 3)
       kids:
       - kind: br
-        t: Down payment settled first
-        trig: countersignature, with the down payment already settled
+        t: At countersignature
+        trig: the agency countersigns (the down payment was submitted first)
         st: tripp+change
         cls: 'yes'
         kids:
         - kind: act
           items:
-          - - Accepted at countersignature (S80)
+          - - Accepted at countersignature, whether or not the down payment has settled (S117). Gate 4 still waits for
+              it to settle
             - tripp+today
-          kids: []
-      - kind: br
-        t: Settles within the limit
-        trig: the down payment settles within 3 working days of countersignature (Texas)
-        st: tripp+change
-        cls: ''
-        kids:
-        - kind: act
-          items:
-          - - Accepted when it settles (S80)
-            - tripp+change
-          kids: []
-      - kind: br
-        t: Not settled by the limit
-        trig: 3 working days after countersignature pass (a per-state setting)
-        st: tripp+change
-        cls: ''
-        kids:
-        - kind: act
-          items:
-          - - Accepted anyway, within 25.43's three working days (S80). Gate 4 still waits for the down payment
-            - tripp+change
           - - A later return is handled as after acceptance (S7, O1); the loan is not ended
             - tripp
           kids: []
